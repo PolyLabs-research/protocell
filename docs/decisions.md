@@ -3591,3 +3591,20 @@ clean tree with warnings as errors; seeds 75 and 76; data in `docs/data/stage8e/
    - **The single-precision engine on the laptop's GPU** (D70).
 
 **Impact:** this entry; `docs/data/stage8e/test/`; `docs/prereg/stage8e.md` (its outcome); `README.md`.
+
+## D80 — The owner's decisions on D79: merge, and a stronger bar next
+
+**Date:** 2026-11-28  
+**Why:** D79 C.
+
+1. **The owner's answer, to D79 C as put to him** (1: merge `stage8e`, with stage 8e and the climbing probes added to
+   the write-up; 2: the next step, where I recommended a hand-written rule that copies the generalists as a stronger
+   bar, and a data step after it): **"merge, and go with 2"**. I read the 2 as that next step as recommended: the
+   stronger bar.
+2. **Done:** stage 8e and how a circle climbs added to the write-up (`docs/stages-4-5.md` §18, §19, the short answer,
+   what is and is not shown, cost, errors, next); `stage8e` fast-forwarded into `main`.
+3. **Next, stage 9: the rule the generalists suggest.** Its plan, criteria and predictions go in `docs/prereg/stage9.md`,
+   committed before it runs, on branch `stage9-rule` (the name `stage9` was the branch of D45 and D46, already merged).
+   It runs locally, one process.
+
+**Impact:** this entry; `docs/stages-4-5.md`.

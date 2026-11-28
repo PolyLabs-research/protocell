@@ -1,7 +1,7 @@
-# Stages 4 to 8d: a world with room, a cell that can use it, cells that beat every simple rule there, and how far that travels
+# Stages 4 to 8e: a world with room, a cell that can use it, cells that beat every simple rule there, and how far that travels
 
 **Written:** 2026-11-13, at the owner's request (D31 C1), from the decisions log and the data under `docs/data/`; stage 6
-added on 2026-11-14 (D33 C1) stage 6b on 2026-11-15 (D37 C1) stage 7 the same day (D40 C1) stage 8 on 2026-11-16 (D42 C1) the reading of champion 8102 on 2026-11-24 (D45 C1) and the compiled life and stage 8b on 2026-11-25 (D58 C2); the rate of generalists corrected on 2026-11-26 from stage 8c (D63), and stage 8c and the reading of stage 8b's cells added the same day (D64); stage 8d, the reading of the fifteen and the single-precision engine on 2026-11-27 (D71). It adds no result; each number is from the entry named beside it.
+added on 2026-11-14 (D33 C1) stage 6b on 2026-11-15 (D37 C1) stage 7 the same day (D40 C1) stage 8 on 2026-11-16 (D42 C1) the reading of champion 8102 on 2026-11-24 (D45 C1) and the compiled life and stage 8b on 2026-11-25 (D58 C2); the rate of generalists corrected on 2026-11-26 from stage 8c (D63), and stage 8c and the reading of stage 8b's cells added the same day (D64); stage 8d, the reading of the fifteen and the single-precision engine on 2026-11-27 (D71); how a circle climbs and stage 8e on 2026-11-28 (D80). It adds no result; each number is from the entry named beside it.
 
 ## The question
 
@@ -34,6 +34,8 @@ Stages 4 to 6 asked four things in turn:
 | is a generalist an accident of one run | No. At 400 generations 13 of 45 runs give one, about three in ten (stage 8b's 15 runs had suggested a half; stage 8c's 30 corrected it). At 800 generations, 3 of 5 | D58, D63 |
 | what the generalists are | One kind of cell, found by five runs from five random beginnings: a circler where the body gives no direction, a steerer by its own shading where it does | D61 |
 | does more time carry the near-misses over | Yes: all 8 are generalists at 800 generations, well over the line; time made 1 of 6 runs that did not follow the spot follow it | D69 |
+| how a circle climbs toward the light | By speed, not curvature: faster on the half of the circle facing the light, a delayed response to the light's rise and fall | D75, D77 |
+| the rate at 800 generations, from runs nobody chose | 19 of 30, about two in three (46% to 78%). Every run that followed the spot at 400 gets there, and 4 of 12 that moved but did not; circling at 400 does not foretell which | D79 |
 
 ## 1. A world with room (stage 4a; D16, D17)
 
@@ -322,6 +324,50 @@ Stages 4 to 6 asked four things in turn:
 - **Two of six predictions failed:** I expected no champion at 400 to be a generalist on these starts, and no control
   to manage the spot.
 
+## 18. How a circle climbs (D74–D77)
+
+- **The question:** every generalist read so far circles where its body gives it no direction (§12, §15), and climbs
+  toward the light there all the same. A circle can drift up a gradient by turning less while the light rises, as a
+  sea urchin's sperm does, or by swimming faster then.
+- **The probe** (D75): the five circling generalists at home on 60 fresh starts, every moving tick sorted into thirds
+  by the trend of the light the cell felt.
+- **By speed, not curvature:** in the rising third they swim 1.02 to 1.50 times as fast as in the falling third, at
+  almost the same curvature (0.98 to 1.08 times). Each circle is faster on the half that faces the light, so it drifts
+  toward it.
+- **Not a steady response:** on steady ramps of light the network alone changes its speed by under 17%, and in dim
+  light four of the five swim slightly slower on a rise, not faster.
+- **A delayed one** (D77): under light that swings up and down, the network alone swings its speed, late. When the
+  swing takes half a circle's period it is 1.3 to 2.4 times as fast in the rising third as in the falling one; when it
+  takes twice the period, 0.62 to 0.86 times. At its own circle's period four of the five lean as they do in their
+  world.
+- **So whether a circle climbs depends on its period and the delay together.** The timing in closed loop, which would
+  show whether the delay is matched to the circle, has not been measured.
+- **Five of seven predictions failed:** I expected the curvature to do the work, in the world and on steady ramps;
+  and, for the network alone at its circle's own period, a clear lean in speed with the curvature within 5%. The smoke
+  test of the first probe gave its real open-loop numbers before its plan was committed; disclosed in D75.
+
+## 19. The rate at 800 generations, from runs nobody chose (stage 8e; D72–D79)
+
+- **The question:** the runs carried on to 800 generations so far were chosen. What does 800 give from runs nobody
+  chose, and does a run's circling at 400 foretell it?
+- **The reading first** (D73): no run that failed to follow the spot circled at 400. The forecast written from it:
+  the fifteen runs of stage 8c that followed the spot at 400 will be generalists at 800, the fifteen that did not will
+  not.
+- **The runs:** the other eighteen of stage 8c's thirty carried on from 400 to 800 generations, on six pods for about
+  $4.70 (D78), so that all thirty are there.
+- **The criterion holds:** 19 of the 30 are generalists at 800 generations, 63% (95% interval 46% to 78%), against 7 of
+  the same thirty at 400.
+- **By what each run was at 400:** generalists 7 of 7, near-misses 8 of 8, runs that moved but did not follow the spot
+  4 of 12 (8212, 8216, 8229, 8234), still cells 0 of 3.
+- **A clean split:** under the spot each run either matches the best generalists (1.15 to 1.25 of the gap) or fails
+  outright (0.11 or less).
+- **Circling at 400 does not foretell who gets there:** the forecast is right for 26 of the 30 but for only 11 of the
+  15 that did not follow the spot. None of the four that crossed circled at 400, and three of them ran only 22% to 67%
+  of the day there.
+- **Every generalist travels:** 18 of the 19 do the bar's job in all five held-back worlds, one in four; each beats the
+  bar in 5 to 8 of the nine.
+- **One of six predictions failed:** the forecast's.
+
 ## What this does and does not show
 
 - **Shown:** in this world, a cell of interacting parts does better than every simple rule tried, on fresh starts: in
@@ -331,29 +377,30 @@ Stages 4 to 6 asked four things in turn:
   one parameter re-tuned per world, hold up across worlds better (stage 7).
 - **Shown:** evolved in four worlds at once, a cell that copes with all of them emerges in about three runs of ten at
   400 generations: 13 of 45 (18% to 43%; stages 8, 8b and 8c, D63). Given 800 generations, every run of stage 8c that
-  had come within a little of it got there, and one run in six that did not follow the spot did (stages 8b and 8d).
-  Each such cell also copes with worlds it never met, and beats each world's re-tuned best simple rule in most of the
+  had come within a little of it got there; of all thirty of stage 8c's runs, carried on with none chosen, 19 did (46%
+  to 78%; stage 8e, D79). Each such cell also copes with worlds it never met, and beats each world's re-tuned best simple rule in most of the
   nine worlds.
   *Corrected 2026-11-26:* after stage 8b this said "about half the runs", from 6 of 15. Stage 8c's thirty more runs
   gave 7.
 - **Not shown:**
-  - the rate at 800 generations from random genomes: the runs carried that far were chosen (being tested: D71);
   - that a cell beating B8 emerges from nothing in most runs at home alone: 2 of 5 did at 400 generations, where the
     criterion asked for 3; and the sensor and the eased-in path were designed by hand;
   - anything beyond one spoke mode (fourier1) and one sensor;
-  - that no simple rule could sit higher than the bars. They are the best of those tried.
+  - that no simple rule could sit higher than the bars. They are the best of four rules, one setting each re-tuned
+    per world. A rule written from what the generalists do is next (stage 9, D80).
 - **Shown:** the generalists from five runs are one kind of cell: a circler where the body gives no direction and a
   steerer by its own shading where it does (§15).
 - **Open:** how the champions' fresh runs come to begin aimed at the mouth without reading the direction across the
-  body is answered for the searched cell (§9); how the evolved cells' circling is biased toward the light is not
-  (D36 B.2, D45 B.4, D61 B.5). Whether a cell's circling at 400 generations foretells a generalist at 800 is being
-  tested (D71).
+  body is answered for the searched cell (§9). How the evolved cells' circling is biased toward the light is answered
+  in part: by speed, a delayed response to the light's change (§18); its timing in closed loop is not measured. A
+  run's circling at 400 generations does not foretell a generalist at 800 (§19); what does, if anything, is not known.
 
 ## Cost and conduct
 
 - **RunPod,** stages 4 to 8: about $70 in all (stage 4b $5.90, 4c $3.90, 4d $2.80, 5c $9.40, 6 $11.40, 6b $18.30, 8 $18), each launch confirmed by
   the owner first. On the compiled life: stage 8b $3.74 for fifteen runs, stage 8c $6.44 for thirty, stage 8d about
-  $3.56 for twelve carried on, 21 to 30 cents a run, where a stage 8 run cost about $3.60.
+  $3.56 for twelve carried on, stage 8e about $4.70 for eighteen carried on, 21 to 30 cents a run, where a stage 8 run
+  cost about $3.60.
 - **This machine** ran the checks, probes, hand-writing and tests as one process, after an all-core run tripped the
   CPU's thermal limit (D23).
 - **Each stage** had a preregistration with predictions before it ran. The predictions that failed are recorded as
@@ -364,10 +411,12 @@ Stages 4 to 6 asked four things in turn:
   (D48); a set-up script written for Linux when the owner's laptop was Windows, unasked (D51); a test that skipped on
   any error and so hid a real one (D52); a criterion's bar described as stage 8's share when it was a half (D59); a
   rate called "about half" from fifteen runs, which thirty more brought to three in ten (D63); a commit made while pods
-  were being set up, so that two commits ran one stage (D62).
+  were being set up, so that two commits ran one stage (D62); a probe's smoke test that gave its real numbers before
+  its plan was committed (D75).
 
 ## Next
 
-The owner on D69 (D71): the rest of stage 8c's runs carried on to 800 generations, so that all thirty are there and
-the rate at 800 can be read from runs nobody chose; before they run, each run's circling at 400 read and its outcome
-at 800 foretold from it.
+The owner on D79 (D80): a stronger bar (stage 9). A simple rule written from what the generalists do, running all day
+in loops, swimming faster after the light rises and steering by its own shading where it can, with its few settings
+tuned per world as the other rules' were. If it matches the generalists, evolution found a better simple rule; if it
+does not, the network does more than the caricature.
