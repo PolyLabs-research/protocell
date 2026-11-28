@@ -1,0 +1,97 @@
+# Plan: stage 9 — the rule the generalists suggest
+
+**Written:** 2026-11-28, after the owner's decision D80 ("merge, and go with 2"), before the pilot or the test ran.
+
+## 1. The question
+
+The claim so far: in these worlds a cell of interacting parts does better than every simple rule tried (stages 5c to
+8e). The rules tried are B2r, B5, B6 and B8, each with one setting re-tuned per world (stage 7). Every generalist read so
+far does something none of them does: it runs nearly all day in loops of a fixed curvature, swims faster after the light
+it feels rises (D75, D77), and steers by its own shading where its body shades itself (D45, D61). Written as a rule,
+that is simple. Does the rule do what the generalists do?
+
+- If a rule written from the generalists' behaviour, tuned per world as the other rules were, reaches them, their
+  advantage was a better simple rule that evolution found and nobody had tried.
+- If it does not, the network does more than this caricature of it.
+
+## 2. The rule, B9 (`protocell.sim.CircleAndSurge`; tested in `tests/test_stage9.py`)
+
+- **Its memory:** an exponential average m of the wall's mean sensed light, with time constant `tau`, starting at the
+  first reading. **Its trend:** log((mean + 0.01) / (m + 0.01)), m from the ticks before.
+- **How hard it beats:** every node of one half of its wall at the level base + gain × trend, kept within 0 and 1.
+  Turning comes from the total beat (omega is proportional to it and to the sine of the cilium angle), so with a
+  non-zero cilium angle `alpha` the cell turns at a rate proportional to that level, and beating harder makes it faster
+  at the same curvature: it swims in loops, faster after the light rises. That is how the generalists' circles climb.
+- **Which half:** the half that pulls it toward the direction of (1, 0) + `steer` × F in the body's frame, F the wall's
+  first Fourier mode over half the wall's summed light: the light's contrast across the body, pointing to its brighter
+  side. Where the body gives no direction (a translucent cell), F is small and noisy and the cell keeps to its heading;
+  where it shades itself, F is large and the cell heads for the brighter side. Nothing switches between the two but the
+  light, as in the generalists.
+- **In the dark** (the mean below 0.01, as for every rule) it rests.
+- **Five settings:** `alpha`, `base`, `gain`, `tau`, `steer`. B9 reads the light directly, as the other rules do (the
+  sensor does not touch them).
+- Its settings may differ cell by cell, so a grid runs as one batch; a test checks that each cell has exactly the life
+  it has alone, bit for bit, and so for a batch of generalists.
+
+## 3. The pilot (`experiments/stage9.py --phase pilot`; not a result, and it sets no criterion)
+
+- Seed 80 (its own starts), 16 starts in each of the four trained worlds, on the reference. B9 over a broad grid of 480
+  settings: alpha 0, 0.25, 0.5, 0.8; base 0.25, 0.5, 0.75, 1; gain 0, 5, 15, 40; tau 5, 20, 80 (only 20 when the gain is
+  0, where the memory does nothing); steer 0, 3, 30. Beside it, sitting still and the nineteen generalists.
+- **The test's grid is set from it by this rule, fixed now:**
+  1. For each setting and each trained world, the best pilot fitness at each of its values (the best over the other
+     settings).
+  2. Keep a value if, in at least one trained world, that best is within 0.01 of the world's best.
+  3. Where a world's best has a setting at the grid's edge, add the next value out: alpha 1.2 (and never below 0); base
+     nothing above 1 and 0.125 below 0.25; gain 80 above 40; tau 2 below 5 and 200 above 80; steer 100 above 30.
+  4. The test's grid is every combination of the kept values (with no gain, one memory, as above). If that is more than
+     300 settings, the margin of step 2 is halved until it is not.
+- The pilot's numbers and the grid it gives are added below (§8) before the test runs.
+
+## 4. The test (`experiments/stage9.py --phase test`)
+
+- On the reference, on this machine, at seeds 82 and 83 (fresh): stage 8's nine worlds, starts 1–50 choose and 51–150
+  report, with shared noise and sky (stage 7's protocol).
+- **The old bar:** B2r, B5, B6 and B8 over their grids, the best on starts 1–50, as in stages 7 to 8e.
+- **B9 tuned per world:** the best setting of the test's grid on that world's starts 1–50.
+- **B9 general:** one setting, the best by its mean over the four trained worlds' starts 1–50, used unchanged in all
+  nine, as a generalist is one cell.
+- **The new bar:** in each world, the better of the old bar and B9 tuned per world on starts 1–50.
+- **The generalists:** stage 8e's nineteen at 800 generations. The median generalist in a world is the tenth of the
+  nineteen by its mean on starts 51–150 there.
+- **Measures (stage 7's):** a cell's fitness less a bar's, with a 95% interval (paired bootstrap, 10,000 resamples), and
+  the share of the gap from sitting still to the bar that it closes. A cell does a bar's job at 0.9 of the gap or more;
+  it beats the bar when the interval is above 0.
+- One process per world, two at a time, beside the CPU governor.
+
+## 5. Criterion, and what is reported
+
+- **R: B9 tuned per world reaches the generalists:** it closes at least 0.9 of the gap from sitting still to the median
+  generalist in all four trained worlds.
+- **Reported with no criterion:** in each of the nine worlds, B9 (tuned per world and general) against the old bar and
+  against the median generalist; how many of the nineteen generalists still do the bar's job in all four trained worlds
+  against the new bar, and in which worlds they beat it; B9's chosen settings, beside the generalists' cilium angles
+  (0.43 to 1.02 rad, most near 0.5).
+
+## 6. Predictions
+
+1. R fails: B9 tuned per world falls short of 0.9 of the median generalist's gap in at least one trained world.
+2. B9 tuned per world beats the old bar at home.
+3. B9 tuned per world beats the old bar in at least 5 of the 9 worlds.
+4. Against the new bar, at least 10 of the 19 generalists still do the bar's job in all four trained worlds.
+5. B9 general does the old bar's job in all four trained worlds.
+6. B9's chosen setting at home circles: its alpha is above 0.
+
+## 7. Where it runs, and what it costs
+
+- On this machine, one process per world and two at a time, with `~/lattice-lab-runs/search/governor2.sh` beside it:
+  free. The pilot about an hour; the test about 6 hours of two cores (a world: the old rules about 16 minutes, B9's
+  grid up to about 45, the generalists about 10).
+
+## 8. The pilot's outcome, and the test's grid
+
+(Added after the pilot, before the test.)
+
+## 9. The owner's answers
+
+- On D79 C: "merge, and go with 2" (D80), read as the stronger bar recommended there.

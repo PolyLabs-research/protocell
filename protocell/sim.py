@@ -276,6 +276,65 @@ class AimAndRun(Controller):
         return np.where(mean < self.rest_below, 0.0, g)
 
 
+class CircleAndSurge(Controller):
+    """B9 (docs/prereg/stage9.md): the rule the generalists suggest. Their circles climb by speed: the turning comes
+    from the total beat (omega is proportional to it and to sin alpha), so beating a fixed half of the wall harder
+    makes the cell faster at the same curvature (D75), and where its body shades itself they steer by the shading
+    (D45, D61). Its memory is an exponential average m of the wall's mean sensed light (time constant ``tau``),
+    starting at the first reading, and its trend is log((mean + floor) / (m + floor)), m from the ticks before. Each
+    tick it beats the half of the wall that pulls it toward the direction of (1, 0) + ``steer`` F in the body's frame
+    (F the wall's first Fourier mode over half the wall's summed light: the light's contrast across the body, pointing
+    to its brighter side; the beating half is set back by alpha, which turns each pull), every node of that half at
+    the level base + gain * trend, kept in [0, 1]. With alpha non-zero it circles at a fixed curvature, faster after
+    the light rises; where the light differs across its body enough it heads for the brighter side. In the dark (the
+    mean below ``rest_below``) it rests. Its parameters may differ cell by cell (scalars or ``(P,)`` arrays), so one
+    batch can hold a grid of settings."""
+
+    HALF_TOLERANCE = 1e-9  # a node exactly at right angles to the beating half's centre does not beat
+
+    def __init__(self, cfg: Config, population: int, base: Any, gain: Any, tau: Any, alpha: Any, steer: Any, rest_below: float,
+                 floor: float) -> None:
+        def per_cell(value: Any, name: str) -> np.ndarray:
+            arr = np.broadcast_to(np.asarray(value, dtype=np.float64), (population,)).copy()
+            if not np.all(np.isfinite(arr)):
+                raise ValueError(f"{name} must be finite")
+            return arr
+
+        self.base, self.gain, self.tau = per_cell(base, "base"), per_cell(gain, "gain"), per_cell(tau, "tau")
+        self.alpha, self.steer = per_cell(alpha, "alpha"), per_cell(steer, "steer")
+        if np.any(self.tau < 1.0):
+            raise ValueError("the memory's time constant is at least one tick")
+        if np.any((self.base < 0.0) | (self.base > 1.0)) or np.any(self.gain < 0.0) or np.any(self.steer < 0.0):
+            raise ValueError("base is in [0, 1]; gain and steer are at least 0")
+        if np.any(np.abs(self.alpha) >= math.pi / 2):
+            raise ValueError("the cilium angle is within a right angle of straight")
+        if not floor > 0.0:
+            raise ValueError("the floor under the light is positive")
+        self.rest_below, self.floor = float(rest_below), float(floor)
+        theta = 2.0 * math.pi * np.arange(cfg.n_wall) / cfg.n_wall
+        self.theta, self.cos, self.sin = theta, np.cos(theta), np.sin(theta)
+        self.memory: Optional[np.ndarray] = None
+
+    def beats(self, sensed: np.ndarray, tick: int) -> np.ndarray:
+        n = sensed.shape[1]
+        mean = sensed.mean(axis=1)
+        re, im = sensed[:, 0] * self.cos[0], sensed[:, 0] * self.sin[0]
+        for i in range(1, n):  # node by node, in a fixed order
+            re = re + sensed[:, i] * self.cos[i]
+            im = im + sensed[:, i] * self.sin[i]
+        if self.memory is None:
+            self.memory = mean.copy()
+        trend = np.log((np.maximum(mean, 0.0) + self.floor) / (np.maximum(self.memory, 0.0) + self.floor))
+        self.memory = self.memory + (mean - self.memory) / self.tau
+        level = np.clip(self.base + self.gain * trend, 0.0, 1.0)
+        half_light = 0.5 * n * (np.abs(mean) + self.floor)
+        heading_x, heading_y = 1.0 + self.steer * re / half_light, self.steer * im / half_light
+        psi = np.arctan2(heading_y, heading_x) - self.alpha
+        half = (np.cos(self.theta[None, :] - psi[:, None]) > self.HALF_TOLERANCE).astype(np.float64)
+        g = level[:, None] * half
+        return np.where((mean < self.rest_below)[:, None], 0.0, g)
+
+
 class Network(Controller):
     """The cell of §3: the CTRNN's wall outputs are the beats. The state starts at y = 0; the output sigma(y + bias)
     is computed after each update and serves both as this tick's beats and as the next update's input (§11 C1).
@@ -325,7 +384,8 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
     ``{"controller": "runwait", "tau": 30, "rest_below": 0.01}`` (B5),
     ``{"controller": "readrun", "aim": "read" or "random", "cycle": 100, "run": 36, "rest_below": 0.01,
     "still_above": 4.5}`` (B6 and B7, stage 3c's §5), ``{"controller": "aimrun", "tau": 30, "aim_tau": 10,
-    "rest_below": 0.01}`` (B8, stage 4's probe) or
+    "rest_below": 0.01}`` (B8, stage 4's probe), ``{"controller": "circlesurge", "base": 0.5, "gain": 10, "tau": 20,
+    "alpha": 0.5, "steer": 3, "rest_below": 0.01, "floor": 0.01}`` (B9, stage 9; each parameter a scalar or one per cell) or
     ``{"controller": "network", "mode": ..., "genomes": (P, G)}`` (with an optional ``removal``, stage 1's §7, or
     ``hold``: ``{"pathway": ..., "means": (M,)}``, stage 1b's §1).
     """
@@ -343,6 +403,9 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
     if kind == "readrun":
         noise = CellNoise(seed, STREAM_WALK, keys, (), "uniform") if spec["aim"] == "random" else None
         return ReadAndRun(cfg, population, spec["aim"], spec["cycle"], spec["run"], spec["rest_below"], spec["still_above"], noise)
+    if kind == "circlesurge":
+        return CircleAndSurge(cfg, population, spec["base"], spec["gain"], spec["tau"], spec["alpha"], spec["steer"], spec["rest_below"],
+                              spec["floor"])
     if kind == "network":
         genomes = np.asarray(spec["genomes"], dtype=np.float64)
         if genomes.shape[0] != population:

@@ -3608,3 +3608,26 @@ clean tree with warnings as errors; seeds 75 and 76; data in `docs/data/stage8e/
    It runs locally, one process.
 
 **Impact:** this entry; `docs/stages-4-5.md`.
+
+## D81 — Stage 9: the rule the generalists suggest (B9); its plan, criterion and predictions, before the pilot and the test run
+
+**Date:** 2026-11-28  
+**Why:** D80.
+
+1. **B9** (`protocell.sim.CircleAndSurge`), a simple rule written from what the generalists do. It beats one half of its
+   wall at the level base + gain × the light's trend (the log of the wall's mean light over its recent average), so with
+   a non-zero cilium angle it swims in loops of a fixed curvature, faster after the light rises; it aims that half by
+   (1, 0) + steer × the light's contrast across its body, so where its body shades itself it heads for the brighter
+   side; in the dark it rests. Five settings: alpha, base, gain, tau, steer. Nothing in the simulator changes but this
+   addition.
+2. **The plan** (`docs/prereg/stage9.md`): a pilot on its own starts (seed 80, 16 in each trained world, 480 settings)
+   places the test's grid by a rule fixed in the plan; the test, at seeds 82 and 83 in stage 8's nine worlds, sets B9
+   tuned per world and B9 general (one setting) beside the old bar, sitting still and stage 8e's nineteen generalists.
+   **R:** B9 tuned per world closes at least 0.9 of the gap from sitting still to the median generalist in all four
+   trained worlds. Six predictions; the first is that R fails.
+3. **Built and tested:** `experiments/stage9.py` and `tests/test_stage9.py` (ten tests, among them that a batch of B9
+   settings, and a batch of generalists, gives each cell exactly the life it has alone). The smoke tests ran at quick
+   size, with two-thousand-tick days; their numbers are not results.
+4. **It runs on this machine, free:** the pilot first, then the test once the pilot's grid is added to the plan.
+
+**Impact:** this entry; `protocell/sim.py` (B9 added); `experiments/stage9.py`; `tests/test_stage9.py`; `docs/prereg/stage9.md`.
