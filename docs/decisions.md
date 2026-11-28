@@ -3631,3 +3631,25 @@ clean tree with warnings as errors; seeds 75 and 76; data in `docs/data/stage8e/
 4. **It runs on this machine, free:** the pilot first, then the test once the pilot's grid is added to the plan.
 
 **Impact:** this entry; `protocell/sim.py` (B9 added); `experiments/stage9.py`; `tests/test_stage9.py`; `docs/prereg/stage9.md`.
+
+## D82 — Stage 9's pilot: the test's grid is 288 settings; on the pilot's starts B9 matches the generalists at home and fails under the spot (not a result)
+
+**Date:** 2026-11-28  
+**Why:** D81; `docs/prereg/stage9.md` §3.  
+**Ran:** `experiments/stage9.py --phase pilot` (code `3079489`), on the reference, on this machine, 4.0 hours, from a clean
+tree with warnings as errors; seed 80, 16 starts a world; data in `docs/data/stage9/pilot/`.
+
+1. **On the pilot's starts, B9 at its best** scores 0.631 at home (the generalists' median 0.629), 0.621 when shaded
+   (0.636), 0.512 under flicker (0.594) and 0.205 under the spot (0.583), where it never survives. Not a result: 16
+   starts a world, its own seed, and the best of 480 settings.
+2. **At home its best does not circle** (alpha 0): it runs at a speed set by the light's trend and is turned only by its
+   rotational noise. Every setting with a cilium angle scores 0.209 or less there.
+3. **A diagnostic look** (four of the pilot's starts, outside the repository, before the test; not a result): circling
+   B9 cells turn as built (0.014 to 0.03 rad a tick on average) and do not climb; no fault found.
+4. **The test's grid, by the plan's rule:** 288 settings (alpha 0, 0.8, 1.2; base 0.125, 0.25, 0.5, 0.75; gain 40, 80;
+   tau 2, 5, 20; steer 0, 3, 30, 100), with the margin halved to 0.0000049 (at 0.01 the rule kept 1,280).
+5. **The plan's criterion and predictions are unchanged.** Its §4 and §7 now say one world at a time (two cores trip
+   the CPU governor's pause on this machine; the number of workers changes no result), and that the test takes about a
+   day.
+
+**Impact:** this entry; `docs/prereg/stage9.md` (§4, §7, §8); `docs/data/stage9/pilot/`.

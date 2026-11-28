@@ -62,7 +62,7 @@ that is simple. Does the rule do what the generalists do?
 - **Measures (stage 7's):** a cell's fitness less a bar's, with a 95% interval (paired bootstrap, 10,000 resamples), and
   the share of the gap from sitting still to the bar that it closes. A cell does a bar's job at 0.9 of the gap or more;
   it beats the bar when the interval is above 0.
-- One process per world, two at a time, beside the CPU governor.
+- One process per world, one world at a time, beside the CPU governor (see §7).
 
 ## 5. Criterion, and what is reported
 
@@ -84,13 +84,44 @@ that is simple. Does the rule do what the generalists do?
 
 ## 7. Where it runs, and what it costs
 
-- On this machine, one process per world and two at a time, with `~/lattice-lab-runs/search/governor2.sh` beside it:
-  free. The pilot about an hour; the test about 6 hours of two cores (a world: the old rules about 16 minutes, B9's
-  grid up to about 45, the generalists about 10).
+- On this machine, one world at a time, with `~/lattice-lab-runs/search/governor2.sh` beside it: free. Two at a time
+  trips the governor's 95 C pause every few seconds on this machine (the pilot ran so and took 4.0 hours), and the number
+  of workers changes no result. *Amended after the pilot, before the test:* the test, with 288 settings, takes about a
+  day.
 
 ## 8. The pilot's outcome, and the test's grid
 
-(Added after the pilot, before the test.)
+**Ran:** `experiments/stage9.py --phase pilot` (code `3079489`), on the reference, on this machine, 4.0 hours (two worlds
+at a time, often paused by the CPU governor), from a clean tree with warnings as errors; seed 80; data in
+`docs/data/stage9/pilot/`. Not a result: 16 starts a world, its own seed.
+
+| world | sitting still | the generalists' median (range) | B9 at its best (surviving) | its setting |
+|---|---|---|---|---|
+| home | 0.158 | 0.629 (0.617–0.637) | 0.631 (100%) | alpha 0, base 0.5, gain 40, tau 20, steer 0 |
+| flicker | 0.173 | 0.594 (0.557–0.627) | 0.512 (81%) | alpha 0, base 0.25, gain 40, tau 20, steer 3 |
+| spot | 0.135 | 0.583 (0.558–0.602) | 0.205 (0%) | alpha 0, base 0.75, gain 40, tau 5, steer 3 |
+| shaded | 0.144 | 0.636 (0.597–0.645) | 0.621 (100%) | alpha 0.8, base 0.25, gain 40, tau 20, steer 30 |
+
+- **What decided the grid** (each value's best pilot fitness, over the other settings):
+  - gain: 40, the grid's top, is best in every world, so 80 is added;
+  - alpha: 0 is best by far in three worlds (at home 0.631, against at most 0.209 at any other angle); when shaded
+    every angle gives 0.621, the best at 0.8, the grid's top, so 1.2 is added;
+  - base: 0.5 at home, 0.75 under the spot, 0.25 under flicker and when shaded (the grid's bottom, so 0.125 is added);
+  - tau: 20 in three worlds, 5 under the spot (the bottom, so 2 is added);
+  - steer: 0 at home, 3 under flicker and the spot, 30 when shaded (the top, so 100 is added).
+- **The margin went down to 0.0000049.** At 0.01 the rule kept 1,280 settings, mostly because when shaded every cilium
+  angle, and most gains and memories, came within a few thousandths of the best. Halved until no more than 300 remained,
+  it left each world's best value of each setting and the next values out at the edges.
+- **The test's grid: 288 settings:** alpha 0, 0.8, 1.2; base 0.125, 0.25, 0.5, 0.75; gain 40, 80; tau 2, 5, 20; steer
+  0, 3, 30, 100.
+- **Seen, and not acted on:** at home B9 at its best matches the generalists' median on these starts without circling,
+  and under the spot it never survives. The criterion and the predictions (§5, §6) were written before the pilot and are
+  not changed.
+- **A diagnostic look before the test** (`~/protocell-runs/s9diag/look.py`, outside the repository; the pilot's world
+  and seed, four of its starts, 60,000 ticks; not a result): because every circling setting failed at home, I checked
+  that circling B9 cells circle as built. They do (0.014 to 0.03 rad a tick on average), and do not climb: none of the
+  circling settings came near the light from the far side, where the straight one reached it from all four starts. No
+  fault was found and nothing was changed.
 
 ## 9. The owner's answers
 

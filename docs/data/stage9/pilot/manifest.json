@@ -1,0 +1,101 @@
+{
+ "command": "/home/michael/Documents/dev/protocell/experiments/stage9.py --phase pilot --workers 2",
+ "created_at": "2026-11-28T13:19:33+00:00",
+ "git": {
+  "branch": "stage9-rule",
+  "dirty": false,
+  "sha": "3079489e8509e723ae077a83c8a17f8a88c02daf"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage9/pilot",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage9/pilot",
+ "seeds": [
+  80
+ ],
+ "settings": {
+  "generalists": [
+   "8211 at 800",
+   "8212 at 800",
+   "8213 at 800",
+   "8215 at 800",
+   "8216 at 800",
+   "8218 at 800",
+   "8219 at 800",
+   "8220 at 800",
+   "8223 at 800",
+   "8224 at 800",
+   "8227 at 800",
+   "8229 at 800",
+   "8231 at 800",
+   "8233 at 800",
+   "8234 at 800",
+   "8235 at 800",
+   "8237 at 800",
+   "8238 at 800",
+   "8240 at 800"
+  ],
+  "grid": {
+   "alpha": [
+    0.0,
+    0.25,
+    0.5,
+    0.8
+   ],
+   "base": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "gain": [
+    0.0,
+    5.0,
+    15.0,
+    40.0
+   ],
+   "steer": [
+    0.0,
+    3.0,
+    30.0
+   ],
+   "tau": [
+    5.0,
+    20.0,
+    80.0
+   ]
+  },
+  "quick": false,
+  "starts": 16,
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 7490.977797269821
+ }
+}
