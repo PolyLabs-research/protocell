@@ -43,8 +43,8 @@ def test_with_overflow_the_brightest_light_kills_and_the_body_is_needed() -> Non
 def test_the_quick_probe_writes_its_tables_and_reads_its_marks(tmp_path) -> None:
     summary = stage10a.probe_part(tmp_path, quick=True, workers=2)
     assert {p.name for p in (tmp_path / "probe").iterdir()} >= {"probe.csv", "summary.json", "manifest.json"}
-    assert set(summary["harms"]) == {"threshold", "overflow"} and all(set(v) == set(stage10a.TRAINED) for v in summary["harms"].values())
+    assert set(summary["harms"]) == set(stage10a.KINDS) and all(set(v) == set(stage10a.TRAINED) for v in summary["harms"].values())
     for worlds in summary["harms"].values():
         for r in worlds.values():
             assert {"still", "generalists", "B9", "B10", "B11", "light_only", "body_needed"} <= set(r)
-    assert [q["number"] for q in summary["predictions"]] == [1, 2, 3, 4] and set(summary["read"]) == {"threshold", "overflow"}
+    assert [q["number"] for q in summary["predictions"]] == [1, 2, 3, 4, 5] and set(summary["read"]) == set(stage10a.KINDS)

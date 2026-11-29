@@ -14,7 +14,7 @@ and the hour (dynamic programming), beside sitting in the brightest light (what 
 level held (the best a light-only rule could do there) and the best two-level rule by the body.
 
 Part "probe" (the reference simulator; seed 86, 16 starts to choose on and 16 to report on, in the four trained worlds,
-under each kind of harm): sitting still; stage 8e's nineteen generalists; B9 at stage 9's setting; B10 (a light level
+under each kind of harm and under both together): sitting still; stage 8e's nineteen generalists; B9 at stage 9's setting; B10 (a light level
 held) over a grid; and B11 (the level chosen by the body) over a grid, with B10's best motor settings. One process per
 world and kind of harm, ``--workers`` at a time.
 """
@@ -53,6 +53,7 @@ FLOOR = stage9.FLOOR
 B9_FROM = Path("docs/data/stage9/test/summary.json")
 DEFAULT_OUT = Path("docs/data/stage10a")
 NEEDED = 0.05  # the body is needed where the best body rule beats the best light-only rule by at least this
+KINDS = ("threshold", "overflow", "both")  # the kinds of harm the probe sets side by side
 
 
 def harms(cfg: Config) -> Dict[str, Dict[str, float]]:
@@ -288,7 +289,7 @@ def probe_part(out_root: Path, quick: bool, workers: int) -> Dict[str, Any]:
     out = out_root / "probe"
     genomes = stage9.generalists(quick)
     b9 = {w: v["b9_own"] for w, v in json.loads(B9_FROM.read_text())["worlds"].items()}
-    kinds = ("threshold", "overflow")
+    kinds = KINDS
     manifest = build_manifest(protocol="stage10a/probe", settings={"worlds": list(TRAINED), "harms": {k: harms(stage8.world("home"))[k] for k in kinds},
                                                                   "select": list(SELECT), "report": list(REPORT), "b10": {k: list(v) for k, v in B10_GRID.items()},
                                                                   "b11": {k: [str(x) for x in v] for k, v in B11_GRID.items()}, "generalists": list(genomes),
@@ -344,7 +345,7 @@ def read(by_harm: Mapping[str, Mapping[str, Any]]) -> Dict[str, Any]:
 
 def predictions(by_harm: Mapping[str, Mapping[str, Any]], marks: Mapping[str, Any]) -> List[Dict[str, Any]]:
     """The predictions of docs/prereg/stage10a.md §5, written before the probe ran."""
-    th, ov = by_harm.get("threshold", {}), by_harm.get("overflow", {})
+    th, ov, both = by_harm.get("threshold", {}), by_harm.get("overflow", {}), by_harm.get("both", {})
     harmed = [w for w, r in ov.items() if r["generalists"]["burnt_of_all"] > r["generalists"]["starved_of_all"]]
     home_room, spot_room = ov.get("home", {}).get("room_over_body_rule"), ov.get("spot", {}).get("room_over_body_rule")
     p = [
@@ -354,6 +355,9 @@ def predictions(by_harm: Mapping[str, Mapping[str, Any]], marks: Mapping[str, An
         (3, "under overflow the body rule is within 0.05 of the reduced ceiling at home and more than 0.05 below it under the spot",
          home_room is not None and spot_room is not None and home_room <= 0.05 < spot_room, {"home": home_room, "spot": spot_room}),
         (4, "under overflow the generalists die of the harm more than of hunger in at least 3 of the 4 worlds", len(harmed) >= min(3, len(ov)), harmed),
+        (5, "under both harms together the generalists cannot cope and the body is needed, as under overflow alone: M1 and M2 hold",
+         bool(both) and marks["both"]["M1"] and marks["both"]["M2"],
+         {w: {"generalists_survival": r["generalists"]["survival_of_all"], "body_needed": r["body_needed"]} for w, r in both.items()}),
     ]
     return [{"number": k, "text": t, "holds": bool(h), "values": v} for k, t, h, v in p]
 

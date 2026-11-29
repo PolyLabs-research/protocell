@@ -19,6 +19,8 @@ Is there such a world among simple changes to stage 8's worlds, and which change
 - **Overflow:** light a full cell cannot store harms it. Each tick, the reserve that did not fit under its cap is added
   to the damage, times a constant set so that twenty minutes of a full cell resting at the mouth at noon kill. The
   reading: excitation a cell with full stores cannot use does the damage; a hungry cell uses all it takes in.
+- **Both together:** the threshold's harm and overflow at once, so that a hungry cell may not feed in the brightest
+  light either.
 - Each constant is the cell's: set once from home's economy and used unchanged in every world.
 - Both are off by default, and with them off every earlier life is what it was, bit for bit (tested).
 
@@ -49,8 +51,8 @@ part repeats it):
 The reduced cell sits where it likes. The real one must travel, cannot hold a place for free, and meets clouds and a
 light that moves. So the same question in the simulator:
 
-- **Worlds:** stage 8's four trained worlds, under the threshold's harm and under overflow. Seed 86 (fresh): starts 1–16
-  choose a rule's settings, 17–32 report.
+- **Worlds:** stage 8's four trained worlds, under the threshold's harm, under overflow, and under both together. Seed
+  86 (fresh): starts 1–16 choose a rule's settings, 17–32 report.
 - **Cells and rules:**
   - sitting still;
   - stage 8e's nineteen generalists, as they are;
@@ -76,6 +78,12 @@ light that moves. So the same question in the simulator:
 3. Under overflow the body rule is within 0.05 of the reduced ceiling at home, and more than 0.05 below it under the
    spot: room is left where the light travels.
 4. Under overflow the generalists die of the harm more than of hunger, in at least 3 of the 4 worlds.
+5. Under both harms together the generalists cannot cope and the body is needed, as under overflow alone: M1 and M2
+   hold.
+
+**Amended 2026-11-29, before the probe ran:** the owner, asked which kind of harm to build on, answered "id like to test
+a couple of harms to compare what changes". The probe already set the two kinds side by side; both together is added
+as a third case, with prediction 5. Nothing of the probe had run.
 
 ## 6. What it cannot show
 
@@ -86,10 +94,10 @@ light that moves. So the same question in the simulator:
 ## 7. Where it runs, and what it costs
 
 - The economy: here, seconds to minutes.
-- The probe: eight jobs (four worlds, two harms), each about a quarter of an hour of one core; here, free, when the
-  machine has room; or on a pod with the owner's word.
+- The probe: twelve jobs (four worlds, three cases of harm), each about a quarter of an hour of one core; here, free
+  (the owner: "local now").
 
 ## 8. The owner's call, after the probe
 
-Which harm stage 10 is built on. If prediction 1 and 2 hold, I will recommend overflow: under the threshold's harm the
-second system would have nothing to say.
+Which harm stage 10 is built on, with the three cases side by side. If predictions 1 and 2 hold, I will recommend
+overflow, alone or with the threshold: under the threshold's harm alone the second system would have nothing to say.
