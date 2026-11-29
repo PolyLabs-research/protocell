@@ -3773,3 +3773,43 @@ from a clean tree with warnings as errors; seeds 82 and 83; data in `docs/data/s
 
 **Impact:** this entry; `docs/stages-4-5.md` (the short answer, §18, what is open, the errors listed); `README.md`;
 `docs/prereg/circle.md` (§6, a draft).
+
+## D85 — The owner's direction on what follows: a second system, with the systems made to integrate; what was put to him, and what awaits his answer
+
+**Date:** 2026-11-29 (his words, 2026-11-28)
+**Why:** D79 C.3, D80. While stage 9's test ran the owner asked where the project can go next, "looking back at its
+original objectives".
+
+1. **What the record says he set out to do** (`docs/plan.md`, D1): to test, from the simplest organism up, the
+   hypothesis that behaviour emerges from the interaction of parts, adding complexity only when a test needs it. The
+   cell's goal was to manage its exposure to light, which is food and above a threshold harm; learning within a lifetime
+   was to come later. The plan's stage 2 (management, with damage) was deferred in D8 and never run, and damage has
+   been off since stage 4.
+2. **Four ways on were put to him** (2026-11-28): a second system (management), learning within a lifetime, more than
+   one cell, and closing the chapter in writing.
+3. **His direction:** "i want to move onto option 1" (the second system), and: "its important for my thesis that the
+   systems integrate, whether this is one network or three (one for each function with a master (although I'm less
+   keen on this as its effectively daisy chaining and the network wont learn the relationships - I want to explore
+   this)". He also asked what to wrap up on the single system before moving on.
+4. **What I put to him in answer** (awaiting his word; nothing of it is built):
+   - **The second system, a keeper.** It senses the cell's own state, its reserve and its damage; it has a few neurons
+     of its own and a slow pace; and it has no cilia of its own, so it can act only through the first system. The first
+     system cannot do its job: it senses light relative to its recent level, so it cannot tell bright light from
+     harmful light, and it has no sense of its reserve.
+   - **The wiring as the experiment, not a choice.** The same neurons, world and search effort, with only what may
+     cross between the two systems changed: no links; one wire from the keeper (the smallest master); full links onto
+     today's cell left frozen ("bolted on": finished parts and connectors); full links with everything free ("grown
+     together"); one network with no boundary; and, if he wants it, the full master over two complete controllers. His
+     thesis predicts scores rising along that list.
+   - **How integration would be read, fixed beforehand:** behaviour that depends on the cell's state in the same light;
+     the whole against the sum of its parts; whether what crosses the links is more than a switch; and, as the bar, the
+     best simple rule that reads reserve and damage.
+   - **The world first:** a free probe with damage on in stage 8's worlds, to find a world in which managing depends on
+     the cell's state.
+   - **Wrapping up the single system first:** stage 9's result (D83); the correction to D75 (D84) and the probe of how
+     the circles climb (`docs/prereg/circle.md` §6); one rule written from what that probe finds, tested once; the
+     chapter closed (a summary, the plan brought up to date, a tag, the merge); the reference cells named.
+5. **His calls, open:** whether those five wirings are the right ones, and whether the full master is a sixth; whether
+   the wrap-up includes the one more rule; the probe of D84; and D83 C.1 to C.3.
+
+**Impact:** this entry; `docs/stages-4-5.md` (Next).

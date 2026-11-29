@@ -424,7 +424,8 @@ Stages 4 to 6 asked four things in turn:
 
 ## Next
 
-The owner on D79 (D80): a stronger bar (stage 9). A simple rule written from what the generalists do, running all day
-in loops, swimming faster after the light rises and steering by its own shading where it can, with its few settings
-tuned per world as the other rules' were. If it matches the generalists, evolution found a better simple rule; if it
-does not, the network does more than the caricature.
+Stage 9, the stronger bar (D80), has run (D83) and is to be added here; its result is in the correction above.
+
+The owner on what follows (D85): a second system, the management of the cell's own state (its reserve and its damage),
+with the two systems made to integrate, and how they are wired made the experiment. Before it the single system is
+wrapped up: stage 9 written up, and how the circles climb read again (D84).
