@@ -3653,3 +3653,92 @@ tree with warnings as errors; seed 80, 16 starts a world; data in `docs/data/sta
    day.
 
 **Impact:** this entry; `docs/prereg/stage9.md` (§4, §7, §8); `docs/data/stage9/pilot/`.
+
+## D83 — Stage 9: a simple rule, tuned per world, reaches the generalists in eight of nine worlds and fails under the spot; R fails; the generalists' lead over the best simple rule is under the travelling spot, not at home
+
+**Date:** 2026-11-29
+**Why:** D80, D81, D82.
+**Ran:** `experiments/stage9.py --phase test` (code `a96b827`), on the reference, one world at a time here, 15.6 hours,
+from a clean tree with warnings as errors; seeds 82 and 83; data in `docs/data/stage9/test/`.
+
+### A. Measured
+1. **The criterion:**
+
+   | criterion | result |
+   |---|---|
+   | R: B9 tuned per world closes at least 0.9 of the gap from sitting still to the median generalist in all four trained worlds | **fails:** home 1.01, flicker 0.91, shaded 0.99, the spot 0.22 |
+
+2. **World by world** (starts 51–150; B9's settings as alpha, base, gain, tau, steer):
+
+   | world | still | old bar | B9 tuned here (its setting) | B9, one setting | median generalist | B9 tuned less the median generalist [95%] | share of its gap |
+   |---|---|---|---|---|---|---|---|
+   | home | 0.160 | B8 (tau 3) 0.553 | 0.632 (0, 0.5, 40, 20, 0) | 0.619 | 0.628 | +0.003 [−0.002, +0.009] | 1.01 |
+   | flicker | 0.156 | B8 (tau 10) 0.580 | 0.537 (0, 0.25, 80, 5, 0) | 0.523 | 0.576 | −0.039 [−0.066, −0.014] | 0.91 |
+   | the spot | 0.143 | B6 (20, 10) 0.509 | 0.239 (0, 0.5, 80, 2, 3) | 0.150 | 0.584 | −0.344 [−0.360, −0.328] | 0.22 |
+   | shaded | 0.144 | B6 (20, 10) 0.591 | 0.628 (1.2, 0.125, 40, 5, 100) | 0.616 | 0.634 | −0.006 [−0.009, −0.004] | 0.99 |
+   | fixed mouth | 0.166 | B5 (tau 30) 0.657 | 0.659 (0, 0.125, 80, 20, 0) | 0.656 | 0.652 | +0.007 [+0.004, +0.010] | 1.02 |
+   | tighter | 0.132 | B8 (tau 3) 0.397 | 0.517 (0, 0.5, 40, 20, 0) | 0.453 | 0.496 | +0.021 [+0.010, +0.032] | 1.06 |
+   | sweep and flicker | 0.151 | B8 (tau 10) 0.522 | 0.470 (0, 0.125, 80, 5, 3) | 0.445 | 0.500 | −0.031 [−0.058, −0.004] | 0.91 |
+   | slow clouds | 0.151 | B8 (tau 10) 0.539 | 0.558 (0, 0.5, 40, 20, 3) | 0.550 | 0.566 | −0.008 [−0.024, +0.006] | 0.98 |
+   | slow spot | 0.145 | B6 (50, 18) 0.529 | 0.557 (0, 0.25, 40, 5, 3) | 0.214 | 0.587 | −0.030 [−0.043, −0.019] | 0.93 |
+
+3. **B9 tuned per world against the old bar:** it beats it in 5 of the 9 worlds (home +0.079, the tighter economy
+   +0.120, shaded +0.037, the slow spot +0.028, the fixed mouth +0.002), is level with it under slow clouds, and is
+   below it under flicker (−0.043), the sweep with clouds (−0.053) and the spot (−0.270).
+4. **Against the median generalist** it is level at home and under slow clouds, above at the fixed mouth and in the
+   tighter economy, a little below when shaded, under flicker, the sweep with clouds and the slow spot, and far below
+   under the spot.
+5. **Under the spot no setting of B9 works.** Over its 288 settings on the 50 choosing starts, not one life survives;
+   the best setting scores 0.247 there. The old bar, B6, scores 0.509 on the reporting starts and the nineteen
+   generalists 0.564 to 0.602.
+6. **B9's best settings do not circle.** Its cilium angle is 0 in eight of the nine worlds: it swims at a speed set by
+   the light's trend and is turned by its rotational noise alone. (When shaded, where every angle scored alike in the
+   pilot, it is 1.2.) With an angle of 0.8 or 1.2 its best on the choosing starts is 0.274 at home and 0.308 under
+   flicker. The generalists' angles are 0.43 to 1.02 rad in size.
+7. **One setting everywhere** (B9 general: alpha 0, base 0.25, gain 40, tau 20, steer 3) does the old bar's job at home
+   and when shaded, and not under flicker (0.87 of the gap) or the spot (0.02); under the slow spot 0.18.
+8. **The generalists against the new bar** (the better of the old bar and B9 on the choosing starts: B9 in six worlds,
+   the old bar under flicker, the spot and the sweep with clouds):
+   - All nineteen still do the bar's job in all four trained worlds; 13 in all nine worlds, 3 in eight, 3 in seven.
+   - Each beats the new bar in 2 to 6 of the nine worlds, where on these starts each beats the old bar in 5 to 8.
+   - All nineteen beat it under the spot (by +0.055 to +0.093) and the slow spot (+0.011 to +0.056); 14 when shaded; 5
+     under slow clouds; 1 each at home, under flicker and under the sweep with clouds; none at the fixed mouth or in the
+     tighter economy.
+   - Below the new bar, with the interval under 0: 8 of the 19 at home, 14 in the tighter economy, all 19 at the fixed
+     mouth (by 0.003 to 0.013), 12 under the sweep with clouds, 3 when shaded.
+9. **Counted after the fact** (not in the plan): no single setting of any rule does the bar's job in all four trained
+   worlds. Of the old rules' settings, the best by its worst world (B6, cycle 50, run 18) closes 0.42 of the new bar's
+   gap at home, and the best by its mean on the choosing starts (B8, tau 3) 0.31 under the spot. Each generalist closes
+   at least 0.94 of it in every trained world.
+10. **Predictions:** 1, 2, 3 and 4 hold (3 exactly: five worlds). 5 and 6 fail: I expected B9 with one setting to do the
+    old bar's job in all four trained worlds (it does in two), and B9's setting at home to circle (it does not).
+
+### B. Reading
+1. **At home the generalists' lead was a lead over the rules tried.** A simple rule that swims faster while the light
+   rises, and lets its noise turn it, is level with the nineteen generalists there, and above most of them in the
+   tighter economy and at the fixed mouth. Against it, "a cell of interacting parts does better than every simple rule
+   tried" no longer holds at home for these cells. The home specialists (6402 and the others) were not in this test.
+2. **That rule is not what the generalists do.** B9 was written to circle as they do. Its circling settings fail and its
+   best does not circle. So stage 9 does not show that the generalists' mechanism is a simple rule; it shows that a
+   different simple rule does as well, or nearly, wherever the light moves slowly or not at all.
+3. **Where the light itself travels across the pool, every generalist beats every rule tried:** widely under the spot,
+   and by less under the slow spot. That is where these networks do something no rule here does.
+4. **And one cell does all of it.** The bar a generalist is held to in the nine worlds is three differently built rules
+   (B9, B8 and B6), each re-tuned per world; no single setting of any of them covers even the four trained worlds
+   (after the fact, A.9).
+5. **R failed by one world.** In the other three trained worlds the rule reaches the generalists, under flicker only
+   just.
+6. **Not shown:** that no simple rule could follow the spot. B9 is one caricature, and the reading it was built on is
+   corrected in D84.
+
+### C. Decisions this surfaces (the owner's)
+1. **Merge `stage9-rule` into `main`,** and add stage 9 to the write-up. A dated correction is added to the write-up's
+   list of what is shown now, as after D63.
+2. **The public page** (`lattice-lab`'s Protocell page) says the cells beat "the best simple rule" and that B8 is only
+   the best tried; it should carry this result.
+3. **Champion 6402 against B9 at home** (local, minutes; a plan first): whether the home specialists still beat the best
+   simple rule there.
+4. **The wrap-up list and the second system,** as put to the owner on 2026-11-28 (D85).
+
+**Impact:** this entry; `docs/data/stage9/test/`; `docs/prereg/stage9.md` (its outcome); `README.md`;
+`docs/stages-4-5.md` (a dated correction).

@@ -373,6 +373,11 @@ Stages 4 to 6 asked four things in turn:
 - **Shown:** in this world, a cell of interacting parts does better than every simple rule tried, on fresh starts: in
   two of three runs from a designed start, and in three of eight from random genomes. From random genomes a cell that
   does the best simple rule's job emerges reliably (four of five at 400 generations).
+  *Corrected 2026-11-29 (stage 9, D83):* the rules tried then were B2r, B5, B6 and B8. A fifth, B9 (swim faster while
+  the light rises), tuned per world, is level with the nineteen generalists at home and above most of them in the
+  tighter economy and at the fixed mouth; the home specialists were not tested against it. Under the travelling spot
+  and the slow spot every generalist still beats every rule tried, and no single setting of any rule covers the four
+  trained worlds.
 - **Shown, as a limit:** cells made in one world mostly beat the best simple rule only there; the simple rules, with
   one parameter re-tuned per world, hold up across worlds better (stage 7).
 - **Shown:** evolved in four worlds at once, a cell that copes with all of them emerges in about three runs of ten at
@@ -386,8 +391,8 @@ Stages 4 to 6 asked four things in turn:
   - that a cell beating B8 emerges from nothing in most runs at home alone: 2 of 5 did at 400 generations, where the
     criterion asked for 3; and the sensor and the eased-in path were designed by hand;
   - anything beyond one spoke mode (fourier1) and one sensor;
-  - that no simple rule could sit higher than the bars. They are the best of four rules, one setting each re-tuned
-    per world. A rule written from what the generalists do is next (stage 9, D80).
+  - that no simple rule could sit higher than the bars. A fifth rule, B9, sits higher than the old bars in five of the
+    nine worlds (stage 9, D83); others might, under the spot too.
 - **Shown:** the generalists from five runs are one kind of cell: a circler where the body gives no direction and a
   steerer by its own shading where it does (§15).
 - **Open:** how the champions' fresh runs come to begin aimed at the mouth without reading the direction across the

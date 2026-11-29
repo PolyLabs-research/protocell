@@ -126,3 +126,19 @@ at a time, often paused by the CPU governor), from a clean tree with warnings as
 ## 9. The owner's answers
 
 - On D79 C: "merge, and go with 2" (D80), read as the stronger bar recommended there.
+
+## 10. Outcome (2026-11-29; D82, D83)
+
+- **The pilot** placed the test's grid at 288 settings (§8).
+- **R fails:** B9 tuned per world closes 1.01 of the gap from sitting still to the median generalist at home, 0.91
+  under flicker, 0.99 when shaded and 0.22 under the spot.
+- **In eight of the nine worlds B9 tuned per world closes at least 0.9 of that gap;** it is level with the median
+  generalist at home and under slow clouds and above it at the fixed mouth and in the tighter economy. Under the spot
+  not one life of its 288 settings survives on the choosing starts.
+- **B9's best settings do not circle** (cilium angle 0 in eight worlds).
+- **Against the old bar** B9 tuned per world beats it in 5 worlds, is level in 1 and below in 3.
+- **The generalists against the new bar:** all nineteen still do the bar's job in all four trained worlds; each beats it
+  in 2 to 6 of the nine worlds (the old bar: 5 to 8), all nineteen under the spot and the slow spot.
+- **B9 with one setting everywhere** does the old bar's job at home and when shaded only.
+- **Predictions:** 1, 2, 3 and 4 hold; 5 and 6 fail (I expected one setting of B9 to do the old bar's job in all four
+  trained worlds, and B9's setting at home to circle).
