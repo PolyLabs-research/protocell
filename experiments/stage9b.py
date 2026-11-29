@@ -51,7 +51,9 @@ PILOT_GRID: Dict[str, Tuple[float, ...]] = {"turn": (0.04, 0.08, 0.16), "lean": 
 EDGE_OUT: Dict[str, Dict[str, Optional[float]]] = {"turn": {"up": 0.32, "down": 0.02}, "lean": {"up": 128.0, "down": None},
                                                    "base": {"up": None, "down": 0.25}, "gain": {"up": 40.0, "down": None},
                                                    "tau": {"up": 80.0, "down": 2.0}, "steer": {"up": 100.0, "down": None}}
-MARGIN, MAX_SETTINGS = 0.01, 100  # the plan's §3: values within MARGIN of a trained world's best, the margin halved until this few settings
+# The plan's §3: values within MARGIN of a trained world's best, the margin halved until this few settings. The cap was 100
+# as planned; the pilot's rule cannot give fewer than 480, so it was lifted to that before the test ran (§9, D91).
+MARGIN, MAX_SETTINGS = 0.01, 480
 QUICK_GRID: Dict[str, Tuple[float, ...]] = {"turn": (0.08,), "lean": (0.0, 8.0), "base": (0.5,), "gain": (0.0,), "tau": (5.0,), "steer": (0.0,)}
 STAGE9 = stage9.DEFAULT_OUT / "test"
 DEFAULT_OUT = Path("docs/data/stage9b")

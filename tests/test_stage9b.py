@@ -105,7 +105,7 @@ def test_the_test_grid_follows_the_pilot_by_the_plans_rule() -> None:
     assert margin == stage9b.MARGIN
     assert values["lean"] == (32.0, 128.0) and values["turn"] == (0.02, 0.04) and values["tau"] == (2.0, 5.0)  # the best at an edge: the next value out
     assert values["base"] == (1.0,) and values["gain"] == (0.0,) and values["steer"] == (0.0,)  # no value beyond these edges
-    flat = [{**r, "fitness": 0.6 - 0.004 * (r["lean"] != 32.0) - 0.004 * (r["turn"] != 0.08)} for r in rows]
+    flat = [{**r, "fitness": 0.6 - 0.004 * (r["lean"] != 32.0) - 0.004 * (r["turn"] != 0.08) - 0.004 * (r["tau"] != 5.0)} for r in rows]
     values, margin = stage9b.grid_from_pilot(flat)  # nearly everything within 0.01: too many, so the margin halves
     assert margin < stage9b.MARGIN and len(stage9b.settings(values)) <= stage9b.MAX_SETTINGS
 

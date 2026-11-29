@@ -3974,3 +3974,24 @@ clean tree with warnings as errors; data in `docs/data/circle/phase/`.
 
 **Impact:** this entry; `protocell/sim.py` (B12 added); `experiments/stage9b.py`; `tests/test_stage9b.py`;
 `docs/prereg/stage9b.md`.
+
+## D91 — Stage 9b's pilot: B12 survives the spot on the pilot's starts; its grid rule could not meet the cap I set, and the plan is amended before the test (not a result)
+
+**Date:** 2026-11-29  
+**Why:** D90; `docs/prereg/stage9b.md` §3.  
+**Ran:** `experiments/stage9b.py --phase pilot` (code `63b549f`), on the reference, one process here, 46 minutes, from a
+clean tree with warnings as errors; seed 85, 16 starts a world; data in `docs/data/stage9b/pilot/`.
+
+1. **On the pilot's starts, B12 at its best** scores 0.658 at home, 0.626 under flicker, 0.603 under the spot and 0.600
+   when shaded, surviving every start in all four worlds. Not a result: 16 starts a world, its own seed, the best of 192
+   settings, and no other cell ran on these starts.
+2. **Its best settings lean** (lean 2 in three worlds, 8 under the spot) and swim faster while the light rises (gain 15
+   in all four).
+3. **The grid rule could not meet its cap.** Each trained world's best values with the next value out at the edges are
+   already 480 settings at the smallest margin, where the plan capped the grid at 100. The cap was mine, to keep the
+   test short; the rule that chooses the values is stage 9's. **Amended before the test:** the cap is lifted to 480 and
+   the rule kept. The test takes about twelve hours of one core in place of three.
+4. **The plan's criterion and predictions are unchanged.**
+
+**Impact:** this entry; `docs/prereg/stage9b.md` (§8, §9); `experiments/stage9b.py` (the cap); `tests/test_stage9b.py`;
+`docs/data/stage9b/pilot/`.
