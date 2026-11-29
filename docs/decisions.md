@@ -3813,3 +3813,24 @@ original objectives".
    the wrap-up includes the one more rule; the probe of D84; and D83 C.1 to C.3.
 
 **Impact:** this entry; `docs/stages-4-5.md` (Next).
+
+## D86 — The owner's answers: merge; the five wirings first, a master to be introduced and tested later; all three wrap-up probes
+
+**Date:** 2026-11-29  
+**Why:** D83 C, D85 item 5.
+
+1. **His answer** to the three calls put to him (merge `stage9-rule`; whether the five wirings are right and the full
+   master a sixth; and which of these before the next chapter: the probe of how the circles climb, one more rule
+   written from what it finds and tested once, champion 6402 against B9 at home): **"merge, lets start with the five
+   wirings, but I want to introduce a master to test later. all of 3"**.
+2. **Done:** `stage9-rule` fast-forwarded into `main` (`d3f79f5`).
+3. **The wrap-up,** on branch `wrapup`, in this order, each with its plan and predictions committed before it runs:
+   - the home champions against B9 at home (minutes);
+   - the probe of how the circles climb (`docs/prereg/circle.md` §6);
+   - one rule written from what that probe finds, tested once on stage 9's design.
+   Then the chapter is closed (a summary, the plan brought up to date, a tag) and the reference cells are named.
+4. **The second system** starts after the wrap-up, with the world probe (D85 item 4). The five wirings come first: no
+   links, one wire, bolted on, grown together, one network. The full master, two complete controllers under a third
+   network, is to be introduced and tested after them.
+
+**Impact:** this entry; `main`.
