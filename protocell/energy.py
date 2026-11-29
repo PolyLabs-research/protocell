@@ -26,6 +26,12 @@ def energy_step(cfg: Config, energy: np.ndarray, light: np.ndarray, beats: np.nd
     return new, soaked, effort
 
 
+def overflow(cfg: Config, energy: np.ndarray, soaked: np.ndarray, effort: np.ndarray) -> np.ndarray:
+    """The reserve that did not fit under the cap this tick, ``(P,)``: max(0, E + eta soaked - (c0 + c1 effort) - 1),
+    from the reserve before the tick and what ``energy_step`` returned (stage 10: this harms)."""
+    return np.maximum(0.0, energy + cfg.eta * soaked - (cfg.c0 + cfg.c1 * effort) - 1.0)
+
+
 def damage_step(cfg: Config, damage: np.ndarray, light: np.ndarray) -> np.ndarray:
     """D <- D + k_D (1/N) sum max(0, I_i - I_d) - r_D D, kept at or above 0 (stage 0's law had k_D = 1)."""
     above = np.maximum(0.0, light - cfg.damage_threshold).mean(axis=1)

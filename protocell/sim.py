@@ -30,7 +30,7 @@ import numpy as np
 
 from protocell.cell import Params, apply_removal, ctrnn_step, decode, hold_at_average, sigmoid
 from protocell.config import Config
-from protocell.energy import damage_step, energy_step, start_energy
+from protocell.energy import damage_step, energy_step, overflow, start_energy
 from protocell.motion import cilia_motion, move
 from protocell.rng import stream
 from protocell.world import Sky, Starts, centre_light, daylight, lifetimes, node_light, source_distance
@@ -92,9 +92,13 @@ class Controller:
     """Turns the sensed light ``(P, N)`` into the beats ``(P, N)`` each tick; ``alpha`` ``(P,)`` is its cilium angle."""
 
     alpha: np.ndarray
+    reads_body = False  # a controller that reads the cell's own state is given it before each tick's beats (stage 10)
 
     def beats(self, sensed: np.ndarray, tick: int) -> np.ndarray:
         raise NotImplementedError
+
+    def body(self, energy: np.ndarray, damage: np.ndarray) -> None:
+        """The reserve and the damage ``(P,)`` as the tick begins, for a controller with ``reads_body``."""
 
     def noise_digests(self) -> Dict[str, str]:
         return {}
@@ -326,13 +330,74 @@ class CircleAndSurge(Controller):
             self.memory = mean.copy()
         trend = np.log((np.maximum(mean, 0.0) + self.floor) / (np.maximum(self.memory, 0.0) + self.floor))
         self.memory = self.memory + (mean - self.memory) / self.tau
-        level = np.clip(self.base + self.gain * trend, 0.0, 1.0)
         half_light = 0.5 * n * (np.abs(mean) + self.floor)
-        heading_x, heading_y = 1.0 + self.steer * re / half_light, self.steer * im / half_light
+        way = self.way(mean)
+        if way is None:  # B9: always for the light
+            level = np.clip(self.base + self.gain * trend, 0.0, 1.0)
+            heading_x, heading_y = 1.0 + self.steer * re / half_light, self.steer * im / half_light
+        else:  # B10 and B11: for the light (+1) or out of it (-1)
+            level = np.clip(self.base + self.gain * trend * way, 0.0, 1.0)
+            heading_x, heading_y = 1.0 + self.steer * way * re / half_light, self.steer * way * im / half_light
         psi = np.arctan2(heading_y, heading_x) - self.alpha
         half = (np.cos(self.theta[None, :] - psi[:, None]) > self.HALF_TOLERANCE).astype(np.float64)
         g = level[:, None] * half
         return np.where((mean < self.rest_below)[:, None], 0.0, g)
+
+    def way(self, mean: np.ndarray) -> Optional[np.ndarray]:
+        """+1 where the cell is to make for the light and -1 where it is to back out of it, ``(P,)``; None: always for
+        the light (B9, its arithmetic untouched)."""
+        return None
+
+
+class HoldLevel(CircleAndSurge):
+    """B10 (docs/prereg/stage10a.md): B9 made to hold a light level. While the wall's mean sensed light is below its
+    ``target`` it is B9: it beats harder while the light rises and steers for its brighter side. Above the target the
+    signs turn: it beats harder while the light falls and steers for its darker side, so it backs out of the light. It
+    reads the light's level, as the other rules may and the cell's adapting sense does not; it reads nothing of the
+    body."""
+
+    def __init__(self, cfg: Config, population: int, base: Any, gain: Any, tau: Any, alpha: Any, steer: Any, target: Any, rest_below: float,
+                 floor: float) -> None:
+        super().__init__(cfg, population, base, gain, tau, alpha, steer, rest_below, floor)
+        self.target = np.broadcast_to(np.asarray(target, dtype=np.float64), (population,)).copy()
+        if not np.all(self.target > 0.0):  # inf: no level is too bright (B9 again, by the signed arithmetic)
+            raise ValueError("the level held is positive")
+
+    def level_wanted(self) -> np.ndarray:
+        return self.target
+
+    def way(self, mean: np.ndarray) -> Optional[np.ndarray]:
+        return np.where(mean < self.level_wanted(), 1.0, -1.0)
+
+
+class BodyRule(HoldLevel):
+    """B11 (docs/prereg/stage10a.md): B10 with the level chosen by the body. It holds a high level, ``target``, while it
+    is feeding and unhurt, and a low one, ``low``, otherwise. It stops feeding when its reserve reaches ``full`` and
+    starts again when the reserve has fallen ``band`` below that; it is hurt while its damage is at least ``hurt``."""
+
+    reads_body = True
+
+    def __init__(self, cfg: Config, population: int, base: Any, gain: Any, tau: Any, alpha: Any, steer: Any, target: Any, low: Any, full: Any,
+                 band: Any, hurt: Any, rest_below: float, floor: float) -> None:
+        super().__init__(cfg, population, base, gain, tau, alpha, steer, target, rest_below, floor)
+
+        def per_cell(value: Any) -> np.ndarray:
+            return np.broadcast_to(np.asarray(value, dtype=np.float64), (population,)).copy()
+
+        self.low, self.full, self.band, self.hurt = per_cell(low), per_cell(full), per_cell(band), per_cell(hurt)
+        if not (np.all(self.low > 0.0) and np.all(self.low <= self.target)):
+            raise ValueError("the low level is positive and no higher than the high one")
+        if not (np.all((self.full > 0.0) & (self.full <= 1.0)) and np.all((self.band > 0.0) & (self.band < self.full)) and np.all(self.hurt > 0.0)):
+            raise ValueError("full is in (0, 1], the band within it, and hurt above 0")
+        self.feeding = np.ones(population, dtype=bool)
+        self.damage = np.zeros(population)
+
+    def body(self, energy: np.ndarray, damage: np.ndarray) -> None:
+        self.feeding = np.where(energy >= self.full, False, np.where(energy < self.full - self.band, True, self.feeding))
+        self.damage = damage.copy()
+
+    def level_wanted(self) -> np.ndarray:
+        return np.where(self.feeding & (self.damage < self.hurt), self.target, self.low)
 
 
 class Network(Controller):
@@ -385,7 +450,9 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
     ``{"controller": "readrun", "aim": "read" or "random", "cycle": 100, "run": 36, "rest_below": 0.01,
     "still_above": 4.5}`` (B6 and B7, stage 3c's §5), ``{"controller": "aimrun", "tau": 30, "aim_tau": 10,
     "rest_below": 0.01}`` (B8, stage 4's probe), ``{"controller": "circlesurge", "base": 0.5, "gain": 10, "tau": 20,
-    "alpha": 0.5, "steer": 3, "rest_below": 0.01, "floor": 0.01}`` (B9, stage 9; each parameter a scalar or one per cell) or
+    "alpha": 0.5, "steer": 3, "rest_below": 0.01, "floor": 0.01}`` (B9, stage 9; each parameter a scalar or one per cell),
+    ``{"controller": "holdlevel", ..., "target": 2.0}`` (B10: B9 holding a light level) and ``{"controller": "bodyrule", ...,
+    "target": 8.0, "low": 0.5, "full": 0.98, "band": 0.05, "hurt": 0.5}`` (B11: the level chosen by the body; stage 10) or
     ``{"controller": "network", "mode": ..., "genomes": (P, G)}`` (with an optional ``removal``, stage 1's §7, or
     ``hold``: ``{"pathway": ..., "means": (M,)}``, stage 1b's §1).
     """
@@ -406,6 +473,12 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
     if kind == "circlesurge":
         return CircleAndSurge(cfg, population, spec["base"], spec["gain"], spec["tau"], spec["alpha"], spec["steer"], spec["rest_below"],
                               spec["floor"])
+    if kind == "holdlevel":
+        return HoldLevel(cfg, population, spec["base"], spec["gain"], spec["tau"], spec["alpha"], spec["steer"], spec["target"],
+                         spec["rest_below"], spec["floor"])
+    if kind == "bodyrule":
+        return BodyRule(cfg, population, spec["base"], spec["gain"], spec["tau"], spec["alpha"], spec["steer"], spec["target"], spec["low"],
+                        spec["full"], spec["band"], spec["hurt"], spec["rest_below"], spec["floor"])
     if kind == "network":
         genomes = np.asarray(spec["genomes"], dtype=np.float64)
         if genomes.shape[0] != population:
@@ -553,6 +626,8 @@ def simulate(cfg: Config, starts: Starts, controller_spec: Mapping[str, Any], *,
             light = light * cover[:, None]
         seen = light if cfg.sense_contrast == 1.0 else sense(cfg, light)
         sensed = seen + sensors.at(t) if sensors is not None else seen
+        if controller.reads_body:
+            controller.body(energy, damage)
         beats = controller.beats(sensed, t)
         v, omega = cilia_motion(cfg, beats, heading, controller.alpha)
         new_pos, new_heading = move(cfg, pos, heading, v, omega, motion.at(t) if motion is not None else None)
@@ -560,6 +635,8 @@ def simulate(cfg: Config, starts: Starts, controller_spec: Mapping[str, Any], *,
         heading = np.where(active, new_heading, heading)
         new_energy, soaked, effort = energy_step(cfg, energy, light, beats)
         new_damage = damage_step(cfg, damage, light)
+        if cfg.overflow_harm > 0.0:  # stage 10: the reserve that did not fit under the cap harms
+            new_damage = new_damage + cfg.overflow_harm * overflow(cfg, energy, soaked, effort)
         starved = active & (new_energy <= 0.0)
         burnt = active & ~starved & (new_damage >= 1.0)
         dead_now = starved | burnt

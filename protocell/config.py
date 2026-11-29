@@ -91,6 +91,10 @@ class Config:
     sense_floor: float = 0.1
     level_floor: float = 0.1
 
+    # stage 10's world (docs/prereg/stage10a.md): light a full cell cannot store harms it. Each tick the reserve that did
+    # not fit under the cap, max(0, E + gain - cost - 1), is added to the damage times overflow_harm. 0 switches it off.
+    overflow_harm: float = 0.0
+
     def as_dict(self) -> Dict[str, Any]:
         return asdict(self)
 

@@ -296,6 +296,8 @@ def check(cfg: Config, starts: Optional[Starts] = None) -> None:
         raise ValueError(f"the compiled life runs in the cave, not the {starts.kind}")
     if cfg.sense_contrast != 1.0:
         raise ValueError("the compiled life senses the light itself (sense_contrast 1)")
+    if cfg.overflow_harm != 0.0:
+        raise ValueError("the compiled life does not have stage 10's overflow harm yet")
     if cfg.sensing not in ("absolute", "relative"):
         raise ValueError(f"sensing is 'absolute' or 'relative', not {cfg.sensing!r}")
     if cfg.sensing == "relative" and not (cfg.adapt_tau >= 1.0 and cfg.sense_floor > 0.0 and cfg.level_floor > 0.0):
