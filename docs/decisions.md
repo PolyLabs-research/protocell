@@ -3857,3 +3857,39 @@ original objectives".
 
 **Impact:** this entry; `docs/prereg/stage9.md` (§11); `docs/prereg/circle.md` (§6); `experiments/stage9.py`;
 `experiments/circle_phase.py`; `tests/test_stage9.py`; `tests/test_circle_phase.py`.
+
+## D88 — The home champions against B9 at home: 6402 is level with it, the other three below; one of three predictions fails
+
+**Date:** 2026-11-29
+**Why:** D83 C.3, D86, D87.
+**Ran:** `experiments/stage9.py --phase home` (code `e9c4393`), on the reference, one process here, 15 minutes (mostly paused
+by the CPU governor), from a clean tree with warnings as errors; the test's reporting starts at home (seed 82, starts
+51–150); data in `docs/data/stage9/home/`. Sitting still, run again, equalled the test's table, so these are the
+test's lives.
+
+### A. Measured
+
+| cell | fitness (surviving) | less B9 [95%] | less the old bar [95%] | less the median generalist [95%] |
+|---|---|---|---|---|
+| 6402 (stage 6b) | 0.637 (100%) | +0.006 [−0.001, +0.012] | +0.084 [+0.060, +0.113] | +0.009 [+0.006, +0.012] |
+| 6405 (stage 6b) | 0.624 (100%) | −0.008 [−0.013, −0.003] | +0.071 [+0.047, +0.097] | −0.005 [−0.008, −0.001] |
+| 3603 (stage 5c) | 0.603 (97%) | −0.029 [−0.045, −0.016] | +0.050 [+0.023, +0.080] | −0.025 [−0.041, −0.013] |
+| 6301 (stage 6) | 0.602 (100%) | −0.030 [−0.036, −0.023] | +0.049 [+0.027, +0.075] | −0.026 [−0.030, −0.022] |
+
+B9 tuned at home scores 0.632, the old bar (B8) 0.553, the median generalist 0.628, the best generalist (8215) 0.638,
+sitting still 0.160.
+
+1. **No home champion beats B9.** 6402 is level with it, its interval just touching 0; the other three are below it.
+2. **All four beat the old bar** on these starts, as they did on stage 7's.
+3. **6402 beats the median generalist** by 0.009, as in every earlier test; the best generalist scores the same as it.
+4. **Predictions:** 2 and 3 hold. 1 fails: I expected 6402 to beat B9 (its lead is +0.006 and the interval reaches
+   −0.001).
+
+### B. Reading
+1. **At home no evolved cell is shown to beat the best simple rule now known.** The best of them is level with it.
+   What stages 5c to 6b showed, cells that beat every simple rule tried at home, stands as written: B9 was not among
+   the rules tried.
+2. **So the evolved cells' lead over every rule tried is now under the travelling spot and the slow spot** (D83), and in
+   being one cell for all nine worlds.
+
+**Impact:** this entry; `docs/data/stage9/home/`; `docs/prereg/stage9.md` (§11's outcome).

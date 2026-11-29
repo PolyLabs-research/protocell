@@ -163,3 +163,6 @@ at a time, often paused by the CPU governor), from a clean tree with warnings as
   3. None of the other three beats B9.
 - **Said beforehand:** the test's result is known, and these four were chosen for having done well at home, so a lead
   here is the lead of the best of several cells made for this one world.
+
+- **Outcome (2026-11-29; D88):** no home champion beats B9: 6402 is level with it (+0.006 [−0.001, +0.012]), 6405,
+  3603 and 6301 are below it (−0.008 to −0.030). All four beat the old bar. Predictions 2 and 3 hold; 1 fails.
