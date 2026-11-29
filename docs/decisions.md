@@ -3893,3 +3893,63 @@ sitting still 0.160.
    being one cell for all nine worlds.
 
 **Impact:** this entry; `docs/data/stage9/home/`; `docs/prereg/stage9.md` (§11's outcome).
+
+## D89 — How a circle climbs, part D: by dwelling. The path turns more slowly while the cell heads for the light, because the pattern of its beating travels round the wall against the body's turn; all five predictions hold
+
+**Date:** 2026-11-29
+**Why:** D84, D86, D87.
+**Ran:** `experiments/circle_phase.py` (code `e9c4393`), seed 84, on the reference, one process here, 45 minutes, from a
+clean tree with warnings as errors; data in `docs/data/circle/phase/`.
+
+### A. Measured
+1. **At home, on the ticks in transit** (more than 600 R from the source; R a tick; turning in rad a tick, the body's
+   turn counted positive):
+
+   | cell | climb | speed part | dwell part | ticks heading for the light / away | speed, toward over away | body's turning, toward over away | path's turning, toward over away | pull's turning, toward / away |
+   |---|---|---|---|---|---|---|---|---|
+   | 8102 at 800 | +1.54 | +0.29 | +1.25 | 0.44 / 0.22 | 1.15 | 1.17 | 0.83 | −0.054 / −0.024 |
+   | 8103 at 800 | +1.59 | +0.26 | +1.33 | 0.45 / 0.21 | 1.14 | 1.14 | 0.71 | −0.040 / −0.011 |
+   | 8104 at 800 | +1.71 | +0.33 | +1.38 | 0.47 / 0.20 | 1.19 | 1.19 | 0.59 | −0.045 / +0.008 |
+   | fresh 8202 | +1.60 | +0.51 | +1.09 | 0.44 / 0.24 | 1.32 | 1.36 | 0.94 | −0.107 / −0.064 |
+   | fresh 8210 | +1.60 | +0.57 | +1.03 | 0.43 / 0.25 | 1.33 | 1.41 | 0.91 | −0.048 / −0.009 |
+   | B9, circling | −0.01 | +0.16 | −0.17 | 0.31 / 0.35 | 1.11 | 1.11 | 1.11 | 0 / 0 |
+   | B9, stage 9's at home | +1.61 | +1.15 | +0.46 | 0.35 / 0.27 | 1.67 | (it has no turn of its own) | | 0 / 0 |
+
+2. **The dwell part is 65% to 84% of the climb.** The five spend about twice as long heading for the light (within 60
+   degrees) as heading away (beyond 120).
+3. **The body turns faster while the cell heads for the light,** as its speed rises: D75's finding again. **The path
+   does not:** it turns at 0.59 to 0.94 of the rate it turns heading away.
+4. **The difference is the pull.** In the body's frame the direction of the cilia's pull turns against the body's
+   turning, in all five more while heading for the light (0.040 to 0.107 rad a tick) than while heading away (−0.008
+   to 0.064). The pattern of beating travels round the wall against the body's turn, and faster when the light is
+   ahead.
+5. **The checks behave.** The circling B9 does not climb: its dwell part cancels its speed part, its pull keeps its
+   place, and its path turns as its body does. B9 at stage 9's setting at home, which has no turn of its own, climbs
+   mostly by speed.
+6. **Under the spot** (every moving daylight tick) all five close on the light at +1.17 to +1.77 R a tick, with a dwell
+   part of +0.22 to +1.28; in transit there, +2.10 to +2.21 with a dwell part of +1.39 to +1.78.
+7. **On every moving tick at home** the climb is +0.25 to +0.41 R a tick, D75's figure, and the dwell part is small:
+   a quarter to a third of those ticks are at the pool's edge by the mouth, where the cells circle in place.
+8. **Predictions:** all five hold.
+
+### B. Reading
+1. **The generalists' circles climb by dwelling on the headings that face the light:** the path straightens when the
+   light is ahead and curls when it is behind. That is steering by the path's curvature, as a sea urchin's sperm steers.
+   D75's first prediction said so and was counted as failed, because D75 measured the body's turning, which is not the
+   path's.
+2. **How one network does it:** its total beat turns the body, and it moves the pattern of that beat round the wall the
+   other way. Heading for the light it beats harder, so the body turns faster and the cell swims faster, and the pattern
+   takes back more than the body's turn gained.
+3. **Speed adds the smaller part,** a sixth to a third of the climb in transit.
+4. **This fits what the ring's links are for** where the body gives no direction (D45, D61: without them the circlers
+   lose 0.25 to 0.46 of fitness): a pattern that travels round the wall passes from node to neighbour. Fits; it was not
+   tested here.
+5. **B9 reaches the light at home another way,** by speed alone with its noise to turn it. It closes on the spot too
+   while it moves, and starves there all the same (D83); why is not read here.
+
+### C. Decisions this surfaces
+1. **The one more rule** (D86 item 3) is now plain: a cell that swims in loops and turns its path more slowly while the
+   light rises. Its plan and predictions first.
+2. The write-up's §18 and the README carry the answer, dated.
+
+**Impact:** this entry; `docs/data/circle/phase/`; `docs/prereg/circle.md` (§6's outcome); `docs/stages-4-5.md`; `README.md`.

@@ -34,7 +34,7 @@ Stages 4 to 6 asked four things in turn:
 | is a generalist an accident of one run | No. At 400 generations 13 of 45 runs give one, about three in ten (stage 8b's 15 runs had suggested a half; stage 8c's 30 corrected it). At 800 generations, 3 of 5 | D58, D63 |
 | what the generalists are | One kind of cell, found by five runs from five random beginnings: a circler where the body gives no direction, a steerer by its own shading where it does | D61 |
 | does more time carry the near-misses over | Yes: all 8 are generalists at 800 generations, well over the line; time made 1 of 6 runs that did not follow the spot follow it | D69 |
-| how a circle climbs toward the light | Not known. The circlers swim faster while the light rises, at the same turning per distance; that alone moves no circle (corrected 2026-11-29) | D75, D77, D84 |
+| how a circle climbs toward the light | By dwelling: the path turns more slowly while the cell heads for the light, because the pattern of its beating travels round the wall against the body's turn. Speed adds the smaller part (an earlier answer, "by speed", was wrong) | D75, D84, D89 |
 | the rate at 800 generations, from runs nobody chose | 19 of 30, about two in three (46% to 78%). Every run that followed the spot at 400 gets there, and 4 of 12 that moved but did not; circling at 400 does not foretell which | D79 |
 
 ## 1. A world with room (stage 4a; D16, D17)
@@ -344,6 +344,13 @@ Stages 4 to 6 asked four things in turn:
   world.
 - *Withdrawn 2026-11-29 (D84):* this said that whether a circle climbs depends on its period and the delay together.
   It rested on the same step. The measurements above stand.
+- **The answer, added 2026-11-29 (D89):** each moving tick placed by the direction the cell travels relative to the
+  light. In transit the five climb at +1.54 to +1.71 R a tick, and 65% to 84% of that is dwell: they spend about twice
+  as long heading for the light as away. The body turns faster heading for the light, but the path turns more slowly
+  (0.59 to 0.94 of its rate heading away), because the pattern of beating travels round the wall against the body's
+  turn, and faster then. So the circles climb by the path's curvature after all, as a sea urchin's sperm steers; D75
+  measured the body's turning, which is not the path's. A rule that loops at a fixed curvature and only speeds up does
+  not climb, and its time on each heading cancels its speed exactly.
 - **Five of seven predictions failed:** I expected the curvature to do the work, in the world and on steady ramps;
   and, for the network alone at its circle's own period, a clear lean in speed with the curvature within 5%. The smoke
   test of the first probe gave its real open-loop numbers before its plan was committed; disclosed in D75.
@@ -398,8 +405,8 @@ Stages 4 to 6 asked four things in turn:
 - **Shown:** the generalists from five runs are one kind of cell: a circler where the body gives no direction and a
   steerer by its own shading where it does (§15).
 - **Open:** how the champions' fresh runs come to begin aimed at the mouth without reading the direction across the
-  body is answered for the searched cell (§9). How the evolved cells' circling is biased toward the light is not
-  answered: they swim faster while the light rises, which alone moves no circle (§18, corrected in D84). A
+  body is answered for the searched cell (§9). How the evolved cells' circling is biased toward the light is answered
+  (§18, D89): the path turns more slowly while the cell heads for the light. A
   run's circling at 400 generations does not foretell a generalist at 800 (§19); what does, if anything, is not known.
 
 ## Cost and conduct
