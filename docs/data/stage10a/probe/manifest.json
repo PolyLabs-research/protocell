@@ -1,0 +1,144 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-ch2/experiments/stage10a.py --part probe --workers 1",
+ "created_at": "2026-11-29T14:32:25+00:00",
+ "git": {
+  "branch": "chapter2",
+  "dirty": false,
+  "sha": "e2dcb31d95a14bab3fa8e8da43469ed3b2b2b07d"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage10a/probe",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage10a/probe",
+ "seeds": [
+  86
+ ],
+ "settings": {
+  "b10": {
+   "base": [
+    0.25,
+    0.5
+   ],
+   "gain": [
+    40.0,
+    80.0
+   ],
+   "steer": [
+    0.0,
+    3.0
+   ],
+   "target": [
+    0.3,
+    0.6,
+    1.0,
+    1.5,
+    2.5,
+    4.0,
+    7.0
+   ],
+   "tau": [
+    5.0,
+    20.0
+   ]
+  },
+  "b11": {
+   "band": [
+    "0.02",
+    "0.1"
+   ],
+   "full": [
+    "0.9",
+    "0.98"
+   ],
+   "hurt": [
+    "0.3",
+    "0.7"
+   ],
+   "low": [
+    "0.3",
+    "0.6",
+    "1.0"
+   ],
+   "target": [
+    "4.0",
+    "8.0",
+    "inf"
+   ]
+  },
+  "engine": "the reference (protocell.sim.simulate)",
+  "generalists": [
+   "8211 at 800",
+   "8212 at 800",
+   "8213 at 800",
+   "8215 at 800",
+   "8216 at 800",
+   "8218 at 800",
+   "8219 at 800",
+   "8220 at 800",
+   "8223 at 800",
+   "8224 at 800",
+   "8227 at 800",
+   "8229 at 800",
+   "8231 at 800",
+   "8233 at 800",
+   "8234 at 800",
+   "8235 at 800",
+   "8237 at 800",
+   "8238 at 800",
+   "8240 at 800"
+  ],
+  "harms": {
+   "both": {
+    "damage_rate": 4.6296296296296294e-05,
+    "damage_threshold": 4.0,
+    "overflow_harm": 24.999999999999986
+   },
+   "overflow": {
+    "overflow_harm": 24.999999999999986
+   },
+   "threshold": {
+    "damage_rate": 4.6296296296296294e-05,
+    "damage_threshold": 4.0
+   }
+  },
+  "quick": false,
+  "report": [
+   17,
+   32
+  ],
+  "select": [
+   1,
+   16
+  ],
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 21406.95923781395
+ }
+}

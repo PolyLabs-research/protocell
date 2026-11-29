@@ -1,0 +1,1000 @@
+{
+ "harms": {
+  "both": {
+   "flicker": {
+    "B10": {
+     "burnt": 0.0,
+     "fitness": 0.47400979958390127,
+     "select": 0.39635605387608197,
+     "setting": {
+      "base": 0.25,
+      "gain": 40.0,
+      "steer": 3.0,
+      "target": 4.0,
+      "tau": 20.0
+     },
+     "starved": 0.3125,
+     "survival": 0.6875
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.5122208285065659,
+     "select": 0.4936845175556025,
+     "setting": {
+      "band": 0.02,
+      "base": 0.25,
+      "full": 0.98,
+      "gain": 40.0,
+      "hurt": 0.7,
+      "low": 1.0,
+      "steer": 3.0,
+      "target": 8.0,
+      "tau": 20.0
+     },
+     "starved": 0.3125,
+     "survival": 0.6875
+    },
+    "B9": {
+     "fitness": 0.3807434235447689,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.25,
+      "gain": 80.0,
+      "steer": 0.0,
+      "tau": 5.0
+     },
+     "survival": 0.4375
+    },
+    "body_needed": 0.03821102892266465,
+    "ceiling": 0.6831289988952035,
+    "generalists": {
+     "best": {
+      "burnt": 1.0,
+      "fitness": 0.2656033658389661,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "burnt_of_all": 0.9967105263157895,
+     "median": {
+      "burnt": 1.0,
+      "fitness": 0.2384289301827342,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.003289473684210526
+    },
+    "harm": "both",
+    "light_only": 0.47400979958390127,
+    "room_over_body_rule": 0.1709081703886376,
+    "seconds": 799.1595141887665,
+    "still": {
+     "fitness": 0.17951399566842133,
+     "survival": 0.0625
+    },
+    "world": "flicker"
+   },
+   "home": {
+    "B10": {
+     "burnt": 0.3125,
+     "fitness": 0.39421485124631367,
+     "select": 0.45945687005406183,
+     "setting": {
+      "base": 0.5,
+      "gain": 80.0,
+      "steer": 3.0,
+      "target": 2.5,
+      "tau": 20.0
+     },
+     "starved": 0.125,
+     "survival": 0.5625
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.608673275158329,
+     "select": 0.6106098970316927,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.98,
+      "gain": 80.0,
+      "hurt": 0.7,
+      "low": 0.6,
+      "steer": 3.0,
+      "target": Infinity,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B9": {
+     "fitness": 0.1485511891629759,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 0.0,
+      "tau": 20.0
+     },
+     "survival": 0.0
+    },
+    "body_needed": 0.21445842391201536,
+    "ceiling": 0.6831289988952035,
+    "generalists": {
+     "best": {
+      "burnt": 1.0,
+      "fitness": 0.12697459215449544,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "burnt_of_all": 1.0,
+     "median": {
+      "burnt": 1.0,
+      "fitness": 0.12501361665165875,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.0
+    },
+    "harm": "both",
+    "light_only": 0.39421485124631367,
+    "room_over_body_rule": 0.07445572373687448,
+    "seconds": 818.3941576480865,
+    "still": {
+     "fitness": 0.17103316738629404,
+     "survival": 0.0
+    },
+    "world": "home"
+   },
+   "shaded": {
+    "B10": {
+     "burnt": 0.4375,
+     "fitness": 0.36762587431326643,
+     "select": 0.4145700345065023,
+     "setting": {
+      "base": 0.5,
+      "gain": 80.0,
+      "steer": 100.0,
+      "target": 4.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 0.5625
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.5996972186514563,
+     "select": 0.588759791346124,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.98,
+      "gain": 80.0,
+      "hurt": 0.3,
+      "low": 0.6,
+      "steer": 100.0,
+      "target": 4.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B9": {
+     "fitness": 0.27501108806849617,
+     "setting": {
+      "alpha": 1.2,
+      "base": 0.125,
+      "gain": 40.0,
+      "steer": 100.0,
+      "tau": 5.0
+     },
+     "survival": 0.25
+    },
+    "body_needed": 0.23207134433818988,
+    "ceiling": 0.6831289988952035,
+    "generalists": {
+     "best": {
+      "burnt": 0.4375,
+      "fitness": 0.3770020432406682,
+      "starved": 0.0,
+      "survival": 0.5625
+     },
+     "burnt_of_all": 0.7335526315789473,
+     "median": {
+      "burnt": 0.75,
+      "fitness": 0.2859058797404048,
+      "starved": 0.0,
+      "survival": 0.25
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.26644736842105265
+    },
+    "harm": "both",
+    "light_only": 0.36762587431326643,
+    "room_over_body_rule": 0.0834317802437472,
+    "seconds": 815.8206791877747,
+    "still": {
+     "fitness": 0.159870837063847,
+     "survival": 0.0
+    },
+    "world": "shaded"
+   },
+   "spot": {
+    "B10": {
+     "burnt": 0.0,
+     "fitness": 0.223713794840181,
+     "select": 0.20474930627226406,
+     "setting": {
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 3.0,
+      "target": 7.0,
+      "tau": 5.0
+     },
+     "starved": 1.0,
+     "survival": 0.0
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.22175617565239084,
+     "select": 0.20558750172725285,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.9,
+      "gain": 40.0,
+      "hurt": 0.3,
+      "low": 1.0,
+      "steer": 3.0,
+      "target": 8.0,
+      "tau": 5.0
+     },
+     "starved": 1.0,
+     "survival": 0.0
+    },
+    "B9": {
+     "fitness": 0.2435302460683621,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.5,
+      "gain": 80.0,
+      "steer": 3.0,
+      "tau": 2.0
+     },
+     "survival": 0.0
+    },
+    "body_needed": -0.021774070415971264,
+    "ceiling": 0.6429241274808057,
+    "generalists": {
+     "best": {
+      "burnt": 1.0,
+      "fitness": 0.17691588807135103,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "burnt_of_all": 1.0,
+     "median": {
+      "burnt": 1.0,
+      "fitness": 0.15764089488794492,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.0
+    },
+    "harm": "both",
+    "light_only": 0.2435302460683621,
+    "room_over_body_rule": 0.42116795182841493,
+    "seconds": 886.949784040451,
+    "still": {
+     "fitness": 0.15453102603547575,
+     "survival": 0.0
+    },
+    "world": "spot"
+   }
+  },
+  "overflow": {
+   "flicker": {
+    "B10": {
+     "burnt": 0.0625,
+     "fitness": 0.4294083108655259,
+     "select": 0.4077308960779835,
+     "setting": {
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 3.0,
+      "target": 7.0,
+      "tau": 20.0
+     },
+     "starved": 0.375,
+     "survival": 0.5625
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.46058048466031415,
+     "select": 0.4717271767901892,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.98,
+      "gain": 40.0,
+      "hurt": 0.3,
+      "low": 1.0,
+      "steer": 3.0,
+      "target": 8.0,
+      "tau": 20.0
+     },
+     "starved": 0.3125,
+     "survival": 0.6875
+    },
+    "B9": {
+     "fitness": 0.3946856945333167,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.25,
+      "gain": 80.0,
+      "steer": 0.0,
+      "tau": 5.0
+     },
+     "survival": 0.5
+    },
+    "body_needed": 0.03117217379478826,
+    "ceiling": 0.6835087957817749,
+    "generalists": {
+     "best": {
+      "burnt": 0.5,
+      "fitness": 0.4349988518592633,
+      "starved": 0.0,
+      "survival": 0.5
+     },
+     "burnt_of_all": 0.7368421052631579,
+     "median": {
+      "burnt": 0.6875,
+      "fitness": 0.35688555732752925,
+      "starved": 0.0,
+      "survival": 0.3125
+     },
+     "starved_of_all": 0.019736842105263157,
+     "survival_of_all": 0.24342105263157895
+    },
+    "harm": "overflow",
+    "light_only": 0.4294083108655259,
+    "room_over_body_rule": 0.22292831112146078,
+    "seconds": 6767.737223625183,
+    "still": {
+     "fitness": 0.17951399566842133,
+     "survival": 0.0625
+    },
+    "world": "flicker"
+   },
+   "home": {
+    "B10": {
+     "burnt": 0.3125,
+     "fitness": 0.39421485124631367,
+     "select": 0.45945687005406183,
+     "setting": {
+      "base": 0.5,
+      "gain": 80.0,
+      "steer": 3.0,
+      "target": 2.5,
+      "tau": 20.0
+     },
+     "starved": 0.125,
+     "survival": 0.5625
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.6283182582324938,
+     "select": 0.6200078589805916,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.98,
+      "gain": 80.0,
+      "hurt": 0.3,
+      "low": 0.6,
+      "steer": 3.0,
+      "target": Infinity,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B9": {
+     "fitness": 0.2077463640854157,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 0.0,
+      "tau": 20.0
+     },
+     "survival": 0.0
+    },
+    "body_needed": 0.2341034069861801,
+    "ceiling": 0.6835087957817749,
+    "generalists": {
+     "best": {
+      "burnt": 0.875,
+      "fitness": 0.25473302650097185,
+      "starved": 0.0,
+      "survival": 0.125
+     },
+     "burnt_of_all": 0.930921052631579,
+     "median": {
+      "burnt": 0.9375,
+      "fitness": 0.22384694416571904,
+      "starved": 0.0,
+      "survival": 0.0625
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.06907894736842106
+    },
+    "harm": "overflow",
+    "light_only": 0.39421485124631367,
+    "room_over_body_rule": 0.05519053754928116,
+    "seconds": 1389.009617805481,
+    "still": {
+     "fitness": 0.17103316738629404,
+     "survival": 0.0
+    },
+    "world": "home"
+   },
+   "shaded": {
+    "B10": {
+     "burnt": 0.4375,
+     "fitness": 0.3689776631574045,
+     "select": 0.4153785903922693,
+     "setting": {
+      "base": 0.5,
+      "gain": 80.0,
+      "steer": 100.0,
+      "target": 4.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 0.5625
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.5996972186514563,
+     "select": 0.588759791346124,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.98,
+      "gain": 80.0,
+      "hurt": 0.3,
+      "low": 0.6,
+      "steer": 100.0,
+      "target": 4.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B9": {
+     "fitness": 0.2793187096487971,
+     "setting": {
+      "alpha": 1.2,
+      "base": 0.125,
+      "gain": 40.0,
+      "steer": 100.0,
+      "tau": 5.0
+     },
+     "survival": 0.25
+    },
+    "body_needed": 0.23071955549405182,
+    "ceiling": 0.6835087957817749,
+    "generalists": {
+     "best": {
+      "burnt": 0.4375,
+      "fitness": 0.3835324303891244,
+      "starved": 0.0,
+      "survival": 0.5625
+     },
+     "burnt_of_all": 0.680921052631579,
+     "median": {
+      "burnt": 0.6875,
+      "fitness": 0.3101880485422552,
+      "starved": 0.0,
+      "survival": 0.3125
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.3190789473684211
+    },
+    "harm": "overflow",
+    "light_only": 0.3689776631574045,
+    "room_over_body_rule": 0.08381157713031862,
+    "seconds": 838.5732090473175,
+    "still": {
+     "fitness": 0.159870837063847,
+     "survival": 0.0
+    },
+    "world": "shaded"
+   },
+   "spot": {
+    "B10": {
+     "burnt": 0.0,
+     "fitness": 0.223713794840181,
+     "select": 0.20474930627226406,
+     "setting": {
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 3.0,
+      "target": 7.0,
+      "tau": 5.0
+     },
+     "starved": 1.0,
+     "survival": 0.0
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.22175617565239084,
+     "select": 0.20558750172725285,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.9,
+      "gain": 40.0,
+      "hurt": 0.3,
+      "low": 1.0,
+      "steer": 3.0,
+      "target": 8.0,
+      "tau": 5.0
+     },
+     "starved": 1.0,
+     "survival": 0.0
+    },
+    "B9": {
+     "fitness": 0.2435302460683621,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.5,
+      "gain": 80.0,
+      "steer": 3.0,
+      "tau": 2.0
+     },
+     "survival": 0.0
+    },
+    "body_needed": -0.021774070415971264,
+    "ceiling": 0.6448959625335835,
+    "generalists": {
+     "best": {
+      "burnt": 0.0,
+      "fitness": 0.595559581084167,
+      "starved": 0.0,
+      "survival": 1.0
+     },
+     "burnt_of_all": 0.0,
+     "median": {
+      "burnt": 0.0,
+      "fitness": 0.5791255248745564,
+      "starved": 0.0,
+      "survival": 1.0
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 1.0
+    },
+    "harm": "overflow",
+    "light_only": 0.2435302460683621,
+    "room_over_body_rule": 0.4231397868811927,
+    "seconds": 2945.0864868164062,
+    "still": {
+     "fitness": 0.15453102603547575,
+     "survival": 0.0
+    },
+    "world": "spot"
+   }
+  },
+  "threshold": {
+   "flicker": {
+    "B10": {
+     "burnt": 0.0,
+     "fitness": 0.5318338052375403,
+     "select": 0.5009308025051168,
+     "setting": {
+      "base": 0.25,
+      "gain": 80.0,
+      "steer": 3.0,
+      "target": 7.0,
+      "tau": 20.0
+     },
+     "starved": 0.1875,
+     "survival": 0.8125
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.5216299304151787,
+     "select": 0.4970219551636453,
+     "setting": {
+      "band": 0.02,
+      "base": 0.25,
+      "full": 0.98,
+      "gain": 80.0,
+      "hurt": 0.7,
+      "low": 1.0,
+      "steer": 3.0,
+      "target": 8.0,
+      "tau": 20.0
+     },
+     "starved": 0.1875,
+     "survival": 0.8125
+    },
+    "B9": {
+     "fitness": 0.5400112005364597,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.25,
+      "gain": 80.0,
+      "steer": 0.0,
+      "tau": 5.0
+     },
+     "survival": 0.875
+    },
+    "body_needed": -0.01838127012128099,
+    "ceiling": 0.6831290120065684,
+    "generalists": {
+     "best": {
+      "burnt": 0.6875,
+      "fitness": 0.387766333321277,
+      "starved": 0.0,
+      "survival": 0.3125
+     },
+     "burnt_of_all": 0.7763157894736842,
+     "median": {
+      "burnt": 0.8125,
+      "fitness": 0.34215004599869686,
+      "starved": 0.0,
+      "survival": 0.1875
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.2236842105263158
+    },
+    "harm": "threshold",
+    "light_only": 0.5400112005364597,
+    "room_over_body_rule": 0.1614990815913897,
+    "seconds": 1521.2542779445648,
+    "still": {
+     "fitness": 0.17951399566842133,
+     "survival": 0.0625
+    },
+    "world": "flicker"
+   },
+   "home": {
+    "B10": {
+     "burnt": 0.0,
+     "fitness": 0.6408208558993334,
+     "select": 0.6340046175815218,
+     "setting": {
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 3.0,
+      "target": 7.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.6290794155846546,
+     "select": 0.6251609712946591,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.98,
+      "gain": 40.0,
+      "hurt": 0.7,
+      "low": 1.0,
+      "steer": 3.0,
+      "target": 8.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B9": {
+     "fitness": 0.22147942417769187,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 0.0,
+      "tau": 20.0
+     },
+     "survival": 0.0625
+    },
+    "body_needed": -0.01174144031467872,
+    "ceiling": 0.6831290120065684,
+    "generalists": {
+     "best": {
+      "burnt": 1.0,
+      "fitness": 0.17897952800545547,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "burnt_of_all": 1.0,
+     "median": {
+      "burnt": 1.0,
+      "fitness": 0.17698905086822914,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.0
+    },
+    "harm": "threshold",
+    "light_only": 0.6408208558993334,
+    "room_over_body_rule": 0.05404959642191376,
+    "seconds": 1544.043476819992,
+    "still": {
+     "fitness": 0.18706633235431927,
+     "survival": 0.0
+    },
+    "world": "home"
+   },
+   "shaded": {
+    "B10": {
+     "burnt": 0.0,
+     "fitness": 0.6278522557869426,
+     "select": 0.615839621911682,
+     "setting": {
+      "base": 0.25,
+      "gain": 40.0,
+      "steer": 100.0,
+      "target": 7.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.6234333077759452,
+     "select": 0.6107489026722289,
+     "setting": {
+      "band": 0.02,
+      "base": 0.25,
+      "full": 0.98,
+      "gain": 40.0,
+      "hurt": 0.7,
+      "low": 1.0,
+      "steer": 100.0,
+      "target": 8.0,
+      "tau": 20.0
+     },
+     "starved": 0.0,
+     "survival": 1.0
+    },
+    "B9": {
+     "fitness": 0.6355766130115159,
+     "setting": {
+      "alpha": 1.2,
+      "base": 0.125,
+      "gain": 40.0,
+      "steer": 100.0,
+      "tau": 5.0
+     },
+     "survival": 1.0
+    },
+    "body_needed": -0.012143305235570723,
+    "ceiling": 0.6831290120065684,
+    "generalists": {
+     "best": {
+      "burnt": 0.0,
+      "fitness": 0.6470370790095934,
+      "starved": 0.0,
+      "survival": 1.0
+     },
+     "burnt_of_all": 0.0,
+     "median": {
+      "burnt": 0.0,
+      "fitness": 0.6371272600698382,
+      "starved": 0.0,
+      "survival": 1.0
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 1.0
+    },
+    "harm": "threshold",
+    "light_only": 0.6355766130115159,
+    "room_over_body_rule": 0.0596957042306232,
+    "seconds": 1410.0082831382751,
+    "still": {
+     "fitness": 0.159870837063847,
+     "survival": 0.0
+    },
+    "world": "shaded"
+   },
+   "spot": {
+    "B10": {
+     "burnt": 0.0,
+     "fitness": 0.223713794840181,
+     "select": 0.20474930627226406,
+     "setting": {
+      "base": 0.5,
+      "gain": 40.0,
+      "steer": 3.0,
+      "target": 7.0,
+      "tau": 5.0
+     },
+     "starved": 1.0,
+     "survival": 0.0
+    },
+    "B11": {
+     "burnt": 0.0,
+     "fitness": 0.22175617565239084,
+     "select": 0.20558750172725285,
+     "setting": {
+      "band": 0.02,
+      "base": 0.5,
+      "full": 0.9,
+      "gain": 40.0,
+      "hurt": 0.3,
+      "low": 1.0,
+      "steer": 3.0,
+      "target": 8.0,
+      "tau": 5.0
+     },
+     "starved": 1.0,
+     "survival": 0.0
+    },
+    "B9": {
+     "fitness": 0.2435302460683621,
+     "setting": {
+      "alpha": 0.0,
+      "base": 0.5,
+      "gain": 80.0,
+      "steer": 3.0,
+      "tau": 2.0
+     },
+     "survival": 0.0
+    },
+    "body_needed": -0.021774070415971264,
+    "ceiling": 0.6429241498468206,
+    "generalists": {
+     "best": {
+      "burnt": 1.0,
+      "fitness": 0.17691612329867976,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "burnt_of_all": 1.0,
+     "median": {
+      "burnt": 1.0,
+      "fitness": 0.15764113441543962,
+      "starved": 0.0,
+      "survival": 0.0
+     },
+     "starved_of_all": 0.0,
+     "survival_of_all": 0.0
+    },
+    "harm": "threshold",
+    "light_only": 0.2435302460683621,
+    "room_over_body_rule": 0.42116797419442975,
+    "seconds": 1670.574452161789,
+    "still": {
+     "fitness": 0.15453102603547575,
+     "survival": 0.0
+    },
+    "world": "spot"
+   }
+  }
+ },
+ "predictions": [
+  {
+   "holds": true,
+   "number": 1,
+   "text": "under the threshold's harm the body is not needed: M2 fails",
+   "values": {
+    "flicker": -0.01838127012128099,
+    "home": -0.01174144031467872,
+    "shaded": -0.012143305235570723,
+    "spot": -0.021774070415971264
+   }
+  },
+  {
+   "holds": false,
+   "number": 2,
+   "text": "under overflow the generalists cannot cope and the body is needed: M1 and M2 hold",
+   "values": {
+    "flicker": {
+     "body_needed": 0.03117217379478826,
+     "generalists_survival": 0.24342105263157895
+    },
+    "home": {
+     "body_needed": 0.2341034069861801,
+     "generalists_survival": 0.06907894736842106
+    },
+    "shaded": {
+     "body_needed": 0.23071955549405182,
+     "generalists_survival": 0.3190789473684211
+    },
+    "spot": {
+     "body_needed": -0.021774070415971264,
+     "generalists_survival": 1.0
+    }
+   }
+  },
+  {
+   "holds": false,
+   "number": 3,
+   "text": "under overflow the body rule is within 0.05 of the reduced ceiling at home and more than 0.05 below it under the spot",
+   "values": {
+    "home": 0.05519053754928116,
+    "spot": 0.4231397868811927
+   }
+  },
+  {
+   "holds": true,
+   "number": 4,
+   "text": "under overflow the generalists die of the harm more than of hunger in at least 3 of the 4 worlds",
+   "values": [
+    "home",
+    "flicker",
+    "shaded"
+   ]
+  },
+  {
+   "holds": false,
+   "number": 5,
+   "text": "under both harms together the generalists cannot cope and the body is needed, as under overflow alone: M1 and M2 hold",
+   "values": {
+    "flicker": {
+     "body_needed": 0.03821102892266465,
+     "generalists_survival": 0.003289473684210526
+    },
+    "home": {
+     "body_needed": 0.21445842391201536,
+     "generalists_survival": 0.0
+    },
+    "shaded": {
+     "body_needed": 0.23207134433818988,
+     "generalists_survival": 0.26644736842105265
+    },
+    "spot": {
+     "body_needed": -0.021774070415971264,
+     "generalists_survival": 0.0
+    }
+   }
+  }
+ ],
+ "quick": false,
+ "read": {
+  "both": {
+   "M1": false,
+   "M2": false,
+   "body_needed_in": [
+    "home",
+    "shaded"
+   ],
+   "generalists_cannot_cope_in": [
+    "home",
+    "flicker",
+    "spot"
+   ]
+  },
+  "overflow": {
+   "M1": false,
+   "M2": false,
+   "body_needed_in": [
+    "home",
+    "shaded"
+   ],
+   "generalists_cannot_cope_in": [
+    "home"
+   ]
+  },
+  "threshold": {
+   "M1": false,
+   "M2": false,
+   "body_needed_in": [],
+   "generalists_cannot_cope_in": [
+    "home",
+    "spot"
+   ]
+  }
+ }
+}

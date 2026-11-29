@@ -101,3 +101,46 @@ as a third case, with prediction 5. Nothing of the probe had run.
 
 Which harm stage 10 is built on, with the three cases side by side. If predictions 1 and 2 hold, I will recommend
 overflow, alone or with the threshold: under the threshold's harm alone the second system would have nothing to say.
+
+## 9. Outcome (2026-11-29)
+
+**Ran:** the economy (code `45bb62e`, 85 seconds) and the probe (code `e2dcb31`, on the reference, one world at a time
+here, 5.9 hours with the governor's pauses, from a clean tree with warnings as errors; seed 86); data in
+`docs/data/stage10a/`.
+
+**The probe** (starts 17–32; fitness, with the share of lives surviving; the body adds = B11 less the better of B9 and
+B10):
+
+| harm | world | the nineteen generalists: median (their lives surviving) | B9 | B10, a level held | B11, by the body | the body adds |
+|---|---|---|---|---|---|---|
+| threshold | home | 0.177 (0%) | 0.221 | 0.641 (100%) | 0.629 (100%) | −0.012 |
+| threshold | flicker | 0.342 (22%) | 0.540 | 0.532 (81%) | 0.522 (81%) | −0.018 |
+| threshold | spot | 0.158 (0%) | 0.244 | 0.224 (0%) | 0.222 (0%) | −0.022 |
+| threshold | shaded | 0.637 (100%) | 0.636 | 0.628 (100%) | 0.623 (100%) | −0.012 |
+| overflow | home | 0.224 (7%) | 0.208 | 0.394 (56%) | 0.628 (100%) | +0.234 |
+| overflow | flicker | 0.357 (24%) | 0.395 | 0.429 (56%) | 0.461 (69%) | +0.031 |
+| overflow | spot | 0.579 (100%) | 0.244 | 0.224 (0%) | 0.222 (0%) | −0.022 |
+| overflow | shaded | 0.310 (32%) | 0.279 | 0.369 (56%) | 0.600 (100%) | +0.231 |
+| both | home | 0.125 (0%) | 0.149 | 0.394 (56%) | 0.609 (100%) | +0.214 |
+| both | flicker | 0.238 (0%) | 0.381 | 0.474 (69%) | 0.512 (69%) | +0.038 |
+| both | spot | 0.158 (0%) | 0.244 | 0.224 (0%) | 0.222 (0%) | −0.022 |
+| both | shaded | 0.286 (27%) | 0.275 | 0.368 (56%) | 0.600 (100%) | +0.232 |
+
+- **The marks, as written, fail under all three harms.** M1 asked that the generalists fail in every trained world, and
+  M2 that the body be needed in three of the four.
+- **Under the threshold's harm the body adds nothing in any world** (−0.01 to −0.02), as the economy said: a level held
+  does the job at home. The generalists die at home and under the spot, and are untouched when shaded, where the
+  cell's own shading keeps its wall under the threshold.
+- **Under overflow the body is needed at home and when shaded** (+0.23 in each: 100% surviving against 56%), is worth
+  little under flicker (+0.03) and nothing under the spot. There the generalists are not harmed at all (0.579, all
+  surviving): in the spot's tighter economy they never fill.
+- **Both together is overflow's picture, with the generalists dying under the spot as well** (of the threshold's harm).
+- **Under the spot the probe says nothing of the body's worth.** Its rules are built on B9, which cannot follow the spot
+  (D83): all three starve there whatever the harm.
+- **Where they die, the generalists die of the harm,** not of hunger.
+- **Room above the body rule to the reduced ceiling:** 0.06 to 0.08 at home and when shaded under overflow or both;
+  0.17 to 0.22 under flicker, against a ceiling worked out for a clear sky.
+- **Predictions:** 1 and 4 hold. 2, 3 and 5 fail: I expected the generalists to fail in every world under overflow and
+  the body to be needed in at least three (it is in two); the body rule to fall more than 0.05 short of the ceiling
+  under the spot for want of something better than a switch (it starves there for want of a rule that follows the
+  spot); and both together to pass both marks.
