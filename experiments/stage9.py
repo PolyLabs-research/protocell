@@ -2,6 +2,7 @@
 
     .venv/bin/python -W error::RuntimeWarning -m experiments.stage9 --phase pilot --workers 2
     .venv/bin/python -W error::RuntimeWarning -m experiments.stage9 --phase test --workers 2
+    .venv/bin/python -W error::RuntimeWarning -m experiments.stage9 --phase home
     .venv/bin/python -m experiments.stage9 --phase test --quick --out /tmp/s9   # the smoke test: not a result
 
 Every generalist read so far swims in circles where its body gives no direction, faster after the light rises, and
@@ -13,6 +14,10 @@ world) and the best over the four trained worlds' starts 1-50 together (B9 gener
 still; and stage 8e's nineteen generalists at 800 generations. Everything is reported on starts 51-150 with shared noise
 and sky. B9's settings run as one batch and the generalists as another, each cell with its own (tested: the same life as
 alone). One process per world, ``--workers`` at a time.
+
+The home phase (§11, added after the test's result, D86): the four champions made at home only (stage 7's: 3603, 6301,
+6402, 6405) on the test's reporting starts at home, against B9 tuned there, the old bar and the median generalist, whose
+lives are read from the test's own table.
 """
 
 from __future__ import annotations
@@ -63,6 +68,8 @@ QUICK_GRID: Dict[str, Tuple[float, ...]] = {"alpha": (0.0, 0.5), "base": (0.5,),
 LINE = 0.9  # doing a bar's job: closing at least 0.9 of the gap from sitting still to it (stage 4d's verdicts)
 GENERALISTS_FROM = Path("docs/data/stage8e/test/summary.json")
 DEFAULT_OUT = Path("docs/data/stage9")
+HOME_CHAMPIONS = {name: path for name, path in stage7.CELLS.items() if path is not None}  # the champions made at home only (stage 7's four)
+HOME_KEY = 20_000  # the bootstrap keys of the home phase, clear of the test's
 
 
 def settings(grid: Mapping[str, Sequence[float]]) -> List[Dict[str, float]]:
@@ -389,15 +396,112 @@ def predictions(summary: Mapping[str, Any], worlds: Mapping[str, Any], gens: Seq
     return [{"number": k, "text": t, "holds": bool(h), "values": v} for k, t, h, v in p]
 
 
+# --- the home phase: the champions made at home, against B9 there ---------------------------------------------------------
+
+def per_start(path: Path, world: str) -> Tuple[np.ndarray, Dict[str, Tuple[np.ndarray, np.ndarray]]]:
+    """The test's reporting starts in one world: the starts' numbers, and each cell's fitness and survival in that order."""
+    import csv
+    by_cell: Dict[str, List[Tuple[int, float, float]]] = {}
+    with path.open() as f:
+        for r in csv.DictReader(f):
+            if r["world"] == world:
+                by_cell.setdefault(r["cell"], []).append((int(r["start"]), float(r["fitness"]), float(r["survived"])))
+    if not by_cell:
+        raise SystemExit(f"{path} has no rows for {world}")
+    numbers = None
+    out: Dict[str, Tuple[np.ndarray, np.ndarray]] = {}
+    for cell, rows in by_cell.items():
+        rows.sort()
+        mine = np.array([r[0] for r in rows])
+        if numbers is None:
+            numbers = mine
+        elif not np.array_equal(numbers, mine):
+            raise SystemExit(f"{path}: {cell} is on other starts")
+        out[cell] = (np.array([r[1] for r in rows]), np.array([r[2] for r in rows]))
+    assert numbers is not None
+    return numbers, out
+
+
+def home_phase(out_root: Path, quick: bool) -> Dict[str, Any]:
+    """docs/prereg/stage9.md §11: the champions made at home, on the test's reporting starts at home, against B9."""
+    out = out_root / "home"
+    table = out_root / "test" / "per_start.csv"
+    if not table.exists():
+        raise SystemExit(f"the home phase reads the test's lives ({table}); run --phase test first")
+    cfg = stage8.world("home", quick)
+    _, report = _windows(quick)
+    starts = sample_starts(cfg, "cave", report[1], TEST_SEED).take(np.arange(report[0] - 1, report[1]))
+    numbers, test = per_start(table, "home")
+    if not np.array_equal(numbers, starts.index):
+        raise SystemExit("the test's table is on other starts than the home phase's")
+    resamples = 200 if quick else RESAMPLES
+    manifest = build_manifest(protocol="stage9/home", settings={"champions": {k: str(v) for k, v in HOME_CHAMPIONS.items()}, "world": "home",
+                                                                "report": list(report), "test_table": str(table),
+                                                                "engine": "the reference (protocell.sim.simulate)", "quick": quick},
+                              seeds=[TEST_SEED, BOOTSTRAP_SEED], extra={"out": str(out)})
+    t0 = time.time()
+    # the same lives as the test's: sitting still, run again here, is the test's to the table's last digit
+    still_now = np.asarray(simulate(cfg, starts, {"controller": "still"}, seed=TEST_SEED, cell_ids=[NOISE_CELL_ID] * len(starts)).fitness, dtype=float)
+    still = test["still"][0]
+    if not np.allclose(still_now, still, rtol=0.0, atol=1e-11):
+        raise SystemExit("sitting still, run again, is not the test's: the home phase is not on the test's lives")
+    nets = run_networks(cfg, starts, {k: np.load(v).reshape(-1) for k, v in HOME_CHAMPIONS.items()}, TEST_SEED)
+    b9, old = test["B9 own"][0], test["old bar"][0]
+    gens = sorted((k for k in test if k.endswith("at 800")), key=lambda k: test[k][0].mean())
+    median_name = gens[len(gens) // 2]
+    median = test[median_name][0]
+    cells: Dict[str, Any] = {}
+    rows: List[Dict[str, Any]] = []
+    for i, (name, (f, s)) in enumerate(nets.items()):
+        key = HOME_KEY + 10 * i
+        cells[name] = {"fitness": float(f.mean()), "survival": float(s.mean()),
+                       "vs_b9": compare(f, b9, still, key, resamples), "vs_old_bar": compare(f, old, still, key + 2, resamples),
+                       "vs_median_generalist": compare(f, median, still, key + 4, resamples)}
+        for j, start in enumerate(numbers):
+            rows.append({"world": "home", "cell": name, "start": int(start), "fitness": float(f[j]), "survived": int(s[j])})
+    summary: Dict[str, Any] = {"cells": cells, "b9": float(b9.mean()), "old_bar": float(old.mean()), "still": float(still.mean()),
+                               "median_generalist": {"name": median_name, "fitness": float(median.mean())},
+                               "best_generalist": {"name": gens[-1], "fitness": float(test[gens[-1]][0].mean())}, "quick": quick}
+    summary["predictions"] = home_predictions(cells)
+    out.mkdir(parents=True, exist_ok=True)
+    write_csv(out / "per_start.csv", ("world", "cell", "start", "fitness", "survived"), rows)
+    (out / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True, default=float) + "\n")
+    finish_manifest(manifest, wall_seconds=time.time() - t0)
+    write_manifest(out / "manifest.json", manifest)
+    print(f"at home: B9 {summary['b9']:.3f}; the old bar {summary['old_bar']:.3f}; the median generalist {median.mean():.3f}; still {still.mean():.3f}", flush=True)
+    for name, c in cells.items():
+        v = c["vs_b9"]
+        print(f"  {name}: {c['fitness']:.3f} ({c['survival']:.0%}); less B9 {v['less_bar']:+.3f} [{v['low']:+.3f}, {v['high']:+.3f}]"
+              f"{' beats B9' if v['beats'] else ''}", flush=True)
+    for q in summary["predictions"]:
+        print(f"prediction {q['number']}: {'holds' if q['holds'] else 'FAILS'}: {q['text']}", flush=True)
+    return summary
+
+
+def home_predictions(cells: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """The predictions of docs/prereg/stage9.md §11, written before the home phase ran."""
+    v = cells["champion6402"]["vs_b9"]
+    others = [k for k in cells if k != "champion6402"]
+    p = [
+        (1, "champion 6402 beats B9 at home (the interval of its fitness less B9's is above 0)", bool(v["beats"]), v),
+        (2, "its lead over B9 is under 0.02", v["less_bar"] < 0.02, v["less_bar"]),
+        (3, "none of the other three home champions beats B9", not any(cells[k]["vs_b9"]["beats"] for k in others),
+         {k: cells[k]["vs_b9"]["less_bar"] for k in others}),
+    ]
+    return [{"number": k, "text": t, "holds": bool(h), "values": val} for k, t, h, val in p]
+
+
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--phase", choices=("pilot", "test"), required=True)
+    parser.add_argument("--phase", choices=("pilot", "test", "home"), required=True)
     parser.add_argument("--workers", type=int, default=1, help="worlds at a time, one process each")
     parser.add_argument("--quick", action="store_true", help="the smoke test: short days, few starts, a tiny grid; not a result")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
     if args.phase == "pilot":
         return pilot_phase(args.out, args.quick, args.workers)
+    if args.phase == "home":
+        return home_phase(args.out, args.quick)
     return test_phase(args.out, args.quick, args.workers)
 
 

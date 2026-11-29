@@ -3834,3 +3834,26 @@ original objectives".
    network, is to be introduced and tested after them.
 
 **Impact:** this entry; `main`.
+
+## D87 — The wrap-up's first two probes: the home champions against B9, and a turn of the circle resolved by its direction; their plans and predictions, before they run
+
+**Date:** 2026-11-29  
+**Why:** D86 item 3.
+
+1. **The home champions against B9 at home** (`docs/prereg/stage9.md` §11; `experiments/stage9.py --phase home`): stage
+   7's four champions made at home (3603, 6301, 6402, 6405) on the test's reporting starts at home, against B9 tuned
+   there. The other cells are read from the test's own table of lives; sitting still is run again and must equal the
+   table's. Three predictions; the first is that 6402 beats B9, narrowly.
+2. **A turn resolved by its direction** (`docs/prereg/circle.md` §6; `experiments/circle_phase.py`): the five circling
+   generalists and two forms of B9, at home and under the spot, each moving daylight tick placed by its direction of
+   travel relative to the light. The climb is split in two: what the speeds would give if every direction were held
+   equally long, and what the time spent in each adds or takes away. Five predictions. The draft of D84 was amended
+   before anything was built (the direction from the heading and the pull; two parts in place of three; turning read
+   over the tick that follows; the ticks in transit set apart), and the amendments are listed in the plan.
+3. **Built and tested:** `tests/test_stage9.py` (two more tests), `tests/test_circle_phase.py` (five, among them that a
+   noiseless circle of fixed curvature does not climb and its dwell part cancels its speed part). The smoke tests ran
+   at quick size; one of them runs a generalist with two-thousand-tick days, and I did not read its numbers.
+4. **They run on this machine, one process, one after the other, free.**
+
+**Impact:** this entry; `docs/prereg/stage9.md` (§11); `docs/prereg/circle.md` (§6); `experiments/stage9.py`;
+`experiments/circle_phase.py`; `tests/test_stage9.py`; `tests/test_circle_phase.py`.

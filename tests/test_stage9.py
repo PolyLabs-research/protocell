@@ -143,3 +143,24 @@ def test_the_test_grid_follows_the_pilot_by_the_plans_rule() -> None:
     wide = [{**r, "fitness": 0.6 - 0.004 * (r["base"] != 0.5) - 0.004 * (r["steer"] != 30.0) - 0.004 * (r["alpha"] != 0.25)} for r in rows]
     values, margin = stage9.grid_from_pilot(wide)  # at 0.01 nearly everything is kept (480 or more); halved, the 0.004 steps go
     assert margin < stage9.MARGIN and len(stage9.settings(values)) <= stage9.MAX_SETTINGS
+
+
+def test_the_home_phase_reads_the_tests_lives_and_sets_the_home_champions_against_b9(tmp_path) -> None:
+    from experiments import stage9
+    stage9.test_phase(tmp_path, quick=True, workers=2)
+    summary = stage9.home_phase(tmp_path, quick=True)
+    assert set(summary["cells"]) == {"champion3603", "champion6301", "champion6402", "champion6405"}
+    assert {p.name for p in (tmp_path / "home").iterdir()} >= {"per_start.csv", "summary.json", "manifest.json"}
+    numbers, test = stage9.per_start(tmp_path / "test" / "per_start.csv", "home")
+    assert list(numbers) == [5, 6, 7, 8] and summary["b9"] == pytest.approx(test["B9 own"][0].mean())
+    for c in summary["cells"].values():
+        assert set(c) == {"fitness", "survival", "vs_b9", "vs_old_bar", "vs_median_generalist"}
+    assert [q["number"] for q in summary["predictions"]] == [1, 2, 3]
+
+
+def test_the_home_phase_refuses_a_table_on_other_starts(tmp_path) -> None:
+    from experiments import stage9
+    (tmp_path / "test").mkdir()
+    (tmp_path / "test" / "per_start.csv").write_text("world,cell,start,fitness,survived\nhome,still,1,0.1,0\nhome,B9 own,1,0.2,1\n")
+    with pytest.raises(SystemExit):
+        stage9.home_phase(tmp_path, quick=True)

@@ -62,11 +62,11 @@ committed):
    rising, or slower).
 3. The curvature stays within 5% between the rising and the falling third, for at least 4 of the 5.
 
-## 6. Part D: a turn resolved by its direction (a draft, 2026-11-29, after D84; not built, awaiting the owner's word)
+## 6. Part D: a turn resolved by its direction (planned after D84; the owner's word in D86; before it ran)
 
 D75 concluded that the circles climb by speed. That does not follow (D84): a path that turns by a fixed amount per
 distance is the same circle at any speed, and B9, built to do exactly that, circles without climbing. Something else
-moves the generalists' circles. Part D looks for it; it sets no criterion.
+moves the generalists' circles. Part D looks for it; it sets no criterion. Code: `experiments/circle_phase.py`.
 
 - **The cells:** D61's five circling generalists, as in parts A to C. Beside them, two forms of B9 as checks: one that
   circles with a speed that swings without stopping (alpha 0.5, base 0.5, gain 5, tau 20, steer 0) and stage 9's setting
@@ -74,19 +74,30 @@ moves the generalists' circles. Part D looks for it; it sets no criterion.
 - **The worlds:** home, and the spot (where the generalists beat every rule, D83). 60 fresh starts each at seed 84, on
   the reference, one process.
 - **Every daylight tick a cell is alive and moving** (above a tenth of full speed, as in part A):
-  - the direction it travels in the world: its heading plus the direction of its cilia's pull in the body's frame (from
-    its beats);
+  - the direction it travels in the world: its heading as the tick begins plus the direction of its cilia's pull in the
+    body's frame (from its beats). This is the velocity's direction before the pool's edge;
   - that direction less the bearing of the light's source from the cell: 0 is heading for the light;
-  - its speed, the body's turning (from the total beat, as in D75) and the change of the pull's direction in the body's
-    frame since the tick before.
+  - its speed, and the body's turning (from the total beat, as in D75);
+  - over the tick that follows, when that one counts too: the change of the pull's direction in the body's frame, and
+    the change of the direction of travel (the path's turning, with the heading's noise in it). Read forward, so that
+    a tick's own noise does not choose the sector it is counted in.
+  - A cell that turns clockwise (a negative cilium angle) is mirrored, so that every body turns the same way.
 - **Read in twelve sectors of 30 degrees by the direction of travel relative to the light:** the share of ticks spent in
-  each, the mean speed, the body's turning, the pull's turning, and the path's turning (the two together).
-- **The climb, split exactly in three:** the mean of speed times the cosine of that direction is the climb. It is the
-  sum of a speed part (what the sectors' speeds would give if every sector were held equally long), a dwell part (what
-  the time spent in each sector would give at the mean speed) and their cross term. For a path of fixed curvature the
-  dwell part cancels the speed part.
+  each, the progress toward the light a tick (speed times the cosine of that direction), the speed, the body's
+  turning, the pull's turning and the path's turning.
+- **The climb, split exactly in two:** the climb is the mean progress toward the light a tick. It is the sum of a speed
+  part (the mean of the sectors' progress: what the cell would gain if it held every sector equally long) and a dwell
+  part (the rest: what the time spent in each sector adds or takes away). For a path of fixed curvature the dwell part
+  cancels the speed part.
+- **Two sets of ticks:** all of them, and those in transit, more than a falloff length (600 R) from the source. At home
+  the predictions are read in transit, where a cell is climbing and not circling at the mouth; under the spot, on all
+  of them, since following the spot is the question there. Both are reported for both worlds.
+- **Changed from D84's draft before anything was built:** the direction of travel is taken from the heading and the
+  pull, not from the displacement (the pool's edge bends that); the split is in two parts, the draft's cross term
+  folded into the dwell part; the turning is read over the tick that follows; the ticks in transit are set apart. The
+  predictions are the draft's.
 
-Predictions (written before any of it is built or run):
+Predictions (written before any of it was built or run):
 1. The circling B9 does not climb: at home its climb is within 0.05 R a tick of zero, and its dwell part cancels at
    least 80% of its speed part.
 2. At home each of the five generalists climbs, and for at least 4 of them the dwell part cancels less than half of the
@@ -100,4 +111,7 @@ Predictions (written before any of it is built or run):
 
 What I had seen before writing this: D75's and D77's data; stage 9's pilot and test (D82, D83); a look at four of the
 pilot's starts with B9's circling settings, which turn and do not climb (D82 item 3); and the replays made for the
-progress page, in which 8102's path at home is a bundle of loops that drifts. Nothing resolved by direction.
+progress page, in which 8102's path at home is a bundle of loops that drifts. Nothing resolved by direction. Before the
+run, the probe's tests ran at the smoke test's size: a noiseless B9 with a cilium angle, whose climb is nil and whose
+dwell part cancels its speed part, as it must; and one generalist with two-thousand-tick days, whose numbers I did not
+read.

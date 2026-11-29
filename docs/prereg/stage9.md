@@ -142,3 +142,24 @@ at a time, often paused by the CPU governor), from a clean tree with warnings as
 - **B9 with one setting everywhere** does the old bar's job at home and when shaded only.
 - **Predictions:** 1, 2, 3 and 4 hold; 5 and 6 fail (I expected one setting of B9 to do the old bar's job in all four
   trained worlds, and B9's setting at home to circle).
+
+## 11. An addition after the result: the home champions against B9 at home (2026-11-29; D83 C.3, D86)
+
+**Written:** after the test's result (§10) and the owner's word ("all of 3", D86), before this ran.
+
+- **The question:** at home the nineteen generalists are level with B9 (§10). The cells first said to beat every simple
+  rule there were made at home only. Do they still beat the best simple rule now known?
+- **The cells:** stage 7's four champions made at home: 3603 (a search from the hand-written cell, stage 5c), 6301
+  (stage 6), 6402 and 6405 (stage 6b), each of which beat or matched B8 at home.
+- **The run** (`experiments/stage9.py --phase home`): the four on the test's reporting starts at home (seed 82, starts
+  51–150), on the reference, one process here, minutes. B9 tuned at home, the old bar, sitting still and the nineteen
+  generalists are read from the test's own table of lives; sitting still is run again and must equal the table's, so
+  that the lives are the test's.
+- **Measures:** each champion's fitness less B9's with its 95% interval (paired bootstrap, 10,000 resamples, seed 83,
+  new keys); the same against the old bar and the median generalist.
+- **No criterion.** Predictions:
+  1. Champion 6402 beats B9 at home (the interval is above 0).
+  2. Its lead is under 0.02.
+  3. None of the other three beats B9.
+- **Said beforehand:** the test's result is known, and these four were chosen for having done well at home, so a lead
+  here is the lead of the best of several cells made for this one world.
