@@ -34,7 +34,7 @@ Stages 4 to 6 asked four things in turn:
 | is a generalist an accident of one run | No. At 400 generations 13 of 45 runs give one, about three in ten (stage 8b's 15 runs had suggested a half; stage 8c's 30 corrected it). At 800 generations, 3 of 5 | D58, D63 |
 | what the generalists are | One kind of cell, found by five runs from five random beginnings: a circler where the body gives no direction, a steerer by its own shading where it does | D61 |
 | does more time carry the near-misses over | Yes: all 8 are generalists at 800 generations, well over the line; time made 1 of 6 runs that did not follow the spot follow it | D69 |
-| how a circle climbs toward the light | By speed, not curvature: faster on the half of the circle facing the light, a delayed response to the light's rise and fall | D75, D77 |
+| how a circle climbs toward the light | Not known. The circlers swim faster while the light rises, at the same turning per distance; that alone moves no circle (corrected 2026-11-29) | D75, D77, D84 |
 | the rate at 800 generations, from runs nobody chose | 19 of 30, about two in three (46% to 78%). Every run that followed the spot at 400 gets there, and 4 of 12 that moved but did not; circling at 400 does not foretell which | D79 |
 
 ## 1. A world with room (stage 4a; D16, D17)
@@ -331,17 +331,19 @@ Stages 4 to 6 asked four things in turn:
   sea urchin's sperm does, or by swimming faster then.
 - **The probe** (D75): the five circling generalists at home on 60 fresh starts, every moving tick sorted into thirds
   by the trend of the light the cell felt.
-- **By speed, not curvature:** in the rising third they swim 1.02 to 1.50 times as fast as in the falling third, at
-  almost the same curvature (0.98 to 1.08 times). Each circle is faster on the half that faces the light, so it drifts
-  toward it.
+- **Faster while the light rises, at the same turning per distance:** in the rising third they swim 1.02 to 1.50 times
+  as fast as in the falling third, and the body's turning per distance is almost the same (0.98 to 1.08 times).
+  *Corrected 2026-11-29 (D84):* this said each circle is faster on the half that faces the light, "so it drifts toward
+  it". That does not follow. A path that turns by a fixed amount per distance is the same circle at any speed, and a
+  rule built to do exactly this circles without climbing (stage 9). How the circles climb is open.
 - **Not a steady response:** on steady ramps of light the network alone changes its speed by under 17%, and in dim
   light four of the five swim slightly slower on a rise, not faster.
 - **A delayed one** (D77): under light that swings up and down, the network alone swings its speed, late. When the
   swing takes half a circle's period it is 1.3 to 2.4 times as fast in the rising third as in the falling one; when it
   takes twice the period, 0.62 to 0.86 times. At its own circle's period four of the five lean as they do in their
   world.
-- **So whether a circle climbs depends on its period and the delay together.** The timing in closed loop, which would
-  show whether the delay is matched to the circle, has not been measured.
+- *Withdrawn 2026-11-29 (D84):* this said that whether a circle climbs depends on its period and the delay together.
+  It rested on the same step. The measurements above stand.
 - **Five of seven predictions failed:** I expected the curvature to do the work, in the world and on steady ramps;
   and, for the network alone at its circle's own period, a clear lean in speed with the curvature within 5%. The smoke
   test of the first probe gave its real open-loop numbers before its plan was committed; disclosed in D75.
@@ -396,8 +398,8 @@ Stages 4 to 6 asked four things in turn:
 - **Shown:** the generalists from five runs are one kind of cell: a circler where the body gives no direction and a
   steerer by its own shading where it does (§15).
 - **Open:** how the champions' fresh runs come to begin aimed at the mouth without reading the direction across the
-  body is answered for the searched cell (§9). How the evolved cells' circling is biased toward the light is answered
-  in part: by speed, a delayed response to the light's change (§18); its timing in closed loop is not measured. A
+  body is answered for the searched cell (§9). How the evolved cells' circling is biased toward the light is not
+  answered: they swim faster while the light rises, which alone moves no circle (§18, corrected in D84). A
   run's circling at 400 generations does not foretell a generalist at 800 (§19); what does, if anything, is not known.
 
 ## Cost and conduct
@@ -417,7 +419,8 @@ Stages 4 to 6 asked four things in turn:
   any error and so hid a real one (D52); a criterion's bar described as stage 8's share when it was a half (D59); a
   rate called "about half" from fifteen runs, which thirty more brought to three in ten (D63); a commit made while pods
   were being set up, so that two commits ran one stage (D62); a probe's smoke test that gave its real numbers before
-  its plan was committed (D75).
+  its plan was committed (D75); a conclusion that a circle faster on the side facing the light drifts toward it, which
+  does not follow and which stage 9's rule was built on (D75, corrected in D84).
 
 ## Next
 

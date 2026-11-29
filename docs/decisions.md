@@ -3742,3 +3742,34 @@ from a clean tree with warnings as errors; seeds 82 and 83; data in `docs/data/s
 
 **Impact:** this entry; `docs/data/stage9/test/`; `docs/prereg/stage9.md` (its outcome); `README.md`;
 `docs/stages-4-5.md` (a dated correction).
+
+## D84 — A correction to D75 and D77: a circle that is faster on the side facing the light does not thereby climb; how the generalists' circles climb is open again
+
+**Date:** 2026-11-29
+**Why:** stage 9 (D82 item 3, D83 A.6). B9 was built on D75's reading, and its circling settings do not climb.
+
+1. **What D75 measured stands.** At home the five circling generalists climb toward the source (+0.20 to +0.35 R a
+   tick). Sorted by the trend of the light they feel, they swim faster in the rising third than in the falling third,
+   and the body's turning per distance travelled stays the same (0.98 to 1.08 times).
+2. **What I concluded from it does not follow** (D75 B.1: "so its circles drift toward the light"). A path that turns by
+   a fixed amount per distance travelled is the same circle at any speed: where the cell is faster it also turns faster
+   and spends less time. Its speed changes when it is at each point of the circle, not where the circle is.
+3. **What showed it.** B9 does exactly what B.1 describes: a fixed curvature and a speed that follows the light's
+   trend. Its circling settings turn as built and do not climb (D82 item 3). On the test's choosing starts the best of
+   them scores 0.274 at home, where its setting that does not circle scores 0.636 (D83 A.6).
+4. **Two things could still make such a circle climb, and D75 measured neither:**
+   - the heading's noise, which turns the cell at a rate that does not go with its speed. By a rough calculation, not a
+     measurement, it gives about a fiftieth of the climb measured;
+   - the direction of the cilia's pull in the body's frame. D75's turning was the body's, from the total beat. If the
+     pattern of beating shifts around the wall, the path turns without the body turning, and the path's curvature is
+     not what D75 called curvature.
+5. **So how the generalists' circles climb is open.** D77's measurements stand: the network alone answers a swinging
+   light with a swing of speed, late. Its readings B.1 and B.2 took the same step as D75's and are withdrawn with it.
+6. **The write-up (§18) and the README** carried the same conclusion and are corrected, dated.
+7. **What would settle it:** a turn of the circle resolved by the direction of travel relative to the light: the time
+   spent heading each way, the speed, the body's turning and the pull's direction in the body's frame, at home and under
+   the spot, with a circling B9 beside the cells as a check that the method shows no climb where there is none. A plan
+   is drafted for the owner's word (`docs/prereg/circle.md` §6); nothing of it is built or run.
+
+**Impact:** this entry; `docs/stages-4-5.md` (the short answer, §18, what is open, the errors listed); `README.md`;
+`docs/prereg/circle.md` (§6, a draft).

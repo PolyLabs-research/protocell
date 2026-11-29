@@ -61,3 +61,43 @@ committed):
 2. At least 4 of the 5 lean the same way open loop, at their own period in dim light, as in closed loop (faster while
    rising, or slower).
 3. The curvature stays within 5% between the rising and the falling third, for at least 4 of the 5.
+
+## 6. Part D: a turn resolved by its direction (a draft, 2026-11-29, after D84; not built, awaiting the owner's word)
+
+D75 concluded that the circles climb by speed. That does not follow (D84): a path that turns by a fixed amount per
+distance is the same circle at any speed, and B9, built to do exactly that, circles without climbing. Something else
+moves the generalists' circles. Part D looks for it; it sets no criterion.
+
+- **The cells:** D61's five circling generalists, as in parts A to C. Beside them, two forms of B9 as checks: one that
+  circles with a speed that swings without stopping (alpha 0.5, base 0.5, gain 5, tau 20, steer 0) and stage 9's setting
+  at home, which does not circle (alpha 0, base 0.5, gain 40, tau 20, steer 0).
+- **The worlds:** home, and the spot (where the generalists beat every rule, D83). 60 fresh starts each at seed 84, on
+  the reference, one process.
+- **Every daylight tick a cell is alive and moving** (above a tenth of full speed, as in part A):
+  - the direction it travels in the world: its heading plus the direction of its cilia's pull in the body's frame (from
+    its beats);
+  - that direction less the bearing of the light's source from the cell: 0 is heading for the light;
+  - its speed, the body's turning (from the total beat, as in D75) and the change of the pull's direction in the body's
+    frame since the tick before.
+- **Read in twelve sectors of 30 degrees by the direction of travel relative to the light:** the share of ticks spent in
+  each, the mean speed, the body's turning, the pull's turning, and the path's turning (the two together).
+- **The climb, split exactly in three:** the mean of speed times the cosine of that direction is the climb. It is the
+  sum of a speed part (what the sectors' speeds would give if every sector were held equally long), a dwell part (what
+  the time spent in each sector would give at the mean speed) and their cross term. For a path of fixed curvature the
+  dwell part cancels the speed part.
+
+Predictions (written before any of it is built or run):
+1. The circling B9 does not climb: at home its climb is within 0.05 R a tick of zero, and its dwell part cancels at
+   least 80% of its speed part.
+2. At home each of the five generalists climbs, and for at least 4 of them the dwell part cancels less than half of the
+   speed part.
+3. For at least 4 of the five at home, the path's turning rate heading for the light (within 60 degrees), over that
+   heading away (beyond 120), is smaller than the same ratio of their speeds: the path's turning does not rise with
+   the speed as the body's does.
+4. The difference is in the pull, not the body: for at least 3 of the five at home, the pull's direction turns against
+   the body's turning more while heading for the light than while heading away.
+5. Under the spot the same holds as at home for prediction 2, for at least 4 of the five.
+
+What I had seen before writing this: D75's and D77's data; stage 9's pilot and test (D82, D83); a look at four of the
+pilot's starts with B9's circling settings, which turn and do not climb (D82 item 3); and the replays made for the
+progress page, in which 8102's path at home is a bundle of loops that drifts. Nothing resolved by direction.
