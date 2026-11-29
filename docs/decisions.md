@@ -3953,3 +3953,24 @@ clean tree with warnings as errors; data in `docs/data/circle/phase/`.
 2. The write-up's §18 and the README carry the answer, dated.
 
 **Impact:** this entry; `docs/data/circle/phase/`; `docs/prereg/circle.md` (§6's outcome); `docs/stages-4-5.md`; `README.md`.
+
+## D90 — Stage 9b: one more rule, B12, written from how the generalists' circles climb; its plan, criterion and predictions, before the pilot and the test run
+
+**Date:** 2026-11-29  
+**Why:** D86 item 3, D89 C.1.
+
+1. **B12** (`protocell.sim.LoopAndLean`): it swims in loops, by moving the half of its wall that beats round the wall,
+   and it moves that pattern more slowly while the light rises, so that its path straightens toward the light. It may
+   swim faster then too, and steer by its shading. Six settings. Nothing else in the simulator changes.
+2. **The plan** (`docs/prereg/stage9b.md`): a pilot on its own starts (seed 85, 16 in each trained world, 192 settings)
+   places the test's grid by stage 9's rule, capped at 100 settings. The test is stage 9's for this one rule (seeds 82
+   and 83, nine worlds), with the old bar, B9, sitting still and the nineteen generalists read from stage 9's own
+   table of lives. **R2:** B12 tuned per world closes at least 0.9 of the gap from sitting still to the median
+   generalist in all four trained worlds. Five predictions; the first is that R2 fails.
+3. **Built and tested:** `experiments/stage9b.py`, `tests/test_stage9b.py` (seven tests, among them that without noise
+   a loop that leans climbs and one that does not goes nowhere). The smoke tests ran at quick size.
+4. **It is the last rule of this chapter** (the owner: one more, tested once).
+5. **It runs on this machine, free,** after stage 10a's probe.
+
+**Impact:** this entry; `protocell/sim.py` (B12 added); `experiments/stage9b.py`; `tests/test_stage9b.py`;
+`docs/prereg/stage9b.md`.

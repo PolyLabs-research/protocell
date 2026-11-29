@@ -276,6 +276,64 @@ class AimAndRun(Controller):
         return np.where(mean < self.rest_below, 0.0, g)
 
 
+class LoopAndLean(Controller):
+    """B12 (docs/prereg/stage9b.md): the rule the generalists' paths suggest (D89). It swims in loops and turns its path
+    more slowly while the light rises. Its memory and trend are B9's: an exponential average m of the wall's mean sensed
+    light (time constant ``tau``) and log((mean + floor) / (m + floor)). It beats one half of its wall at the level
+    base + gain * trend (kept in [0, 1]). The direction that half pulls toward, psi in the body's frame, moves round the
+    wall each tick by turn - lean * trend, kept in [0, 1] rad. The cilium angle is 0, so the body has no turn of its
+    own: in steady light the path loops at ``turn`` rad a tick, it straightens while the light rises and curls while it
+    falls. With ``steer`` the pull leans toward the wall's brighter side, as B9's does. In the dark (the mean below
+    ``rest_below``) it rests, its pattern where it was. Its parameters may differ cell by cell."""
+
+    HALF_TOLERANCE = 1e-9
+    MAX_TURN = 1.0  # rad a tick: the most the pattern moves round the wall
+
+    def __init__(self, cfg: Config, population: int, turn: Any, lean: Any, base: Any, gain: Any, tau: Any, steer: Any, rest_below: float,
+                 floor: float) -> None:
+        def per_cell(value: Any, name: str) -> np.ndarray:
+            arr = np.broadcast_to(np.asarray(value, dtype=np.float64), (population,)).copy()
+            if not np.all(np.isfinite(arr)):
+                raise ValueError(f"{name} must be finite")
+            return arr
+
+        self.turn, self.lean, self.base = per_cell(turn, "turn"), per_cell(lean, "lean"), per_cell(base, "base")
+        self.gain, self.tau, self.steer = per_cell(gain, "gain"), per_cell(tau, "tau"), per_cell(steer, "steer")
+        if np.any(self.tau < 1.0):
+            raise ValueError("the memory's time constant is at least one tick")
+        if np.any((self.base < 0.0) | (self.base > 1.0)) or np.any(self.gain < 0.0) or np.any(self.steer < 0.0) or np.any(self.lean < 0.0):
+            raise ValueError("base is in [0, 1]; gain, steer and lean are at least 0")
+        if np.any((self.turn < 0.0) | (self.turn > self.MAX_TURN)):
+            raise ValueError(f"the turn is in [0, {self.MAX_TURN}] rad a tick")
+        if not floor > 0.0:
+            raise ValueError("the floor under the light is positive")
+        self.alpha = np.zeros(population)
+        self.rest_below, self.floor = float(rest_below), float(floor)
+        theta = 2.0 * math.pi * np.arange(cfg.n_wall) / cfg.n_wall
+        self.theta, self.cos, self.sin = theta, np.cos(theta), np.sin(theta)
+        self.memory: Optional[np.ndarray] = None
+        self.psi = np.zeros(population)
+
+    def beats(self, sensed: np.ndarray, tick: int) -> np.ndarray:
+        n = sensed.shape[1]
+        mean = sensed.mean(axis=1)
+        re, im = sensed[:, 0] * self.cos[0], sensed[:, 0] * self.sin[0]
+        for i in range(1, n):  # node by node, in a fixed order
+            re = re + sensed[:, i] * self.cos[i]
+            im = im + sensed[:, i] * self.sin[i]
+        if self.memory is None:
+            self.memory = mean.copy()
+        trend = np.log((np.maximum(mean, 0.0) + self.floor) / (np.maximum(self.memory, 0.0) + self.floor))
+        self.memory = self.memory + (mean - self.memory) / self.tau
+        level = np.clip(self.base + self.gain * trend, 0.0, 1.0)
+        half_light = 0.5 * n * (np.abs(mean) + self.floor)
+        aim = np.arctan2(np.sin(self.psi) + self.steer * im / half_light, np.cos(self.psi) + self.steer * re / half_light)
+        half = (np.cos(self.theta[None, :] - aim[:, None]) > self.HALF_TOLERANCE).astype(np.float64)
+        resting = mean < self.rest_below
+        self.psi = np.where(resting, self.psi, self.psi + np.clip(self.turn - self.lean * trend, 0.0, self.MAX_TURN))
+        return np.where(resting[:, None], 0.0, level[:, None] * half)
+
+
 class CircleAndSurge(Controller):
     """B9 (docs/prereg/stage9.md): the rule the generalists suggest. Their circles climb by speed: the turning comes
     from the total beat (omega is proportional to it and to sin alpha), so beating a fixed half of the wall harder
@@ -381,7 +439,8 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
                      keys: Sequence[Tuple[int, int]]) -> Controller:
     """A controller from a plain spec: ``{"controller": "still"}``, ``{"controller": "random"}``,
     ``{"controller": "reflex", "k": 10}`` (with optional ``rest_below``, ``retreat_above`` and ``retreat_on``),
-    ``{"controller": "runwait", "tau": 30, "rest_below": 0.01}`` (B5),
+    ``{"controller": "runwait", "tau": 30, "rest_below": 0.01}`` (B5), ``{"controller": "looplean", "turn": 0.08, "lean": 8,
+    "base": 0.5, "gain": 0, "tau": 5, "steer": 0, "rest_below": 0.01, "floor": 0.01}`` (B12, stage 9b; each a scalar or one per cell),
     ``{"controller": "readrun", "aim": "read" or "random", "cycle": 100, "run": 36, "rest_below": 0.01,
     "still_above": 4.5}`` (B6 and B7, stage 3c's §5), ``{"controller": "aimrun", "tau": 30, "aim_tau": 10,
     "rest_below": 0.01}`` (B8, stage 4's probe), ``{"controller": "circlesurge", "base": 0.5, "gain": 10, "tau": 20,
@@ -400,6 +459,9 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
         return RunAndWait(cfg, population, spec["tau"], spec["rest_below"])
     if kind == "aimrun":
         return AimAndRun(cfg, population, spec["tau"], spec["aim_tau"], spec["rest_below"])
+    if kind == "looplean":
+        return LoopAndLean(cfg, population, spec["turn"], spec["lean"], spec["base"], spec["gain"], spec["tau"], spec["steer"], spec["rest_below"],
+                           spec["floor"])
     if kind == "readrun":
         noise = CellNoise(seed, STREAM_WALK, keys, (), "uniform") if spec["aim"] == "random" else None
         return ReadAndRun(cfg, population, spec["aim"], spec["cycle"], spec["run"], spec["rest_below"], spec["still_above"], noise)
