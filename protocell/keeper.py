@@ -1,0 +1,200 @@
+"""Stage 10b's cells (docs/prereg/stage10b.md): a second system beside the cell of stages 5 to 9, and six ways of
+wiring the two.
+
+The first system, the **seeker**, is the cell as it was: N wall neurons that sense light and beat cilia, and K core
+neurons, with fourier1 spokes. The second, the **keeper**, is ``KEEPER`` neurons that sense the cell's own state, its
+reserve and its damage, each through a weight of its own. The keeper has no cilia: it can act only through the seeker.
+A **wiring** says what may cross between the two. Each is a spoke mode of its own, ``"k-" + wiring``, so the searches,
+the simulator and the compiled life take these cells as they take the others.
+
+Neuron indices: wall 0..N-1, core N..N+K-1, keeper N+K..N+K+KEEPER-1; ``W[i, j]`` is the weight to i from j.
+
+The wirings, and the genome of each, block after block in this order:
+
+  ``apart``   no links.                                seeker | keeper
+  ``wire``    one keeper neuron (the first) feeds      seeker | keeper | wire (K: to each core neuron)
+              every core neuron; nothing comes back.
+  ``bolted``  every link between core and keeper,      keeper | down (K x KEEPER: to core j from keeper l) |
+              both ways, onto a seeker held fixed       up (KEEPER x K: to keeper l from core j)
+              (``Config.seeker``).
+  ``grown``   the same links, everything free.         seeker | keeper | down | up
+  ``one``     no boundary: the keeper's neurons also   seeker | keeper | down | up | keeper_in (3 KEEPER: wall to
+              have spokes to and from the wall, and     keeper, fourier1) | keeper_out (3 KEEPER) | core_body (K x 2)
+              the core's also sense the body.
+  ``master``  two complete seekers that share the      seeker | seeker_b (a seeker's genome without its cilium
+              cell's wall of cilia and its light, and    angle: the body has one) | keeper
+              a third network, the master, that reads
+              the body and mixes their beats.
+
+with the seeker's block the fourier1 genome of ``protocell.cell`` and the keeper's block its own weights (KEEPER x
+KEEPER, to l from l'), biases, log time constants and its weights from the body (KEEPER x 2: the reserve, the damage).
+
+The master's cell has other indices: seeker A's wall and core 0..N+K-1, seeker B's N+K..2(N+K)-1, the master's
+neurons after them. Both seekers sense the same light. The beats are B's moved toward A's by the output of the master's
+first neuron: ``b + m (a - b)``, so two seekers that beat alike beat so whatever the master says.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, Tuple
+
+import numpy as np
+
+from protocell import cell
+from protocell.config import Config
+from protocell.world import node_angles
+
+SPOKES = "fourier1"  # the seeker's spoke mode
+KEEPER = 4  # the second system's neurons
+SIGNALS = 2  # what it senses: the reserve, the damage
+WIRINGS = ("apart", "wire", "bolted", "grown", "one", "master")
+MODES = tuple(cell.WIRED + w for w in WIRINGS)
+BLOCKS = {"apart": ("seeker", "keeper"), "wire": ("seeker", "keeper", "wire"), "bolted": ("keeper", "down", "up"),
+          "grown": ("seeker", "keeper", "down", "up"), "one": ("seeker", "keeper", "down", "up", "keeper_in", "keeper_out", "core_body"),
+          "master": ("seeker", "seeker_b", "keeper")}
+
+
+@dataclass(frozen=True)
+class Layout:
+    """Where each block of a wiring's genome sits. ``alpha`` is the cilium angle's gene, an empty slice where the
+    seeker is held fixed."""
+
+    mode: str
+    wiring: str
+    n_wall: int
+    n_core: int
+    blocks: Dict[str, slice]
+    alpha: slice
+    length: int
+    neurons: int
+
+
+def wiring_of(mode: str) -> str:
+    if mode not in MODES:
+        raise ValueError(f"unknown wiring {mode!r}; one of {MODES}")
+    return mode[len(cell.WIRED):]
+
+
+def _sizes(cfg: Config) -> Dict[str, int]:
+    k, seeker = cfg.n_core, cell.layout(cfg, SPOKES).length
+    return {"seeker": seeker, "seeker_b": seeker - 1, "keeper": KEEPER * KEEPER + 2 * KEEPER + KEEPER * SIGNALS, "wire": k, "down": k * KEEPER,
+            "up": KEEPER * k, "keeper_in": 3 * KEEPER, "keeper_out": 3 * KEEPER, "core_body": k * SIGNALS}
+
+
+def layout(cfg: Config, mode: str) -> Layout:
+    wiring = wiring_of(mode)
+    sizes, blocks, at = _sizes(cfg), {}, 0
+    for name in BLOCKS[wiring]:
+        blocks[name] = slice(at, at + sizes[name])
+        at += sizes[name]
+    a = cell.layout(cfg, SPOKES).alpha.start
+    alpha = slice(blocks["seeker"].start + a, blocks["seeker"].start + a + 1) if "seeker" in blocks else slice(0, 0)
+    per = cfg.n_wall + cfg.n_core
+    return Layout(mode, wiring, cfg.n_wall, cfg.n_core, blocks, alpha, at, 2 * per + KEEPER if wiring == "master" else per + KEEPER)
+
+
+def _keeper_ranges(cfg: Config) -> Tuple[np.ndarray, np.ndarray]:
+    lo, hi = np.full(_sizes(cfg)["keeper"], cfg.weight_range[0]), np.full(_sizes(cfg)["keeper"], cfg.weight_range[1])
+    taus = slice(KEEPER * KEEPER + KEEPER, KEEPER * KEEPER + 2 * KEEPER)
+    lo[taus], hi[taus] = cfg.log_tau_range
+    return lo, hi
+
+
+def genome_ranges(cfg: Config, mode: str) -> Tuple[np.ndarray, np.ndarray]:
+    """The lower and upper bound of every gene: the seeker's as they were; the keeper's weights and biases, its
+    weights from the body and every link in ``weight_range``; its log time constants in ``log_tau_range``."""
+    lay = layout(cfg, mode)
+    lo, hi = np.empty(lay.length), np.empty(lay.length)
+    lo[:], hi[:] = cfg.weight_range
+    s_lo, s_hi = cell.genome_ranges(cfg, SPOKES)
+    a = cell.layout(cfg, SPOKES).alpha.start
+    for name, sl in lay.blocks.items():
+        if name == "seeker":
+            lo[sl], hi[sl] = s_lo, s_hi
+        elif name == "seeker_b":
+            lo[sl], hi[sl] = np.delete(s_lo, a), np.delete(s_hi, a)
+        elif name == "keeper":
+            lo[sl], hi[sl] = _keeper_ranges(cfg)
+    return lo, hi
+
+
+def _keeper_parts(block: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """A keeper's block ``(P, .)`` as its weights ``(P, KEEPER, KEEPER)``, biases, time constants and weights from the body."""
+    p, q = block.shape[0], KEEPER * KEEPER
+    return (block[:, :q].reshape(p, KEEPER, KEEPER), block[:, q:q + KEEPER], np.exp(block[:, q + KEEPER:q + 2 * KEEPER]),
+            block[:, q + 2 * KEEPER:].reshape(p, KEEPER, SIGNALS))
+
+
+def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
+    """Genomes ``(P, G)`` to the networks they encode: the seeker's weights where they were, and the rest zero but
+    where the wiring has a link."""
+    lay = layout(cfg, mode)
+    genomes = np.asarray(genomes, dtype=np.float64)
+    if genomes.ndim != 2 or genomes.shape[1] != lay.length:
+        raise ValueError(f"a {mode} genome has {lay.length} numbers; got shape {genomes.shape}")
+    p, n, k = genomes.shape[0], cfg.n_wall, cfg.n_core
+    per, m, b = n + k, lay.neurons, lay.blocks
+    if "seeker" in b:
+        first = cell.decode(cfg, SPOKES, genomes[:, b["seeker"]])
+    else:
+        if cfg.seeker is None:
+            raise ValueError(f"the {lay.wiring} wiring holds its seeker fixed: give it as Config.seeker")
+        first = cell.decode(cfg, SPOKES, np.repeat(np.asarray(cfg.seeker, dtype=np.float64)[None], p, axis=0))
+    W, bias, tau, body = np.zeros((p, m, m)), np.zeros((p, m)), np.ones((p, m)), np.zeros((p, m, SIGNALS))
+    W[:, :per, :per], bias[:, :per], tau[:, :per] = first.W, first.bias, first.tau
+    kw, kb, kt, kbody = _keeper_parts(genomes[:, b["keeper"]])
+    at = m - KEEPER  # the keeper's (or the master's) neurons come last
+    W[:, at:, at:], bias[:, at:], tau[:, at:], body[:, at:, :] = kw, kb, kt, kbody
+    if lay.wiring == "master":
+        a = cell.layout(cfg, SPOKES).alpha.start
+        second = cell.decode(cfg, SPOKES, np.insert(genomes[:, b["seeker_b"]], a, first.alpha, axis=1))  # the body's one cilium angle
+        W[:, per:2 * per, per:2 * per], bias[:, per:2 * per], tau[:, per:2 * per] = second.W, second.bias, second.tau
+        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, wall2=per, gain2=second.gain, mixer=at)
+    if "wire" in b:
+        W[:, n:per, at] = genomes[:, b["wire"]]
+    if "down" in b:
+        W[:, n:per, at:] = genomes[:, b["down"]].reshape(p, k, KEEPER)
+        W[:, at:, n:per] = genomes[:, b["up"]].reshape(p, KEEPER, k)
+    if "keeper_in" in b:
+        spokes, theta = cell.layout(cfg.but(n_core=KEEPER), SPOKES), node_angles(cfg)
+        W[:, at:, :n] = cell._spoke_weights(spokes, genomes[:, b["keeper_in"]], theta)
+        W[:, :n, at:] = np.transpose(cell._spoke_weights(spokes, genomes[:, b["keeper_out"]], theta), (0, 2, 1))
+        body[:, n:per, :] = genomes[:, b["core_body"]].reshape(p, k, SIGNALS)
+    return cell.Params(W, bias, tau, first.gain, first.alpha, body=body)
+
+
+def embed(cfg: Config, mode: str, seeker: np.ndarray) -> np.ndarray:
+    """The genome of a wiring's cell that is ``seeker`` and nothing more: the keeper's weights, its weights from the
+    body and every link zero (its time constants 1 tick). Such a cell lives the seeker's life bit for bit (tested);
+    a search may start from it. For ``bolted`` the seeker is the world's (``Config.seeker``) and must be this one."""
+    lay = layout(cfg, mode)
+    seeker = np.asarray(seeker, dtype=np.float64)
+    if seeker.shape != (cell.layout(cfg, SPOKES).length,):
+        raise ValueError("a seeker is one fourier1 genome")
+    g = np.zeros(lay.length)
+    if "seeker" in lay.blocks:
+        g[lay.blocks["seeker"]] = seeker
+    elif cfg.seeker is None or not np.array_equal(np.asarray(cfg.seeker), seeker):
+        raise ValueError(f"the {lay.wiring} wiring's seeker is Config.seeker")
+    if "seeker_b" in lay.blocks:
+        g[lay.blocks["seeker_b"]] = np.delete(seeker, cell.layout(cfg, SPOKES).alpha.start)
+    return g
+
+
+def free_links(cfg: Config, mode: str) -> np.ndarray:
+    """Which weights cross between the two systems in this wiring, ``(M, M)`` bool, to row from column (the master's
+    cell has none: its systems meet only in the mix). The tests and the readings use it."""
+    lay = layout(cfg, mode)
+    n, per, m = cfg.n_wall, cfg.n_wall + cfg.n_core, lay.neurons
+    mask = np.zeros((m, m), dtype=bool)
+    at = m - KEEPER
+    if lay.wiring == "wire":
+        mask[n:per, at] = True
+    if lay.wiring in ("bolted", "grown", "one"):
+        mask[n:per, at:] = True
+        mask[at:, n:per] = True
+    if lay.wiring == "one":
+        mask[at:, :n] = True
+        mask[:n, at:] = True
+    return mask

@@ -543,6 +543,11 @@ class Network(Controller):
         self.output = sigmoid(self.y + params.bias)
         self.sensory = np.zeros_like(params.bias)
         self.extra = params.extra  # a constant input, when a pathway is held at its average (stage 1b)
+        self.reads_body = params.body is not None  # stage 10b: a cell with a second system senses its reserve and its damage
+        self.state: Optional[Tuple[np.ndarray, np.ndarray]] = None
+
+    def body(self, energy: np.ndarray, damage: np.ndarray) -> None:
+        self.state = (energy, damage)
 
     def relative_input(self, sensed: np.ndarray) -> np.ndarray:
         """log((x_i + k_r) / (A + k_a)) with A from the ticks before, then A updated (stage5.md §2, R1)."""
@@ -557,9 +562,18 @@ class Network(Controller):
     def beats(self, sensed: np.ndarray, tick: int) -> np.ndarray:
         drive = self.relative_input(sensed) if self.relative else sensed
         self.sensory[:, :self.n_wall] = self.params.gain[:, None] * drive
+        second = self.params.wall2
+        if second is not None:  # the master's cell: a second swimmer senses the same light
+            self.sensory[:, second:second + self.n_wall] = self.params.gain2[:, None] * drive
         inputs = self.sensory if self.extra is None else self.sensory + self.extra
+        if self.reads_body:
+            energy, damage = self.state
+            inputs = inputs + (self.params.body[:, :, 0] * energy[:, None] + self.params.body[:, :, 1] * damage[:, None])
         self.y = ctrnn_step(self.y, self.output, self.Wt, self.params.tau, inputs)
         self.output = sigmoid(self.y + self.params.bias)
+        if second is not None:  # the beats are the second swimmer's, moved toward the first's by the mixer's output
+            mine, other = self.output[:, :self.n_wall], self.output[:, second:second + self.n_wall]
+            return other + self.output[:, self.params.mixer:self.params.mixer + 1] * (mine - other)
         return self.output[:, :self.n_wall]
 
 

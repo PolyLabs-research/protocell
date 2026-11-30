@@ -1,0 +1,167 @@
+"""Stage 10b's cells (docs/prereg/stage10b.md; protocell/keeper.py): a second system beside the seeker, and six
+wirings of the two."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import protocell  # noqa: F401
+import numpy as np
+import pytest
+
+from experiments import stage8
+from protocell import cell, cmaes, evolve, keeper
+from protocell.evolve import NOISE_CELL_ID
+from protocell.sim import Network, simulate
+from protocell.world import sample_starts
+
+CFG = stage8.world("home", quick=True)
+HARM = CFG.but(overflow_harm=2000.0, damage_threshold=4.0)
+N, K = CFG.n_wall, CFG.n_core
+PER = N + K
+GENERALIST = Path("docs/data/stage8d/extend/fourier1-8219/champion.json")
+
+
+def seeker(which: int = 5) -> np.ndarray:
+    return cell.random_genomes(CFG, "fourier1", 1, np.random.default_rng(which))[0]
+
+
+def world_for(mode: str, cfg, genome: np.ndarray):
+    return cfg.but(seeker=tuple(genome.tolist())) if mode == "k-bolted" else cfg
+
+
+def life(cfg, mode: str, genome: np.ndarray, starts=None):
+    starts = sample_starts(cfg, "cave", 2, 16) if starts is None else starts
+    return simulate(cfg, starts, {"controller": "network", "mode": mode, "genomes": np.repeat(genome[None], len(starts), axis=0)}, seed=16,
+                    cell_ids=[NOISE_CELL_ID] * len(starts), record=True)
+
+
+def test_each_wiring_has_the_genes_its_plan_names() -> None:
+    assert {m: keeper.layout(CFG, m).length for m in keeper.MODES} == {"k-apart": 167, "k-wire": 175, "k-bolted": 96, "k-grown": 231,
+                                                                         "k-one": 271, "k-master": 301}
+    assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, "k-master": 2 * PER + 4}
+    for m in keeper.MODES:
+        lay, (lo, hi) = cell.layout(CFG, m), cell.genome_ranges(CFG, m)
+        assert lo.shape == hi.shape == (lay.length,) and np.all(lo < hi)
+        assert (lay.alpha.stop - lay.alpha.start) == (0 if m == "k-bolted" else 1)
+        if m != "k-bolted":
+            assert (lo[lay.alpha.start], hi[lay.alpha.start]) == CFG.alpha_range
+    with pytest.raises(ValueError):
+        keeper.layout(CFG, "k-nothing")
+
+
+@pytest.mark.parametrize("mode", keeper.MODES)
+def test_a_seeker_set_in_any_wiring_lives_its_own_life(mode: str) -> None:
+    g = seeker()
+    for cfg in (CFG, HARM):  # with the harms on the keeper is given the body, and still says nothing
+        mine = world_for(mode, cfg, g)
+        assert life(mine, mode, keeper.embed(mine, mode, g)).run_hash() == life(cfg, "fourier1", g).run_hash()
+
+
+@pytest.mark.skipif(not GENERALIST.exists(), reason="stage 8d's runs are not here")
+def test_the_reference_generalist_set_in_the_master_lives_its_own_life() -> None:
+    g = np.asarray(json.loads(GENERALIST.read_text())["genome"], dtype=np.float64)
+    assert life(HARM, "k-master", keeper.embed(HARM, "k-master", g)).run_hash() == life(HARM, "fourier1", g).run_hash()
+
+
+def talking(mode: str, g: np.ndarray, cfg) -> np.ndarray:
+    """The seeker with a keeper that senses the body, and every link the wiring has set to 1."""
+    lay, genome = keeper.layout(cfg, mode), keeper.embed(cfg, mode, g)
+    q = keeper.KEEPER * keeper.KEEPER
+    genome[lay.blocks["keeper"]][q + 2 * keeper.KEEPER:] = 3.0  # its weights from the reserve and the damage
+    for name in ("wire", "down", "up", "keeper_in", "keeper_out", "core_body"):
+        if name in lay.blocks:
+            genome[lay.blocks[name]] = 1.0
+    return genome
+
+
+def test_what_the_keeper_senses_reaches_the_seeker_only_through_a_link() -> None:
+    g = seeker()
+    alone = life(HARM, "fourier1", g).run_hash()
+    for mode in keeper.MODES:
+        mine = world_for(mode, HARM, g)
+        changed = life(mine, mode, talking(mode, g, mine)).run_hash() != alone
+        assert changed == (mode not in ("k-apart", "k-master")), mode  # the master's two seekers are one here, so its mix changes nothing
+
+
+def test_the_only_weights_between_the_systems_are_the_wirings_own() -> None:
+    rng = np.random.default_rng(3)
+    for mode in keeper.MODES:
+        cfg = world_for(mode, CFG, seeker())
+        lo, hi = cell.genome_ranges(cfg, mode)
+        p = cell.decode(cfg, mode, rng.uniform(lo, hi, size=(3, lo.shape[0])))
+        m = keeper.layout(cfg, mode).neurons
+        assert p.W.shape == (3, m, m) and p.body.shape == (3, m, 2)
+        own = np.zeros((m, m), dtype=bool)
+        for a in range(0, m - keeper.KEEPER, PER):  # each seeker's own weights, as the cell of one system has them
+            own[a:a + PER, a:a + PER] = cell.topology_mask(cfg)
+        own[m - keeper.KEEPER:, m - keeper.KEEPER:] = True
+        allowed = own | keeper.free_links(cfg, mode)
+        assert not np.any(p.W[:, ~allowed]) and np.all(p.W[:, keeper.free_links(cfg, mode)] != 0.0)
+        senses = np.zeros(m, dtype=bool)
+        senses[m - keeper.KEEPER:] = True
+        if mode == "k-one":
+            senses[N:PER] = True
+        assert not np.any(p.body[:, ~senses]) and np.all(p.body[:, senses] != 0.0)
+
+
+def test_the_bolted_wiring_keeps_its_seeker() -> None:
+    g, other = seeker(), seeker(9)
+    cfg = CFG.but(seeker=tuple(g.tolist()))
+    lo, hi = cell.genome_ranges(cfg, "k-bolted")
+    p = cell.decode(cfg, "k-bolted", np.random.default_rng(4).uniform(lo, hi, size=(2, lo.shape[0])))
+    first = cell.decode(CFG, "fourier1", np.repeat(g[None], 2, axis=0))
+    assert np.array_equal(p.W[:, :PER, :PER], first.W) and np.array_equal(p.alpha, first.alpha) and np.array_equal(p.gain, first.gain)
+    with pytest.raises(ValueError):
+        cell.decode(CFG, "k-bolted", np.zeros((1, lo.shape[0])))  # no seeker given
+    with pytest.raises(ValueError):
+        keeper.embed(cfg, "k-bolted", other)
+
+
+def test_the_master_mixes_its_two_seekers_beats() -> None:
+    a, b = seeker(5), seeker(9)
+    lay = keeper.layout(CFG, "k-master")
+    genome = keeper.embed(CFG, "k-master", a)
+    spot = cell.layout(CFG, "fourier1").alpha.start
+    genome[lay.blocks["seeker_b"]] = np.delete(b, spot)
+    b_here = b.copy()
+    b_here[spot] = a[spot]  # the body has one cilium angle, the first seeker's
+    q = keeper.KEEPER * keeper.KEEPER
+    genome[lay.blocks["keeper"]][q] = 1.2  # the bias of the master's first neuron: with no input its output stays sigma(1.2)
+    both = Network(CFG, cell.decode(CFG, "k-master", genome[None]))
+    one, two = Network(CFG, cell.decode(CFG, "fourier1", a[None])), Network(CFG, cell.decode(CFG, "fourier1", b_here[None]))
+    rng, mix = np.random.default_rng(1), 1.0 / (1.0 + np.exp(-1.2))
+    for t in range(40):
+        sensed = rng.uniform(0.0, 2.0, size=(1, N))
+        both.body(np.array([0.7]), np.array([0.1]))
+        x, y = one.beats(sensed, t), two.beats(sensed, t)
+        assert np.allclose(both.beats(sensed, t), y + mix * (x - y), rtol=0, atol=1e-15)
+    assert both.reads_body and not one.reads_body
+
+
+def test_the_searches_take_a_wirings_genome() -> None:
+    rng = np.random.default_rng(2)
+    for mode in keeper.MODES:
+        g = seeker()
+        cfg = world_for(mode, CFG, g)
+        start = keeper.embed(cfg, mode, g)
+        lo, hi = cell.genome_ranges(cfg, mode)
+        back = cmaes.to_genomes(cfg, mode, cmaes.normalised(cfg, mode, start)[None])[0]
+        assert np.allclose(back, start, rtol=0, atol=1e-12)
+        children = evolve.mutate(cfg, mode, np.repeat(start[None], 4, axis=0), 0.05, rng)
+        assert children.shape == (4, lo.shape[0]) and np.all(children >= lo) and np.all(children <= hi)
+        far = cmaes.to_genomes(cfg, mode, rng.normal(0.5, 2.0, size=(4, lo.shape[0])))
+        assert np.all(far >= lo) and np.all(far <= hi)
+
+
+def test_a_batch_of_wired_cells_is_its_cells_alone() -> None:
+    g = seeker()
+    starts = sample_starts(HARM, "cave", 2, 16)
+    genomes = np.stack([talking("k-grown", g, HARM), talking("k-grown", seeker(9), HARM)])
+    batch = simulate(HARM, starts.take([0, 1, 0, 1]), {"controller": "network", "mode": "k-grown", "genomes": np.repeat(genomes, 2, axis=0)}, seed=16,
+                     cell_ids=[NOISE_CELL_ID] * 4, record=True)
+    for c in range(2):
+        alone = life(HARM, "k-grown", genomes[c], starts)
+        for i in range(2):
+            assert batch.cell_hash(2 * c + i) == alone.cell_hash(i)

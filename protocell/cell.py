@@ -24,6 +24,7 @@ from protocell.config import Config
 from protocell.world import node_angles
 
 MODES = ("uniform", "fourier1")
+WIRED = "k-"  # a mode that begins so names one of stage 10b's cells (protocell/keeper.py)
 STREAM_GENOMES = "genomes"
 RING_NAMES = ("ring_self", "ring_from_cw", "ring_from_ccw", "ring_bias", "ring_log_tau", "gain")
 
@@ -50,6 +51,9 @@ class Layout:
 
 
 def layout(cfg: Config, mode: str) -> Layout:
+    if mode.startswith(WIRED):  # stage 10b's cells: a second system and a wiring
+        from protocell import keeper
+        return keeper.layout(cfg, mode)
     if mode not in MODES:
         raise ValueError(f"unknown spoke mode {mode!r}")
     n, k = cfg.n_wall, cfg.n_core
@@ -73,6 +77,9 @@ def genome_length(cfg: Config, mode: str) -> int:
 def genome_ranges(cfg: Config, mode: str) -> Tuple[np.ndarray, np.ndarray]:
     """The lower and upper bound of every gene (§3): weights and biases in ``weight_range`` (the fourier1 coefficients
     each, §11 C7), log tau in ``log_tau_range``, g in ``gain_range``, alpha in ``alpha_range``."""
+    if mode.startswith(WIRED):
+        from protocell import keeper
+        return keeper.genome_ranges(cfg, mode)
     lay = layout(cfg, mode)
     lo, hi = np.empty(lay.length), np.empty(lay.length)
     lo[:], hi[:] = cfg.weight_range
@@ -102,6 +109,13 @@ class Params:
     gain: np.ndarray
     alpha: np.ndarray
     extra: Optional[np.ndarray] = None  # a constant input to each neuron, (P, M): stage 1b's pathways held at their average
+    # stage 10b (protocell/keeper.py). ``body``: each neuron's weights from the body's two signals, the reserve and the
+    # damage, (P, M, 2). The master's cell has a second swimmer: ``wall2`` is where its wall's neurons begin, ``gain2``
+    # its sensory gain, and ``mixer`` the neuron whose output mixes the two swimmers' beats.
+    body: Optional[np.ndarray] = None
+    wall2: Optional[int] = None
+    gain2: Optional[np.ndarray] = None
+    mixer: Optional[int] = None
 
     def __len__(self) -> int:
         return int(self.gain.shape[0])
@@ -109,7 +123,8 @@ class Params:
     def take(self, which) -> "Params":
         idx = np.asarray(list(which), dtype=np.intp)
         return Params(self.W[idx].copy(), self.bias[idx].copy(), self.tau[idx].copy(), self.gain[idx].copy(), self.alpha[idx].copy(),
-                      None if self.extra is None else self.extra[idx].copy())
+                      None if self.extra is None else self.extra[idx].copy(), None if self.body is None else self.body[idx].copy(),
+                      self.wall2, None if self.gain2 is None else self.gain2[idx].copy(), self.mixer)
 
 
 def topology_mask(cfg: Config) -> np.ndarray:
@@ -137,6 +152,9 @@ def _spoke_weights(lay: Layout, block: np.ndarray, theta: np.ndarray) -> np.ndar
 
 def decode(cfg: Config, mode: str, genomes: np.ndarray) -> Params:
     """Genomes ``(P, G)`` to the networks they encode."""
+    if mode.startswith(WIRED):
+        from protocell import keeper
+        return keeper.decode(cfg, mode, genomes)
     lay = layout(cfg, mode)
     genomes = np.asarray(genomes, dtype=np.float64)
     if genomes.ndim != 2 or genomes.shape[1] != lay.length:
@@ -204,6 +222,8 @@ def apply_removal(cfg: Config, params: Params, removal: str) -> Params:
     neuron keeps nothing of its past input but what its links feed back."""
     if removal not in REMOVALS + TIME_REMOVALS:
         raise ValueError(f"unknown removal {removal!r}; one of {REMOVALS + TIME_REMOVALS}")
+    if params.body is not None:
+        raise ValueError("stage 1's removals are for the cell of one system")
     n = cfg.n_wall
     out = Params(params.W.copy(), params.bias.copy(), params.tau.copy(), params.gain.copy(), params.alpha.copy(),
                  None if params.extra is None else params.extra.copy())
@@ -254,6 +274,8 @@ def hold_at_average(cfg: Config, params: Params, pathway: str, means: np.ndarray
     """A copy of the networks with one pathway held at its average (stage1b.md §1): its weights set to zero, and each
     neuron given instead the constant ``means`` (``(M,)`` or ``(P, M)``), the pathway's mean input to it in the intact
     network. ``means`` is zero for the neurons the pathway does not feed."""
+    if params.body is not None:
+        raise ValueError("stage 1b's pathways are the cell of one system's")
     mask = pathway_mask(cfg, pathway)
     receives = mask.any(axis=1)
     means = np.broadcast_to(np.asarray(means, dtype=np.float64), params.bias.shape)

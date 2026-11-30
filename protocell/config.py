@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass, replace
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -94,6 +94,10 @@ class Config:
     # stage 10's world (docs/prereg/stage10a.md): light a full cell cannot store harms it. Each tick the reserve that did
     # not fit under the cap, max(0, E + gain - cost - 1), is added to the damage times overflow_harm. 0 switches it off.
     overflow_harm: float = 0.0
+
+    # stage 10b's cells (docs/prereg/stage10b.md; protocell/keeper.py): the first system's genome where a wiring holds
+    # it fixed (the "bolted" wiring: finished parts and connectors). None elsewhere.
+    seeker: Optional[Tuple[float, ...]] = None
 
     def as_dict(self) -> Dict[str, Any]:
         return asdict(self)

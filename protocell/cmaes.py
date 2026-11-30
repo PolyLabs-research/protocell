@@ -142,8 +142,10 @@ def to_genomes(cfg: Config, mode: str, samples: np.ndarray) -> np.ndarray:
     lo, hi = genome_ranges(cfg, mode)
     y = np.mod(samples, 2.0)
     mirrored = np.where(y > 1.0, 2.0 - y, y)
-    a = layout(cfg, mode).alpha.start
-    mirrored[:, a] = np.mod(samples[:, a], 1.0)
+    alpha = layout(cfg, mode).alpha
+    if alpha.stop > alpha.start:  # every cell but stage 10b's "bolted", whose first system is held fixed
+        a = alpha.start
+        mirrored[:, a] = np.mod(samples[:, a], 1.0)
     return lo + mirrored * (hi - lo)
 
 

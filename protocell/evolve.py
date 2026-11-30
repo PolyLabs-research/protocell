@@ -89,8 +89,10 @@ def mutate(cfg: Config, mode: str, parents: np.ndarray, sigma: float, rng: np.ra
     lo, hi = genome_ranges(cfg, mode)
     child = parents + rng.standard_normal(parents.shape) * (sigma * (hi - lo))
     out = reflect(child, lo, hi)
-    a = layout(cfg, mode).alpha.start
-    out[:, a] = wrap_angle(child[:, a])
+    alpha = layout(cfg, mode).alpha
+    if alpha.stop > alpha.start:  # every cell but stage 10b's "bolted", whose first system is held fixed
+        a = alpha.start
+        out[:, a] = wrap_angle(child[:, a])
     return out
 
 
