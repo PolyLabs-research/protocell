@@ -3995,3 +3995,166 @@ clean tree with warnings as errors; seed 85, 16 starts a world; data in `docs/da
 
 **Impact:** this entry; `docs/prereg/stage9b.md` (§8, §9); `experiments/stage9b.py` (the cap); `tests/test_stage9b.py`;
 `docs/data/stage9b/pilot/`.
+
+## D92 — Stage 9b: the generalists' way of climbing, written as a rule of six settings and tuned per world, reaches them in all four trained worlds and is the best rule in eight of nine; R2 holds; two of five predictions fail
+
+**Date:** 2026-11-30  
+**Why:** D90, D91.  
+**Ran:** `experiments/stage9b.py --phase test` (code `760a188`), on the reference, one process here, 15.9 hours with the
+governor's pauses, from a clean tree with warnings as errors; seeds 82 and 83; data in `docs/data/stage9b/test/`.
+
+### A. Measured
+1. **The criterion:**
+
+   | criterion | result |
+   |---|---|
+   | R2: B12 tuned per world closes at least 0.9 of the gap from sitting still to the median generalist in all four trained worlds | **holds:** home 1.04, flicker 1.08, the spot 1.02, shaded 0.97 |
+
+2. **World by world** (starts 51–150; the table with B12's settings is in `docs/prereg/stage9b.md` §10):
+
+   | world | B12 tuned here | B12, one setting | old bar | B9 tuned here | median generalist | B12 tuned less the median generalist [95%] |
+   |---|---|---|---|---|---|---|
+   | home | 0.648 | 0.592 | 0.553 | 0.632 | 0.628 | +0.020 [+0.017, +0.023] |
+   | flicker | 0.609 | 0.561 | 0.580 | 0.537 | 0.576 | +0.033 [+0.020, +0.046] |
+   | the spot | 0.593 | 0.586 | 0.509 | 0.239 | 0.584 | +0.009 [+0.007, +0.011] |
+   | shaded | 0.620 | 0.582 | 0.591 | 0.628 | 0.634 | −0.013 [−0.017, −0.011] |
+   | fixed mouth | 0.666 | 0.628 | 0.657 | 0.659 | 0.652 | +0.014 [+0.011, +0.018] |
+   | tighter | 0.575 | 0.436 | 0.397 | 0.517 | 0.496 | +0.080 [+0.072, +0.088] |
+   | sweep and flicker | 0.584 | 0.498 | 0.522 | 0.470 | 0.500 | +0.083 [+0.067, +0.101] |
+   | slow clouds | 0.620 | 0.509 | 0.539 | 0.558 | 0.566 | +0.054 [+0.044, +0.065] |
+   | slow spot | 0.622 | 0.577 | 0.529 | 0.557 | 0.587 | +0.035 [+0.032, +0.038] |
+
+3. **B12 tuned per world is the best rule in eight of the nine worlds** and beats the median generalist in those
+   eight. When shaded B9 stays the best rule; B12 is 0.007 below it there and 0.013 below the median generalist.
+4. **Under the spot B12 survives every start** and scores 0.593; B9 scores 0.239 there and the old bar 0.509.
+5. **The generalists against the best rule now** (B12 in eight worlds, B9 when shaded):
+   - None of the nineteen beats it in seven of the nine worlds.
+   - Under the spot 5 beat it (by 0.003 to 0.009), 12 are below it (by 0.006 to 0.029), 2 are level. In stage 9 all
+     nineteen beat the best rule there by 0.055 to 0.093.
+   - When shaded 14 beat it (by up to 0.016), as in stage 9.
+   - Below it, with the interval under 0: all 19 at home, at the fixed mouth, in the tighter economy, under the sweep
+     with clouds, under slow clouds and under the slow spot; 17 under flicker.
+   - All nineteen still do its job (0.9 of the gap) in all four trained worlds. In the worlds held back: 19 at the
+     fixed mouth, 18 under the slow spot, 5 under slow clouds, 1 under the sweep with clouds, none in the tighter
+     economy.
+6. **One setting everywhere** (B12 general: turn 0.04, lean 8, base 0.5, gain 15, tau 5, steer 30) closes 0.92 (home),
+   0.97 (flicker), 1.01 (the spot) and 0.89 (shaded) of the median generalist's gap, and 0.84 to 0.99 in the worlds held
+   back. It is below the median generalist in six worlds, level in two, above it under the spot by 0.002.
+7. **Its settings are of the generalists' kind.** Its chosen setting leans in every world and swims faster on a rise in
+   every world. Its loops turn 0.04 rad a tick at home and 0.08 under the spot; the generalists' paths, heading away
+   from the light, 0.06 to 0.10 and 0.07 to 0.12 (D89).
+8. **Counted after the fact** (not in the plan; means only, no intervals):
+   - B12 general does the old bar's job in all nine worlds (0.92 to 1.21 of its gap). By stage 8's test, which every
+     generalist was named by, one setting of this rule is a generalist.
+   - As one cell for every world each of the nineteen is above it: over the four trained worlds they average 0.595 to
+     0.620 and it 0.580; over all nine, 0.568 to 0.597 and it 0.552. It was chosen from a grid of 480 by its mean on 50
+     starts, and was not tuned further.
+   - Against the best rule now, B12 general closes 0.89 of the gap at home and under flicker, 0.99 under the spot and
+     0.91 when shaded.
+9. **Predictions:** 2, 3 and 4 hold. 1 and 5 fail: I expected B12 to fall short of the generalists in at least one
+   trained world, and every generalist still to beat the best rule under the spot.
+
+### B. Reading
+1. **What the generalists do is a simple rule.** Loop, turn the loop more slowly and swim faster while the light rises,
+   lean toward the brighter side when shaded: six numbers. Tuned per world it does as well as the nineteen or better
+   in eight of nine worlds, and within 0.013 in the ninth.
+2. **The strong sense of the hypothesis is not supported by these cells.** "A cell of interacting parts does better
+   than every simple rule" held against the rules written before the cells were read. Against the rule read from them
+   it holds nowhere but narrowly: 14 of 19 when shaded (against B9, by under 0.02) and 5 of 19 under the spot (by under
+   0.01). D83's reading B.3, that under a travelling light the networks do something no rule here does, is withdrawn.
+3. **The rule came from the cells.** None of the five rules written before it (B2r, B5, B6, B8, B9) is it; B9, written
+   from a wrong reading of the cells (D84), failed under the spot. B12 was written only after part D measured how the
+   evolved circles climb (D89). Evolution found the mechanism, from random genomes, in about two runs of three;
+   reading it gave the rule.
+4. **One cell for all worlds is what is left to the generalists.** Each is above the rule's one setting on average
+   (A.8), by 0.015 to 0.04 over the trained worlds. That lead is small, was not a registered measure, and stands against
+   a setting that was not tuned beyond a grid; I would not rest a claim on it.
+5. **In a world with one job a rule is enough.** Seeking the light, even a light that flickers and travels, did not need
+   more than six numbers. That is the case for the second system (D85): the thesis is about systems interacting, and
+   this cell has had one.
+6. **Not shown:** that no network could beat B12; these nineteen were evolved to do the old bar's job in four worlds,
+   never against B12. And B12 reads the light directly, where the cell senses it relative to its recent level.
+
+### C. Decisions
+1. **This was the last rule of the chapter** (D90 item 4). None follows.
+2. **The write-up and the README carry the result,** with dated corrections where their claims change.
+3. **The bar a cell is held to from here on** is the best rule in each world as it stands now: B12 tuned there (B9 when
+   shaded).
+4. **The owner's:** the public page (`lattice-lab`'s Protocell page) still says the cells beat "the best simple rule";
+   it should carry stages 9 and 9b.
+
+**Impact:** this entry; `docs/data/stage9b/test/`; `docs/prereg/stage9b.md` (§10); `README.md`; `docs/stages-4-5.md`.
+
+## D93 — The owner's word on what follows: all six wirings from the start, the chapter wrapped up, and the third case of harm
+
+**Date:** 2026-11-30  
+**Why:** D86 (the five wirings first, a master later); stage 10a's probe of three harms (on branch `chapter2`, to be
+entered after this chapter's close).
+
+1. **What was put to him** (2026-11-29): stage 10a's three harms side by side, and which of them the second system's
+   world should use; I recommended both together.
+2. **His answer:** "Include all six. Wrap up. Agree on three."
+3. **How I read it, and told him so the same day.** The first two he added unasked:
+   - **All six wirings from the start:** no links, one wire, bolted on, grown together, one network, and the master
+     (two complete swimmers under a third network). This replaces D86 item 4's order.
+   - **Wrap up:** the chapter closed as D86 item 3 set out (a summary, the plan brought up to date, the reference cells
+     named, a tag) and `wrapup` merged into `main`. I told him I would take it as his word to merge unless he asked to
+     look first.
+   - **Three:** the third case of harm, the threshold's and overflow together.
+4. **If I have read any of the three wrongly it is mine to put right;** none of it spends money, and the merge is a
+   fast-forward.
+
+**Impact:** this entry.
+
+## D94 — The first chapter closed: one system, one job. What it shows and does not, the reference cells and rules named, the plan brought up to date
+
+**Date:** 2026-11-30  
+**Why:** D86 item 3, D93 ("Wrap up").
+
+### A. What the chapter shows
+1. **Evolution finds a working cell from random genomes, once the cell can use its senses.** Not in the cell as first
+   built (D18–D25); after relative sensing (D26), 4 of 5 runs at home do the old bar's job (D37), and 19 of 30 runs
+   across four worlds give a generalist at 800 generations (D79).
+2. **The generalists work alike, and how is known** (D45, D61, D89): loops whose path turns more slowly while the cell
+   heads for the light, made by a pattern of beating that travels round the wall.
+3. **That mechanism is a simple rule** (D92). In six numbers, tuned per world, it does as well as the evolved cells or
+   better in eight of nine worlds.
+4. **The rule was read from the cells.** Four rules written without them did not find it; a fifth, from a wrong
+   reading of them, failed under the travelling spot (D83, D84).
+
+### B. What it does not show
+1. **The strong sense of the hypothesis,** that interacting parts do better than every simple mechanism. It held
+   against the rules written first (D29, D33, D37, D42, D58) and does not hold against B9 at home (D83, D88) or B12
+   nearly everywhere (D92).
+2. **That one evolved cell covers all worlds better than one setting of the rule:** it does on average, by 0.015 to
+   0.04, counted after the fact against a setting chosen from a grid.
+3. **That no network could beat B12;** none was evolved against it.
+4. **Anything beyond one spoke mode, one sensor and one job.** Damage was off from stage 4 on; the plan's stage 2 was
+   never run.
+
+### C. The reference cells and rules, each named by a rule stated here
+1. **The reference generalist: 8219 at 800.** Of stage 8e's nineteen, the one whose mean fitness over the four trained
+   worlds on stage 9's reporting starts is the median (the tenth of nineteen: 0.6049). A typical generalist, so that
+   what is built on it does not rest on an unusual cell. (8240 is next above it by 0.00002.)
+2. **The best generalist: 8224 at 800,** the highest by the same measure (0.6197); also the highest over all nine
+   worlds.
+3. **The generalists that have been read:** 8102, 8103 and 8104 at 800 and 8202 and 8210 (D61, D89). They are stage 8b's,
+   not among the nineteen.
+4. **The home champion: 6402** (D37), the best of the cells made at home, level with B9 there (D88).
+5. **The bar in each world: the best rule there on stage 9's choosing starts,** B12 at its setting for that world, and
+   B9 when shaded (`docs/data/stage9b/test/summary.json`).
+6. **The rule's one setting: B12 general** (turn 0.04, lean 8, base 0.5, gain 15, tau 5, steer 30).
+7. **Sitting still,** the floor every share of a gap is measured from.
+
+### D. Done at the close
+1. **The write-up** (`docs/stages-4-5.md`): stages 9 and 9b and the home champions added, its title and its list of what
+   is shown corrected with dates, and a closing section.
+2. **The plan** (`docs/plan.md`): what happened to each of its stages, and the second chapter.
+3. **The README's** status.
+4. **`wrapup` fast-forwarded into `main`,** tagged `chapter-1`.
+
+### E. Left open, for the owner
+1. The public page (`lattice-lab`'s Protocell page) says the cells beat "the best simple rule" (D92 C.4).
+2. Whether the searches may use single precision, and its speed on his laptop's GPU (D70).
+
+**Impact:** this entry; `docs/stages-4-5.md`; `docs/plan.md`; `README.md`; `main`; the tag `chapter-1`.
