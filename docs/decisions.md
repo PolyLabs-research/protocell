@@ -4158,3 +4158,140 @@ entered after this chapter's close).
 2. Whether the searches may use single precision, and its speed on his laptop's GPU (D70).
 
 **Impact:** this entry; `docs/stages-4-5.md`; `docs/plan.md`; `README.md`; `main`; the tag `chapter-1`.
+
+## D95 — Stage 10a: a world for the second system. Two kinds of harm, the cell reduced to its reserve and damage, and what that reduced model says; the plan and predictions of the probe, before it ran
+
+**Date:** 2026-11-30 (built and run on 2026-11-29, on branch `chapter2`, while the wrap-up's probes held the machine;
+entered here after the first chapter closed, D94)  
+**Why:** D85 item 4 (the world first), D86.
+
+1. **The question:** the second system is to sense the cell's own state and act through the first. It has a job only
+   where the right light depends on that state. Which simple change to stage 8's worlds makes such a world?
+2. **Two kinds of harm** (`docs/prereg/stage10a.md` §2), both off by default, with every earlier life unchanged bit for
+   bit (tested):
+   - **the threshold's** (the founding plan's stage 2): light above 4 harms, at a rate that kills a translucent cell in
+     an hour at the mouth at noon;
+   - **overflow** (new: `Config.overflow_harm`): the reserve that does not fit under a full cell's cap is added to its
+     damage, at a rate that kills a full cell resting at the mouth at noon in twenty minutes.
+3. **Rules that may use what the cell cannot sense:** B10, a light level held (B9 that backs out above its level), and
+   B11, the level chosen by the body (a high level while feeding and unhurt, a low one otherwise). A controller that
+   reads the body is now given the reserve and the damage each tick.
+4. **The cell reduced to its reserve and damage** (part "economy"; exact, by dynamic programming; code `45bb62e`, 85
+   seconds; `docs/data/stage10a/economy/`). In home's economy:
+
+   | harm | the ceiling | the brightest light | the best level held (surviving) | two levels by the body |
+   |---|---|---|---|---|
+   | none | 0.684 | 0.688 | 0.688 (100%) | 0.688 |
+   | the threshold's | 0.683 | 0.165 | 0.686 (100%) | 0.686 |
+   | overflow | 0.684 | 0.162 | 0.398 (67%) | 0.688 |
+   | both | 0.683 | 0.110 | 0.398 (67%) | 0.686 |
+
+   - **Under the threshold's harm the body's state is worth nothing:** one level held does what the ceiling does.
+   - **Under overflow it is needed, and one switch on the reserve is all this reduced cell needs:** no one level both
+     fills the cell by dusk and spares it once full.
+   - In the spot's tighter economy the same, by less: a level held 0.554 (92%), two levels 0.656.
+   - The ceiling is worked out on a grid, a step a minute; a rule can sit above it by up to 0.011.
+5. **The probe's plan** (§4, §5): the four trained worlds under each harm, seed 86 (starts 1–16 choose, 17–32 report);
+   sitting still, the nineteen generalists, B9, B10 and B11. Two marks of a world in which managing depends on the
+   cell's state: M1, fewer than a tenth of the generalists' lives survive in every trained world; M2, B11 beats the
+   best light-only rule by at least 0.05 in at least 3 of the 4. Four predictions.
+6. **Amended before the probe ran:** the owner, asked which harm to build on, answered "id like to test a couple of
+   harms to compare what changes". Both together became a third case, with a fifth prediction.
+7. **The compiled life refuses a world with overflow harm** until it has it (tested), so no search can run there by
+   mistake.
+
+**Impact:** this entry; `protocell/config.py`, `protocell/energy.py`, `protocell/sim.py`, `protocell/fast.py`;
+`experiments/stage10a.py`; `tests/test_stage10a.py`, `tests/test_stage10_world.py`; `docs/prereg/stage10a.md`;
+`docs/data/stage10a/economy/`.
+
+## D96 — Stage 10a's probe: three harms in four worlds. Under the threshold's harm the body adds nothing; under overflow it is needed at home and when shaded; the marks fail as written; three of five predictions fail
+
+**Date:** 2026-11-30 (ran 2026-11-29)  
+**Why:** D95.  
+**Ran:** `experiments/stage10a.py --part probe` (code `e2dcb31`), on the reference, one world at a time here, 5.9 hours
+with the governor's pauses, from a clean tree with warnings as errors; seed 86; data in `docs/data/stage10a/probe/`.
+
+### A. Measured
+1. **The table** is in `docs/prereg/stage10a.md` §9. B11 less the better of B9 and B10, on starts 17–32:
+
+   | harm | home | flicker | the spot | shaded |
+   |---|---|---|---|---|
+   | the threshold's | −0.012 | −0.018 | −0.022 | −0.012 |
+   | overflow | +0.234 | +0.031 | −0.022 | +0.231 |
+   | both | +0.214 | +0.038 | −0.022 | +0.232 |
+
+2. **The generalists' lives surviving:**
+
+   | harm | home | flicker | the spot | shaded |
+   |---|---|---|---|---|
+   | the threshold's | 0% | 22% | 0% | 100% |
+   | overflow | 7% | 24% | 100% | 32% |
+   | both | 0% | 0% | 0% | 27% |
+
+3. **Both marks fail under all three harms,** as written.
+4. **Under the spot every rule of the probe starves,** whatever the harm: they are built on B9, which cannot follow the
+   spot (D83).
+5. **Where the generalists die, they die of the harm,** not of hunger.
+6. **Predictions:** 1 and 4 hold. 2, 3 and 5 fail: under overflow the body is needed in two worlds where I expected at
+   least three, and the generalists are unharmed under the spot; the body rule falls short of the ceiling under the
+   spot because it starves, not for want of more than a switch; both together does not pass the marks.
+
+### B. Reading
+1. **The threshold's harm alone gives the second system nothing to say.** A level held is enough, in the reduced model
+   and in the simulator.
+2. **Overflow gives the reserve a job** where a cell can fill: at home and when shaded.
+3. **Under the spot the probe is silent** on the body's worth, for want of a rule that follows the spot.
+
+### C. Decisions
+1. **Put to the owner** with the three harms side by side; I recommended both together.
+2. **The spot's rows again** once a rule that follows the spot exists (stage 9b's B12).
+
+**Impact:** this entry; `docs/data/stage10a/probe/`; `docs/prereg/stage10a.md` (§9).
+
+## D97 — The second system's world: both harms together (the owner's word). Under it the body is needed at home, under flicker and when shaded, and a level held is enough under the spot; the bar for the cells with a second system
+
+**Date:** 2026-11-30  
+**Why:** D93 ("Agree on three"), D96 C.2.  
+**Ran:** `experiments/stage10a.py --part loops` (code `5411f5d`), on the reference, one process here, 42 minutes, from a
+clean tree with warnings as errors; seed 86; data in `docs/data/stage10a/loops/`.
+
+### A. Measured
+1. **Two rules built on B12,** which follows the spot (D92): B13, a level held by loops, and B14, B13 with its level
+   chosen by the body as B11 chooses. Plan and four predictions written before the run (`docs/prereg/stage10a.md`
+   §10).
+2. **Under both harms** (starts 17–32; fitness, with the share of lives surviving):
+
+   | world | B13, a level held | B14, by the body | the body adds | B11 (the probe's) | the generalists' lives surviving |
+   |---|---|---|---|---|---|
+   | home | 0.426 (50%) | 0.586 (100%) | +0.160 | 0.609 | 0% |
+   | flicker | 0.466 (75%) | 0.638 (100%) | +0.172 | 0.512 | 0% |
+   | the spot | 0.583 (100%) | 0.544 (100%) | −0.038 | 0.222 | 0% |
+   | shaded | 0.365 (56%) | 0.598 (100%) | +0.233 | 0.600 | 27% |
+
+3. **All four predictions hold.**
+4. **Counted after the fact,** both families together: the best body rule beats the best light-only rule by 0.183 at
+   home, 0.164 under flicker and 0.232 when shaded, and is 0.038 below it under the spot. That is M2's measure (D95
+   item 5), met in three of four worlds. M1 still fails when shaded.
+
+### B. Reading
+1. **Under both harms the reserve has a job in three of the four trained worlds.** Without it a rule loses a quarter to
+   a half of its lives; with it, none.
+2. **Under the spot it has none.** A cell that follows the light and holds a level under the threshold survives every
+   start; the tight economy there never fills it. So in this world's four parts the right answer differs: read the
+   body in three, ignore it in one.
+3. **The damage signal has no shown job.** Wherever the body rule helps, the switch that matters is the reserve's
+   (full at 0.98); a level held under the threshold already avoids the threshold's harm. I told the owner the damage
+   signal "should have one under the spot"; it does not.
+4. **Today's generalists cannot live here:** no life survives in three worlds and a quarter when shaded. A cell with a
+   second system has to change what the first does, not only add to it.
+5. **One switch is the most these rules show the body to be worth.** Whether an evolved cell finds more than a switch
+   is what the wirings are for.
+
+### C. Decisions
+1. **The world of stage 10b: stage 8's four trained worlds under both harms together** (D93).
+2. **The bar, world by world: the best rule that may read the body** (B11 at home and when shaded, B14 under flicker,
+   B13 under the spot), run again on stage 10b's own starts.
+3. **Next: stage 10b, the six wirings** (D93): its plan and predictions before anything runs.
+
+**Impact:** this entry; `protocell/sim.py` (B13, B14); `experiments/stage10a.py`; `tests/test_stage10_world.py`;
+`docs/data/stage10a/loops/`; `docs/prereg/stage10a.md` (§10, §11).
