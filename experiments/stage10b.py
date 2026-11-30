@@ -145,6 +145,7 @@ def step_phase(out_root: Path, workers: int, quick: bool) -> Dict[str, Any]:
     finish_manifest(manifest, wall_seconds=time.time() - t0)
     write_manifest(out / "manifest.json", manifest)
     print(f"the first step: {summary['first_step']}" + (" (no step stood: the smallest)" if summary["none_stood"] else ""), flush=True)
+    print("summary " + json.dumps(summary, sort_keys=True), flush=True)  # each pod's in its own log, to be compared
     return summary
 
 
@@ -199,6 +200,16 @@ def run_phase(phase: str, wiring: str, replicate: int, out_root: Path, workers: 
         log(f"done: champion from generation {info.get('generation')}, validation fitness {info.get('validation_fitness')}, "
             f"survival {info.get('validation_survival')}")
     return out
+
+
+def run_name(spec: str) -> str:
+    """Where a pod's run spec ("PHASE:WIRING:REPLICATE", as cloud/run_stage8b.sh takes it) leaves its run, under this
+    stage's data: "pilot:grown:1" -> "pilot/grown-10001". The step probe ("step") leaves no run."""
+    parts = spec.split(":")
+    if parts == ["step"]:
+        return ""
+    phase, wiring, replicate = parts
+    return f"{phase}/{wiring}-{seed_for(phase, wiring, int(replicate))}"
 
 
 def status(out_root: Path) -> List[Dict[str, Any]]:

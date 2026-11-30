@@ -84,6 +84,14 @@ network won't learn the relationships" (D85).
    do not go ahead as planned: the eased path, the step or the keeper's senses are looked at first, as after stage 4b.
    After the pilot the sizes of §4 may be amended, once, before the runs, and the amendment recorded.
 
+**Amended 2026-11-30, before the pilot launched** (the owner: "start the pilot", on the terms in §10): the step probe was
+started here and got about a minute of one core in a quarter of an hour, because other jobs hold this machine at its
+thermal limit and the governor pauses it. It was stopped before it wrote anything. Each pilot pod now runs the probe
+first (about a minute of its 16 cores), then its run, which reads the step the probe gives. The probe is the same code
+on the same seeds, so both pods must give the same step and the same numbers; each pod's summary is printed to its own
+log, and they are compared when pulled. If they differ, that is reported and the runs of §4 wait. The thirty runs use
+the step committed after the pilot.
+
 ## 7. Criteria
 
 - **K (a cell that keeps itself):** in the grown wiring at least 3 of the 5 champions do the bar's job, 0.9 of the gap

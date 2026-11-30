@@ -27,7 +27,7 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 cd "$REPO" || exit 1
 CHESS=$HOME/Documents/dev/chess
 RP=("$CHESS/.venv/bin/python" "$CHESS/scripts/runpod_pod.py")
-PY=$REPO/.venv/bin/python
+PY=${PY:-$REPO/.venv/bin/python}  # a worktree without its own environment names the main checkout's
 say() { echo "$(date -Is) $*"; }
 try() {
     for i in 1 2 3 4 5; do
@@ -40,8 +40,9 @@ try() {
 
 names=()
 for run in "${RUNS[@]}"; do
-    name=$("$PY" -c "from experiments.$STAGE import MODE, seed_for; p, r = '$run'.split(':'); print(f'{p}/{MODE}-{seed_for(p, int(r))}')") || exit 1
-    names+=("$name")
+    # a stage with a rule of its own for its runs' names (stage 10b's run_name) uses it; a run it names "" leaves no champion
+    name=$("$PY" -c "import experiments.$STAGE as s; r = '$run'; print(s.run_name(r) if hasattr(s, 'run_name') else (lambda p, k: f'{p}/{s.MODE}-{s.seed_for(p, int(k))}')(*r.split(':')))") || exit 1
+    [ -n "$name" ] && names+=("$name")
 done
 say "launch $TAG: $STAGE ${RUNS[*]} -> ${names[*]}; ${HOURS} h cap at most \$${MAX_RATE}/h"
 out=$("$PY" cloud/cpu_pod.py launch --tag "$TAG" --flavor "$FLAVOR" --vcpu "$VCPU" --hours "$HOURS" --max-rate "$MAX_RATE" --yes 2>&1)
@@ -74,7 +75,7 @@ try stage || fail "staging"
 echo "$staged" | grep -E '^tests: ' | grep -q ' passed' || fail "the pod's tests did not pass"
 if echo "$staged" | grep -E '^tests: ' | grep -q -E 'failed|error'; then fail "the pod's tests failed"; fi
 # Start the job detached on the pod; the local ssh is cut after 30 s (the job is setsid and nohup there, so it lives on).
-timeout 30 "${RP[@]}" ssh "$POD" -- "cd /root/protocell && STAGE=$STAGE ${CHUNK:+CHUNK=$CHUNK }nohup setsid bash /root/pc/pod_job.sh /root/protocell/pc-job $PULL_WAIT -- bash /root/protocell/cloud/run_stage8b.sh $WORKERS ${RUNS[*]} > /dev/null 2>&1 < /dev/null &" > /dev/null 2>&1
+timeout 30 "${RP[@]}" ssh "$POD" -- "cd /root/protocell && STAGE=$STAGE LOG_TAG=$TAG ${CHUNK:+CHUNK=$CHUNK }nohup setsid bash /root/pc/pod_job.sh /root/protocell/pc-job $PULL_WAIT -- bash /root/protocell/cloud/run_stage8b.sh $WORKERS ${RUNS[*]} > /dev/null 2>&1 < /dev/null &" > /dev/null 2>&1
 sleep 25
 try "${RP[@]}" ssh "$POD" -- "grep -q 'job start' /root/protocell/pc-job/lifecycle.log" || fail "the job did not start"
 say "job started on $POD"
