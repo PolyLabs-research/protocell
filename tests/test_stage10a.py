@@ -48,3 +48,12 @@ def test_the_quick_probe_writes_its_tables_and_reads_its_marks(tmp_path) -> None
         for r in worlds.values():
             assert {"still", "generalists", "B9", "B10", "B11", "light_only", "body_needed"} <= set(r)
     assert [q["number"] for q in summary["predictions"]] == [1, 2, 3, 4, 5] and set(summary["read"]) == set(stage10a.KINDS)
+
+
+def test_the_quick_loops_part_writes_its_tables(tmp_path) -> None:
+    summary = stage10a.loops_part(tmp_path, quick=True, workers=2)
+    assert {p.name for p in (tmp_path / "loops").iterdir()} >= {"loops.csv", "summary.json", "manifest.json"}
+    assert set(summary["worlds"]) == set(stage10a.TRAINED) and summary["harm"] == "both"
+    for r in summary["worlds"].values():
+        assert {"B13", "B14", "body_needed", "before"} <= set(r)
+    assert [q["number"] for q in summary["predictions"]] == [1, 2, 3, 4]

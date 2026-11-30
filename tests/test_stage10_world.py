@@ -110,3 +110,40 @@ def test_the_body_rule_is_given_the_body_and_a_batch_is_its_cells_alone() -> Non
 def test_the_compiled_life_refuses_the_new_world_until_it_has_it() -> None:
     with pytest.raises(ValueError):
         fast.check(CFG.but(overflow_harm=1.0))
+
+
+LOOP = {"turn": 0.1, "lean": 5.0, "base": 0.5, "gain": 10.0, "tau": 5.0, "steer": 3.0}
+
+
+def test_b13_is_b12_below_its_level_and_backs_out_above_it() -> None:
+    from protocell.sim import LoopAndLean, LoopHold
+    b12 = LoopAndLean(CFG, 1, rest_below=0.01, floor=0.01, **LOOP)
+    below = LoopHold(CFG, 1, target=5.0, rest_below=0.01, floor=0.01, **LOOP)
+    above = LoopHold(CFG, 1, target=0.1, rest_below=0.01, floor=0.01, **LOOP)
+    for k, mean in enumerate((0.5, 0.52, 0.55, 0.5)):
+        sensed = np.full((1, N), mean)
+        g12, gb, ga = b12.beats(sensed, k), below.beats(sensed, k), above.beats(sensed, k)
+        assert np.array_equal(g12, gb) and b12.psi[0] == below.psi[0]  # below its level it is B12, bit for bit
+        if k == 2:  # the light has been rising: B12's pattern has moved by less than the cell's above its level
+            assert b12.psi[0] < above.psi[0] and g12.max() > 0.5 > ga.max()
+
+
+def test_b14_chooses_its_level_by_the_body_and_a_batch_is_its_cells_alone() -> None:
+    from protocell.sim import LoopBody
+    rule = LoopBody(CFG, 3, target=8.0, low=0.5, full=0.98, band=0.1, hurt=0.5, rest_below=0.01, floor=0.01, **LOOP)
+    rule.body(np.array([0.5, 0.99, 0.5]), np.array([0.0, 0.0, 0.6]))
+    assert rule.reads_body and rule.level_wanted().tolist() == [8.0, 0.5, 0.5]
+    harm = CFG.but(overflow_harm=2000.0)
+    starts = sample_starts(harm, "cave", 3, 16)
+    settings = [{"target": 8.0, "low": 0.5, "full": 0.98, "band": 0.05, "hurt": 0.5}, {"target": 4.0, "low": 0.02, "full": 0.3, "band": 0.2, "hurt": 0.2}]
+    base = {"controller": "loopbody", "rest_below": harm.rest_below, "floor": 0.01, **LOOP}
+    batch = starts.take([0, 1, 2] * len(settings))
+    spec = dict(base)
+    for key in settings[0]:
+        spec[key] = np.repeat([s[key] for s in settings], len(starts))
+    together = simulate(harm, batch, spec, seed=16, cell_ids=[NOISE_CELL_ID] * len(batch), record=True)
+    alone = [simulate(harm, starts, {**base, **s}, seed=16, cell_ids=[NOISE_CELL_ID] * len(starts), record=True) for s in settings]
+    for k in range(len(settings)):
+        for i in range(len(starts)):
+            assert together.cell_hash(k * len(starts) + i) == alone[k].cell_hash(i)
+    assert alone[0].cell_hash(0) != alone[1].cell_hash(0)

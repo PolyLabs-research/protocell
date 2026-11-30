@@ -144,3 +144,29 @@ B10):
   the body to be needed in at least three (it is in two); the body rule to fall more than 0.05 short of the ceiling
   under the spot for want of something better than a switch (it starves there for want of a rule that follows the
   spot); and both together to pass both marks.
+
+## 10. An addition: the chosen harm again, with rules that can follow the spot (2026-11-30; written before it ran)
+
+- **The owner's word on §8 and §9** (put to him with the three harms side by side, and my recommendation of both
+  together): "Include all six. Wrap up. Agree on three." I read it as: all six wirings from the start, the master
+  among them; the single system's chapter closed; and the third case of harm, both together.
+- **Why this part:** under the spot the probe said nothing of the body's worth, because its rules are built on B9, which
+  cannot follow the spot. B12 (stage 9b: loops that lean) survived the spot on all of its pilot's starts (D91).
+- **Two rules built on B12:**
+  - **B13, a level held by loops** (`protocell.sim.LoopHold`): B12, but above its level the signs turn, so its loops
+    back out of the light. With no level it is B12.
+  - **B14, the level chosen by the body** (`protocell.sim.LoopBody`): B13 with B11's choice of level by the reserve and
+    the damage.
+- **The run** (`experiments/stage10a.py --part loops`): under both harms together, the four trained worlds, the
+  probe's starts (seed 86; 1–16 choose, 17–32 report), on the reference. B13 over 40 settings (level 1, 2.5, 4, 7,
+  none; turn 0.04, 0.08; lean 2, 8; memory 5, 20; base 0.5; gain 15; steer 0, or 30 when shaded), then B14 over B11's
+  72 body settings with B13's best motor settings. The generalists, sitting still and the B9 family are the probe's,
+  on the same starts.
+- **Predictions:**
+  1. Under the spot a level held by loops (B13) survives on more than half of its starts.
+  2. Under the spot the body adds less than 0.05 to it: in that tight economy the cell never fills, so a level held
+     under the threshold is enough.
+  3. At home and when shaded the body adds at least 0.05, as with the B9 family.
+  4. Under flicker the body rule by loops (B14) beats the B9 family's (B11, 0.512).
+- **What it is for:** the best simple rule that reads the body, under the chosen harm, is the bar the cells with a
+  second system are held to in stage 10b.

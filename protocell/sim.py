@@ -329,13 +329,76 @@ class LoopAndLean(Controller):
             self.memory = mean.copy()
         trend = np.log((np.maximum(mean, 0.0) + self.floor) / (np.maximum(self.memory, 0.0) + self.floor))
         self.memory = self.memory + (mean - self.memory) / self.tau
-        level = np.clip(self.base + self.gain * trend, 0.0, 1.0)
         half_light = 0.5 * n * (np.abs(mean) + self.floor)
-        aim = np.arctan2(np.sin(self.psi) + self.steer * im / half_light, np.cos(self.psi) + self.steer * re / half_light)
+        way = self.way(mean)
+        if way is None:  # B12: always for the light
+            level = np.clip(self.base + self.gain * trend, 0.0, 1.0)
+            aim = np.arctan2(np.sin(self.psi) + self.steer * im / half_light, np.cos(self.psi) + self.steer * re / half_light)
+            by = np.clip(self.turn - self.lean * trend, 0.0, self.MAX_TURN)
+        else:  # B13 and B14: for the light (+1) or out of it (-1)
+            level = np.clip(self.base + self.gain * trend * way, 0.0, 1.0)
+            aim = np.arctan2(np.sin(self.psi) + self.steer * way * im / half_light, np.cos(self.psi) + self.steer * way * re / half_light)
+            by = np.clip(self.turn - self.lean * trend * way, 0.0, self.MAX_TURN)
         half = (np.cos(self.theta[None, :] - aim[:, None]) > self.HALF_TOLERANCE).astype(np.float64)
         resting = mean < self.rest_below
-        self.psi = np.where(resting, self.psi, self.psi + np.clip(self.turn - self.lean * trend, 0.0, self.MAX_TURN))
+        self.psi = np.where(resting, self.psi, self.psi + by)
         return np.where(resting[:, None], 0.0, level[:, None] * half)
+
+    def way(self, mean: np.ndarray) -> Optional[np.ndarray]:
+        """+1 where the cell is to make for the light and -1 where it is to back out of it, ``(P,)``; None: always for
+        the light (B12, its arithmetic untouched)."""
+        return None
+
+
+class LoopHold(LoopAndLean):
+    """B13 (docs/prereg/stage10a.md §10): B12 made to hold a light level. While the wall's mean sensed light is below its
+    ``target`` it is B12. Above it the signs turn: its path straightens while the light falls, it swims faster then, and
+    it steers for its darker side, so its loops back out of the light. It reads the light's level and nothing of the
+    body."""
+
+    def __init__(self, cfg: Config, population: int, turn: Any, lean: Any, base: Any, gain: Any, tau: Any, steer: Any, target: Any, rest_below: float,
+                 floor: float) -> None:
+        super().__init__(cfg, population, turn, lean, base, gain, tau, steer, rest_below, floor)
+        self.target = np.broadcast_to(np.asarray(target, dtype=np.float64), (population,)).copy()
+        if not np.all(self.target > 0.0):  # inf: no level is too bright (B12 again, by the signed arithmetic)
+            raise ValueError("the level held is positive")
+
+    def level_wanted(self) -> np.ndarray:
+        return self.target
+
+    def way(self, mean: np.ndarray) -> Optional[np.ndarray]:
+        return np.where(mean < self.level_wanted(), 1.0, -1.0)
+
+
+class LoopBody(LoopHold):
+    """B14 (docs/prereg/stage10a.md §10): B13 with the level chosen by the body, as B11 chooses B10's: a high level,
+    ``target``, while it is feeding and unhurt, and a low one, ``low``, otherwise. It stops feeding when its reserve
+    reaches ``full`` and starts again when the reserve has fallen ``band`` below that; it is hurt while its damage is at
+    least ``hurt``."""
+
+    reads_body = True
+
+    def __init__(self, cfg: Config, population: int, turn: Any, lean: Any, base: Any, gain: Any, tau: Any, steer: Any, target: Any, low: Any,
+                 full: Any, band: Any, hurt: Any, rest_below: float, floor: float) -> None:
+        super().__init__(cfg, population, turn, lean, base, gain, tau, steer, target, rest_below, floor)
+
+        def per_cell(value: Any) -> np.ndarray:
+            return np.broadcast_to(np.asarray(value, dtype=np.float64), (population,)).copy()
+
+        self.low, self.full, self.band, self.hurt = per_cell(low), per_cell(full), per_cell(band), per_cell(hurt)
+        if not (np.all(self.low > 0.0) and np.all(self.low <= self.target)):
+            raise ValueError("the low level is positive and no higher than the high one")
+        if not (np.all((self.full > 0.0) & (self.full <= 1.0)) and np.all((self.band > 0.0) & (self.band < self.full)) and np.all(self.hurt > 0.0)):
+            raise ValueError("full is in (0, 1], the band within it, and hurt above 0")
+        self.feeding = np.ones(population, dtype=bool)
+        self.damage = np.zeros(population)
+
+    def body(self, energy: np.ndarray, damage: np.ndarray) -> None:
+        self.feeding = np.where(energy >= self.full, False, np.where(energy < self.full - self.band, True, self.feeding))
+        self.damage = damage.copy()
+
+    def level_wanted(self) -> np.ndarray:
+        return np.where(self.feeding & (self.damage < self.hurt), self.target, self.low)
 
 
 class CircleAndSurge(Controller):
@@ -529,6 +592,12 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
     if kind == "looplean":
         return LoopAndLean(cfg, population, spec["turn"], spec["lean"], spec["base"], spec["gain"], spec["tau"], spec["steer"], spec["rest_below"],
                            spec["floor"])
+    if kind == "loophold":
+        return LoopHold(cfg, population, spec["turn"], spec["lean"], spec["base"], spec["gain"], spec["tau"], spec["steer"], spec["target"],
+                        spec["rest_below"], spec["floor"])
+    if kind == "loopbody":
+        return LoopBody(cfg, population, spec["turn"], spec["lean"], spec["base"], spec["gain"], spec["tau"], spec["steer"], spec["target"],
+                        spec["low"], spec["full"], spec["band"], spec["hurt"], spec["rest_below"], spec["floor"])
     if kind == "readrun":
         noise = CellNoise(seed, STREAM_WALK, keys, (), "uniform") if spec["aim"] == "random" else None
         return ReadAndRun(cfg, population, spec["aim"], spec["cycle"], spec["run"], spec["rest_below"], spec["still_above"], noise)

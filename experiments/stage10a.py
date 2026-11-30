@@ -328,6 +328,100 @@ def probe_part(out_root: Path, quick: bool, workers: int) -> Dict[str, Any]:
     return summary
 
 
+# --- part "loops" (§10): the chosen harm again, with rules that can follow the spot ----------------------------------------------
+
+LOOP_HARM = "both"  # the owner's choice of harm (2026-11-30)
+LOOP_MOTOR_KEYS = ("turn", "lean", "base", "gain", "tau", "steer")
+B13_GRID: Dict[str, Tuple[float, ...]] = {"target": (1.0, 2.5, 4.0, 7.0, math.inf), "turn": (0.04, 0.08), "lean": (2.0, 8.0), "base": (0.5,),
+                                          "gain": (15.0,), "tau": (5.0, 20.0), "steer": (0.0,)}
+B13_STEER_SHADED = (30.0,)
+QUICK_B13 = {"target": (4.0, math.inf), "turn": (0.08,), "lean": (8.0,), "base": (0.5,), "gain": (15.0,), "tau": (5.0,), "steer": (0.0,)}
+
+
+def loops_job(job: Mapping[str, Any]) -> Dict[str, Any]:
+    """One world under the chosen harm: B13 (a level held, by loops) over its grid, then B14 (the level by the body)
+    with B13's best motor settings."""
+    name, quick = job["world"], job["quick"]
+    cfg = world(name, LOOP_HARM, quick)
+    select, report = ((1, 3), (4, 6)) if quick else (SELECT, REPORT)
+    starts = sample_starts(cfg, "cave", report[1], SEED)
+    sel, rep = starts.take(np.arange(select[0] - 1, select[1])), starts.take(np.arange(report[0] - 1, report[1]))
+    t0 = time.time()
+    grid13 = dict(QUICK_B13 if quick else B13_GRID)
+    if name == "shaded" and not quick:
+        grid13["steer"] = B13_STEER_SHADED
+    c13 = combos(grid13)
+    s13 = run_rule(cfg, sel, "loophold", c13)
+    i13 = _best(s13["fitness"], s13["survived"])
+    out: Dict[str, Any] = {"world": name, "harm": LOOP_HARM}
+    out["B13"] = {**_told(run_rule(cfg, rep, "loophold", [c13[i13]]), 0), "setting": c13[i13], "select": float(s13["fitness"][i13].mean())}
+    motor = {k: c13[i13][k] for k in LOOP_MOTOR_KEYS}
+    c14 = [{**motor, **c} for c in combos(QUICK_B11 if quick else B11_GRID) if c["low"] <= c["target"]]
+    s14 = run_rule(cfg, sel, "loopbody", c14)
+    i14 = _best(s14["fitness"], s14["survived"])
+    out["B14"] = {**_told(run_rule(cfg, rep, "loopbody", [c14[i14]]), 0), "setting": c14[i14], "select": float(s14["fitness"][i14].mean())}
+    out["body_needed"] = out["B14"]["fitness"] - out["B13"]["fitness"]
+    out["seconds"] = time.time() - t0
+    return out
+
+
+def loops_part(out_root: Path, quick: bool, workers: int) -> Dict[str, Any]:
+    out = out_root / "loops"
+    probe = out_root / "probe" / "summary.json"
+    before = json.loads(probe.read_text())["harms"][LOOP_HARM] if probe.exists() else {}  # the same starts: the generalists and the B9 family
+    manifest = build_manifest(protocol="stage10a/loops", settings={"worlds": list(TRAINED), "harm": LOOP_HARM, "harms": harms(stage8.world("home"))[LOOP_HARM],
+                                                                  "select": list(SELECT), "report": list(REPORT),
+                                                                  "b13": {k: [str(x) for x in v] for k, v in B13_GRID.items()},
+                                                                  "b14": {k: [str(x) for x in v] for k, v in B11_GRID.items()},
+                                                                  "engine": "the reference (protocell.sim.simulate)", "quick": quick},
+                              seeds=[SEED], extra={"out": str(out)})
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(loops_job, [{"world": w, "quick": quick} for w in TRAINED]))
+    table = economy_table(out_root)
+    summary: Dict[str, Any] = {"harm": LOOP_HARM, "worlds": {}, "quick": quick}
+    rows: List[Dict[str, Any]] = []
+    for r in results:
+        w = r["world"]
+        top = table.get("spot" if w == "spot" else "home", {}).get(LOOP_HARM, {}).get("ceiling")
+        old = before.get(w, {})
+        r["ceiling"], r["room_over_body_rule"] = top, (None if top is None else top - r["B14"]["fitness"])
+        r["before"] = {"generalists_median": old.get("generalists", {}).get("median", {}).get("fitness"),
+                       "generalists_survival": old.get("generalists", {}).get("survival_of_all"), "B10": old.get("B10", {}).get("fitness"),
+                       "B11": old.get("B11", {}).get("fitness"), "still": old.get("still", {}).get("fitness")}
+        summary["worlds"][w] = r
+        rows.append({"world": w, "B13": r["B13"]["fitness"], "B13_survival": r["B13"]["survival"], "B13_level": r["B13"]["setting"]["target"],
+                     "B14": r["B14"]["fitness"], "B14_survival": r["B14"]["survival"], "body_needed": r["body_needed"], "ceiling": top,
+                     "B11_before": r["before"]["B11"], "generalists_median": r["before"]["generalists_median"]})
+        print(f"{time.time() - t0:6.0f}s {LOOP_HARM}, {w}: B13 {r['B13']['fitness']:.3f} ({r['B13']['survival']:.0%}; level {r['B13']['setting']['target']:g}); "
+              f"B14 {r['B14']['fitness']:.3f} ({r['B14']['survival']:.0%}); the body adds {r['body_needed']:+.3f}", flush=True)
+    summary["predictions"] = loops_predictions(summary["worlds"])
+    out.mkdir(parents=True, exist_ok=True)
+    write_csv(out / "loops.csv", tuple(rows[0]), rows)
+    (out / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True, default=float) + "\n")
+    finish_manifest(manifest, wall_seconds=time.time() - t0)
+    write_manifest(out / "manifest.json", manifest)
+    for q in summary["predictions"]:
+        print(f"prediction {q['number']}: {'holds' if q['holds'] else 'FAILS'}: {q['text']}", flush=True)
+    return summary
+
+
+def loops_predictions(worlds: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """The predictions of docs/prereg/stage10a.md §10, written before the part ran."""
+    spot, flicker = worlds.get("spot", {}), worlds.get("flicker", {})
+    needed = [w for w in ("home", "shaded") if w in worlds and worlds[w]["body_needed"] >= NEEDED]
+    b11 = flicker.get("before", {}).get("B11")
+    p = [
+        (1, "under the spot a level held by loops (B13) survives on more than half of its starts", bool(spot) and spot["B13"]["survival"] > 0.5,
+         spot.get("B13", {}).get("survival")),
+        (2, "under the spot the body adds less than 0.05 to it: a level held is enough there", bool(spot) and spot["body_needed"] < NEEDED, spot.get("body_needed")),
+        (3, "at home and when shaded the body adds at least 0.05, as with the B9 family", len(needed) == 2, {w: worlds[w]["body_needed"] for w in ("home", "shaded") if w in worlds}),
+        (4, "under flicker the body rule by loops (B14) beats the B9 family's (B11)", bool(flicker) and b11 is not None and flicker["B14"]["fitness"] > b11,
+         {"B14": flicker.get("B14", {}).get("fitness"), "B11": b11}),
+    ]
+    return [{"number": k, "text": t, "holds": bool(h), "values": v} for k, t, h, v in p]
+
+
 def economy_table(out_root: Path) -> Dict[str, Any]:
     path = out_root / "economy" / "summary.json"
     return json.loads(path.read_text()) if path.exists() else {}
@@ -364,13 +458,15 @@ def predictions(by_harm: Mapping[str, Mapping[str, Any]], marks: Mapping[str, An
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--part", choices=("economy", "probe"), required=True)
+    parser.add_argument("--part", choices=("economy", "probe", "loops"), required=True)
     parser.add_argument("--workers", type=int, default=1, help="worlds at a time, one process each (the probe)")
     parser.add_argument("--quick", action="store_true", help="the smoke test: short days, few starts, tiny grids; not a result")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
     if args.part == "economy":
         return economy_part(args.out)
+    if args.part == "loops":
+        return loops_part(args.out, args.quick, args.workers)
     return probe_part(args.out, args.quick, args.workers)
 
 
