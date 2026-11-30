@@ -1,0 +1,148 @@
+# Plan: stage 10b — a second system, and six ways of wiring it to the first
+
+**Written:** 2026-11-30, after the first chapter closed (D94) and stage 10a fixed the world (D97), on the owner's word
+("Include all six", D93). Before any search ran. **A draft until the owner has seen it:** nothing here spends money
+without his word on the exact terms (§10).
+
+## 1. The question
+
+The first chapter gave the cell one job, and a rule of six numbers turned out to do it (D92). The hypothesis is about
+systems interacting, so the cell now gets a second system and a world in which the first cannot cope alone.
+
+When a second system that senses the cell's own state is added, **does it matter how the two are wired together?** The
+owner's thesis says it does: systems that grow together and share one network should do better than finished parts
+with connectors, and better than a master set over complete controllers, which "is effectively daisy chaining and the
+network won't learn the relationships" (D85).
+
+## 2. The world (stage 10a; D97)
+
+- Stage 8's four trained worlds (home, flicker, the spot, shaded) under **both harms together:** light above 4 harms,
+  and so does light a full cell cannot store. The constants are stage 10a's.
+- **What it asks of a cell.** The seeker senses light relative to its recent level. It cannot tell bright light from
+  harmful light, and it has no sense of its reserve. Today's generalists die here: no life survives at home, under
+  flicker or under the spot, and a quarter when shaded.
+- **What the rules say.** A rule that reads the light's level and the body survives every start in all four worlds. The
+  body is needed at home, under flicker and when shaded; under the spot a light level held is enough (D97). A rule
+  reads the level of the light directly. The cell cannot, so for the cell the damage it senses is its only sign of
+  harmful light.
+
+## 3. The cells (`protocell/keeper.py`; tested in `tests/test_keeper.py`)
+
+- **The seeker:** the cell of stages 5 to 9, unchanged: 16 wall neurons, 8 core neurons, 135 numbers.
+- **The keeper:** 4 neurons that sense the reserve and the damage, each through a weight of its own, with their own
+  links to each other, biases and time constants: 32 numbers. It has no cilia. It can act only through the seeker.
+- **Six wirings.** Only what may cross between the two changes:
+
+  | wiring | what crosses | numbers searched |
+  |---|---|---|
+  | **apart** | nothing: the keeper is there and cannot be heard | 167 |
+  | **wire** | one keeper neuron feeds every core neuron; nothing comes back | 175 |
+  | **bolted** | every link between keeper and core, both ways, onto a seeker held fixed | 96 |
+  | **grown** | the same links, with the seeker free to change too | 231 |
+  | **one** | no boundary: the keeper's neurons also reach the wall, and the core's also sense the body | 271 |
+  | **master** | two complete seekers share the wall and the light; a third network of 4 neurons senses the body and mixes their beats | 301 |
+
+- **Every cell starts as the reference generalist** (8219 at 800 generations, named by rule in D94): the seeker is that
+  cell, and the keeper and every link are zero. Such a cell lives the generalist's life bit for bit, in every wiring
+  (tested). In the master both seekers start as it.
+- **The master mixes beats:** each cilium beats at the second seeker's level moved toward the first's by the master's
+  first neuron. The master senses the body only. The two seekers do not hear each other or the master.
+
+## 4. The searches
+
+- **CMA-ES, as stage 8's:** 96 cells a generation, each on 8 starts (2 in each of the four worlds), the champion chosen
+  on fixed validation starts. 400 generations.
+- **From the embedded generalist,** not from random genomes. This chapter asks about wiring, not about whether
+  seeking evolves (chapter 1 answered that).
+- **The harm is eased in:** over the first 100 generations both harms' constants rise in a straight line from nothing
+  to their full size, so the start is at home where it begins. The champion is chosen from generation 101 on. An eased
+  path is a designed aid, as stage 4b's was.
+- **The first step** (sigma, as a share of each number's range) is set by a probe (§6), one value for all six wirings.
+- **Five runs a wiring, thirty in all,** on the compiled life, extended for this world and these cells and checked
+  against the reference before any use (§9). Every reported number is made on the reference.
+- **Search effort is equal in lives,** not in numbers searched: the wirings differ in how many numbers they have, and
+  that is part of what a wiring is.
+
+## 5. The test (the reference simulator; stage 7's protocol)
+
+- The four trained worlds under both harms. A fresh seed; starts 1–50 choose the rules' settings, 51–150 report.
+- **Cells:** each run's champion; the reference generalist as it is; sitting still.
+- **The bar in each world: the best rule that may read the body,** the best of B11 and B14 over stage 10a's grids, chosen
+  on starts 1–50. Beside it, the best rule that reads only the light (B10, B13).
+- **Measures:** fitness, survival and cause of death; the share of the gap from sitting still to the bar that a
+  champion closes; differences with a 95% interval (paired bootstrap over starts, 10,000 resamples).
+- **A wiring's score** is its median champion's (the third of five by mean fitness over the four worlds).
+
+## 6. Before the runs: two probes and a pilot (none is a result)
+
+1. **The step probe** (local, free). Around the embedded generalist in the grown wiring, with no harm: 96 samples at
+   each of sigma 0.005, 0.01, 0.02 and 0.05, each on stage 8's validation starts at home. The first step is the largest
+   at which at least half the samples keep 0.9 of the generalist's own fitness.
+2. **The bars again** on fresh starts (local, free): do stage 10a's sixteen starts a world stand at fifty?
+3. **The pilot:** one run each of grown and apart, at the plan's sizes. It shows whether the search climbs once the harm
+   is in, and what a run costs. If neither climbs above the reference generalist's own score under the harm, the runs
+   do not go ahead as planned: the eased path, the step or the keeper's senses are looked at first, as after stage 4b.
+   After the pilot the sizes of §4 may be amended, once, before the runs, and the amendment recorded.
+
+## 7. Criteria
+
+- **K (a cell that keeps itself):** in the grown wiring at least 3 of the 5 champions do the bar's job, 0.9 of the gap
+  from sitting still, in all four trained worlds.
+- **T (the thesis, three comparisons):** grown's median champion beats bolted's, wire's and the master's, each with the
+  interval of the difference in mean fitness over the four worlds above 0.
+- **Reported with no criterion:**
+  - every wiring against every other, and against apart: what hearing the keeper is worth;
+  - **does behaviour depend on the cell's state in the same light?** Each champion lives again with its keeper told a
+    fixed state (hungry: reserve 0.5; full: reserve 1; each with damage 0 and with damage 0.5) while its true body runs
+    on. The measure is the mean light at its wall by day under each;
+  - **the whole against its parts:** each champion with its links cut (the master's mix held at its lifetime mean), and
+    with its body senses held at their lifetime means, without searching again;
+  - **is what crosses more than a switch?** Each champion with every keeper neuron's output, as the seeker hears it,
+    replaced by one of two levels (its mean below and above its median). If the cell keeps 0.9 of what the links are
+    worth, what crosses is a switch;
+  - what the seeker became: each champion's seeker alone, in stage 8's worlds without harm, against the reference
+    generalist.
+
+## 8. Predictions (mine; written before anything ran)
+
+1. **Apart fails:** its median champion closes less than half of the bar's gap at home, and survives on fewer than half
+   of its starts under the spot. A seeker that cannot hear its keeper has no sign of harm.
+2. **A wire is enough to live:** wire's median champion survives on at least 0.9 of its starts at home.
+3. **K holds.**
+4. **Grown beats bolted** (T's first comparison holds): a seeker held fixed has no way to back out of the light that
+   links into its core can find in 400 generations.
+5. **Grown does not beat wire** (T's second fails): the rules needed one switch on the reserve, and one neuron can carry
+   one switch.
+6. **Grown beats the master** (T's third holds), and the master's median champion closes less than 0.9 of the bar's gap
+   at home.
+7. **One is level with grown:** their median champions differ by less than 0.05 in mean fitness.
+8. **What crosses in grown's champions is a switch,** by §7's test, in at least 3 of the 5.
+
+Predictions 5 and 8 go against the owner's thesis, and 4 and 6 with it.
+
+## 9. The compiled life (`protocell/fast.py`), before any search uses it
+
+- **To be added:** overflow harm; the body's two signals as inputs to a network; a network of up to 52 neurons; the
+  master's second wall and its mix.
+- **Checked as D48 and D49 checked it:** the same bits as the reference under the C library's maths, for every wiring,
+  with and without harm; and the same outcomes on fresh starts (survival and fitness, paired with the reference).
+- **Double precision on the CPU only.** The single-precision and GPU forms refuse these cells until they have them.
+
+## 10. Where it runs, and what it costs (the owner's word before any launch)
+
+- **Local and free:** the probes of §6, the engine's check, the test and every reading.
+- **Pods:** the pilot (2 runs) and the thirty runs. A stage 8 run of 400 generations costs about 25 cents on a 16-vCPU
+  pod with the compiled life. These cells have 28 neurons in place of 24, the master's 52, so I expect 30 to 40 cents a
+  run and about a dollar for a master's: **about $1 for the pilot and $12 to $15 for the thirty,** to be put to him as
+  exact terms (flavour, rate, hours, worst cost) once the engine's speed on these cells is measured, and again before
+  the thirty.
+- **Here instead:** a run is about five core-hours, and this machine gives one core. The thirty would take weeks.
+
+## 11. What it cannot show
+
+- That a wiring is better in general. It is one world, one keeper of four neurons, one search and one start.
+- That integration needs evolution from nothing: every cell starts as a finished seeker, so "grown together" here means
+  grown together from that point on.
+- Anything about learning within a lifetime.
+- The master tested is one master: one that mixes beats and senses only the body. A master that hears its swimmers, or
+  switches by more than a mix, is a different one.
