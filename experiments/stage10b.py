@@ -202,6 +202,70 @@ def run_phase(phase: str, wiring: str, replicate: int, out_root: Path, workers: 
     return out
 
 
+# --- the pilot's reading (plan §6.3; not a result) -------------------------------------------------------------------------
+
+def reference_validation(workers: int, quick: bool) -> Dict[str, Dict[str, float]]:
+    """The reference generalist as it is, on each trained world's validation starts under the full harm: what a search
+    starts from (set in any wiring it lives this same life)."""
+    jobs = [{"cfg": wcfg, "mode": "fourier1", "seed": VALIDATION_SEED, "starts": wstarts, "genome": reference_genome()}
+            for _, wcfg, wstarts in validation_worlds("grown", quick)]
+    with ProcessPoolExecutor(max_workers=max(1, workers)) as pool:
+        parts = list(fast.Mapper(pool.map)(evolve.validation_job, jobs))
+    out = {w: {"fitness": v["fitness"], "survival": v["survival"]} for w, v in zip(TRAINED, parts)}
+    out["all"] = {k: float(np.mean([out[w][k] for w in TRAINED])) for k in ("fitness", "survival")}  # equal starts a world
+    return out
+
+
+def _rows(path: Path) -> List[Dict[str, str]]:
+    import csv
+
+    with path.open() as f:
+        return list(csv.DictReader(f))
+
+
+def pilot_outcome(out_root: Path, workers: int, quick: bool) -> Dict[str, Any]:
+    """Whether each pilot run climbs once the harm is in: its champion against the reference generalist under the full
+    harm, world by world; the best validation by generation; the training scores as the harm comes in."""
+    ref = reference_validation(workers, quick)
+    _, ease = sizes(quick)
+    runs: Dict[str, Any] = {}
+    for wiring, seeds in SEEDS["pilot"].items():
+        out = out_root / "pilot" / f"{wiring}-{seeds[0]}"
+        if not (out / "champion.json").exists():
+            continue
+        champ = json.loads((out / "champion.json").read_text())
+        by_world = {r["world"]: {"fitness": float(r["validation_fitness"]), "survival": float(r["validation_survival"])}
+                    for r in _rows(out / "validation_worlds.csv") if int(r["generation"]) == champ["generation"] and int(r["rank"]) == champ["rank"]}
+        best_by_gen: Dict[int, float] = {}
+        for r in _rows(out / "validation.csv"):
+            g = int(r["generation"])
+            if g > 0:
+                best_by_gen[g] = max(best_by_gen.get(g, -1.0), float(r["validation_fitness"]))
+        history = {int(r["generation"]): r for r in _rows(out / "generations.csv")}
+        marks = sorted({1, ease, ease + 1, *range(50, max(history) + 1, 50)} & set(history))
+        runs[wiring] = {
+            "seed": seeds[0], "champion_generation": champ["generation"], "champion_candidate": champ["candidate"],
+            "champion": {"fitness": champ["validation_fitness"], "survival": champ["validation_survival"]}, "champion_by_world": by_world,
+            "less_reference": champ["validation_fitness"] - ref["all"]["fitness"],
+            "less_reference_by_world": {w: by_world[w]["fitness"] - ref[w]["fitness"] for w in TRAINED if w in by_world},
+            "climbs": champ["validation_fitness"] > ref["all"]["fitness"],
+            "best_validation_by_generation": {str(g): best_by_gen[g] for g in sorted(best_by_gen) if g % 50 == 0 or g in (10, ease)},
+            "training": {str(g): {"best": float(history[g]["best_fitness"]), "median": float(history[g]["median_fitness"]),
+                                  "share_surviving_all": float(history[g]["share_surviving_all"])} for g in marks},
+            "seconds": float(sum(float(r["seconds"]) for r in history.values()))}
+    summary = {"reference": ref, "runs": runs, "either_climbs": any(r["climbs"] for r in runs.values()), "quick": quick}
+    (out_root / "pilot").mkdir(parents=True, exist_ok=True)
+    (out_root / "pilot" / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    for w in TRAINED:
+        print(f"{w:8s} reference {ref[w]['fitness']:.3f} ({ref[w]['survival']:.0%})" +
+              "".join(f"; {k} {r['champion_by_world'][w]['fitness']:.3f} ({r['champion_by_world'][w]['survival']:.0%})" for k, r in runs.items()
+                      if w in r["champion_by_world"]), flush=True)
+    for k, r in runs.items():
+        print(f"{k}: champion (gen {r['champion_generation']}) {r['champion']['fitness']:.3f}, {r['champion']['survival']:.0%} surviving, "
+              f"{r['less_reference']:+.3f} on the reference's {ref['all']['fitness']:.3f}: {'climbs' if r['climbs'] else 'does not climb'}", flush=True)
+    return summary
+
+
 def run_name(spec: str) -> str:
     """Where a pod's run spec ("PHASE:WIRING:REPLICATE", as cloud/run_stage8b.sh takes it) leaves its run, under this
     stage's data: "pilot:grown:1" -> "pilot/grown-10001". The step probe ("step") leaves no run."""
@@ -232,7 +296,7 @@ def status(out_root: Path) -> List[Dict[str, Any]]:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--phase", required=True, choices=["step", "pilot", "run", "status"])
+    parser.add_argument("--phase", required=True, choices=["step", "pilot", "run", "status", "pilot-read"])
     parser.add_argument("--wiring", choices=list(keeper.WIRINGS))
     parser.add_argument("--replicate", type=int, nargs="+", default=[1], help="one run, or several one after another")
     parser.add_argument("--workers", type=int, default=8)
@@ -248,6 +312,8 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
         return rows
     if args.phase == "step":
         return step_phase(args.out, args.workers, args.quick)
+    if args.phase == "pilot-read":
+        return pilot_outcome(args.out, args.workers, args.quick)
     if not args.wiring:
         raise SystemExit("--wiring is needed")
     return [run_phase(args.phase, args.wiring, r, args.out, args.workers, args.quick, args.stop_after, args.chunk) for r in args.replicate]

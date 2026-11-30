@@ -45,3 +45,15 @@ def test_a_run_starts_from_the_generalist_and_finishes(tmp_path, wiring: str) ->
     mine = [r for r in rows if r["wiring"] == wiring and r["done"]]
     assert len(mine) == 1 and mine[0]["generation"] == 3
     assert np.load(out / "mean.npy").reshape(-1).shape == (manifest["settings"]["genome_length"],)
+
+
+def test_the_pilots_reading(tmp_path) -> None:
+    for wiring in ("grown", "apart"):
+        stage10b.run_phase("pilot", wiring, 1, tmp_path, 1, True, None)
+    s = stage10b.pilot_outcome(tmp_path, 1, True)
+    assert set(s["runs"]) == {"grown", "apart"} and set(s["reference"]) == {*stage8.TRAINED, "all"}
+    for r in s["runs"].values():
+        assert set(r["champion_by_world"]) == set(stage8.TRAINED)
+        assert abs(r["less_reference"] - (r["champion"]["fitness"] - s["reference"]["all"]["fitness"])) < 1e-12
+        assert abs(r["champion"]["fitness"] - sum(v["fitness"] for v in r["champion_by_world"].values()) / 4) < 1e-12  # equal starts a world
+    assert (tmp_path / "pilot" / "summary.json").exists()
