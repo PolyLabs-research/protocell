@@ -403,3 +403,43 @@ senses.
 
 **Terms** (the owner's, as described in D100): three cpu5c 16-vCPU pods at $0.56/h, a 1.5 h deadline each, worst $2.52,
 about $1 expected; one run a pod; slow hosts held and given back (`HOLD_SLOW`).
+
+### 14a. The second pilot's outcome (2026-11-30; not a result)
+
+**Ran:** steps, senses and both, one run each, on three cpu5c pods (code `9e1d1e3`, 16 workers, 24 to 27 minutes a run);
+the reading (`--phase pilot-read`) and the senses-cut check (`stage10b_look --part deaf`, code `7e23df1`, and after the
+numbers were seen, `5eb338f`, which also cuts each sense alone) here; data in `docs/data/stage10b/pilot2/`,
+`docs/data/stage10b/pilot/summary.json` and `docs/data/stage10b/look/deaf.json`.
+
+On the validation starts under the full harm (fitness, surviving):
+
+| world | the reference | plain (first pilot) | steps | senses | both |
+|---|---|---|---|---|---|
+| home | 0.084 (0%) | 0.312 (42%) | 0.576 (100%) | 0.588 (100%) | 0.590 (100%) |
+| flicker | 0.118 (0%) | 0.484 (83%) | 0.484 (67%) | 0.521 (83%) | 0.512 (67%) |
+| the spot | 0.090 (0%) | 0.333 (0%) | 0.467 (58%) | 0.491 (100%) | 0.510 (100%) |
+| shaded | 0.308 (33%) | 0.393 (58%) | 0.426 (67%) | 0.396 (58%) | 0.434 (67%) |
+| **all four** | **0.150 (8%)** | **0.380 (46%)** | **0.488 (73%)** | **0.499 (85%)** | **0.512 (83%)** |
+| with the senses of the body cut | | 0.377 (42%) | 0.192 (12%) | 0.183 (12%) | 0.165 (12%) |
+| with only the reserve cut | | 0.363 | 0.329 (46%) | 0.385 (58%) | 0.200 (17%) |
+| with only the damage cut | | 0.365 | 0.238 (27%) | 0.190 (12%) | 0.175 (10%) |
+
+- **Every change works, alone or together.** Each variant's champion is 0.11 to 0.13 above plain's, survives every
+  validation start at home, and survives under the spot (58% to 100%), where plain's survived none.
+- **Their behaviour depends on the cell's state.** Cut the keeper's senses of the body and each falls to 0.17 to 0.19,
+  below plain; plain's senses are worth 0.003. The damage is the sense each needs most; in steps and both the reserve
+  matters too.
+- **Steps grew its senses from nothing:** its keeper's weights from the damage went from 0 to 6.5 and 6.1 in two
+  neurons; nothing was set by hand.
+- **The climb went on at the full harm:** the best validation rose from generation 100 to 400 by 0.04 (steps), 0.11
+  (senses) and 0.01 (both), against plain's 0.02.
+- **Still below the rules:** at home the champions reach 0.58 to 0.59; under flicker 0.48 to 0.52 and when shaded 0.40 to
+  0.43, where the best body rules scored 0.64 and 0.60 on stage 10a's starts.
+
+**Predictions:** 1 holds (both: 0.512, surviving all of the spot's starts). 4 holds (cutting both's senses costs 0.347).
+**2 and 3 fail:** I expected each change alone to stay within 0.05 of plain; each is 0.11 to 0.12 above it. They rested
+on the fifth look (§13c), which found no slope along straight lines to one cell built by hand. The searches found other
+cells, by other paths; that look said nothing about those.
+
+**What follows (§14):** all three variants pass prediction 1's bar, where I expected one. Which goes into the thirty runs
+is the owner's call (D101).

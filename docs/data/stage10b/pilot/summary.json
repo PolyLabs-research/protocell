@@ -219,6 +219,303 @@
     }
    },
    "seconds": 1600.3110000000004
+  },
+  "grown steps": {
+   "seed": 10001,
+   "champion_generation": 370,
+   "champion_candidate": "sample 1",
+   "champion": {
+    "fitness": 0.48848636999232414,
+    "survival": 0.7291666666666666
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.576296934872,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.484190139291,
+     "survival": 0.666666666667
+    },
+    "spot": {
+     "fitness": 0.467432636831,
+     "survival": 0.583333333333
+    },
+    "shaded": {
+     "fitness": 0.426025768975,
+     "survival": 0.666666666667
+    }
+   },
+   "less_reference": 0.33819574849117484,
+   "less_reference_by_world": {
+    "home": 0.4920237295629695,
+    "flicker": 0.3657300711357137,
+    "spot": 0.3774197501211157,
+    "shaded": 0.1176094431446037
+   },
+   "climbs": true,
+   "best_validation_by_generation": {
+    "10": 0.166092210846,
+    "50": 0.293211808407,
+    "100": 0.436488793894,
+    "150": 0.447936826633,
+    "200": 0.424933747717,
+    "250": 0.442717847083,
+    "300": 0.460619865805,
+    "350": 0.457609838282,
+    "400": 0.477452976948
+   },
+   "training": {
+    "1": {
+     "best": 0.568932849529,
+     "median": 0.382828198237,
+     "share_surviving_all": 0.0208333333333
+    },
+    "50": {
+     "best": 0.456535963491,
+     "median": 0.334601447881,
+     "share_surviving_all": 0.0
+    },
+    "100": {
+     "best": 0.49327471056,
+     "median": 0.298825671,
+     "share_surviving_all": 0.0
+    },
+    "101": {
+     "best": 0.454900424495,
+     "median": 0.266210894089,
+     "share_surviving_all": 0.0
+    },
+    "150": {
+     "best": 0.504283954216,
+     "median": 0.266042003315,
+     "share_surviving_all": 0.0
+    },
+    "200": {
+     "best": 0.573770000858,
+     "median": 0.366719881895,
+     "share_surviving_all": 0.0104166666667
+    },
+    "250": {
+     "best": 0.546535779902,
+     "median": 0.362095319424,
+     "share_surviving_all": 0.0
+    },
+    "300": {
+     "best": 0.525752952571,
+     "median": 0.325772933331,
+     "share_surviving_all": 0.0
+    },
+    "350": {
+     "best": 0.489275153875,
+     "median": 0.325286176361,
+     "share_surviving_all": 0.0
+    },
+    "400": {
+     "best": 0.500321302073,
+     "median": 0.347400662057,
+     "share_surviving_all": 0.0
+    }
+   },
+   "seconds": 1449.993000000001
+  },
+  "grown senses": {
+   "seed": 10001,
+   "champion_generation": 400,
+   "champion_candidate": "sample 3",
+   "champion": {
+    "fitness": 0.49898120892508985,
+    "survival": 0.8541666666666666
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.588458415449,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.520635585059,
+     "survival": 0.833333333333
+    },
+    "spot": {
+     "fitness": 0.491294457279,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.395536377912,
+     "survival": 0.583333333333
+    }
+   },
+   "less_reference": 0.34869058742394055,
+   "less_reference_by_world": {
+    "home": 0.5041852101399696,
+    "flicker": 0.40217551690371367,
+    "spot": 0.40128157056911573,
+    "shaded": 0.08712005208160373
+   },
+   "climbs": true,
+   "best_validation_by_generation": {
+    "10": 0.200857309712,
+    "50": 0.229417302756,
+    "100": 0.386086558048,
+    "150": 0.398482824222,
+    "200": 0.446950411434,
+    "250": 0.460466353885,
+    "300": 0.478608280887,
+    "350": 0.482453235322,
+    "400": 0.498981208925
+   },
+   "training": {
+    "1": {
+     "best": 0.562572860078,
+     "median": 0.52237684516,
+     "share_surviving_all": 0.0833333333333
+    },
+    "50": {
+     "best": 0.424373423221,
+     "median": 0.334647912277,
+     "share_surviving_all": 0.0
+    },
+    "100": {
+     "best": 0.52503419609,
+     "median": 0.335682571651,
+     "share_surviving_all": 0.0
+    },
+    "101": {
+     "best": 0.426382462174,
+     "median": 0.301583234562,
+     "share_surviving_all": 0.0
+    },
+    "150": {
+     "best": 0.463289815717,
+     "median": 0.244407988695,
+     "share_surviving_all": 0.0
+    },
+    "200": {
+     "best": 0.590162492868,
+     "median": 0.511562903858,
+     "share_surviving_all": 0.0833333333333
+    },
+    "250": {
+     "best": 0.572453284862,
+     "median": 0.471587592391,
+     "share_surviving_all": 0.0
+    },
+    "300": {
+     "best": 0.577363186259,
+     "median": 0.487157797828,
+     "share_surviving_all": 0.0208333333333
+    },
+    "350": {
+     "best": 0.52727377828,
+     "median": 0.461823333811,
+     "share_surviving_all": 0.0
+    },
+    "400": {
+     "best": 0.520946889385,
+     "median": 0.501914149622,
+     "share_surviving_all": 0.0
+    }
+   },
+   "seconds": 1612.424
+  },
+  "grown both": {
+   "seed": 10001,
+   "champion_generation": 340,
+   "champion_candidate": "mean",
+   "champion": {
+    "fitness": 0.5115431222623267,
+    "survival": 0.8333333333333334
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.590340017647,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.511753342653,
+     "survival": 0.666666666667
+    },
+    "spot": {
+     "fitness": 0.509947767033,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.434131361717,
+     "survival": 0.666666666667
+    }
+   },
+   "less_reference": 0.3612525007611773,
+   "less_reference_by_world": {
+    "home": 0.5060668123379696,
+    "flicker": 0.3932932744977137,
+    "spot": 0.41993488032311577,
+    "shaded": 0.1257150358866037
+   },
+   "climbs": true,
+   "best_validation_by_generation": {
+    "10": 0.224445148701,
+    "50": 0.398934356451,
+    "100": 0.487480008566,
+    "150": 0.467203638834,
+    "200": 0.480308659496,
+    "250": 0.497089485251,
+    "300": 0.473077726513,
+    "350": 0.49569337065,
+    "400": 0.498485459823
+   },
+   "training": {
+    "1": {
+     "best": 0.559672305088,
+     "median": 0.419513298023,
+     "share_surviving_all": 0.0
+    },
+    "50": {
+     "best": 0.486837327477,
+     "median": 0.336940029647,
+     "share_surviving_all": 0.0
+    },
+    "100": {
+     "best": 0.547017489915,
+     "median": 0.387521967584,
+     "share_surviving_all": 0.0
+    },
+    "101": {
+     "best": 0.542399963539,
+     "median": 0.367268185766,
+     "share_surviving_all": 0.0
+    },
+    "150": {
+     "best": 0.538905122482,
+     "median": 0.308742452809,
+     "share_surviving_all": 0.0
+    },
+    "200": {
+     "best": 0.59533831014,
+     "median": 0.51264164233,
+     "share_surviving_all": 0.239583333333
+    },
+    "250": {
+     "best": 0.584535969546,
+     "median": 0.479465812569,
+     "share_surviving_all": 0.0
+    },
+    "300": {
+     "best": 0.593324940098,
+     "median": 0.491520857661,
+     "share_surviving_all": 0.0416666666667
+    },
+    "350": {
+     "best": 0.56426204508,
+     "median": 0.475170641109,
+     "share_surviving_all": 0.0625
+    },
+    "400": {
+     "best": 0.526174665603,
+     "median": 0.450694013437,
+     "share_surviving_all": 0.0
+    }
+   },
+   "seconds": 1583.4809999999993
   }
  },
  "either_climbs": true,

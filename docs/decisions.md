@@ -4435,3 +4435,42 @@ that makes the seeker back out; the straight lines from the searches' start to a
 
 **Impact:** this entry; `experiments/stage10b_look.py`; `tests/test_stage10b_look.py`; `protocell/sim.py` (a controller
 a caller builds); `docs/prereg/stage10b.md` (§13); `docs/data/stage10b/look/`.
+
+## D101 — Stage 10b's second pilot: either change alone or both make the second system work; the cells' behaviour now depends on their own state; two of four predictions fail (not a result)
+
+**Date:** 2026-11-30  
+**Why:** D100 C; the owner: "Go ahead as described."  
+**Ran:** the grown wiring's variants steps, senses and both, one run each on three cpu5c pods (code `9e1d1e3`), on the
+first pilot's grown run's seed (paired); the reading and a senses-cut check here. The table is in the plan's §14a.
+
+### A. Measured
+1. **Every variant beats plain** (0.380, 46% surviving) by 0.11 to 0.13 over the four worlds: steps 0.488 (73%),
+   senses 0.499 (85%), both 0.512 (83%). Each survives every validation start at home (plain 42%) and survives under
+   the spot (58%, 100%, 100%; plain none).
+2. **The senses carry it.** Cutting the keeper's senses of the body drops each champion to 0.17 to 0.19; plain's are
+   worth 0.003. The damage is needed in all three; the reserve in steps and both.
+3. **Steps evolved its senses from zero** (the damage's weights reached 6.5 and 6.1 in two of its keeper's neurons).
+4. **Below the body rules** under flicker and when shaded, near them at home (indicative: the rules' numbers are on
+   stage 10a's starts).
+5. **Predictions:** 1 and 4 hold; **2 and 3 fail.** I read the fifth look (D100 A.5) as saying neither change alone
+   gives a slope; it showed only that there is none along straight lines to one hand-built cell.
+6. **Cost,** from the pods' own times: 28.4, 31.7 and 31.5 minutes at $0.56/h, about **$0.86**; no slow host.
+
+### B. Reading
+1. **The first pilot's failure was the search's, and either change mends it.** Large first steps for the keeper and
+   the links let the search find senses and links that matter; a keeper that starts sensing lets small steps on the
+   links find their use.
+2. **Two systems, integrated in the sense the plan named:** the same cell behaves differently in the same light
+   according to its own state, and without its sense of that state it does worse than a cell that never had one.
+3. **One run each.** The three variants' differences (0.024 at most) mean nothing yet.
+4. **D100 B.3 stands; its C.1 claim that both changes are needed together is withdrawn.**
+
+### C. Decisions (the owner's)
+1. **The variant for the thirty runs.** My recommendation: **steps** (nothing set by hand: the keeper's senses evolve
+   with everything else, which the thesis asks for; it is within 0.024 of both). The other choice, both, scored highest
+   and survived every start under the spot.
+2. **The thirty runs' terms,** to be put to him before any launch; the account's balance limits them (D101 C.3).
+3. **The test and the three readings** to be built before the runs are read (plan §5, §7).
+
+**Impact:** this entry; `docs/prereg/stage10b.md` (§14a); `docs/data/stage10b/pilot2/`, `docs/data/stage10b/look/deaf.json`;
+`protocell/cmaes.py`, `experiments/stage10b.py`, `experiments/stage10b_look.py`, `cloud/run_stage8b.sh`; the tests.

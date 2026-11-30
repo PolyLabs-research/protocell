@@ -1,0 +1,62 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-ch2/experiments/stage10b_look.py --part deaf",
+ "created_at": "2026-11-30T22:26:53+00:00",
+ "git": {
+  "branch": "chapter2",
+  "dirty": true,
+  "sha": "5eb338f7fbd01e195b68764b05fdbf936da5f0fd"
+ },
+ "manifest_version": 1,
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage10b/look/deaf",
+ "seeds": [
+  93
+ ],
+ "settings": {
+  "part": "deaf",
+  "quick": false,
+  "switch_grid": {
+   "band": [
+    0.02,
+    0.1
+   ],
+   "full": [
+    0.9,
+    0.98
+   ],
+   "hurt": [
+    0.2,
+    0.5
+   ],
+   "scale": [
+    1.0,
+    2.0
+   ]
+  },
+  "worlds": null
+ },
+ "timing": {
+  "wall_seconds": 41.708478927612305
+ }
+}
