@@ -1,7 +1,10 @@
-# Stages 4 to 8e: a world with room, a cell that can use it, cells that beat every simple rule there, and how far that travels
+# Stages 4 to 9b: a world with room, a cell that can use it, cells that beat every simple rule first tried, and the rule read from them that matches them
+
+*Retitled 2026-11-30 (D92).* Until then the title read "cells that beat every simple rule there, and how far that
+travels". Two rules written later, B9 and B12, reach the cells; B12 was read from them (§20, §22).
 
 **Written:** 2026-11-13, at the owner's request (D31 C1), from the decisions log and the data under `docs/data/`; stage 6
-added on 2026-11-14 (D33 C1) stage 6b on 2026-11-15 (D37 C1) stage 7 the same day (D40 C1) stage 8 on 2026-11-16 (D42 C1) the reading of champion 8102 on 2026-11-24 (D45 C1) and the compiled life and stage 8b on 2026-11-25 (D58 C2); the rate of generalists corrected on 2026-11-26 from stage 8c (D63), and stage 8c and the reading of stage 8b's cells added the same day (D64); stage 8d, the reading of the fifteen and the single-precision engine on 2026-11-27 (D71); how a circle climbs and stage 8e on 2026-11-28 (D80). It adds no result; each number is from the entry named beside it.
+added on 2026-11-14 (D33 C1) stage 6b on 2026-11-15 (D37 C1) stage 7 the same day (D40 C1) stage 8 on 2026-11-16 (D42 C1) the reading of champion 8102 on 2026-11-24 (D45 C1) and the compiled life and stage 8b on 2026-11-25 (D58 C2); the rate of generalists corrected on 2026-11-26 from stage 8c (D63), and stage 8c and the reading of stage 8b's cells added the same day (D64); stage 8d, the reading of the fifteen and the single-precision engine on 2026-11-27 (D71); how a circle climbs and stage 8e on 2026-11-28 (D80); stages 9 and 9b, the home champions against B9, and where the chapter ends, on 2026-11-30 (D94). It adds no result; each number is from the entry named beside it.
 
 ## The question
 
@@ -36,6 +39,9 @@ Stages 4 to 6 asked four things in turn:
 | does more time carry the near-misses over | Yes: all 8 are generalists at 800 generations, well over the line; time made 1 of 6 runs that did not follow the spot follow it | D69 |
 | how a circle climbs toward the light | By dwelling: the path turns more slowly while the cell heads for the light, because the pattern of its beating travels round the wall against the body's turn. Speed adds the smaller part (an earlier answer, "by speed", was wrong) | D75, D84, D89 |
 | the rate at 800 generations, from runs nobody chose | 19 of 30, about two in three (46% to 78%). Every run that followed the spot at 400 gets there, and 4 of 12 that moved but did not; circling at 400 does not foretell which | D79 |
+| is the generalists' lead a simple rule nobody had written | In part. A fifth rule, B9 (swim faster while the light rises), tuned per world, is level with them at home and within a tenth in eight of nine worlds; under the travelling spot no setting of it survives | D83 |
+| do the champions made at home beat that rule at home | No. The best, 6402, is level with it; the other three are below | D88 |
+| does the generalists' own way of climbing, written as a rule, reach them | Yes. B12 (loops that lean), tuned per world, reaches the median generalist in all four trained worlds, the spot among them, and is the best rule in eight of nine worlds. One setting of it would itself count as a generalist; each evolved generalist is a little above that one setting | D92 |
 
 ## 1. A world with room (stage 4a; D16, D17)
 
@@ -377,6 +383,77 @@ Stages 4 to 6 asked four things in turn:
   bar in 5 to 8 of the nine.
 - **One of six predictions failed:** the forecast's.
 
+## 20. A stronger bar: a fifth rule (stage 9; D80–D83)
+
+- **The question:** the bars so far were four rules written before any cell was read. Is the generalists' lead a
+  simple rule nobody had written down?
+- **The rule, B9:** swim faster while the light rises, with a memory of the recent light, a cilium angle that may make
+  it circle, and a lean toward its brighter side when shaded. Five settings, tuned per world on starts 1–50 and
+  reported on 51–150, in stage 7's nine worlds, against stage 8e's nineteen generalists.
+- **The criterion fails by one world:** tuned per world it closes 1.01 of the median generalist's gap at home, 0.91
+  under flicker and 0.99 when shaded, and 0.22 under the travelling spot, where not one life of any of its 288
+  settings survives.
+- **Elsewhere it reaches them:** it is level with the median generalist at home and under slow clouds, above it at the
+  fixed mouth and in the tighter economy, and a little below in the rest. It beats the old bar in five of the nine
+  worlds.
+- **Its best settings do not circle.** It was written to circle as the generalists do, from a reading that was wrong
+  (§18, D84). Its circling settings fail; its best swims at a speed set by the light's trend and is turned by its
+  noise alone.
+- **Against the better of B9 and the old bar,** all nineteen generalists still do the bar's job in the four trained
+  worlds, and all nineteen beat it under the spot (by 0.055 to 0.093) and the slow spot.
+- **Two of six predictions failed:** I expected one setting of B9 to do the old bar's job in all four trained worlds
+  (it does in two), and its setting at home to circle.
+
+## 21. The champions made at home, against B9 (D88)
+
+- Stage 7's four champions made at home, on stage 9's reporting starts at home, against B9 tuned there.
+- **None beats it.** The best, 6402, is level with it (+0.006, interval −0.001 to +0.012); the other three are below.
+- One of three predictions failed: I expected 6402 to beat it, narrowly.
+
+## 22. The generalists' own mechanism, written as a rule (stage 9b; D90–D92)
+
+- **The question:** part D found how the generalists' circles climb (§18): the path turns more slowly while the cell
+  heads for the light. Written as a rule, does that reach them, and above all under the spot?
+- **The rule, B12:** it swims in loops by moving the half of its wall that beats round the wall; it moves that pattern
+  more slowly while the light rises, so its path straightens toward the light; it may swim faster then, and lean
+  toward its brighter side when shaded. Six settings. It was to be the last rule, tested once.
+- **The test** is stage 9's, for this one rule, with the other cells and rules read from stage 9's own lives.
+- **The criterion holds:** tuned per world it closes 1.04 (home), 1.08 (flicker), 1.02 (the spot) and 0.97 (shaded) of
+  the median generalist's gap. Under the spot it survives every start and scores 0.593, against B9's 0.239 and the
+  old bar's 0.509.
+- **It is the best rule in eight of the nine worlds,** and beats the median generalist in those eight (by 0.009 under
+  the spot to 0.083 under the sweep with clouds). When shaded B9 stays the best rule.
+- **The generalists against the best rule now:** none of the nineteen beats it in seven worlds, and in six of those
+  all nineteen are below it. Under the spot 5 beat it (by under 0.01) and 12 are below; when shaded 14 beat it (by
+  under 0.02). All nineteen still come within a tenth of it in the four trained worlds.
+- **One setting for every world** closes 0.89 to 1.01 of the median generalist's gap in the trained worlds and does the
+  old bar's job in all nine (counted after the fact): by stage 8's test that setting is a generalist. Each evolved
+  generalist is above it as one cell for all worlds, by 0.015 to 0.04 on average over the trained worlds (after the
+  fact, means only).
+- **Its settings are of the generalists' kind:** it leans in every world, and its loops turn 0.04 rad a tick at home
+  and 0.08 under the spot, where the generalists' paths turn 0.06 to 0.10 and 0.07 to 0.12.
+- **Two of five predictions failed:** I expected it to fall short in at least one trained world, and every generalist
+  still to beat the best rule under the spot.
+
+## Where the chapter ends (2026-11-30; D94)
+
+One cell, one job: find the light and hold a good place in it.
+
+- **Evolution, given a cell that can use its senses, finds a way from random genomes.** Not in the cell as first built
+  (§2, §3); after one change to how it senses (§4), in most runs at home (§8) and in about two runs of three across
+  four worlds, given 800 generations (§19).
+- **The generalists it finds work alike, and how they work is known:** they swim in loops and turn the loop more
+  slowly while the light rises, by letting the pattern of their beating travel round the wall (§12, §15, §18).
+- **That mechanism is a simple rule.** Written down in six numbers and tuned per world, it does as well as the evolved
+  cells or better in eight of nine worlds (§22). The strong sense of the hypothesis, that interacting parts do better
+  than every simple mechanism, is not supported by these cells.
+- **The rule was read from the cells.** Four rules written without them did not find it, and a fifth, written from a
+  wrong reading of them, failed where they succeed (§20).
+- **Left to the cells:** one evolved cell covers every world a little better than the rule's one setting, by a margin
+  too small and too loosely measured to rest a claim on.
+- **What that says for what follows:** with one job, a rule of six numbers is enough. The hypothesis is about systems
+  interacting, and this cell has had one system. The second chapter gives it a second (D85, D93).
+
 ## What this does and does not show
 
 - **Shown:** in this world, a cell of interacting parts does better than every simple rule tried, on fresh starts: in
@@ -387,6 +464,11 @@ Stages 4 to 6 asked four things in turn:
   tighter economy and at the fixed mouth; the home specialists were not tested against it. Under the travelling spot
   and the slow spot every generalist still beats every rule tried, and no single setting of any rule covers the four
   trained worlds.
+  *Corrected 2026-11-30 (stage 9b, D92):* a sixth rule, B12, read from the generalists' own way of climbing and tuned
+  per world, is the best rule in eight of the nine worlds and above the median generalist in those eight. Under the
+  spot 5 of the 19 generalists beat it and 12 are below; no generalist beats the best rule in seven worlds. One setting
+  of B12 does the old bar's job in all nine worlds. "Better than every simple rule tried" now holds only against the
+  rules written before the cells were read.
 - **Shown, as a limit:** cells made in one world mostly beat the best simple rule only there; the simple rules, with
   one parameter re-tuned per world, hold up across worlds better (stage 7).
 - **Shown:** evolved in four worlds at once, a cell that copes with all of them emerges in about three runs of ten at
@@ -394,6 +476,9 @@ Stages 4 to 6 asked four things in turn:
   had come within a little of it got there; of all thirty of stage 8c's runs, carried on with none chosen, 19 did (46%
   to 78%; stage 8e, D79). Each such cell also copes with worlds it never met, and beats each world's re-tuned best simple rule in most of the
   nine worlds.
+  *Corrected 2026-11-30 (D83, D92):* "beats each world's re-tuned best simple rule in most of the nine worlds" was
+  against the four rules of that time. Against the best rule now each generalist beats it in at most two worlds, and
+  comes within a tenth of it in the four trained worlds.
   *Corrected 2026-11-26:* after stage 8b this said "about half the runs", from 6 of 15. Stage 8c's thirty more runs
   gave 7.
 - **Not shown:**
@@ -401,7 +486,8 @@ Stages 4 to 6 asked four things in turn:
     criterion asked for 3; and the sensor and the eased-in path were designed by hand;
   - anything beyond one spoke mode (fourier1) and one sensor;
   - that no simple rule could sit higher than the bars. A fifth rule, B9, sits higher than the old bars in five of the
-    nine worlds (stage 9, D83); others might, under the spot too.
+    nine worlds (stage 9, D83); others might, under the spot too. *Added 2026-11-30:* one does: B12 (§22);
+  - that no network could beat B12. The cells here were evolved against the old bars, never against it.
 - **Shown:** the generalists from five runs are one kind of cell: a circler where the body gives no direction and a
   steerer by its own shading where it does (§15).
 - **Open:** how the champions' fresh runs come to begin aimed at the mouth without reading the direction across the
@@ -427,12 +513,12 @@ Stages 4 to 6 asked four things in turn:
   rate called "about half" from fifteen runs, which thirty more brought to three in ten (D63); a commit made while pods
   were being set up, so that two commits ran one stage (D62); a probe's smoke test that gave its real numbers before
   its plan was committed (D75); a conclusion that a circle faster on the side facing the light drifts toward it, which
-  does not follow and which stage 9's rule was built on (D75, corrected in D84).
+  does not follow and which stage 9's rule was built on (D75, corrected in D84); a cap on a test's grid that the grid's
+  own rule could not meet, lifted before the test ran (D91).
 
 ## Next
 
-Stage 9, the stronger bar (D80), has run (D83) and is to be added here; its result is in the correction above.
-
-The owner on what follows (D85): a second system, the management of the cell's own state (its reserve and its damage),
-with the two systems made to integrate, and how they are wired made the experiment. Before it the single system is
-wrapped up: stage 9 written up, and how the circles climb read again (D84).
+The single system's chapter ends here (D94). The owner on what follows (D85, D86, D93): a second system, the management
+of the cell's own state (its reserve and its damage), with the two systems made to integrate and how they are wired
+made the experiment: six wirings, from no links to a master over two complete swimmers. Its world, in which the right
+light depends on the cell's own state, is stage 10a's, on branch `chapter2`.

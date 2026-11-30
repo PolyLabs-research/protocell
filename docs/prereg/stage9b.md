@@ -117,3 +117,51 @@ guide to these.
     turns at a fixed rate whatever its speed, so swimming faster toward the light does move it, unlike the loop of
     D89's check, whose turning went with its speed. Leaning adds to that: 0.658, 0.626 and 0.603.
   - The criterion and the predictions (§5, §6) were written before the pilot and are not changed.
+
+## 10. Outcome (2026-11-30)
+
+**Ran:** `experiments/stage9b.py --phase test` (code `760a188`), on the reference, one process here, 15.9 hours with the
+governor's pauses, from a clean tree with warnings as errors; seeds 82 and 83; data in `docs/data/stage9b/test/`.
+
+**R2 holds.** B12 tuned per world closes 1.04 (home), 1.08 (flicker), 1.02 (the spot) and 0.97 (shaded) of the gap from
+sitting still to the median generalist.
+
+Starts 51–150; B12's setting as turn, lean, base, gain, tau, steer:
+
+| world | B12 tuned here (surviving; its setting) | B12, one setting | old bar | B9 tuned here | median generalist | B12 tuned less the median generalist [95%] | share of its gap | generalists that beat the best rule now |
+|---|---|---|---|---|---|---|---|---|
+| home | 0.648 (100%; 0.04, 2, 0.25, 15, 20, 0) | 0.592 | 0.553 | 0.632 | 0.628 | +0.020 [+0.017, +0.023] | 1.04 | 0 of 19 |
+| flicker | 0.609 (93%; 0.02, 8, 0.25, 40, 5, 0) | 0.561 | 0.580 | 0.537 | 0.576 | +0.033 [+0.020, +0.046] | 1.08 | 0 |
+| the spot | 0.593 (100%; 0.08, 8, 0.5, 15, 5, 0) | 0.586 | 0.509 | 0.239 | 0.584 | +0.009 [+0.007, +0.011] | 1.02 | 5 |
+| shaded | 0.620 (100%; 0.16, 8, 0.25, 15, 20, 100) | 0.582 | 0.591 | 0.628 | 0.634 | −0.013 [−0.017, −0.011] | 0.97 | 14 (the best rule there is B9) |
+| fixed mouth | 0.666 (100%; 0.02, 8, 0.25, 40, 20, 0) | 0.628 | 0.657 | 0.659 | 0.652 | +0.014 [+0.011, +0.018] | 1.03 | 0 |
+| tighter | 0.575 (100%; 0.04, 2, 0.25, 40, 20, 0) | 0.436 | 0.397 | 0.517 | 0.496 | +0.080 [+0.072, +0.088] | 1.22 | 0 |
+| sweep and flicker | 0.584 (99%; 0.04, 8, 0.5, 15, 20, 0) | 0.498 | 0.522 | 0.470 | 0.500 | +0.083 [+0.067, +0.101] | 1.24 | 0 |
+| slow clouds | 0.620 (100%; 0.04, 2, 0.5, 40, 20, 0) | 0.509 | 0.539 | 0.558 | 0.566 | +0.054 [+0.044, +0.065] | 1.13 | 0 |
+| slow spot | 0.622 (100%; 0.02, 8, 0.25, 40, 5, 0) | 0.577 | 0.529 | 0.557 | 0.587 | +0.035 [+0.032, +0.038] | 1.08 | 0 |
+
+- **B12 tuned per world is the best rule in eight of the nine worlds,** and beats the median generalist in those eight.
+  When shaded B9 stays the best rule, and B12 is 0.013 below the median generalist.
+- **Under the spot it survives every start** and scores 0.593, where B9 scores 0.239 and the old bar 0.509.
+- **The generalists against the best rule now:** none beats it in seven worlds. Under the spot 5 of the 19 beat it (by
+  0.003 to 0.009), 12 are below it (by 0.006 to 0.029) and 2 are level. When shaded 14 beat B9 (by up to 0.016), as in
+  stage 9. Below it, with the interval under 0: all 19 at home, at the fixed mouth, in the tighter economy, under the
+  sweep with clouds, under slow clouds and under the slow spot; 17 under flicker.
+- **They still do its job** (0.9 of the gap) in all four trained worlds, all nineteen; at the fixed mouth 19, under the
+  slow spot 18, under slow clouds 5, under the sweep with clouds 1, in the tighter economy none.
+- **One setting everywhere** (B12 general: turn 0.04, lean 8, base 0.5, gain 15, tau 5, steer 30) closes 0.92, 0.97, 1.01
+  and 0.89 of the median generalist's gap in the trained worlds, and 0.84 to 0.99 in the five held back. It is below
+  the median generalist in six worlds, level in two, and above it under the spot by 0.002.
+- **B12's settings beside the generalists' own turning** (part D, in transit): its loops turn 0.04 rad a tick at home
+  and 0.08 under the spot before leaning; the five generalists' paths turn 0.06 to 0.10 a tick heading away from the
+  light at home and 0.07 to 0.12 under the spot. Its setting leans in every world (2 or 8), and swims faster while the
+  light rises in every world (gain 15 or 40).
+- **Counted after the fact** (not in the plan; means only, no intervals):
+  - B12 general does the old bar's job in all nine worlds (0.92 to 1.21 of its gap; 0.96 to 1.21 in the trained four).
+    By stage 8's test a cell that does so is a generalist.
+  - As one cell for every world, each of the nineteen generalists is above it: over the four trained worlds they
+    average 0.595 to 0.620 and it 0.580; over all nine, 0.568 to 0.597 and it 0.552.
+  - Tuned per world, B12 averages 0.618 over the trained four and 0.615 over the nine.
+- **Predictions:** 2, 3 and 4 hold. 1 and 5 fail: I expected B12 to fall short of the generalists in at least one
+  trained world (it reaches them in all four), and every generalist still to beat the best rule under the spot (5 of
+  19 do).

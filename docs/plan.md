@@ -65,3 +65,34 @@ evolving the learning rule. Gradient-based training only as a performance ceilin
 Python 3.11 and numpy, as quantum-rat. Each cell is small (16 wall nodes and 8 core neurons to start), so a whole
 population is simulated at once in numpy arrays, and populations or seeds spread over the machine's cores with a process
 pool. No GPU is needed. RunPod only if runs grow, with the cost confirmed by the owner before every launch.
+
+## As it ran (added 2026-11-30, at the close of the first chapter; D94)
+
+The table above is the plan as agreed on 2026-11-01. What happened to each stage:
+
+| stage | what happened | where |
+|---|---|---|
+| 0 | Done: the dish, the physics, the baselines, the checks | D2 |
+| the cave | Added: a cave's pool on a 24-hour cycle became the world from stage 1 on | D3–D5 |
+| 1 | Done: every evolved champion survives, none reaches the reflex; every part matters | D6–D9 |
+| 2 | **Deferred, and never run in this chapter** (D8). Damage has been off since stage 4. It becomes the second chapter | D8, D85 |
+| 3 | Done: comparing over time evolved only partly; the cell reads the light's direction with its ring | D10–D14 |
+| 4 | Became a different question: a world in which the simple rules leave room (4a), and whether evolution reaches a working cell there (4b–4e: no, as the cell was built) | D16–D25 |
+| 5 | Added: one change to the cell, sensing light relative to its recent level; a hand-written cell, then a search from it | D26–D31 |
+| 6 | Added: evolution from random genomes on that cell | D33, D37 |
+| 7 | Added: worlds the cells never saw | D40 |
+| 8 | Added: evolution in four worlds at once, its rate, and what more time gives (8, 8b–8e) | D42–D79 |
+| 9 | Added: stronger bars. A fifth rule (9), the home champions against it, how a circle climbs, and the rule read from that (9b) | D80–D92 |
+
+- **Learning within a lifetime** (the plan's stage 4) has not been started.
+- **Compute** changed: the searches run on a compiled engine (D47–D49) and on RunPod pods, each launch confirmed by the
+  owner; every test and reported number is still made by the reference simulator on one core here.
+- **Where the chapter ended:** `docs/stages-4-5.md`, "Where the chapter ends".
+
+## The second chapter (the owner's direction; D85, D86, D93)
+
+A second system that manages the cell's own state, its reserve and its damage, and acts only through the first. The
+two are to integrate, and how they are wired is the experiment: no links, one wire, bolted on, grown together, one
+network, and a master over two complete swimmers. The world is one in which the right light depends on the cell's own
+state (stage 10a): light above a threshold harms, and so does light a full cell cannot store. Each stage still ends with
+the owner's go or stop.
