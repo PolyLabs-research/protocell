@@ -199,3 +199,33 @@ Predictions 5 and 8 go against the owner's thesis, and 4 and 6 with it.
 system's sense of the body is barely used, which cannot answer whether the systems integrate. I recommend one change
 before them, as §6.3 allows once: more training starts a generation, and a second pilot pair to see whether the
 keeper's senses come into use.
+
+## 13. A reading of the pilot's data before any further run (2026-11-30; looks, not results)
+
+**Why:** the owner, asked whether to launch a second pilot: "First, let's consider if there's anything additional to be
+gleaned from the data that might warrant a change prior to the next big run." Written before these looks ran; the
+pilot's outcome (§12) and its first look were already seen.
+
+**The looks** (`experiments/stage10b_look.py`; local and free; fresh starts where lives are run, seed 93):
+1. **Where the searches went** (the runs' files only): how far each block of the genome moved from the start, in shares
+   of its range; what the search learned about each block's step; the training scores against the share of the harm,
+   generation by generation; each world's validation by generation.
+2. **What the champions do** (the reference, every tick): the light they hold by day, their reserve and damage by day,
+   how long before a burn the damage gives warning, what their keeper's neurons put out and how that moves with the
+   body, and what reaches the core through the links.
+3. **Would a switch pay through the links the search found?** The grown champion, with its keeper's signal to the core
+   let through only while the cell is full or hurt (an ideal switch on the true reserve and damage, in place of what
+   its keeper sensed), over a small grid of thresholds. With the signal always on it is the champion; always off, the
+   champion with its links cut.
+
+**What each could change:** (1) the search's step or its starts a generation; (2) what the keeper senses, or how the
+harm is brought in; (3) whether the keeper should start silent and unsensing, as now, or sensing.
+
+**Expectations:**
+1. The keeper's and the links' genes moved less than a tenth of their range, and the search's learned steps differ
+   little between blocks: 400 generations are too few for it to learn that the seeker needs small steps and the keeper
+   large ones.
+2. In the daylight before a burn the reserve sits within 0.01 of full: the reserve as sensed has almost no range where
+   it matters, while the damage rises over tens of minutes and can be read.
+3. The grown champion's keeper neurons vary by less than 0.05 (standard deviation) over a life.
+4. The ideal switch beats the champion at home by at least 0.1, and does not help under the spot.
