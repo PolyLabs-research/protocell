@@ -107,9 +107,11 @@ def test_the_body_rule_is_given_the_body_and_a_batch_is_its_cells_alone() -> Non
     assert sated.cell_hash(0) != hold.cell_hash(0)  # a cell that counts itself full holds the low level: the body changes what the rule does
 
 
-def test_the_compiled_life_refuses_the_new_world_until_it_has_it() -> None:
+def test_only_the_double_precision_cpu_life_has_the_new_world() -> None:
+    from protocell import fast32
+    fast.check(CFG.but(overflow_harm=1.0))  # stage 10b gave it overflow harm (protocell/fast2.py; tests/test_fast2.py)
     with pytest.raises(ValueError):
-        fast.check(CFG.but(overflow_harm=1.0))
+        fast32.check(CFG.but(overflow_harm=1.0))
 
 
 LOOP = {"turn": 0.1, "lean": 5.0, "base": 0.5, "gain": 10.0, "tau": 5.0, "steer": 3.0}

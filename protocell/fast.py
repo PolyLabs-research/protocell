@@ -43,7 +43,7 @@ from protocell.world import Sky, Starts, daylight, lifetimes, mouth_position, no
 
 # the constants a life reads, in ``consts``
 (C_VMAX, C_OMEGA, C_CLAMP, C_FALLOFF, C_C0, C_C1, C_DAMAGE_AT, C_DAMAGE_RATE, C_REPAIR, C_ADAPT, C_SENSE_FLOOR,
- C_LEVEL_FLOOR, C_RELATIVE, C_STRICT, N_CONSTS) = range(15)
+ C_LEVEL_FLOOR, C_RELATIVE, C_STRICT, C_OVERFLOW, N_CONSTS) = range(16)
 # a cell's numbers, in ``cellf``
 F_GAIN, F_ALPHA, F_SIN_ALPHA, N_CELLF = range(4)
 # a start's numbers, in ``trackf``
@@ -296,8 +296,6 @@ def check(cfg: Config, starts: Optional[Starts] = None) -> None:
         raise ValueError(f"the compiled life runs in the cave, not the {starts.kind}")
     if cfg.sense_contrast != 1.0:
         raise ValueError("the compiled life senses the light itself (sense_contrast 1)")
-    if cfg.overflow_harm != 0.0:
-        raise ValueError("the compiled life does not have stage 10's overflow harm yet")
     if cfg.sensing not in ("absolute", "relative"):
         raise ValueError(f"sensing is 'absolute' or 'relative', not {cfg.sensing!r}")
     if cfg.sensing == "relative" and not (cfg.adapt_tau >= 1.0 and cfg.sense_floor > 0.0 and cfg.level_floor > 0.0):
@@ -318,6 +316,7 @@ def constants(cfg: Config, strict: bool = False) -> np.ndarray:
     c[C_ADAPT], c[C_SENSE_FLOOR], c[C_LEVEL_FLOOR] = cfg.adapt_tau, cfg.sense_floor, cfg.level_floor
     c[C_RELATIVE] = 1.0 if cfg.sensing == "relative" else 0.0
     c[C_STRICT] = 1.0 if strict else 0.0
+    c[C_OVERFLOW] = cfg.overflow_harm  # stage 10's world: read by protocell.fast2's kernel only
     return c
 
 
@@ -409,9 +408,18 @@ def cell_arrays(cfg: Config, params: Params) -> Dict[str, np.ndarray]:
     with_alpha = theta[None, :] + params.alpha[:, None]
     cellf = np.empty((len(params), N_CELLF))
     cellf[:, F_GAIN], cellf[:, F_ALPHA], cellf[:, F_SIN_ALPHA] = params.gain, params.alpha, np.sin(params.alpha)
-    return {"Wt": np.ascontiguousarray(np.transpose(params.W, (0, 2, 1))), "bias": np.ascontiguousarray(params.bias),
-            "tau": np.ascontiguousarray(params.tau), "cellf": cellf, "cta": np.cos(with_alpha), "sta": np.sin(with_alpha),
-            "theta": theta, "ct": np.cos(theta), "st": np.sin(theta)}
+    out = {"Wt": np.ascontiguousarray(np.transpose(params.W, (0, 2, 1))), "bias": np.ascontiguousarray(params.bias),
+           "tau": np.ascontiguousarray(params.tau), "cellf": cellf, "cta": np.cos(with_alpha), "sta": np.sin(with_alpha),
+           "theta": theta, "ct": np.cos(theta), "st": np.sin(theta)}
+    if second_kernel(cfg, params):  # stage 10's world or stage 10b's cells (protocell.fast2)
+        out["body"] = np.zeros(params.bias.shape + (2,)) if params.body is None else np.ascontiguousarray(params.body)
+        out["gain2"] = np.zeros(len(params)) if params.gain2 is None else np.ascontiguousarray(params.gain2)
+    return out
+
+
+def second_kernel(cfg: Config, params: Params) -> bool:
+    """Whether a life needs ``protocell.fast2``'s kernel: its world has overflow harm, or its cell senses its body."""
+    return cfg.overflow_harm != 0.0 or params.body is not None
 
 
 # --- running lives ------------------------------------------------------------------------------------------------------
@@ -463,14 +471,28 @@ def run_lives(cfg: Config, params: Params, tracks: Sequence[Track], cells: Seque
     if cells_.shape != on_.shape or (len(cells_) and (cells_.min() < 0 or on_.min() < 0 or cells_.max() >= len(params) or on_.max() >= len(tracks))):
         raise ValueError("each life names a cell and a track")
     consts = constants(cfg, strict)
-    n, m = cfg.n_wall, cfg.n_wall + cfg.n_core
+    n, m = cfg.n_wall, int(params.bias.shape[1])
+    second = second_kernel(cfg, params)
+    if m > MAX_NEURONS:
+        raise ValueError(f"at most {MAX_NEURONS} neurons")
+    if second and device != "cpu":
+        raise ValueError("stage 10's world and cells run on the CPU only")
     if device == "cpu":
         out, ys, os_ = np.zeros((len(cells_), N_OUT)), np.zeros((len(cells_), m)), np.zeros((len(cells_), m))
         longest = int(stacked["tracki"].max()) if len(tracks) else 0
         step = longest if pieces is None else int(pieces)
         if step < 1 and longest:
             raise ValueError("a piece is at least one tick")
+        if second:
+            from protocell import fast2  # it imports this module
+
+            wall2, mixer = (-1 if params.wall2 is None else int(params.wall2)), (-1 if params.mixer is None else int(params.mixer))
         for t0 in range(0, longest, max(step, 1)):
+            if second:
+                fast2.run_cpu(cells_, on_, n, m, t0, t0 + step, consts, arrays["Wt"], arrays["bias"], arrays["tau"], arrays["cellf"], arrays["cta"],
+                              arrays["sta"], arrays["theta"], arrays["ct"], arrays["st"], stacked["tracki"], stacked["trackf"], stacked["sched"],
+                              stacked["sens"], stacked["mot"], out, ys, os_, arrays["body"], arrays["gain2"], wall2, mixer)
+                continue
             _run_cpu(cells_, on_, n, m, t0, t0 + step, consts, arrays["Wt"], arrays["bias"], arrays["tau"], arrays["cellf"], arrays["cta"],
                      arrays["sta"], arrays["theta"], arrays["ct"], arrays["st"], stacked["tracki"], stacked["trackf"], stacked["sched"],
                      stacked["sens"], stacked["mot"], out, ys, os_)
@@ -508,7 +530,9 @@ def run_specs(specs: Sequence[LifeSpec], *, device: str = "cpu", max_tracks: Opt
     result = _blank(len(specs))
     groups: Dict[Tuple[Any, ...], List[int]] = {}
     for i, spec in enumerate(specs):
-        groups.setdefault((spec.mode, spec.cfg.n_wall, spec.cfg.n_core, *constants(spec.cfg, strict).tolist()), []).append(i)
+        if (precision == "single" or device != "cpu") and (spec.cfg.overflow_harm != 0.0 or spec.mode.startswith("k-")):
+            raise ValueError("stage 10's world and cells run in double precision on the CPU only")
+        groups.setdefault((spec.mode, spec.cfg.n_wall, spec.cfg.n_core, spec.cfg.seeker, *constants(spec.cfg, strict).tolist()), []).append(i)
     for members in groups.values():
         first = specs[members[0]]
         params = decode(first.cfg, first.mode, np.stack([np.asarray(specs[i].genome, dtype=np.float64) for i in members]))

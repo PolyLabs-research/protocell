@@ -243,6 +243,8 @@ def _run_cpu32(cells, tracks, t0, t1, consts, Wt, bias, itau, cellf, cta, sta, c
 def check(cfg: Config) -> None:
     """Raise unless this engine runs the world as the reference does, for the cell it is made for."""
     fast.check(cfg)
+    if cfg.overflow_harm != 0.0:
+        raise ValueError("the single-precision life does not have stage 10's overflow harm")
     if (cfg.n_wall, cfg.n_core) != (N, K):
         raise ValueError(f"the single-precision life is made for {N} wall nodes and {K} core neurons")
 
@@ -302,6 +304,8 @@ def run_lives32(cfg: Config, params: Params, tracks: Sequence[Track], cells: Seq
     """Life i is cell ``cells[i]`` of ``params`` on track ``on[i]``. ``device`` is "cpu" or "cuda". On the CPU each life
     runs in one call, or with ``pieces`` in calls of that many ticks, as the GPU runs it: the same life either way."""
     check(cfg)
+    if params.body is not None:
+        raise ValueError("the single-precision life does not have stage 10b's cells")
     arrays = cell_arrays(cfg, params)
     stacked = stack_tracks(tracks)
     cells_, on_ = np.asarray(list(cells), dtype=np.int64), np.asarray(list(on), dtype=np.int64)
