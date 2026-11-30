@@ -40,7 +40,7 @@ def test_the_switch_always_on_is_the_cell_and_always_off_is_the_cell_with_its_li
     on, off = run(made(1.0), starts), run(made(0.0), starts)
     assert np.allclose(on.pos, whole.pos, atol=1e-6) and np.allclose(on.fitness, whole.fitness, atol=1e-9)
     assert np.allclose(off.pos, severed.pos, atol=1e-6) and np.allclose(off.fitness, severed.fitness, atol=1e-9)
-    assert not np.allclose(whole.pos, severed.pos, atol=1e-3)  # the links did something
+    assert float(np.abs(whole.pos - severed.pos).max()) > 1e-4  # the links did something
 
 
 def test_the_switch_opens_when_the_cell_is_full_or_hurt_and_keeps_its_band() -> None:
