@@ -72,3 +72,12 @@ def test_a_wire_says_a_constant_to_the_core_or_a_sense_of_the_body() -> None:
     assert quiet.bias[0, per] == 8.0 and not np.any(quiet.W[0, n:per, per:])  # nothing said: the reference as it is
     starts = look.at_the_mouth(CFG, 4, 7)
     assert len(starts) == 4 and np.all(np.abs(starts.phase - CFG.day_ticks // 4) < CFG.day_ticks // 8)
+
+
+def test_cutting_the_senses_leaves_everything_else() -> None:
+    for mode in ("k-grown", "k-one"):
+        lo, hi = cell.genome_ranges(CFG, mode)
+        g = np.random.default_rng(5).uniform(lo, hi)
+        a, b = cell.decode(CFG, mode, g[None]), cell.decode(CFG, mode, look.deafened(CFG, mode, g)[None])
+        assert not np.any(b.body) and np.any(a.body)
+        assert np.array_equal(a.W, b.W) and np.array_equal(a.bias, b.bias) and np.array_equal(a.tau, b.tau)

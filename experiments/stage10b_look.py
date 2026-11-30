@@ -385,9 +385,50 @@ def path_look(out_root: Path, quick: bool) -> Dict[str, Any]:
     return out
 
 
+# --- deaf (the second pilot's prediction 4, plan §14) ----------------------------------------------------------------------
+
+def deafened(cfg: Config, mode: str, genome: np.ndarray) -> np.ndarray:
+    """The genome with every sense of the body cut: the keeper's weights from the reserve and the damage, and in the
+    one wiring the core's too."""
+    lay = keeper.layout(cfg, mode)
+    g = np.asarray(genome, dtype=np.float64).copy()
+    block = lay.blocks["keeper"]
+    k = g[block].copy()
+    k[keeper.KEEPER * keeper.KEEPER + 2 * keeper.KEEPER:] = 0.0
+    g[block] = k
+    if "core_body" in lay.blocks:
+        g[lay.blocks["core_body"]] = 0.0
+    return g
+
+
+def deaf_look(out_root: Path, quick: bool) -> Dict[str, Any]:
+    """Every pilot champion of the grown wiring on the validation starts under the full harm (the compiled life, as the
+    searches validated), whole and with its senses of the body cut."""
+    found = [("plain", out_root / "pilot" / "grown-10001")] + [(v, out_root / "pilot2" / f"grown-{v}-10001") for v in stage10b.VARIANTS[1:]]
+    out: Dict[str, Any] = {}
+    for variant, run in found:
+        if not (run / "champion.json").exists():
+            continue
+        g = np.asarray(json.loads((run / "champion.json").read_text())["genome"], dtype=np.float64)
+        res: Dict[str, Any] = {}
+        for label, genome in (("whole", g), ("senses cut", deafened(stage10b.world("home", "grown", quick), "k-grown", g))):
+            parts = [fast.validation_job({"cfg": wcfg, "mode": "k-grown", "seed": stage10b.VALIDATION_SEED, "starts": wstarts,
+                                                                              "genome": genome}) for _, wcfg, wstarts in stage10b.validation_worlds("grown", quick)]
+            res[label] = {w: [p["fitness"], p["survival"]] for w, p in zip(TRAINED, parts)}
+            res[label]["all"] = [float(np.mean([p["fitness"] for p in parts])), float(np.mean([p["survival"] for p in parts]))]
+        res["cost"] = res["whole"]["all"][0] - res["senses cut"]["all"][0]
+        out[variant] = res
+        print(f"{variant:7s} whole {res['whole']['all'][0]:.3f} ({res['whole']['all'][1]:.0%}); senses cut {res['senses cut']['all'][0]:.3f} "
+              f"({res['senses cut']['all'][1]:.0%}); the senses are worth {res['cost']:+.3f}   by world: " +
+              "  ".join(f"{w} {res['whole'][w][0]:.3f}/{res['senses cut'][w][0]:.3f}" for w in TRAINED), flush=True)
+    (out_root / "look").mkdir(parents=True, exist_ok=True)
+    (out_root / "look" / ("deaf-quick.json" if quick else "deaf.json")).write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", required=True, choices=["files", "lives", "switch", "avoid", "path"])
+    parser.add_argument("--part", required=True, choices=["files", "lives", "switch", "avoid", "path", "deaf"])
     parser.add_argument("--worlds", nargs="+", choices=list(TRAINED))
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes and a 2,000-tick day")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -397,7 +438,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     t0 = time.time()
     result = {"files": lambda: files_look(args.out), "lives": lambda: lives_look(args.out, args.quick, args.worlds),
               "switch": lambda: switch_look(args.out, args.quick, args.worlds), "avoid": lambda: avoid_look(args.out, args.quick),
-              "path": lambda: path_look(args.out, args.quick)}[args.part]()
+              "path": lambda: path_look(args.out, args.quick), "deaf": lambda: deaf_look(args.out, args.quick)}[args.part]()
     finish_manifest(manifest, wall_seconds=time.time() - t0)
     write_manifest(args.out / "look" / f"manifest-{args.part}{'-quick' if args.quick else ''}.json", manifest)
     return result
