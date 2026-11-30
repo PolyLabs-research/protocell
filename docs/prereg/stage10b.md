@@ -120,23 +120,28 @@ network won't learn the relationships" (D85).
 
 Predictions 5 and 8 go against the owner's thesis, and 4 and 6 with it.
 
-## 9. The compiled life (`protocell/fast.py`), before any search uses it
+## 9. The compiled life (`protocell/fast.py`, `protocell/fast2.py`), before any search uses it
 
-- **To be added:** overflow harm; the body's two signals as inputs to a network; a network of up to 52 neurons; the
-  master's second wall and its mix.
-- **Checked as D48 and D49 checked it:** the same bits as the reference under the C library's maths, for every wiring,
-  with and without harm; and the same outcomes on fresh starts (survival and fitness, paired with the reference).
-- **Double precision on the CPU only.** The single-precision and GPU forms refuse these cells until they have them.
+- **Added** (2026-11-30, before anything ran): overflow harm; the body's two signals as inputs to a network; networks of
+  up to 64 neurons; the master's second wall and its mix. A second kernel, generated from the first by exact
+  replacements (`tools/make_fast2.py`), so the lines the two share are the same lines; lives of the earlier stages
+  still run on the first, untouched.
+- **Checked:** under the C library's maths a life on it is the reference's bit for bit, for the plain cell and every
+  wiring, in the four worlds under both harms, under overflow alone and with no harm, and for full cells that burn
+  (`tests/test_fast2.py`). The earlier engine's tests pass unchanged.
+- **Still to do before the runs are read:** the same outcomes on fresh starts with the libraries' own maths (as D49's
+  check: survival and fitness, paired with the reference), for the pilot's champions.
+- **Double precision on the CPU only.** The single-precision and GPU forms refuse this world and these cells.
 
 ## 10. Where it runs, and what it costs (the owner's word before any launch)
 
 - **Local and free:** the probes of §6, the engine's check, the test and every reading.
 - **Pods:** the pilot (2 runs) and the thirty runs. A stage 8 run of 400 generations costs about 25 cents on a 16-vCPU
-  pod with the compiled life. These cells have 28 neurons in place of 24, the master's 52, so I expect 30 to 40 cents a
-  run and about a dollar for a master's: **about $1 for the pilot and $12 to $15 for the thirty,** to be put to him as
-  exact terms (flavour, rate, hours, worst cost) once the engine's speed on these cells is measured, and again before
-  the thirty.
-- **Here instead:** a run is about five core-hours, and this machine gives one core. The thirty would take weeks.
+  pod with the compiled life. Timed here on whole lives, these cells cost 1.2 times the plain cell a tick, and the
+  master's 1.9 times. So I expect about 30 cents a run and about 50 for a master's: **under $1 for the pilot and $10 to
+  $12 for the thirty,** to be put to him as exact terms (flavour, rate, hours, worst cost) before the pilot, and again
+  before the thirty.
+- **Here instead:** a run is about six core-hours, and this machine gives one core. The thirty would take weeks.
 
 ## 11. What it cannot show
 
