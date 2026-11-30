@@ -115,3 +115,9 @@ progress page, in which 8102's path at home is a bundle of loops that drifts. No
 run, the probe's tests ran at the smoke test's size: a noiseless B9 with a cilium angle, whose climb is nil and whose
 dwell part cancels its speed part, as it must; and one generalist with two-thousand-tick days, whose numbers I did not
 read.
+
+**Outcome (2026-11-29; D89):** all five predictions hold. In transit at home the five generalists climb at +1.54 to
++1.71 R a tick, of which the dwell part is +1.03 to +1.38: they spend about twice as long heading for the light as away.
+The body turns faster heading for the light and the path more slowly (0.59 to 0.94 of its rate heading away), because
+the pull's direction turns against the body's turning more then. The circling B9 does not climb, and its dwell part
+cancels its speed part. Under the spot the generalists close on the light the same way.

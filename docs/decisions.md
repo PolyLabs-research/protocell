@@ -3857,3 +3857,141 @@ original objectives".
 
 **Impact:** this entry; `docs/prereg/stage9.md` (§11); `docs/prereg/circle.md` (§6); `experiments/stage9.py`;
 `experiments/circle_phase.py`; `tests/test_stage9.py`; `tests/test_circle_phase.py`.
+
+## D88 — The home champions against B9 at home: 6402 is level with it, the other three below; one of three predictions fails
+
+**Date:** 2026-11-29
+**Why:** D83 C.3, D86, D87.
+**Ran:** `experiments/stage9.py --phase home` (code `e9c4393`), on the reference, one process here, 15 minutes (mostly paused
+by the CPU governor), from a clean tree with warnings as errors; the test's reporting starts at home (seed 82, starts
+51–150); data in `docs/data/stage9/home/`. Sitting still, run again, equalled the test's table, so these are the
+test's lives.
+
+### A. Measured
+
+| cell | fitness (surviving) | less B9 [95%] | less the old bar [95%] | less the median generalist [95%] |
+|---|---|---|---|---|
+| 6402 (stage 6b) | 0.637 (100%) | +0.006 [−0.001, +0.012] | +0.084 [+0.060, +0.113] | +0.009 [+0.006, +0.012] |
+| 6405 (stage 6b) | 0.624 (100%) | −0.008 [−0.013, −0.003] | +0.071 [+0.047, +0.097] | −0.005 [−0.008, −0.001] |
+| 3603 (stage 5c) | 0.603 (97%) | −0.029 [−0.045, −0.016] | +0.050 [+0.023, +0.080] | −0.025 [−0.041, −0.013] |
+| 6301 (stage 6) | 0.602 (100%) | −0.030 [−0.036, −0.023] | +0.049 [+0.027, +0.075] | −0.026 [−0.030, −0.022] |
+
+B9 tuned at home scores 0.632, the old bar (B8) 0.553, the median generalist 0.628, the best generalist (8215) 0.638,
+sitting still 0.160.
+
+1. **No home champion beats B9.** 6402 is level with it, its interval just touching 0; the other three are below it.
+2. **All four beat the old bar** on these starts, as they did on stage 7's.
+3. **6402 beats the median generalist** by 0.009, as in every earlier test; the best generalist scores the same as it.
+4. **Predictions:** 2 and 3 hold. 1 fails: I expected 6402 to beat B9 (its lead is +0.006 and the interval reaches
+   −0.001).
+
+### B. Reading
+1. **At home no evolved cell is shown to beat the best simple rule now known.** The best of them is level with it.
+   What stages 5c to 6b showed, cells that beat every simple rule tried at home, stands as written: B9 was not among
+   the rules tried.
+2. **So the evolved cells' lead over every rule tried is now under the travelling spot and the slow spot** (D83), and in
+   being one cell for all nine worlds.
+
+**Impact:** this entry; `docs/data/stage9/home/`; `docs/prereg/stage9.md` (§11's outcome).
+
+## D89 — How a circle climbs, part D: by dwelling. The path turns more slowly while the cell heads for the light, because the pattern of its beating travels round the wall against the body's turn; all five predictions hold
+
+**Date:** 2026-11-29
+**Why:** D84, D86, D87.
+**Ran:** `experiments/circle_phase.py` (code `e9c4393`), seed 84, on the reference, one process here, 45 minutes, from a
+clean tree with warnings as errors; data in `docs/data/circle/phase/`.
+
+### A. Measured
+1. **At home, on the ticks in transit** (more than 600 R from the source; R a tick; turning in rad a tick, the body's
+   turn counted positive):
+
+   | cell | climb | speed part | dwell part | ticks heading for the light / away | speed, toward over away | body's turning, toward over away | path's turning, toward over away | pull's turning, toward / away |
+   |---|---|---|---|---|---|---|---|---|
+   | 8102 at 800 | +1.54 | +0.29 | +1.25 | 0.44 / 0.22 | 1.15 | 1.17 | 0.83 | −0.054 / −0.024 |
+   | 8103 at 800 | +1.59 | +0.26 | +1.33 | 0.45 / 0.21 | 1.14 | 1.14 | 0.71 | −0.040 / −0.011 |
+   | 8104 at 800 | +1.71 | +0.33 | +1.38 | 0.47 / 0.20 | 1.19 | 1.19 | 0.59 | −0.045 / +0.008 |
+   | fresh 8202 | +1.60 | +0.51 | +1.09 | 0.44 / 0.24 | 1.32 | 1.36 | 0.94 | −0.107 / −0.064 |
+   | fresh 8210 | +1.60 | +0.57 | +1.03 | 0.43 / 0.25 | 1.33 | 1.41 | 0.91 | −0.048 / −0.009 |
+   | B9, circling | −0.01 | +0.16 | −0.17 | 0.31 / 0.35 | 1.11 | 1.11 | 1.11 | 0 / 0 |
+   | B9, stage 9's at home | +1.61 | +1.15 | +0.46 | 0.35 / 0.27 | 1.67 | (it has no turn of its own) | | 0 / 0 |
+
+2. **The dwell part is 65% to 84% of the climb.** The five spend about twice as long heading for the light (within 60
+   degrees) as heading away (beyond 120).
+3. **The body turns faster while the cell heads for the light,** as its speed rises: D75's finding again. **The path
+   does not:** it turns at 0.59 to 0.94 of the rate it turns heading away.
+4. **The difference is the pull.** In the body's frame the direction of the cilia's pull turns against the body's
+   turning, in all five more while heading for the light (0.040 to 0.107 rad a tick) than while heading away (−0.008
+   to 0.064). The pattern of beating travels round the wall against the body's turn, and faster when the light is
+   ahead.
+5. **The checks behave.** The circling B9 does not climb: its dwell part cancels its speed part, its pull keeps its
+   place, and its path turns as its body does. B9 at stage 9's setting at home, which has no turn of its own, climbs
+   mostly by speed.
+6. **Under the spot** (every moving daylight tick) all five close on the light at +1.17 to +1.77 R a tick, with a dwell
+   part of +0.22 to +1.28; in transit there, +2.10 to +2.21 with a dwell part of +1.39 to +1.78.
+7. **On every moving tick at home** the climb is +0.25 to +0.41 R a tick, D75's figure, and the dwell part is small:
+   a quarter to a third of those ticks are at the pool's edge by the mouth, where the cells circle in place.
+8. **Predictions:** all five hold.
+
+### B. Reading
+1. **The generalists' circles climb by dwelling on the headings that face the light:** the path straightens when the
+   light is ahead and curls when it is behind. That is steering by the path's curvature, as a sea urchin's sperm steers.
+   D75's first prediction said so and was counted as failed, because D75 measured the body's turning, which is not the
+   path's.
+2. **How one network does it:** its total beat turns the body, and it moves the pattern of that beat round the wall the
+   other way. Heading for the light it beats harder, so the body turns faster and the cell swims faster, and the pattern
+   takes back more than the body's turn gained.
+3. **Speed adds the smaller part,** a sixth to a third of the climb in transit.
+4. **This fits what the ring's links are for** where the body gives no direction (D45, D61: without them the circlers
+   lose 0.25 to 0.46 of fitness): a pattern that travels round the wall passes from node to neighbour. Fits; it was not
+   tested here.
+5. **B9 reaches the light at home another way,** by speed alone with its noise to turn it. It closes on the spot too
+   while it moves, and starves there all the same (D83); why is not read here.
+
+### C. Decisions this surfaces
+1. **The one more rule** (D86 item 3) is now plain: a cell that swims in loops and turns its path more slowly while the
+   light rises. Its plan and predictions first.
+2. The write-up's §18 and the README carry the answer, dated.
+
+**Impact:** this entry; `docs/data/circle/phase/`; `docs/prereg/circle.md` (§6's outcome); `docs/stages-4-5.md`; `README.md`.
+
+## D90 — Stage 9b: one more rule, B12, written from how the generalists' circles climb; its plan, criterion and predictions, before the pilot and the test run
+
+**Date:** 2026-11-29  
+**Why:** D86 item 3, D89 C.1.
+
+1. **B12** (`protocell.sim.LoopAndLean`): it swims in loops, by moving the half of its wall that beats round the wall,
+   and it moves that pattern more slowly while the light rises, so that its path straightens toward the light. It may
+   swim faster then too, and steer by its shading. Six settings. Nothing else in the simulator changes.
+2. **The plan** (`docs/prereg/stage9b.md`): a pilot on its own starts (seed 85, 16 in each trained world, 192 settings)
+   places the test's grid by stage 9's rule, capped at 100 settings. The test is stage 9's for this one rule (seeds 82
+   and 83, nine worlds), with the old bar, B9, sitting still and the nineteen generalists read from stage 9's own
+   table of lives. **R2:** B12 tuned per world closes at least 0.9 of the gap from sitting still to the median
+   generalist in all four trained worlds. Five predictions; the first is that R2 fails.
+3. **Built and tested:** `experiments/stage9b.py`, `tests/test_stage9b.py` (seven tests, among them that without noise
+   a loop that leans climbs and one that does not goes nowhere). The smoke tests ran at quick size.
+4. **It is the last rule of this chapter** (the owner: one more, tested once).
+5. **It runs on this machine, free,** after stage 10a's probe.
+
+**Impact:** this entry; `protocell/sim.py` (B12 added); `experiments/stage9b.py`; `tests/test_stage9b.py`;
+`docs/prereg/stage9b.md`.
+
+## D91 — Stage 9b's pilot: B12 survives the spot on the pilot's starts; its grid rule could not meet the cap I set, and the plan is amended before the test (not a result)
+
+**Date:** 2026-11-29  
+**Why:** D90; `docs/prereg/stage9b.md` §3.  
+**Ran:** `experiments/stage9b.py --phase pilot` (code `63b549f`), on the reference, one process here, 46 minutes, from a
+clean tree with warnings as errors; seed 85, 16 starts a world; data in `docs/data/stage9b/pilot/`.
+
+1. **On the pilot's starts, B12 at its best** scores 0.658 at home, 0.626 under flicker, 0.603 under the spot and 0.600
+   when shaded, surviving every start in all four worlds. Not a result: 16 starts a world, its own seed, the best of 192
+   settings, and no other cell ran on these starts.
+2. **Its best settings lean** (lean 2 in three worlds, 8 under the spot) and swim faster while the light rises (gain 15
+   in all four).
+3. **The grid rule could not meet its cap.** Each trained world's best values with the next value out at the edges are
+   already 480 settings at the smallest margin, where the plan capped the grid at 100. The cap was mine, to keep the
+   test short; the rule that chooses the values is stage 9's. **Amended before the test:** the cap is lifted to 480 and
+   the rule kept. The test takes about twelve hours of one core in place of three.
+4. **The plan's criterion and predictions are unchanged.**
+
+**Impact:** this entry; `docs/prereg/stage9b.md` (§8, §9); `experiments/stage9b.py` (the cap); `tests/test_stage9b.py`;
+`docs/data/stage9b/pilot/`.

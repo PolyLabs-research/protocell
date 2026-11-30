@@ -1,0 +1,57 @@
+{
+ "command": "/home/michael/Documents/dev/protocell/experiments/stage9.py --phase home",
+ "created_at": "2026-11-29T13:31:46+00:00",
+ "git": {
+  "branch": "wrapup",
+  "dirty": false,
+  "sha": "e9c4393548ed03d9e9df659f620f7cb877ce54bb"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage9/home",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage9/home",
+ "seeds": [
+  82,
+  83
+ ],
+ "settings": {
+  "champions": {
+   "champion3603": "docs/data/stage5c/confirm/fourier1-3603/champion.npy",
+   "champion6301": "docs/data/stage6/confirm/fourier1-6301/champion.npy",
+   "champion6402": "docs/data/stage6b/confirm/fourier1-6402/champion.npy",
+   "champion6405": "docs/data/stage6b/confirm/fourier1-6405/champion.npy"
+  },
+  "engine": "the reference (protocell.sim.simulate)",
+  "quick": false,
+  "report": [
+   51,
+   150
+  ],
+  "test_table": "docs/data/stage9/test/per_start.csv",
+  "world": "home"
+ },
+ "timing": {
+  "wall_seconds": 926.3549888134003
+ }
+}

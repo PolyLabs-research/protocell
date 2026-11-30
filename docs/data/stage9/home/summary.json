@@ -1,0 +1,185 @@
+{
+ "b9": 0.63173849528398,
+ "best_generalist": {
+  "fitness": 0.6377891755345599,
+  "name": "8215 at 800"
+ },
+ "cells": {
+  "champion3603": {
+   "fitness": 0.6029032331042407,
+   "survival": 0.97,
+   "vs_b9": {
+    "beats": false,
+    "gap_high": 0.9663625100335029,
+    "gap_low": 0.9058504599797917,
+    "gap_share": 0.9389009822768891,
+    "high": -0.01559632778766042,
+    "less_bar": -0.02883526217973935,
+    "low": -0.04445535147982971,
+    "verdict": "carries B8"
+   },
+   "vs_median_generalist": {
+    "beats": false,
+    "gap_high": 0.9722944760852238,
+    "gap_low": 0.9149097129022203,
+    "gap_share": 0.9458391431967667,
+    "high": -0.013173443360736392,
+    "less_bar": -0.025373344301769355,
+    "low": -0.04072660038412202,
+    "verdict": "carries B8"
+   },
+   "vs_old_bar": {
+    "beats": true,
+    "gap_high": 1.2166251330950173,
+    "gap_low": 1.0562400102296474,
+    "gap_share": 1.1269768770521205,
+    "high": 0.07960363365491009,
+    "less_bar": 0.04992511866940564,
+    "low": 0.023091219759391286,
+    "verdict": "carries B8"
+   }
+  },
+  "champion6301": {
+   "fitness": 0.6021412543469925,
+   "survival": 1.0,
+   "vs_b9": {
+    "beats": false,
+    "gap_high": 0.9502592075489961,
+    "gap_low": 0.9230696389802591,
+    "gap_share": 0.9372864259984153,
+    "high": -0.023340695798152122,
+    "less_bar": -0.029597240936987453,
+    "low": -0.03640016831653838,
+    "verdict": "carries B8"
+   },
+   "vs_median_generalist": {
+    "beats": false,
+    "gap_high": 0.952451647033567,
+    "gap_low": 0.9348695315367066,
+    "gap_share": 0.9442126558930988,
+    "high": -0.022312681746239356,
+    "less_bar": -0.02613532305901745,
+    "low": -0.030317762920196407,
+    "verdict": "carries B8"
+   },
+   "vs_old_bar": {
+    "beats": true,
+    "gap_high": 1.207482907237064,
+    "gap_low": 1.0631286006093033,
+    "gap_share": 1.1250389010281454,
+    "high": 0.07529732879470603,
+    "less_bar": 0.049163139912157545,
+    "low": 0.026633911089421227,
+    "verdict": "carries B8"
+   }
+  },
+  "champion6402": {
+   "fitness": 0.6374250981379153,
+   "survival": 1.0,
+   "vs_b9": {
+    "beats": false,
+    "gap_high": 1.0252573902975872,
+    "gap_low": 0.9990550895521292,
+    "gap_share": 1.0120493389791687,
+    "high": 0.011689700848187316,
+    "less_bar": 0.0056866028539352175,
+    "low": -0.0005984898885312808,
+    "verdict": "carries B8"
+   },
+   "vs_median_generalist": {
+    "beats": true,
+    "gap_high": 1.0262943968100557,
+    "gap_low": 1.0127865674597585,
+    "gap_share": 1.0195280415316625,
+    "high": 0.012305823127615332,
+    "less_bar": 0.009148520731905216,
+    "low": 0.00603054536804535,
+    "verdict": "carries B8"
+   },
+   "vs_old_bar": {
+    "beats": true,
+    "gap_high": 1.3069174899998868,
+    "gap_low": 1.1430301239028633,
+    "gap_share": 1.2147779425041092,
+    "high": 0.11269378555296422,
+    "less_bar": 0.08444698370308021,
+    "low": 0.05991043583520434,
+    "verdict": "carries B8"
+   }
+  },
+  "champion6405": {
+   "fitness": 0.6236096523743331,
+   "survival": 1.0,
+   "vs_b9": {
+    "beats": false,
+    "gap_high": 0.9936959306743359,
+    "gap_low": 0.9722408436861226,
+    "gap_share": 0.9827758002022304,
+    "high": -0.002936188276511207,
+    "less_bar": -0.008128842909646893,
+    "low": -0.013309500110605879,
+    "verdict": "carries B8"
+   },
+   "vs_median_generalist": {
+    "beats": false,
+    "gap_high": 0.9977166138582164,
+    "gap_low": 0.9829346719064246,
+    "gap_share": 0.9900381811973262,
+    "high": -0.0010929753613658345,
+    "less_bar": -0.004666925031676896,
+    "low": -0.007999773677411566,
+    "verdict": "carries B8"
+   },
+   "vs_old_bar": {
+    "beats": true,
+    "gap_high": 1.2675336999105233,
+    "gap_low": 1.1129780447639412,
+    "gap_share": 1.1796404765371507,
+    "high": 0.09676326309394603,
+    "less_bar": 0.0706315379394981,
+    "low": 0.04660585264401662,
+    "verdict": "carries B8"
+   }
+  }
+ },
+ "median_generalist": {
+  "fitness": 0.6282765774060101,
+  "name": "8238 at 800"
+ },
+ "old_bar": 0.5529781144348349,
+ "predictions": [
+  {
+   "holds": false,
+   "number": 1,
+   "text": "champion 6402 beats B9 at home (the interval of its fitness less B9's is above 0)",
+   "values": {
+    "beats": false,
+    "gap_high": 1.0252573902975872,
+    "gap_low": 0.9990550895521292,
+    "gap_share": 1.0120493389791687,
+    "high": 0.011689700848187316,
+    "less_bar": 0.0056866028539352175,
+    "low": -0.0005984898885312808,
+    "verdict": "carries B8"
+   }
+  },
+  {
+   "holds": true,
+   "number": 2,
+   "text": "its lead over B9 is under 0.02",
+   "values": 0.0056866028539352175
+  },
+  {
+   "holds": true,
+   "number": 3,
+   "text": "none of the other three home champions beats B9",
+   "values": {
+    "champion3603": -0.02883526217973935,
+    "champion6301": -0.029597240936987453,
+    "champion6405": -0.008128842909646893
+   }
+  }
+ ],
+ "quick": false,
+ "still": 0.15979535684572801
+}
