@@ -60,3 +60,15 @@ def test_the_genes_are_grouped_whole() -> None:
         groups = look.gene_groups(CFG, mode)
         every = np.sort(np.concatenate(list(groups.values())))
         assert np.array_equal(every, np.arange(keeper.layout(CFG, mode).length)) and groups["keeper's senses of the body"].size == 8
+
+
+def test_a_wire_says_a_constant_to_the_core_or_a_sense_of_the_body() -> None:
+    said = np.arange(8.0) - 3.0
+    p = cell.decode(CFG, "k-wire", look.wire_genome(CFG, said, (0.0, 8.0), -1.6)[None])
+    n, per = CFG.n_wall, CFG.n_wall + CFG.n_core
+    assert np.array_equal(p.W[0, n:per, per], said) and not np.any(p.W[0, n:per, per + 1:]) and not np.any(p.W[0, per:, :])
+    assert p.bias[0, per] == -1.6 and p.body[0, per].tolist() == [0.0, 8.0] and not np.any(p.body[0, per + 1:])
+    quiet = cell.decode(CFG, "k-wire", look.wire_genome(CFG, np.zeros(8))[None])
+    assert quiet.bias[0, per] == 8.0 and not np.any(quiet.W[0, n:per, per:])  # nothing said: the reference as it is
+    starts = look.at_the_mouth(CFG, 4, 7)
+    assert len(starts) == 4 and np.all(np.abs(starts.phase - CFG.day_ticks // 4) < CFG.day_ticks // 8)

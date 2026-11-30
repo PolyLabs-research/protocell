@@ -23,19 +23,25 @@ import protocell  # noqa: F401  # pins the BLAS thread counts before numpy loads
 
 import numpy as np
 
-from experiments import stage10b
-from protocell import cell, keeper
+from experiments import stage8, stage10b
+from protocell import cell, fast, keeper
+from protocell.cmaes import Strategy
 from protocell.config import Config
 from protocell.evolve import NOISE_CELL_ID
 from protocell.manifest import build_manifest, finish_manifest, write_manifest
 from protocell.sim import BURNT, Network, simulate
-from protocell.world import daylight, sample_starts
+from protocell.rng import stream
+from protocell.world import clamp, daylight, mouth_position, sample_starts
 
 SEED = 93  # fresh
 PILOT = {"grown": 10001, "apart": 10002}
 DEFAULT_OUT = stage10b.DEFAULT_OUT
 TRAINED = stage10b.TRAINED
 SWITCH_GRID = {"full": (0.9, 0.98), "band": (0.02, 0.1), "hurt": (0.2, 0.5), "scale": (1.0, 2.0)}
+AVOID_SEED, AVOID_HOUR, AVOID_POPULATION, AVOID_GENERATIONS, AVOID_STEP = 94, 3600, 32, 40, 0.3
+# a hand-set sense for the wire's one keeper neuron: its weights from the reserve and the damage, and its bias. With
+# the damage alone it is half on at damage 0.1, 0.2, 0.3 and 0.5; with the reserve too, half on when full at 0.1 and 0.2.
+HAND_SENSES = ((0.0, 8.0, -0.8), (0.0, 8.0, -1.6), (0.0, 8.0, -2.4), (0.0, 8.0, -4.0), (8.0, 8.0, -8.8), (8.0, 8.0, -9.6))
 
 
 def champion(out_root: Path, wiring: str) -> np.ndarray:
@@ -266,9 +272,93 @@ def switch_look(out_root: Path, quick: bool, only: Optional[Sequence[str]] = Non
     return out
 
 
+# --- avoid ------------------------------------------------------------------------------------------------------------------
+
+def wire_genome(cfg: Config, said: np.ndarray, sense: Sequence[float] = (0.0, 0.0), bias: float = 8.0) -> np.ndarray:
+    """The reference generalist in the wire wiring, its one heard keeper neuron given ``sense`` (its weights from the
+    reserve and the damage) and ``bias``, and ``said`` on the wire to the eight core neurons. With no sense and a bias of
+    8 the neuron is on (0.9997) all the time, so the core takes in ``said`` as a constant."""
+    lay = keeper.layout(cfg, "k-wire")
+    g = keeper.embed(cfg, "k-wire", stage10b.reference_genome())
+    k, q = g[lay.blocks["keeper"]].copy(), keeper.KEEPER * keeper.KEEPER
+    k[q] = bias
+    k[q + 2 * keeper.KEEPER:q + 2 * keeper.KEEPER + 2] = sense
+    g[lay.blocks["keeper"]] = k
+    g[lay.blocks["wire"]] = said
+    return g
+
+
+def at_the_mouth(cfg: Config, n: int, seed: int) -> Any:
+    """The ``n`` starts nearest noon of 200 drawn, set down at the light's source."""
+    drawn = sample_starts(cfg, "cave", 200, seed)
+    starts = drawn.take(np.argsort(np.abs(drawn.phase - cfg.day_ticks // 4), kind="stable")[:n].tolist())
+    return starts.with_pos(clamp(cfg, mouth_position(cfg, starts.phase)))
+
+
+def soaked(cfg: Config, genomes: np.ndarray, starts: Any, rows: Sequence[int], ticks: int) -> np.ndarray:
+    """Each genome's mean light soaked a tick (photosynthesis's share, 0 to 1) over ``ticks``, averaged over the starts."""
+    specs = [fast.LifeSpec(cfg, "k-wire", g, starts, r, AVOID_SEED) for g in genomes for r in rows]
+    return fast.run_specs(specs, ticks=ticks).light_soaked.reshape(len(genomes), len(rows)).mean(axis=1)
+
+
+def avoid_look(out_root: Path, quick: bool) -> Dict[str, Any]:
+    t0 = time.time()
+    cfg = stage8.world("home", quick)
+    hour = 300 if quick else AVOID_HOUR
+    generations, population = (3, 8) if quick else (AVOID_GENERATIONS, AVOID_POPULATION)
+    starts = at_the_mouth(cfg, 16, AVOID_SEED)
+    search, report = list(range(8)), list(range(8, 16))
+    lo, hi = cfg.weight_range
+    strategy = Strategy(cfg.n_core, population, np.full(cfg.n_core, 0.5), AVOID_STEP)  # from nothing said
+    best, best_score, history = np.zeros(cfg.n_core), np.inf, []
+    for g in range(generations):
+        samples = strategy.ask(stream(AVOID_SEED, "stage10b-avoid", (g,)))
+        y = np.mod(samples, 2.0)
+        said = lo + np.where(y > 1.0, 2.0 - y, y) * (hi - lo)
+        score = soaked(cfg, np.stack([wire_genome(cfg, u) for u in said]), starts, search, hour)
+        strategy.tell(samples, -score)
+        if score.min() < best_score:
+            best, best_score = said[int(np.argmin(score))].copy(), float(score.min())
+        history.append({"generation": g + 1, "least": float(score.min()), "median": float(np.median(score))})
+    untouched, told = soaked(cfg, np.stack([wire_genome(cfg, np.zeros(cfg.n_core)), wire_genome(cfg, best)]), starts, report, hour)
+    out: Dict[str, Any] = {"said": best.tolist(), "search_least": best_score, "hour": {"untouched": float(untouched), "told": float(told)},
+                           "history": history, "elsewhere": {}, "under_harm": {}}
+    print(f"{time.time() - t0:5.0f}s at the mouth at noon at home, an hour, no harm: untouched soaks {untouched:.3f}, told {told:.3f} "
+          f"({told / untouched:.2f} of it); said {np.round(best, 2).tolist()}", flush=True)
+    for w in TRAINED:  # the same input in each world, at its light's source, for an hour and for three
+        wcfg = stage8.world(w, quick)
+        ws = at_the_mouth(wcfg, 8, AVOID_SEED + 1)
+        for label, ticks in (("hour", hour), ("three hours", 3 * hour)):
+            a, b = soaked(wcfg, np.stack([wire_genome(wcfg, np.zeros(cfg.n_core)), wire_genome(wcfg, best)]), ws, list(range(8)), ticks)
+            out["elsewhere"].setdefault(w, {})[label] = [float(a), float(b)]
+        print(f"{time.time() - t0:5.0f}s {w:8s} untouched and told: an hour {out['elsewhere'][w]['hour'][0]:.3f}, {out['elsewhere'][w]['hour'][1]:.3f}; "
+              f"three hours {out['elsewhere'][w]['three hours'][0]:.3f}, {out['elsewhere'][w]['three hours'][1]:.3f}", flush=True)
+    # the input switched by a hand-set sense of the body, under the full harm, on the looks' starts (12 choose, 12 report)
+    half = 2 if quick else 12
+    grown = champion(out_root, "grown")
+    for w in TRAINED:
+        hcfg = stage10b.world(w, "wire", quick)
+        hs = sample_starts(hcfg, "cave", 2 * half, SEED)
+        cells = [("k-wire", wire_genome(hcfg, best, s[:2], s[2])) for s in HAND_SENSES] + [("k-wire", wire_genome(hcfg, best)),
+                                                                                           ("fourier1", stage10b.reference_genome()), ("k-grown", grown)]
+        r = fast.run_specs([fast.LifeSpec(hcfg, mode, g, hs, i, SEED) for mode, g in cells for i in range(2 * half)])
+        fit, live = r.fitness.reshape(len(cells), 2 * half), r.survived.reshape(len(cells), 2 * half)
+        pick = int(np.argmax(fit[:len(HAND_SENSES), :half].mean(axis=1)))
+        rep = lambda i: [float(fit[i, half:].mean()), float(live[i, half:].mean())]  # noqa: E731
+        out["under_harm"][w] = {"switched": rep(pick), "sense": list(HAND_SENSES[pick]), "always_told": rep(len(HAND_SENSES)), "reference": rep(len(HAND_SENSES) + 1),
+                                "grown": rep(len(HAND_SENSES) + 2), "every_sense": [rep(i) for i in range(len(HAND_SENSES))]}
+        u = out["under_harm"][w]
+        print(f"{time.time() - t0:5.0f}s {w:8s} under the full harm: the reference {u['reference'][0]:.3f} ({u['reference'][1]:.0%}); always told {u['always_told'][0]:.3f} "
+              f"({u['always_told'][1]:.0%}); told when hurt or full {u['switched'][0]:.3f} ({u['switched'][1]:.0%}) with sense {u['sense']}; grown's champion "
+              f"{u['grown'][0]:.3f} ({u['grown'][1]:.0%})", flush=True)
+    (out_root / "look").mkdir(parents=True, exist_ok=True)
+    (out_root / "look" / ("avoid-quick.json" if quick else "avoid.json")).write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", required=True, choices=["files", "lives", "switch"])
+    parser.add_argument("--part", required=True, choices=["files", "lives", "switch", "avoid"])
     parser.add_argument("--worlds", nargs="+", choices=list(TRAINED))
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes and a 2,000-tick day")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -277,7 +367,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
                                                                               "switch_grid": {k: list(v) for k, v in SWITCH_GRID.items()}}, seeds=[SEED])
     t0 = time.time()
     result = {"files": lambda: files_look(args.out), "lives": lambda: lives_look(args.out, args.quick, args.worlds),
-              "switch": lambda: switch_look(args.out, args.quick, args.worlds)}[args.part]()
+              "switch": lambda: switch_look(args.out, args.quick, args.worlds), "avoid": lambda: avoid_look(args.out, args.quick)}[args.part]()
     finish_manifest(manifest, wall_seconds=time.time() - t0)
     write_manifest(args.out / "look" / f"manifest-{args.part}{'-quick' if args.quick else ''}.json", manifest)
     return result
