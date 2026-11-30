@@ -81,3 +81,13 @@ def test_cutting_the_senses_leaves_everything_else() -> None:
         a, b = cell.decode(CFG, mode, g[None]), cell.decode(CFG, mode, look.deafened(CFG, mode, g)[None])
         assert not np.any(b.body) and np.any(a.body)
         assert np.array_equal(a.W, b.W) and np.array_equal(a.bias, b.bias) and np.array_equal(a.tau, b.tau)
+
+
+def test_one_sense_can_be_cut_alone() -> None:
+    for mode in ("k-grown", "k-one"):
+        lo, hi = cell.genome_ranges(CFG, mode)
+        g = np.random.default_rng(6).uniform(lo, hi)
+        full = cell.decode(CFG, mode, g[None]).body
+        for which, kept in (("reserve", 1), ("damage", 0)):
+            b = cell.decode(CFG, mode, look.deafened(CFG, mode, g, which)[None]).body
+            assert not np.any(b[..., 1 - kept]) and np.array_equal(b[..., kept], full[..., kept])

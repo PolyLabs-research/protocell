@@ -387,17 +387,22 @@ def path_look(out_root: Path, quick: bool) -> Dict[str, Any]:
 
 # --- deaf (the second pilot's prediction 4, plan §14) ----------------------------------------------------------------------
 
-def deafened(cfg: Config, mode: str, genome: np.ndarray) -> np.ndarray:
-    """The genome with every sense of the body cut: the keeper's weights from the reserve and the damage, and in the
-    one wiring the core's too."""
+def deafened(cfg: Config, mode: str, genome: np.ndarray, which: str = "both") -> np.ndarray:
+    """The genome with senses of the body cut: the keeper's weights from the reserve and the damage ("both"), or from
+    one of them ("reserve", "damage"), and in the one wiring the core's too."""
     lay = keeper.layout(cfg, mode)
     g = np.asarray(genome, dtype=np.float64).copy()
+    cols = {"both": [0, 1], "reserve": [0], "damage": [1]}[which]
     block = lay.blocks["keeper"]
     k = g[block].copy()
-    k[keeper.KEEPER * keeper.KEEPER + 2 * keeper.KEEPER:] = 0.0
+    senses = k[keeper.KEEPER * keeper.KEEPER + 2 * keeper.KEEPER:].reshape(keeper.KEEPER, 2)
+    senses[:, cols] = 0.0
+    k[keeper.KEEPER * keeper.KEEPER + 2 * keeper.KEEPER:] = senses.reshape(-1)
     g[block] = k
     if "core_body" in lay.blocks:
-        g[lay.blocks["core_body"]] = 0.0
+        core = g[lay.blocks["core_body"]].reshape(-1, 2)
+        core[:, cols] = 0.0
+        g[lay.blocks["core_body"]] = core.reshape(-1)
     return g
 
 
@@ -411,15 +416,23 @@ def deaf_look(out_root: Path, quick: bool) -> Dict[str, Any]:
             continue
         g = np.asarray(json.loads((run / "champion.json").read_text())["genome"], dtype=np.float64)
         res: Dict[str, Any] = {}
-        for label, genome in (("whole", g), ("senses cut", deafened(stage10b.world("home", "grown", quick), "k-grown", g))):
+        home = stage10b.world("home", "grown", quick)
+        for label, genome in (("whole", g), ("senses cut", deafened(home, "k-grown", g)), ("reserve cut", deafened(home, "k-grown", g, "reserve")),
+                              ("damage cut", deafened(home, "k-grown", g, "damage"))):
             parts = [fast.validation_job({"cfg": wcfg, "mode": "k-grown", "seed": stage10b.VALIDATION_SEED, "starts": wstarts,
                                                                               "genome": genome}) for _, wcfg, wstarts in stage10b.validation_worlds("grown", quick)]
             res[label] = {w: [p["fitness"], p["survival"]] for w, p in zip(TRAINED, parts)}
             res[label]["all"] = [float(np.mean([p["fitness"] for p in parts])), float(np.mean([p["survival"] for p in parts]))]
         res["cost"] = res["whole"]["all"][0] - res["senses cut"]["all"][0]
+        res["keeper"] = {"senses": np.round(g[keeper.layout(home, "k-grown").blocks["keeper"]][keeper.KEEPER * keeper.KEEPER + 2 * keeper.KEEPER:]
+                                            .reshape(keeper.KEEPER, 2), 3).tolist(),
+                         "biases": np.round(g[keeper.layout(home, "k-grown").blocks["keeper"]][keeper.KEEPER * keeper.KEEPER:keeper.KEEPER * keeper.KEEPER
+                                                                                                 + keeper.KEEPER], 3).tolist()}
         out[variant] = res
         print(f"{variant:7s} whole {res['whole']['all'][0]:.3f} ({res['whole']['all'][1]:.0%}); senses cut {res['senses cut']['all'][0]:.3f} "
-              f"({res['senses cut']['all'][1]:.0%}); the senses are worth {res['cost']:+.3f}   by world: " +
+              f"({res['senses cut']['all'][1]:.0%}); the senses are worth {res['cost']:+.3f}; reserve cut {res['reserve cut']['all'][0]:.3f} "
+              f"({res['reserve cut']['all'][1]:.0%}), damage cut {res['damage cut']['all'][0]:.3f} ({res['damage cut']['all'][1]:.0%}); "
+              f"keeper senses (reserve, damage) {res['keeper']['senses']}, biases {res['keeper']['biases']}   by world: " +
               "  ".join(f"{w} {res['whole'][w][0]:.3f}/{res['senses cut'][w][0]:.3f}" for w in TRAINED), flush=True)
     (out_root / "look").mkdir(parents=True, exist_ok=True)
     (out_root / "look" / ("deaf-quick.json" if quick else "deaf.json")).write_text(json.dumps(out, indent=1) + "\n")
