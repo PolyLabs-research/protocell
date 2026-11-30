@@ -4296,3 +4296,60 @@ clean tree with warnings as errors; seed 86; data in `docs/data/stage10a/loops/`
 
 **Impact:** this entry; `protocell/sim.py` (B13, B14); `experiments/stage10a.py`; `tests/test_stage10_world.py`;
 `docs/data/stage10a/loops/`; `docs/prereg/stage10a.md` (§10, §11).
+
+## D98 — Stage 10b: a second system and six wirings of it. The cells, the compiled life for them, the searches' runner and the plan, a draft for the owner; nothing run but the step probe
+
+**Date:** 2026-11-30  
+**Why:** D85, D93 ("Include all six"), D97 C.3.
+
+1. **The cells** (`protocell/keeper.py`): beside the seeker of stages 5 to 9, a **keeper** of four neurons that senses the
+   reserve and the damage and has no cilia. Six wirings say what may cross, each a spoke mode of its own, so the
+   searches, the simulator and the compiled life take these cells as they take the others:
+
+   | wiring | what crosses | numbers searched |
+   |---|---|---|
+   | apart | nothing | 167 |
+   | wire | one keeper neuron feeds every core neuron | 175 |
+   | bolted | every link between keeper and core, onto a seeker held fixed | 96 |
+   | grown | the same links, the seeker free | 231 |
+   | one | no boundary: the keeper's neurons also reach the wall, the core's also sense the body | 271 |
+   | master | two complete seekers on one wall; a third network senses the body and mixes their beats | 301 |
+
+2. **A seeker set in any wiring lives its own life bit for bit** (tested, with and without the harms; the reference
+   generalist set in the master among them). So every search can start from the same finished cell.
+3. **The compiled life** (`protocell/fast2.py`): a second kernel for this world and these cells, generated from the first
+   by exact replacements (`tools/make_fast2.py`; a test holds the file to the generator). Under the C library's maths a
+   life on it is the reference's bit for bit, for the plain cell and every wiring, under both harms, under overflow
+   alone and with none, and for full cells that burn. Lives of the earlier stages run on the first kernel, untouched;
+   its tests pass unchanged. Single precision and the GPU refuse this world and these cells.
+4. **Timed here on whole lives** (a timing, not a result): the wired cells cost 1.2 times the plain cell a tick, the
+   master's 1.9 times.
+5. **The plan** (`docs/prereg/stage10b.md`), a draft until the owner has seen it:
+   - the world is D97's; every cell starts as the reference generalist (8219 at 800, D94) set in its wiring;
+   - CMA-ES as stage 8's, 400 generations, the harm eased in over the first 100, five runs a wiring;
+   - **K:** in the grown wiring at least 3 of 5 champions do the bar's job in all four trained worlds;
+   - **T, the thesis:** grown's median champion beats bolted's, wire's and the master's;
+   - reported: whether behaviour depends on the cell's state in the same light, the whole against its parts, and
+     whether what crosses is more than a switch, each by a test fixed there;
+   - eight predictions. Two go against the thesis: that grown does not beat wire, and that what crosses is a switch.
+6. **Built:** `experiments/stage10b.py` (the step probe, the runner, the status), with smoke tests. **Not built yet:**
+   the test on the reference and the three readings; they are needed before any run is read, not before the pilot.
+7. **Cost,** for the owner's word before any launch: under $1 for the pilot's two runs and $10 to $12 for the thirty.
+8. **The pilot launched** (the owner, 2026-11-30: "start the pilot", on the terms of plan §10: two cpu5c 16-vCPU pods at
+   $0.56/h, a 2 h deadline each, worst $2.24). Before it:
+   - **The step probe ran on the pods, not here** (amendment in plan §6): here it got about a minute of one core in a
+     quarter of an hour, other jobs holding this machine at its thermal limit, and was stopped before it wrote
+     anything. Each pilot pod ran it before its run. **The two pods' summaries are identical:** the generalist set in
+     the grown wiring scores 0.632 at home with no harm; at steps 0.005 and 0.01 every sample keeps 0.9 of that, at
+     0.02 82%, at 0.05 24%. **The first step is 0.02.** (Not a result: a setting of the search.)
+   - **One slow host, five times running.** The launcher gives back a host whose speed gate is slow. One machine
+     (185.226.156.244) measured 13.6 to 15.0 s against 0.17 to 0.22 for the others, and was chosen again each time it
+     was freed: five tries, about 7 cents. Stage 8e had met it once. The launcher can now hold a slow host until the
+     next try is placed (`HOLD_SLOW`); the next two tries landed on good hosts at once and nothing was held.
+   - Both pods staged the same commit (`82bb2e1`); their tests passed (46, one GPU test skipped).
+
+**Impact:** this entry; `protocell/keeper.py`, `protocell/cell.py`, `protocell/config.py`, `protocell/sim.py`,
+`protocell/cmaes.py`, `protocell/evolve.py`, `protocell/fast.py`, `protocell/fast2.py`, `protocell/fast32.py`;
+`tools/make_fast2.py`; `experiments/stage10b.py`; `cloud/launch_stage8b.sh`, `cloud/run_stage8b.sh`;
+`tests/test_keeper.py`, `tests/test_fast2.py`, `tests/test_stage10b.py`, `tests/test_stage10_world.py`;
+`docs/prereg/stage10b.md`.
