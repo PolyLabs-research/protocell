@@ -4279,9 +4279,10 @@ clean tree with warnings as errors; seed 86; data in `docs/data/stage10a/loops/`
 2. **Under the spot it has none.** A cell that follows the light and holds a level under the threshold survives every
    start; the tight economy there never fills it. So in this world's four parts the right answer differs: read the
    body in three, ignore it in one.
-3. **The damage signal has no shown job.** Wherever the body rule helps, the switch that matters is the reserve's
-   (full at 0.98); a level held under the threshold already avoids the threshold's harm. I told the owner the damage
-   signal "should have one under the spot"; it does not.
+3. **The damage signal has no shown job.** Under the threshold's harm alone the body adds nothing in any world, and
+   under both harms the body rule gains what it gained under overflow alone (D96): a level held under the threshold
+   already avoids the threshold's harm. The rule's two switches, on the reserve and on the damage, were not tested
+   apart. I told the owner the damage signal "should have one under the spot"; it does not.
 4. **Today's generalists cannot live here:** no life survives in three worlds and a quarter when shaded. A cell with a
    second system has to change what the first does, not only add to it.
 5. **One switch is the most these rules show the body to be worth.** Whether an evolved cell finds more than a switch
