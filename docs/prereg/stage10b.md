@@ -159,3 +159,43 @@ Predictions 5 and 8 go against the owner's thesis, and 4 and 6 with it.
 - Anything about learning within a lifetime.
 - The master tested is one master: one that mixes beats and senses only the body. A master that hears its swimmers, or
   switches by more than a mix, is a different one.
+
+## 12. The pilot's outcome (2026-11-30; not a result)
+
+**Ran:** the step probe and one run each of grown (seed 10001) and apart (10002) at the plan's sizes, on two cpu5c pods
+(code `82bb2e1`, 16 workers, 27 minutes a run); the reading `--phase pilot-read` here; data in `docs/data/stage10b/`.
+
+- **The step:** both pods gave the same summary; the first step is 0.02 (§6, amendment).
+- **Both searches climb, so by §6.3 the runs may go ahead.** On the validation starts under the full harm the
+  reference generalist scores 0.150, surviving 8% (none at home, under flicker or under the spot). Grown's champion
+  scores 0.380, surviving 46%; apart's 0.345, 33%.
+
+  | world | the reference | grown's champion (generation 250) | apart's champion (generation 150) |
+  |---|---|---|---|
+  | home | 0.084 (0%) | 0.312 (42%) | 0.419 (67%) |
+  | flicker | 0.118 (0%) | 0.484 (83%) | 0.291 (8%) |
+  | the spot | 0.090 (0%) | 0.333 (0%) | 0.280 (0%) |
+  | shaded | 0.308 (33%) | 0.393 (58%) | 0.390 (58%) |
+
+- **Almost all of the climb came while the harm came in.** The best validation under the full harm went from about
+  0.17 at generation 10 to 0.34 (grown) and 0.32 (apart) at generation 100, then barely moved: grown 0.36 to 0.38,
+  apart 0.32 to 0.35, over the 300 generations at the full harm.
+- **Far below the bar.** The best rules that read the body scored 0.58 to 0.64 on stage 10a's starts (D97). Neither
+  champion survives any validation start under the spot.
+
+**A look at the two champions** (the compiled life, the same starts; not in the plan, not a result):
+- **They escaped the burn by starving.** The reference burns in every world within about an hour. Grown's champion
+  burns less at home and when shaded, and under the spot all twelve of its lives starve, at about 2.7 hours; apart's
+  starve under flicker (11 of 12) and the spot (12 of 12).
+- **Grown's keeper hardly uses what it senses.** With its links to the core cut, the champion falls to 0.154 at home
+  (8% surviving) and 0.315 when shaded. With its senses of the reserve and the damage cut instead, it scores 0.309 at
+  home, 0.469 under flicker and 0.392 when shaded, within 0.015 of itself. So the links matter, but what crosses them
+  is close to a constant, not the body's state.
+- **How noisy a generation's score is:** the grown champion's mean over a generation's 8 training starts, over 20
+  fresh draws of starts, has a standard deviation of 0.079 (0.21 to 0.53); over 24 starts, 0.042. The cells of one
+  generation share their starts, so the noise in their ranking is smaller than this.
+
+**What it means for the thirty runs (the owner's call):** as planned they would compare six wirings in which the second
+system's sense of the body is barely used, which cannot answer whether the systems integrate. I recommend one change
+before them, as §6.3 allows once: more training starts a generation, and a second pilot pair to see whether the
+keeper's senses come into use.

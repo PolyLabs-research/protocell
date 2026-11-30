@@ -4353,3 +4353,38 @@ clean tree with warnings as errors; seed 86; data in `docs/data/stage10a/loops/`
 `tools/make_fast2.py`; `experiments/stage10b.py`; `cloud/launch_stage8b.sh`, `cloud/run_stage8b.sh`;
 `tests/test_keeper.py`, `tests/test_fast2.py`, `tests/test_stage10b.py`, `tests/test_stage10_world.py`;
 `docs/prereg/stage10b.md`.
+
+## D99 — Stage 10b's pilot: both searches climb, then stall far below the bar; the champions escape the burn by starving, and the keeper's senses of the body are hardly used (not a result)
+
+**Date:** 2026-11-30  
+**Why:** D98, `docs/prereg/stage10b.md` §6.3.  
+**Ran:** the step probe and one run each of grown and apart on two cpu5c pods (code `82bb2e1`); the reading here; data
+in `docs/data/stage10b/`. The table and the look are in the plan's §12.
+
+### A. Measured
+1. **The step probe** gave the same numbers on both pods: the first step is 0.02.
+2. **Both climb** above the reference generalist under the full harm (0.150, 8% surviving): grown's champion 0.380
+   (46%), apart's 0.345 (33%). By §6.3 the runs may go ahead.
+3. **The climb came while the harm came in;** at the full harm it barely moved over 300 generations.
+4. **Far below the bar** (0.58 to 0.64), and no champion survives any validation start under the spot.
+5. **A look, not in the plan** (the compiled life): the champions starve where the reference burned (under the spot
+   all twelve lives of each). Cutting grown's links to its keeper costs 0.16 at home; cutting the keeper's senses of
+   the body costs 0.003 at home and under 0.015 elsewhere.
+6. **Cost,** from the pods' own times: about $0.64 (the two runs' pods 31.5 and 31.6 minutes at $0.56/h, and 5.5
+   minutes on the slow host, given back five times).
+
+### B. Reading
+1. **The search found the cheap way out: be timid.** A seeker that goes less far into the light burns less, and
+   evolution found that by retuning the seeker, with or without a keeper to hear. It is the "level held" of the rules,
+   done badly: it starves where the light travels.
+2. **The second system is not yet a second system.** Grown's keeper feeds the core something close to a constant.
+   Thirty runs like these would compare wirings of a sense nobody uses.
+3. **One pilot run each.** Grown beating apart by 0.035 means nothing yet.
+
+### C. Decisions (the owner's)
+1. **Not the thirty runs yet.** My recommendation, data first and one change: a second pilot pair with more training
+   starts a generation (24 in place of 8), everything else the same, to see whether the keeper's senses come into use.
+2. **If they do not,** the next lever is how the harm is brought in (the eased path), then the keeper's inputs.
+
+**Impact:** this entry; `docs/data/stage10b/`; `docs/prereg/stage10b.md` (§12); `experiments/stage10b.py` (the
+pilot's reading).
