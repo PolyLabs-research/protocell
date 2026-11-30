@@ -303,3 +303,62 @@ to back out of the light, and without one a signal from the keeper, even an idea
    - **What it could change:** whether the next runs should start with a keeper that already senses.
    - **Expectation 7:** with the keeper already sensing, a quarter of the wire is worth at least 0.05 at home over the
      reference; with neither there, a quarter of both is worth less than 0.02.
+
+### 13c. What the fourth and fifth looks found (2026-11-30)
+
+**Ran:** the fourth at code `946844c`, the fifth at `99dd1ab`, on the compiled life here, about four minutes each; data in
+`docs/data/stage10b/look/` (`avoid.json`, `path.json`). Looks, not results: 12 or 24 starts a world.
+
+4. **The seeker can be told to back out, slowly, and a cell built by hand on that does what no evolved cell did.**
+   - The search over a constant input to the core (40 generations of 32) found one under which the generalist, set down
+     at the mouth at noon with no harm, soaks 0.84 of what it soaks untouched over an hour, and about half over three
+     hours at home and under the spot (0.48 against 0.90; 0.42 against 0.89). When shaded it changes nothing. The input
+     is large: six of its eight numbers are beyond half the weights' range.
+   - **The cell built by hand:** the generalist untouched, one keeper neuron with a hand-set sense of the damage (half
+     on at damage 0.3), and that input on the wire. Under the full harm, on 24 fresh starts a world:
+
+     | world | the reference | grown's champion (12 starts) | the cell built by hand |
+     |---|---|---|---|
+     | home | 0.143 (0%) | 0.408 (67%) | 0.495 (83%) |
+     | flicker | 0.223 (4%) | 0.386 (50%) | 0.409 (54%) |
+     | the spot | 0.190 (0%) | 0.383 (0%) | 0.491 (92%) |
+     | shaded | 0.355 (29%) | 0.503 (83%) | 0.425 (54%) |
+
+   - **Told all the time, it dies** as the reference does (0.13 to 0.14 at home, under flicker and under the spot). The
+     gain is in being told only when hurt: the cell's state, through one wire.
+   - Of the six hand-set senses, the damage alone was chosen in three worlds and the damage with the reserve in one.
+     For the rules it was the reserve that mattered (D97); for a cell that cannot sense the light's level it is the
+     damage.
+5. **There is no slope to that cell from where the searches start.** Fitness at home (surviving), by the share of the
+   way along each line:
+
+   | line | 0 | 0.1 | 0.25 | 0.5 | 0.75 | 1 |
+   |---|---|---|---|---|---|---|
+   | the links (the keeper already sensing) | 0.143 (0%) | 0.143 | 0.143 | 0.145 | 0.179 (4%) | 0.495 (83%) |
+   | the sense (the wire already there) | 0.143 (0%) | 0.148 | 0.238 (21%) | 0.393 (58%) | 0.390 | 0.495 (83%) |
+   | both (the searches' start) | 0.143 (0%) | 0.143 | 0.142 | 0.143 | 0.159 (0%) | 0.495 (83%) |
+
+   Under the spot the same: nothing until three quarters of the wire. Under flicker and when shaded there are gentle
+   slopes, and those are the two worlds in which the searches gained most.
+
+**Expectations:** 5 fails (0.84 of the light over the hour, not under a quarter; about half over three hours). 6 holds
+(83% at home). 7 fails in its first half (a quarter of the wire is worth nothing even with the keeper sensing) and
+holds in its second.
+
+**What the five looks say together:**
+- **The wirings can do the job.** One keeper neuron and one wire, set by hand, take the untouched generalist from none
+  surviving to 83% at home and 92% under the spot. Sensing the body pays, and it pays through the second system.
+- **The searches could not have found it.** The seeker ignores anything said to its core below about three quarters of
+  the weights' range, so there is nothing to climb; the searches stepped 1 to 2% of the range a generation, the same
+  for every gene; and a keeper that starts unsensing makes every link a constant, which harms.
+- **What that points to changing, before any further run:**
+  1. **Steps that fit the parts:** the seeker's genes at the probe's 0.02, the keeper's and the links' at about 0.3 (the
+     step at which the small search found the input in 40 generations).
+  2. **A keeper that starts sensing and silent:** its neurons hand-set to sense the damage and the reserve, each nearly
+     off while the cell is well, every link still zero. The cell is still the generalist bit for bit; a strong link
+     then says nothing while the cell is well and something only when it is hurt or full, so trying links costs
+     little.
+  The fifth look says neither alone gives a slope at home. A second pilot of the grown wiring with each change alone
+  and both together (four runs) would say which is needed.
+- **Not supported by these data:** my earlier recommendation of more training starts a generation (§12). The noise is
+  real, but it is not what stopped the searches.

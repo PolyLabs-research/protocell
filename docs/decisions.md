@@ -4388,3 +4388,50 @@ in `docs/data/stage10b/`. The table and the look are in the plan's §12.
 
 **Impact:** this entry; `docs/data/stage10b/`; `docs/prereg/stage10b.md` (§12); `experiments/stage10b.py` (the
 pilot's reading).
+
+## D100 — A reading of the pilot before any further run: the wirings can do the job, a cell built by hand shows it, and the searches as set up could not have found it (looks, not results)
+
+**Date:** 2026-11-30  
+**Why:** D99 C. The owner, asked whether to launch a second pilot: "First, let's consider if there's anything
+additional to be gleaned from the data that might warrant a change prior to the next big run."  
+**Ran:** five looks (`experiments/stage10b_look.py`; `docs/prereg/stage10b.md` §13, each written before it ran), here,
+free: the runs' files; the cells tick by tick on the reference; an ideal switch on grown's links; a search for an input
+that makes the seeker back out; the straight lines from the searches' start to a cell built by hand. Data in
+`docs/data/stage10b/look/`.
+
+### A. Found
+1. **The generalist burns by light that is too bright, with its reserve far from full** (0.29 to 0.40 when its damage
+   builds; 59% of the day above the threshold at home). It cannot sense that light: its senses are relative. Its only
+   sign is damage already done, which gives over two hours' warning.
+2. **The searches made the seeker hold a little less light at all times,** and nothing else. Their step was the same
+   for every gene; the keeper's senses moved less than genes that do nothing drift; an ideal switch on grown's own
+   links does not clearly pay.
+3. **The seeker can be told to back out,** by a large constant input to its core, slowly (half the light over three
+   hours).
+4. **A cell built by hand does what no evolved cell did:** the generalist untouched, one keeper neuron sensing the
+   damage, one wire. Under the full harm it survives on 83% of its starts at home and 92% under the spot (the
+   reference none; grown's champion 67% and none). Told all the time it dies; told only when hurt it lives.
+5. **There is no slope to it from where the searches start:** at home and under the spot nothing changes until three
+   quarters of the wire is there, with or without a keeper that already senses.
+6. **Four of my seven expectations failed in whole or part.** Above all I had the wrong harm in mind: I expected the
+   reserve to sit at the brim before a burn.
+
+### B. Reading
+1. **For this cell the second system's job is the damage, not the reserve:** the reverse of what the rules showed
+   (D97), because a rule reads the light's level and the cell cannot.
+2. **State through one wire pays.** That is the first evidence in this chapter that the two systems together do what
+   neither does alone: the keeper has no cilia, and the seeker has no sense of harm.
+3. **The pilot's failure was the search's, not the cell's.** Small equal steps from an unsensing, silent keeper leave
+   the search on flat ground.
+4. **Not shown:** that a search finds this cell once the ground is mended; that more than one wire adds anything (the
+   thesis's question); anything on the reference at the test's size.
+
+### C. Decisions (the owner's)
+1. **Two changes to the searches, which the fifth look says are needed together:** steps that fit the parts (the
+   seeker's 0.02; the keeper's and the links' about 0.3), and a keeper that starts sensing and silent.
+2. **A second pilot that tells them apart:** the grown wiring with neither, each and both (three new runs beside the
+   one made), on pods on terms put to him first.
+3. **Withdrawn:** my recommendation of more training starts a generation (D99 C.1). The data do not point there.
+
+**Impact:** this entry; `experiments/stage10b_look.py`; `tests/test_stage10b_look.py`; `protocell/sim.py` (a controller
+a caller builds); `docs/prereg/stage10b.md` (§13); `docs/data/stage10b/look/`.
