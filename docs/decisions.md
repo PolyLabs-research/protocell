@@ -4469,7 +4469,8 @@ first pilot's grown run's seed (paired); the reading and a senses-cut check here
 1. **The variant for the thirty runs.** My recommendation: **steps** (nothing set by hand: the keeper's senses evolve
    with everything else, which the thesis asks for; it is within 0.024 of both). The other choice, both, scored highest
    and survived every start under the spot.
-2. **The thirty runs' terms,** to be put to him before any launch; the account's balance limits them (D101 C.3).
+2. **The thirty runs' terms,** to be put to him before any launch. The account's balance ($11.84 at 22:30 UTC, with
+   another project's pod drawing $0.52/h) is below their worst case.
 3. **The test and the three readings** to be built before the runs are read (plan §5, §7).
 
 **Impact:** this entry; `docs/prereg/stage10b.md` (§14a); `docs/data/stage10b/pilot2/`, `docs/data/stage10b/look/deaf.json`;
