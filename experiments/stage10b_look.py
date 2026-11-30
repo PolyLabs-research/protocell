@@ -356,9 +356,38 @@ def avoid_look(out_root: Path, quick: bool) -> Dict[str, Any]:
     return out
 
 
+# --- path -------------------------------------------------------------------------------------------------------------------
+
+PATH_SENSE, PATH_SHARES = (0.0, 8.0, -2.4), (0.0, 0.05, 0.1, 0.25, 0.5, 0.75, 1.0)
+
+
+def path_look(out_root: Path, quick: bool) -> Dict[str, Any]:
+    """The hand-built cell of the fourth look along three straight lines from less of itself: its wire grown from
+    nothing with its sense in place, its sense grown from nothing with its wire in place, and both grown together."""
+    said = np.asarray(json.loads((out_root / "look" / ("avoid-quick.json" if quick else "avoid.json")).read_text())["said"])
+    w_e, w_d, bias = PATH_SENSE
+    lines = {"the links": lambda a: (said * a, (w_e, w_d), bias), "the sense": lambda a: (said, (w_e * a, w_d * a), bias * a),
+             "both": lambda a: (said * a, (w_e * a, w_d * a), bias * a)}
+    n = 4 if quick else 24
+    out: Dict[str, Any] = {"shares": list(PATH_SHARES), "sense": list(PATH_SENSE), "worlds": {}}
+    t0 = time.time()
+    for w in TRAINED:
+        cfg = stage10b.world(w, "wire", quick)
+        starts = sample_starts(cfg, "cave", n, SEED)
+        genomes = [wire_genome(cfg, *line(a)) for line in lines.values() for a in PATH_SHARES]
+        r = fast.run_specs([fast.LifeSpec(cfg, "k-wire", g, starts, i, SEED) for g in genomes for i in range(n)])
+        fit = r.fitness.reshape(len(lines), len(PATH_SHARES), n).mean(axis=2)
+        live = r.survived.reshape(len(lines), len(PATH_SHARES), n).mean(axis=2)
+        out["worlds"][w] = {name: {"fitness": fit[k].tolist(), "survival": live[k].tolist()} for k, name in enumerate(lines)}
+        for k, name in enumerate(lines):
+            print(f"{time.time() - t0:5.0f}s {w:8s} {name:10s} " + "  ".join(f"{a:g}: {fit[k, j]:.3f} ({live[k, j]:.0%})" for j, a in enumerate(PATH_SHARES)), flush=True)
+    (out_root / "look" / ("path-quick.json" if quick else "path.json")).write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", required=True, choices=["files", "lives", "switch", "avoid"])
+    parser.add_argument("--part", required=True, choices=["files", "lives", "switch", "avoid", "path"])
     parser.add_argument("--worlds", nargs="+", choices=list(TRAINED))
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes and a 2,000-tick day")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -367,7 +396,8 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
                                                                               "switch_grid": {k: list(v) for k, v in SWITCH_GRID.items()}}, seeds=[SEED])
     t0 = time.time()
     result = {"files": lambda: files_look(args.out), "lives": lambda: lives_look(args.out, args.quick, args.worlds),
-              "switch": lambda: switch_look(args.out, args.quick, args.worlds), "avoid": lambda: avoid_look(args.out, args.quick)}[args.part]()
+              "switch": lambda: switch_look(args.out, args.quick, args.worlds), "avoid": lambda: avoid_look(args.out, args.quick),
+              "path": lambda: path_look(args.out, args.quick)}[args.part]()
     finish_manifest(manifest, wall_seconds=time.time() - t0)
     write_manifest(args.out / "look" / f"manifest-{args.part}{'-quick' if args.quick else ''}.json", manifest)
     return result

@@ -293,3 +293,13 @@ to back out of the light, and without one a signal from the keeper, even an idea
    - **Expectations:** 5. Some constant input makes the generalist leave: over the hour it soaks less than a quarter of
      what it soaks untouched. 6. Switched by the damage, it survives on more than half of its reporting starts at home
      under the full harm. I hold 5 at about six in ten and 6 at about four in ten.
+
+5. **Is there a slope from where the searches start to the hand-built cell?** (`--part path`; the compiled life;
+   minutes; written after look 4's numbers were seen, before this ran.) The hand-built cell of look 4 (its sense of the
+   damage half on at 0.3, its input on the wire), under the full harm on the looks' 24 starts a world, along three
+   straight lines, each at 0, 0.05, 0.1, 0.25, 0.5, 0.75 and 1 of the way: **the links** (the keeper already sensing,
+   the wire growing from nothing), **the sense** (the wire already there, the sense growing from nothing) and **both**
+   (the searches' start: neither there).
+   - **What it could change:** whether the next runs should start with a keeper that already senses.
+   - **Expectation 7:** with the keeper already sensing, a quarter of the wire is worth at least 0.05 at home over the
+     reference; with neither there, a quarter of both is worth less than 0.02.
