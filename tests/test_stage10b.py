@@ -23,8 +23,9 @@ def test_the_harm_is_eased_in_and_then_full() -> None:
 
 
 def test_every_run_has_a_seed_of_its_own() -> None:
-    seeds = [s for by in stage10b.SEEDS.values() for ss in by.values() for s in ss]
+    seeds = [s for phase, by in stage10b.SEEDS.items() if phase != "pilot2" for ss in by.values() for s in ss]
     assert len(seeds) == len(set(seeds)) == 2 + 5 * len(keeper.WIRINGS)
+    assert stage10b.SEEDS["pilot2"]["grown"] == stage10b.SEEDS["pilot"]["grown"]  # the second pilot pairs with the first grown run
     assert set(stage10b.SEEDS["run"]) == set(keeper.WIRINGS)
 
 
@@ -57,3 +58,41 @@ def test_the_pilots_reading(tmp_path) -> None:
         assert abs(r["less_reference"] - (r["champion"]["fitness"] - s["reference"]["all"]["fitness"])) < 1e-12
         assert abs(r["champion"]["fitness"] - sum(v["fitness"] for v in r["champion_by_world"].values()) / 4) < 1e-12  # equal starts a world
     assert (tmp_path / "pilot" / "summary.json").exists()
+
+
+def test_the_second_pilots_starts_and_steps() -> None:
+    from protocell import cell
+    from protocell.evolve import NOISE_CELL_ID
+    from protocell.sim import simulate, sigmoid
+    from protocell.world import sample_starts
+    cfg = stage10b.world("home", "grown", quick=True)
+    plain, sensing = stage10b.start_genome(cfg, "grown", "plain"), stage10b.start_genome(cfg, "grown", "both")
+    assert np.array_equal(plain, keeper.embed(cfg, "k-grown", stage10b.reference_genome()))
+    assert np.array_equal(sensing, stage10b.start_genome(cfg, "grown", "senses")) and not np.array_equal(plain, sensing)
+    lo, hi = cell.genome_ranges(cfg, "k-grown")
+    assert np.all(sensing >= lo) and np.all(sensing <= hi)
+    p = cell.decode(cfg, "k-grown", sensing[None])
+    at = p.bias.shape[1] - keeper.KEEPER
+    out = lambda e, d: sigmoid(p.bias[0, at:] + p.body[0, at:, 0] * e + p.body[0, at:, 1] * d)  # noqa: E731
+    assert np.all(out(0.5, 0.0) < 0.1) and out(0.5, 0.6)[:2].min() > 0.5 and out(1.0, 0.0)[2:].min() >= 0.5  # off when well; on when hurt; on when full
+    starts = sample_starts(cfg, "cave", 2, 4)
+    life = lambda mode, g: simulate(cfg, starts, {"controller": "network", "mode": mode, "genomes": np.repeat(g[None], 2, axis=0)}, seed=4,  # noqa: E731
+                                    cell_ids=[NOISE_CELL_ID] * 2, ticks=3000, record=True).run_hash()
+    assert life("k-grown", sensing) == life("fourier1", stage10b.reference_genome())  # sensing, and still the generalist bit for bit
+    assert stage10b.step_scales(cfg, "grown", "plain", 0.02) is None and stage10b.step_scales(cfg, "grown", "senses", 0.02) is None
+    scales = stage10b.step_scales(cfg, "grown", "both", 0.02)
+    lay = keeper.layout(cfg, "k-grown")
+    assert np.all(scales[lay.blocks["seeker"]] == 1.0) and np.allclose(scales[lay.blocks["seeker"].stop:], 15.0)
+    m = keeper.layout(stage10b.world("home", "master", quick=True), "k-master")
+    ms = stage10b.step_scales(stage10b.world("home", "master", quick=True), "master", "steps", 0.02)
+    assert np.all(ms[m.blocks["seeker_b"]] == 1.0) and np.allclose(ms[m.blocks["keeper"]], 15.0)
+    assert stage10b.run_name("pilot2:grown:1:both") == "pilot2/grown-both-10001" and stage10b.run_name("pilot:grown:1") == "pilot/grown-10001"
+
+
+def test_a_second_pilot_run_finishes(tmp_path) -> None:
+    out = stage10b.run_phase("pilot2", "grown", 1, tmp_path, 1, True, None, variant="both")
+    assert out.name == "grown-both-10001" and (out / "champion.json").exists()
+    m = json.loads((out / "manifest.json").read_text())["settings"]
+    assert m["variant"] == "both" and m["keeper_step"] == 0.3 and len(m["senses"]) == 4
+    rows = [r for r in stage10b.status(tmp_path) if r["phase"] == "pilot2"]
+    assert {r["variant"] for r in rows} == {"steps", "senses", "both"} and [r["done"] for r in rows if r["variant"] == "both"] == [True]

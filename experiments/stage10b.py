@@ -51,7 +51,19 @@ STEP_SEED, STEPS, STEP_SAMPLES, KEEP, HALF = 92, (0.005, 0.01, 0.02, 0.05), 96, 
 STEP_FILE = "step/summary.json"
 RUNS = 5
 SEEDS = {"pilot": {"grown": (10001,), "apart": (10002,)},
+         "pilot2": {"grown": (10001,)},  # the second pilot's variants share the first grown run's seed: the same starts, paired
          "run": {w: tuple(10100 + 10 * i + r for r in range(1, RUNS + 1)) for i, w in enumerate(keeper.WIRINGS)}}
+# The second pilot (plan §14; D100): the search as the first pilot had it ("plain"), with steps that fit the parts
+# ("steps"), with a keeper that starts sensing ("senses"), and with both.
+VARIANTS = ("plain", "steps", "senses", "both")
+KEEPER_STEP = 0.3  # the first step of every gene outside the seeker, as a share of its range (look 4's search found its input at this step)
+# The keeper's start in "senses" and "both", one row a neuron: its weights from the reserve and the damage, and its bias.
+# Each is nearly off while the cell is well (reserve about a half, no damage) and the links stay zero, so the cell is
+# still the generalist bit for bit. From the looks' hand-set senses (D100).
+SENSES = ((0.0, 8.0, -2.4),  # the damage, half on at 0.3 (look 4's choice at home)
+          (0.0, 8.0, -4.0),  # the damage, half on at 0.5 (its choice under the spot)
+          (8.0, 8.0, -8.0),  # the reserve and the damage together: half on when full, or nearly full and hurt
+          (8.0, 0.0, -7.6))  # the reserve, half on at 0.95
 DEFAULT_OUT = Path("docs/data/stage10b")
 STREAM_STEP = "stage10b-step"
 
@@ -90,6 +102,36 @@ def cma_for(quick: bool, sigma0: float) -> CMA:
 
 def validation_worlds(wiring: str, quick: bool) -> List[Tuple[str, Config, Any]]:
     return [(w, world(w, wiring, quick), sample_starts(world(w, wiring, quick), "cave", 2 if quick else VALIDATION_EACH, VALIDATION_SEED)) for w in TRAINED]
+
+
+def start_genome(cfg: Config, wiring: str, variant: str) -> np.ndarray:
+    """Where a search starts: the reference generalist set in the wiring, its keeper silent and unsensing, or (variants
+    "senses" and "both") sensing as ``SENSES`` sets it. Every link is zero either way."""
+    if variant not in VARIANTS:
+        raise ValueError(f"unknown variant {variant!r}; one of {VARIANTS}")
+    mode = mode_of(wiring)
+    g = keeper.embed(cfg, mode, reference_genome())
+    if variant in ("senses", "both"):
+        block = keeper.layout(cfg, mode).blocks["keeper"]
+        k, q = g[block].copy(), keeper.KEEPER * keeper.KEEPER
+        senses = np.asarray(SENSES, dtype=np.float64)
+        k[q:q + keeper.KEEPER] = senses[:, 2]
+        k[q + 2 * keeper.KEEPER:] = senses[:, :2].reshape(-1)
+        g[block] = k
+    return g
+
+
+def step_scales(cfg: Config, wiring: str, variant: str, sigma0: float) -> "np.ndarray | None":
+    """Each gene's first step as a multiple of ``sigma0`` (variants "steps" and "both"): 1 for the seeker's genes, and
+    ``KEEPER_STEP`` / ``sigma0`` for every other. None (the same step for all) otherwise."""
+    if variant not in ("steps", "both"):
+        return None
+    lay = keeper.layout(cfg, mode_of(wiring))
+    scales = np.full(lay.length, KEEPER_STEP / sigma0)
+    for name in ("seeker", "seeker_b"):
+        if name in lay.blocks:
+            scales[lay.blocks[name]] = 1.0
+    return scales
 
 
 def first_step(out_root: Path, quick: bool) -> float:
@@ -158,8 +200,12 @@ def seed_for(phase: str, wiring: str, replicate: int) -> int:
     return seeds[replicate - 1]
 
 
+def run_dir(phase: str, wiring: str, seed: int, variant: str = "plain") -> str:
+    return f"{wiring}-{seed}" if variant == "plain" else f"{wiring}-{variant}-{seed}"
+
+
 def run_phase(phase: str, wiring: str, replicate: int, out_root: Path, workers: int, quick: bool, stop_after: Optional[int],
-              chunk: Optional[int] = None) -> Path:
+              chunk: Optional[int] = None, variant: str = "plain") -> Path:
     """One run of one wiring: CMA-ES from the reference generalist set in the wiring, the harm eased in, the champion
     chosen on the validation starts under the full harm from generation ``EASE`` + 1 on."""
     mode = mode_of(wiring)
@@ -170,8 +216,9 @@ def run_phase(phase: str, wiring: str, replicate: int, out_root: Path, workers: 
         cma = cma.but(chunk=chunk)
         cma.as_ga()
     seed = seed_for(phase, wiring, replicate)
-    out = out_root / phase / f"{wiring}-{seed}"
-    start = keeper.embed(home, mode, reference_genome())
+    out = out_root / phase / run_dir(phase, wiring, seed, variant)
+    start = start_genome(home, wiring, variant)
+    scales = step_scales(home, wiring, variant, cma.sigma0)
     import numba
 
     manifest = build_manifest(protocol=f"stage10b/{phase}",
@@ -179,7 +226,9 @@ def run_phase(phase: str, wiring: str, replicate: int, out_root: Path, workers: 
                                         "wiring": wiring, "mode": mode, "genome_length": genome_length(home, mode), "search": "CMA-ES", "cma": cma.as_dict(),
                                         "engine": "the compiled life (protocell/fast.py, protocell/fast2.py)", "numba": numba.__version__,
                                         "trained": list(TRAINED), "harm": HARM, "harms": stage10a.harms(home)[HARM], "ease_generations": ease,
-                                        "champion_from": ease + 1, "start": str(REFERENCE), "seeker_fixed": wiring == "bolted",
+                                        "champion_from": ease + 1, "start": str(REFERENCE), "seeker_fixed": wiring == "bolted", "variant": variant,
+                                        "keeper_step": KEEPER_STEP if scales is not None else None,
+                                        "senses": [list(r) for r in SENSES] if variant in ("senses", "both") else None,
                                         "validation_each": 2 if quick else VALIDATION_EACH, "quick": quick},
                               seeds=[seed], extra={"out": str(out)})
     t0 = time.time()
@@ -192,7 +241,7 @@ def run_phase(phase: str, wiring: str, replicate: int, out_root: Path, workers: 
 
     with ProcessPoolExecutor(max_workers=max(1, workers)) as pool:
         state = run(home, mode, cma, seed, out, fast.Mapper(pool.map), log=log, stop_after=stop_after, world_for=worlds_in,
-                    champion_from=ease + 1, start=start, validation_worlds=validation_worlds(wiring, quick))
+                    champion_from=ease + 1, start=start, validation_worlds=validation_worlds(wiring, quick), scales=scales)
     if state["next_generation"] >= cma.generations:
         finish_manifest(manifest, wall_seconds=time.time() - t0, generations=cma.generations, workers=workers)
         write_manifest(out / "manifest.json", manifest)
@@ -229,8 +278,10 @@ def pilot_outcome(out_root: Path, workers: int, quick: bool) -> Dict[str, Any]:
     ref = reference_validation(workers, quick)
     _, ease = sizes(quick)
     runs: Dict[str, Any] = {}
-    for wiring, seeds in SEEDS["pilot"].items():
-        out = out_root / "pilot" / f"{wiring}-{seeds[0]}"
+    found = [(wiring, out_root / "pilot" / f"{wiring}-{seeds[0]}", seeds) for wiring, seeds in SEEDS["pilot"].items()]
+    found += [(f"{wiring} {variant}", out_root / "pilot2" / run_dir("pilot2", wiring, seeds[0], variant), seeds)
+              for wiring, seeds in SEEDS["pilot2"].items() for variant in VARIANTS[1:]]
+    for wiring, out, seeds in found:
         if not (out / "champion.json").exists():
             continue
         champ = json.loads((out / "champion.json").read_text())
@@ -272,23 +323,23 @@ def run_name(spec: str) -> str:
     parts = spec.split(":")
     if parts == ["step"]:
         return ""
-    phase, wiring, replicate = parts
-    return f"{phase}/{wiring}-{seed_for(phase, wiring, int(replicate))}"
+    phase, wiring, replicate = parts[:3]
+    return f"{phase}/{run_dir(phase, wiring, seed_for(phase, wiring, int(replicate)), parts[3] if len(parts) == 4 else 'plain')}"
 
 
 def status(out_root: Path) -> List[Dict[str, Any]]:
     rows = []
     for phase, by_wiring in SEEDS.items():
         for wiring, seeds in by_wiring.items():
-            for seed in seeds:
-                out = out_root / phase / f"{wiring}-{seed}"
+            for seed, variant in ((s, v) for s in seeds for v in (VARIANTS[1:] if phase == "pilot2" else ("plain",))):
+                out = out_root / phase / run_dir(phase, wiring, seed, variant)
                 done, at, info = (out / "manifest.json").exists(), None, None
                 if (out / "champion.json").exists():
                     info = json.loads((out / "champion.json").read_text())
                 if (out / "checkpoint.npz").exists():
                     with np.load(out / "checkpoint.npz", allow_pickle=False) as z:
                         at = int(json.loads(str(z["meta"]))["next_generation"])
-                rows.append({"phase": phase, "wiring": wiring, "seed": seed, "done": done, "generation": at,
+                rows.append({"phase": phase, "wiring": wiring, "variant": variant, "seed": seed, "done": done, "generation": at,
                              "validation_fitness": None if info is None else info.get("validation_fitness"),
                              "validation_survival": None if info is None else info.get("validation_survival")})
     return rows
@@ -296,7 +347,8 @@ def status(out_root: Path) -> List[Dict[str, Any]]:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--phase", required=True, choices=["step", "pilot", "run", "status", "pilot-read"])
+    parser.add_argument("--phase", required=True, choices=["step", "pilot", "pilot2", "run", "status", "pilot-read"])
+    parser.add_argument("--variant", choices=list(VARIANTS), default="plain", help="the second pilot's: how the search starts")
     parser.add_argument("--wiring", choices=list(keeper.WIRINGS))
     parser.add_argument("--replicate", type=int, nargs="+", default=[1], help="one run, or several one after another")
     parser.add_argument("--workers", type=int, default=8)
@@ -316,7 +368,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
         return pilot_outcome(args.out, args.workers, args.quick)
     if not args.wiring:
         raise SystemExit("--wiring is needed")
-    return [run_phase(args.phase, args.wiring, r, args.out, args.workers, args.quick, args.stop_after, args.chunk) for r in args.replicate]
+    return [run_phase(args.phase, args.wiring, r, args.out, args.workers, args.quick, args.stop_after, args.chunk, args.variant) for r in args.replicate]
 
 
 if __name__ == "__main__":

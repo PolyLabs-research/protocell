@@ -76,7 +76,7 @@ class Strategy:
     Constants as Hansen's tutorial (2016) sets them for dimension n and population lambda, with mu = lambda / 2 and
     positive weights only."""
 
-    def __init__(self, n: int, population: int, mean: np.ndarray, sigma: float) -> None:
+    def __init__(self, n: int, population: int, mean: np.ndarray, sigma: float, scales: Optional[np.ndarray] = None) -> None:
         self.n, self.lam = int(n), int(population)
         self.mu = self.lam // 2
         w = math.log((self.lam + 1) / 2.0) - np.log(np.arange(1, self.mu + 1))
@@ -91,7 +91,9 @@ class Strategy:
         self.chi = math.sqrt(n_) * (1.0 - 1.0 / (4.0 * n_) + 1.0 / (21.0 * n_ * n_))
         self.mean = np.asarray(mean, dtype=np.float64).copy()
         self.sigma = float(sigma)
-        self.C = np.eye(self.n)
+        # ``scales`` (stage 10b): each gene's first step as a multiple of sigma, the covariance starting at their squares on
+        # its diagonal. None is the identity, as before.
+        self.C = np.eye(self.n) if scales is None else np.diag(np.asarray(scales, dtype=np.float64) ** 2)
         self.ps = np.zeros(self.n)
         self.pc = np.zeros(self.n)
         self.updates = 0
@@ -177,7 +179,7 @@ def _load(path: Path, n: int, population: int) -> "tuple[Strategy, Dict[str, Any
 def run(cfg: Config, mode: str, cma: CMA, seed: int, out: Path, mapper: Mapper, *, log: Callable[[str], None] = print,
         stop_after: Optional[int] = None, world_for: Optional[Callable[[int], Config]] = None, champion_from: int = 1,
         start: Optional[np.ndarray] = None, keep_at: "tuple[int, ...]" = (),
-        validation_worlds: "Optional[list[tuple[str, Config, Any]]]" = None) -> Dict[str, Any]:
+        validation_worlds: "Optional[list[tuple[str, Config, Any]]]" = None, scales: Optional[np.ndarray] = None) -> Dict[str, Any]:
     """One CMA-ES run, as ``protocell.evolve.run`` runs the GA: training starts drawn fresh each generation with shared
     noise; every ``validate_every`` generations the best samples and the distribution's mean are scored on the fixed
     validation starts, in ``cfg``; the champion is the best on validation from generation ``champion_from`` on;
@@ -196,7 +198,11 @@ def run(cfg: Config, mode: str, cma: CMA, seed: int, out: Path, mapper: Mapper, 
     ``world_for`` may return several worlds for a generation, which then share its training starts equally (stage 8).
     ``validation_worlds``, (name, world, starts) for each, replaces the single validation: a candidate's validation
     fitness and survival are the means over every world's starts, each world's own numbers are kept, and the finished
-    run also writes ``validation_worlds.csv``. Without them a run is the same bits as before."""
+    run also writes ``validation_worlds.csv``. Without them a run is the same bits as before.
+
+    ``scales`` (stage 10b), one number a gene, makes each gene's first step that multiple of ``sigma0`` (the covariance
+    starts diagonal); the strategy adapts from there as always. A resumed run takes its covariance from its checkpoint.
+    Without them a run is the same bits as before."""
     out.mkdir(parents=True, exist_ok=True)
     ckpt = out / "checkpoint.npz"
     ga = cma.as_ga()
@@ -207,7 +213,7 @@ def run(cfg: Config, mode: str, cma: CMA, seed: int, out: Path, mapper: Mapper, 
         log(f"resumed at generation {state['next_generation']}")
     else:
         mean0 = stream(seed, STREAM_CMAES).random(n) if start is None else normalised(cfg, mode, start)
-        strategy = Strategy(n, cma.population, mean0, cma.sigma0)
+        strategy = Strategy(n, cma.population, mean0, cma.sigma0, scales)
         state = {"champion": np.full(n, np.nan), "samples": np.zeros((cma.population, n)), "next_generation": 0, "history": [],
                  "validation": [], "champion_info": None}
         if start is not None:

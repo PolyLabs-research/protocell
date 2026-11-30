@@ -362,3 +362,44 @@ holds in its second.
   and both together (four runs) would say which is needed.
 - **Not supported by these data:** my earlier recommendation of more training starts a generation (§12). The noise is
   real, but it is not what stopped the searches.
+
+## 14. The second pilot (2026-11-30; written before it ran)
+
+**The owner's word** on D100's two changes and the second pilot as described: "Go ahead as described." The keeper's
+senses are set by hand at the start and remain genes the search may change; the links still start at zero.
+
+**The runs:** the grown wiring, seed 10001 (the first pilot's grown run's, so all four see the same training starts each
+generation and the comparisons are paired), every other setting as the first pilot's:
+
+| variant | the keeper at the start | the first step |
+|---|---|---|
+| plain (the first pilot's grown run, not run again) | silent and unsensing | 0.02 for every gene |
+| steps | silent and unsensing | 0.02 for the seeker's genes, 0.3 for every other (the keeper's and the links') |
+| senses | sensing, nearly off while the cell is well | 0.02 for every gene |
+| both | sensing, nearly off while the cell is well | 0.02 for the seeker's, 0.3 for every other |
+
+- **The keeper's start in senses and both** (`experiments/stage10b.py` `SENSES`; its weights from the reserve and the
+  damage, and its bias): two neurons sense the damage, half on at 0.3 and at 0.5; one the reserve and the damage
+  together, half on when full; one the reserve, half on at 0.95. While the cell is well (reserve about a half, no damage)
+  each puts out under 0.1. The links are zero, so the cell is still the generalist bit for bit (tested).
+- **The steps** (`protocell.cmaes`, `scales`): the search's covariance starts diagonal, at the squares of each gene's
+  first step; from there it adapts as before. Without scales a run is the same bits as before (tested).
+
+**Read as the first pilot was** (`--phase pilot-read`): each champion against the reference under the full harm, world
+by world. Beside it a look: each champion with its keeper's senses of the body cut.
+
+**Predictions** (plain's champion: 0.380 over the four worlds, 46% surviving; none under the spot):
+1. Both's champion scores at least 0.05 above plain's (0.430 or more) and survives on at least a quarter of the spot's
+   validation starts. (About an even chance.)
+2. Steps alone is within 0.05 of plain: without a sense there is nothing for a link to carry but a constant.
+3. Senses alone is within 0.05 of plain: at a step of 0.02 the links cannot grow to the three quarters of the wire at
+   which the look found the seeker moves.
+4. Cutting the senses of both's champion costs it at least 0.05 over the four worlds: its behaviour depends on its
+   state.
+
+**What follows:** the variant that passes prediction 1's bar goes into the thirty runs, re-planned and put to the
+owner with their terms. If none does, the next lever is how the harm comes in (the eased path), then what the keeper
+senses.
+
+**Terms** (the owner's, as described in D100): three cpu5c 16-vCPU pods at $0.56/h, a 1.5 h deadline each, worst $2.52,
+about $1 expected; one run a pod; slow hosts held and given back (`HOLD_SLOW`).

@@ -63,3 +63,17 @@ def test_a_run_resumed_from_its_checkpoint_is_the_same_bits(tmp_path) -> None:
     assert np.array_equal(straight["strategy"].C, resumed["strategy"].C) and np.array_equal(straight["champion"], resumed["champion"])
     assert (tmp_path / "a" / "population.npy").read_bytes() == (tmp_path / "b" / "population.npy").read_bytes()
     assert straight["champion_info"]["candidate"] in {"sample 1", "sample 2", "mean"}
+
+
+def test_a_step_for_each_gene_starts_the_covariance_and_none_is_as_before() -> None:
+    from protocell.rng import stream
+    plain, same = Strategy(6, 8, np.full(6, 0.5), 0.1), Strategy(6, 8, np.full(6, 0.5), 0.1, None)
+    assert np.array_equal(plain.ask(stream(1, "t")), same.ask(stream(1, "t")))
+    scales = np.array([1.0, 1.0, 1.0, 15.0, 15.0, 15.0])
+    s = Strategy(6, 4000, np.full(6, 0.5), 0.02, scales)
+    spread = s.ask(stream(2, "t")).std(axis=0)
+    assert np.allclose(spread, 0.02 * scales, rtol=0.05)  # each gene's first step is its multiple of sigma
+    s.tell(s.ask(stream(3, "t")), -np.abs(s.ask(stream(3, "t"))[:, 0] - 0.5))
+    assert np.all(np.isfinite(s.C)) and s.C.shape == (6, 6)
+    back = Strategy.restore(6, 4000, s.state())
+    assert np.array_equal(back.C, s.C) and back.sigma == s.sigma
