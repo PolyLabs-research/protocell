@@ -63,7 +63,16 @@ try "${RP[@]}" ssh "$POD" -- mkdir -p /root/pc || fail "no folder for the script
 try "${RP[@]}" push "$POD" cloud/speed_gate.py /root/pc/speed_gate.py || fail "pushing the speed gate"
 speed=$("${RP[@]}" ssh "$POD" -- python3 /root/pc/speed_gate.py 2> /dev/null | tail -1)
 say "the host's speed gate: ${speed:-none} s (this box about 0.24; at most $SLOWEST)"
-awk -v t="${speed:-99}" -v most="$SLOWEST" 'BEGIN { exit !(t + 0 > 0 && t + 0 <= most) }' || fail "a slow host (${speed:-no answer} s)"
+if ! awk -v t="${speed:-99}" -v most="$SLOWEST" 'BEGIN { exit !(t + 0 > 0 && t + 0 <= most) }'; then
+    # HOLD_SLOW: keep a slow host's pod for the caller to terminate once its next try is placed, so that the next try
+    # cannot land on the same machine (stage 10b's pilot met one slow host five times running: freed, it was chosen again).
+    # The pod's own deadline and the sweeper still cap it.
+    if [ -n "${HOLD_SLOW:-}" ] && [ -n "$speed" ]; then
+        say "HELD $POD: a slow host (${speed} s), kept for the caller to terminate"
+        exit 3
+    fi
+    fail "a slow host (${speed:-no answer} s)"
+fi
 stage() {
     staged=$(POD_TESTS="$POD_TESTS" bash cloud/stage_pod.sh "$POD" 2>&1)
     local status=$?
