@@ -170,3 +170,38 @@ B10):
   4. Under flicker the body rule by loops (B14) beats the B9 family's (B11, 0.512).
 - **What it is for:** the best simple rule that reads the body, under the chosen harm, is the bar the cells with a
   second system are held to in stage 10b.
+
+## 11. Outcome of the addition (2026-11-30)
+
+**Ran:** `experiments/stage10a.py --part loops` (code `5411f5d`), on the reference, one process here, 42 minutes, from a
+clean tree with warnings as errors; seed 86; data in `docs/data/stage10a/loops/`.
+
+Under both harms together (starts 17–32; fitness, with the share of lives surviving). B10 and B11 are the probe's, on
+the same starts:
+
+| world | B13, a level held by loops (its level) | B14, the level chosen by the body | the body adds | B10 | B11 | the nineteen generalists: median (lives surviving) |
+|---|---|---|---|---|---|---|
+| home | 0.426 (50%; 2.5) | 0.586 (100%) | +0.160 | 0.394 | 0.609 | 0.125 (0%) |
+| flicker | 0.466 (75%; 2.5) | 0.638 (100%) | +0.172 | 0.474 | 0.512 | 0.238 (0%) |
+| the spot | 0.583 (100%; 7) | 0.544 (100%) | −0.038 | 0.224 | 0.222 | 0.158 (0%) |
+| shaded | 0.365 (56%; 7) | 0.598 (100%) | +0.233 | 0.368 | 0.600 | 0.286 (27%) |
+
+- **All four predictions hold.**
+- **Under the spot a level held is enough.** B13 at level 7 survives every start and scores 0.583, as B12 does there
+  with no harm at all (0.593 on stage 9's starts). The body rule does not add to it; with its switch it scores 0.038
+  less. So under the spot neither the reserve nor the damage has anything to tell a cell that can follow the light.
+- **In the other three worlds the body is needed:** a level held by loops loses a quarter to a half of its lives (to
+  the harm, and at home and under flicker to hunger as well), and the body rule loses none.
+- **Under flicker loops do what the B9 family could not:** B14 0.638 with every life surviving, against B11's 0.512 with
+  69%.
+- **At home and when shaded the two families' body rules are close:** B11 0.609 and 0.600, B14 0.586 and 0.598.
+- **B14's chosen body settings are nearly one setting:** high level 8, full at 0.98, band 0.02, hurt at 0.7 in all four
+  worlds; low level 0.6 at home and 1 elsewhere.
+- **The bar for stage 10b, world by world** (the best rule here that may read the body): home B11 (0.609), flicker B14
+  (0.638), the spot B13 (0.583; it does not read the body), shaded B11 (0.600; B14 0.598). These are sixteen starts a
+  world; stage 10b's test runs its bars again on its own starts.
+- **Counted after the fact,** with both families together: the best body rule beats the best light-only rule by 0.183
+  at home, 0.164 under flicker and 0.232 when shaded, and is 0.038 below it under the spot. By the measure M2 asked
+  for (at least 0.05 in at least 3 of the 4 trained worlds), which the probe's rules failed, the body is needed under
+  both harms. M1 fails still: a quarter of the generalists' lives survive when shaded.
+- **Room above the body rule to the reduced ceiling:** 0.05 to 0.10.
