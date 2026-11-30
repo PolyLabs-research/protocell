@@ -229,3 +229,67 @@ harm is brought in; (3) whether the keeper should start silent and unsensing, as
    it matters, while the damage rises over tens of minutes and can be read.
 3. The grown champion's keeper neurons vary by less than 0.05 (standard deviation) over a life.
 4. The ideal switch beats the champion at home by at least 0.1, and does not help under the spot.
+
+### 13a. What the three looks found (2026-11-30)
+
+**Ran:** code `b437032`; the files look at once, the other two on the reference here, one core, 60 minutes; seed 93, 12
+starts a world (the switch: 12 to choose, 12 to report); data in `docs/data/stage10b/look/`.
+
+1. **Where the searches went.**
+   - The search's last step is the same for every gene (0.011 of its range in grown, 0.014 in apart): it learned
+     nothing about which genes need large steps.
+   - Grown's keeper and link genes moved 0.03 to 0.06 of their range (root mean square; the largest link 0.16).
+     Its keeper's senses of the body moved 0.029. In apart, where those genes do nothing, they drifted 0.064. So there
+     is no sign that the senses were selected.
+   - Training scores held (median 0.58) until the harm reached about 0.3 of its size, and fell from there to 0.28 at
+     its full size; the share of cells surviving every start went from a half to none between 0.3 and 0.5.
+   - The search's mean cell traded the worlds against each other: grown's survived the spot on 42% of its validation
+     starts at generation 100 and on none from 200 on, as flicker rose from 58% to 83%.
+2. **What the cells do.**
+   - **The reference generalist burns by the threshold's harm, with its reserve far from full.** At home it spends 59%
+     of the day in light above 4 (67% under the spot), and its reserve is 0.29 when its damage reaches 0.1 and 0.40
+     at 0.5. It is full (0.99) for 1% of the day. Overflow is not what kills it.
+   - **The damage gives long warning:** from 0.1 to death takes 2.4 hours at home, from 0.5 over an hour.
+   - **The champions hold a little less light:** at home 49% (grown) and 43% (apart) of the day above the threshold, and
+     35% and 28% under the spot, where they starve.
+   - **Grown's keeper:** its neurons vary by 0.01 to 0.085 (standard deviation over a life's days) and do follow the
+     damage (correlation up to −0.72), but what reaches the core through the links is 1.69 in size and varies by 0.06.
+     Apart's unheard keeper, shaped by drift alone, follows the body more closely (correlations of 0.9).
+3. **An ideal switch on grown's own links does not clearly pay.** On the reporting starts:
+
+   | world | the champion | its links cut | the switch, chosen per world | one switch setting for all four |
+   |---|---|---|---|---|
+   | home | 0.434 (75%) | 0.261 (25%) | 0.429 (75%) | 0.515 (92%) |
+   | flicker | 0.386 (50%) | 0.382 (42%) | 0.375 (33%) | 0.402 (42%) |
+   | the spot | 0.392 (0%) | 0.449 (25%) | 0.435 (0%) | 0.413 (0%) |
+   | shaded | 0.504 (83%) | 0.431 (58%) | 0.433 (58%) | 0.509 (83%) |
+
+   With the signal at twice its size while switched on, the cell gains up to 0.08 at home; at its own size the switch
+   is worse than leaving the signal on. Twelve starts a world: differences under about 0.1 are not to be trusted.
+
+**Expectations:** 1 holds in part (the steps are the same for every block; the genes moved under a tenth of their range
+by root mean square, one link more). **2 fails:** the reserve is nowhere near full before a burn; I had the wrong harm
+in mind. 3 fails as written (two of the four neurons vary by more than 0.05), though the signal to the core is nearly
+constant. **4 fails** at home (the switch chosen there does not beat the champion; the best single setting gains 0.08);
+its second half holds (no help under the spot).
+
+**What they say together:** the cell's first problem here is light that is too bright, which it cannot sense: it
+senses light relative to its recent level, and its only sign of harmful light is damage already done. The searches
+answered by making the seeker hold slightly less light at all times. What they did not find is a way for the seeker
+to back out of the light, and without one a signal from the keeper, even an ideal one, has nothing to switch on.
+
+### 13b. One more look, prompted by these (written before it ran)
+
+4. **Can anything said to the core make the seeker back out of the light?** (`--part avoid`; the compiled life; local,
+   minutes.) The reference generalist with a constant input to its eight core neurons (the wire wiring, its one
+   keeper neuron held on), set down at the mouth at noon at home with no harm, for an hour. A small search (CMA-ES
+   over the eight inputs, 32 samples, 40 generations, 8 starts; seed 94) for the input under which it soaks the least
+   light. Then that input switched by a hand-set sense of the damage (and of the reserve), six settings, scored under
+   the full harm in the four worlds on the looks' starts (12 choose, 12 report), beside the reference and grown's
+   champion.
+   - **What it could change:** if the seeker can be told to leave, the wirings are able to do the job and the search is
+     what to mend (a keeper that starts sensing; larger steps for the keeper and the links). If it cannot, wirings that
+     speak only to the core cannot manage light with this seeker, and the cell or the world is what to change.
+   - **Expectations:** 5. Some constant input makes the generalist leave: over the hour it soaks less than a quarter of
+     what it soaks untouched. 6. Switched by the damage, it survives on more than half of its reporting starts at home
+     under the full harm. I hold 5 at about six in ten and 6 at about four in ten.
