@@ -593,6 +593,8 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
     ``hold``: ``{"pathway": ..., "means": (M,)}``, stage 1b's §1).
     """
     kind = spec["controller"]
+    if kind == "made":  # a controller the caller builds (a look's hand-made cell): spec["make"](cfg, population)
+        return spec["make"](cfg, population)
     if kind == "still":
         return Still(cfg, population)
     if kind == "random":
