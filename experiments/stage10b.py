@@ -56,6 +56,7 @@ SEEDS = {"pilot": {"grown": (10001,), "apart": (10002,)},
 # The second pilot (plan §14; D100): the search as the first pilot had it ("plain"), with steps that fit the parts
 # ("steps"), with a keeper that starts sensing ("senses"), and with both.
 VARIANTS = ("plain", "steps", "senses", "both")
+RUN_VARIANT = "steps"  # the thirty runs' (D101 C.1; the owner: "Agree, go with your recommendations"; plan §15)
 KEEPER_STEP = 0.3  # the first step of every gene outside the seeker, as a share of its range (look 4's search found its input at this step)
 # The keeper's start in "senses" and "both", one row a neuron: its weights from the reserve and the damage, and its bias.
 # Each is nearly off while the cell is well (reserve about a half, no damage) and the links stay zero, so the cell is
@@ -331,7 +332,7 @@ def status(out_root: Path) -> List[Dict[str, Any]]:
     rows = []
     for phase, by_wiring in SEEDS.items():
         for wiring, seeds in by_wiring.items():
-            for seed, variant in ((s, v) for s in seeds for v in (VARIANTS[1:] if phase == "pilot2" else ("plain",))):
+            for seed, variant in ((s, v) for s in seeds for v in (VARIANTS[1:] if phase == "pilot2" else (RUN_VARIANT,) if phase == "run" else ("plain",))):
                 out = out_root / phase / run_dir(phase, wiring, seed, variant)
                 done, at, info = (out / "manifest.json").exists(), None, None
                 if (out / "champion.json").exists():

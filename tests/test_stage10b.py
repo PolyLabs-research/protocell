@@ -37,7 +37,8 @@ def test_the_step_probe_runs(tmp_path) -> None:
 
 @pytest.mark.parametrize("wiring", ("grown", "bolted", "master"))
 def test_a_run_starts_from_the_generalist_and_finishes(tmp_path, wiring: str) -> None:
-    out = stage10b.run_phase("pilot" if wiring == "grown" else "run", wiring, 1, tmp_path, 1, True, None)
+    phase = "pilot" if wiring == "grown" else "run"
+    out = stage10b.run_phase(phase, wiring, 1, tmp_path, 1, True, None, variant="plain" if phase == "pilot" else stage10b.RUN_VARIANT)
     assert (out / "manifest.json").exists() and (out / "generations.csv").exists()
     manifest = json.loads((out / "manifest.json").read_text())
     assert manifest["settings"]["wiring"] == wiring and "seeker" not in manifest["settings"]
@@ -96,3 +97,14 @@ def test_a_second_pilot_run_finishes(tmp_path) -> None:
     assert m["variant"] == "both" and m["keeper_step"] == 0.3 and len(m["senses"]) == 4
     rows = [r for r in stage10b.status(tmp_path) if r["phase"] == "pilot2"]
     assert {r["variant"] for r in rows} == {"steps", "senses", "both"} and [r["done"] for r in rows if r["variant"] == "both"] == [True]
+
+
+@pytest.mark.parametrize("wiring", keeper.WIRINGS)
+def test_each_wiring_runs_with_the_thirty_runs_steps(tmp_path, wiring: str) -> None:
+    out = stage10b.run_phase("run", wiring, 1, tmp_path, 1, True, None, variant=stage10b.RUN_VARIANT)
+    assert out.name == f"{wiring}-steps-{stage10b.SEEDS['run'][wiring][0]}" and (out / "champion.json").exists()
+    assert stage10b.run_name(f"run:{wiring}:1:steps") == f"run/{out.name}"
+    m = json.loads((out / "manifest.json").read_text())["settings"]
+    assert m["variant"] == "steps" and m["keeper_step"] == 0.3 and m["senses"] is None
+    mine = [r for r in stage10b.status(tmp_path) if r["phase"] == "run" and r["wiring"] == wiring]
+    assert len(mine) == 5 and [r["done"] for r in mine] == [True, False, False, False, False]

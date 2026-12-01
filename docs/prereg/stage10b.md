@@ -443,3 +443,32 @@ cells, by other paths; that look said nothing about those.
 
 **What follows (§14):** all three variants pass prediction 1's bar, where I expected one. Which goes into the thirty runs
 is the owner's call (D101).
+
+## 15. The thirty runs (2026-12-01; written before they launch)
+
+**The owner's word** on D101 C: "Agree, go with your recommendations."
+
+- **The search: the steps variant** (D101 C.1): every cell starts as the reference generalist set in its wiring, with a
+  silent, unsensing keeper; the first step is 0.02 for the seeker's genes and 0.3 for every other gene. Nothing is set
+  by hand. Everything else is §4's: CMA-ES, 96 cells a generation, 8 training starts, 400 generations, the harm eased
+  in over the first 100, the champion chosen on the validation starts from generation 101.
+- **Five runs a wiring,** the seeds already fixed (`SEEDS["run"]`), run directories `run/<wiring>-steps-<seed>`.
+- **In two halves of 15** (D101 C.2): the account holds $10.12, below the whole's worst case.
+  - **The first half:** replicates 1 and 2 of every wiring, and 3 of grown, bolted and wire (the wirings of T's first
+    two comparisons). Five pods, three runs each, one after another:
+
+    | pod | runs | deadline |
+    |---|---|---|
+    | 1 | master 1, apart 1, wire 1 | 2.5 h |
+    | 2 | master 2, apart 2, wire 2 | 2.5 h |
+    | 3 | grown 1, bolted 1, one 1 | 2 h |
+    | 4 | grown 2, bolted 2, one 2 | 2 h |
+    | 5 | grown 3, bolted 3, wire 3 | 2 h |
+
+  - **The second half:** replicate 3 of apart, one and master, and 4 and 5 of every wiring; terms put to the owner
+    again first, with the balance then.
+- **Terms of the first half:** five cpu5c 16-vCPU pods at $0.56/h, deadlines as above, worst $6.16, about $4.50
+  expected; slow hosts held and given back (`HOLD_SLOW`).
+- **Nothing is read until all thirty are in** and the test of §5 and the readings of §7 are built and committed. The
+  criteria (K, T) and the eight predictions of §7 and §8 stand as written; this section changes the search only, as
+  §6.3 allowed once after the pilot, and two pilots have run.
