@@ -472,3 +472,34 @@ is the owner's call (D101).
 - **Nothing is read until all thirty are in** and the test of §5 and the readings of §7 are built and committed. The
   criteria (K, T) and the eight predictions of §7 and §8 stand as written; this section changes the search only, as
   §6.3 allowed once after the pilot, and two pilots have run.
+
+## 16. The test and the readings as built (2026-12-01; written before any part ran, and before any of the thirty runs is read)
+
+`experiments/stage10b_test.py`, on the reference simulator; tested in `tests/test_stage10b_test.py`. It settles what §5
+and §7 left open, and changes nothing they fixed:
+
+- **Starts:** seed 95 (fresh), drawn in each trained world under the full harm; 1–50 choose the rules' settings, 51–150
+  report. The bootstrap's own seed is 96; 10,000 resamples.
+- **The bars** (part `bars`; it needs no run, so it runs first): B10 and B11 over stage 10a's grids, B11 with B10's chosen
+  motor settings; B13 and B14 likewise; the body bar is the better of B11 and B14 on the choosing starts, the light-only
+  bar the better of B10 and B13. Beside them, sitting still and the reference generalist.
+- **The cells** (part `cells`): the thirty champions on the reporting starts; sitting still again, which must be the bars'
+  part's, bit for bit.
+- **K and T** as §7 wrote them. A wiring's median champion is the third of its five by mean fitness over the four worlds.
+  T's differences are of the mean over the four worlds, paired by start number and resampled by start number.
+- **The readings** (part `readings`), on starts 51–100, every champion:
+  - **its keeper told a fixed state** (hungry: reserve 0.5; full: 1; each with damage 0 and 0.5), every sense of the body
+    it has told the same, while its true body lives on. The measure is the mean light at its wall by day; beside it,
+    fitness and survival.
+  - **the whole against its parts:** its links between the systems cut (`keeper.free_links`: the wire, the links
+    between keeper and core, and in the one wiring the keeper's links with the wall), the master's mix held at its own
+    lifetime mean in place of links; and its senses of the body held at their lifetime means in that life.
+  - **more than a switch:** each heard neuron's output (the wire's one, the keeper's four where links run from them, the
+    master's mixer), as the seeker hears it, replaced by two levels: its mean below its median in that life and its mean
+    above it (from a histogram of a thousand bins); the keeper's own links still take the true output. What crosses is
+    a switch if the cell keeps at least 0.9 of what its links are worth: (switch − links cut) / (whole − links cut).
+  - **what the seeker became:** each champion's seeker alone (the master's two; the bolted wiring's is the reference) in
+    the four worlds without harm, beside the reference generalist.
+  - The readings' whole lives must equal the cells' on the same starts (checked when read).
+- **Run here,** one world at a time beside the governor, free: the bars now, the cells and the readings once all thirty
+  runs are in.
