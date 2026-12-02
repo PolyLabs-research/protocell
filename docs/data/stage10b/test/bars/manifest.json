@@ -1,0 +1,75 @@
+{
+ "command": "/root/protocell/experiments/stage10b_test.py --phase all --workers 16",
+ "created_at": "2026-12-02T10:50:16+00:00",
+ "git": {
+  "branch": "chapter2",
+  "dirty": false,
+  "sha": "535120f6bfe95546c01a7374829b4cd446b9895a"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage10b/test/bars",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.12.3",
+  "release": "6.8.0-147-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage10b/test/bars",
+ "seeds": [
+  95,
+  96
+ ],
+ "settings": {
+  "champions": null,
+  "engine": "the reference (protocell.sim.simulate)",
+  "part": "bars",
+  "quick": false,
+  "read": [
+   51,
+   100
+  ],
+  "report": [
+   51,
+   150
+  ],
+  "select": [
+   1,
+   50
+  ],
+  "split": true,
+  "wirings": [
+   "apart",
+   "wire",
+   "bolted",
+   "grown",
+   "one",
+   "master"
+  ],
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 4292.258356809616,
+  "workers": 16
+ }
+}
