@@ -631,3 +631,42 @@ bolted and fails for one, whose keeper is not what senses.
 turns it away from the light in time; at home, where the body gives no direction, the core decides where it goes and the
 keeper's signal works. The master's mix acts on the beats themselves, after the wall, so it can turn the cell away
 either way.
+
+## 20. Stage 10c: a richer master (2026-12-02; a plan, before anything is built or run)
+
+**The owner's word** (D102 C, "Agree on all"): a richer master, "one that hears its swimmers, or switches by more than
+blending their beats", planned and put to him with its terms before any run.
+
+**What the look says first (D103):** a signal into a swimmer's core cannot turn it away from the light when the cell shades
+itself; the master's mix, which acts on the beats, can. So the two richer masters act on what the swimmers do, not on
+their cores:
+
+| wiring | what it adds to stage 10b's master | numbers searched |
+|---|---|---|
+| **masterhears** | the master's four neurons hear both swimmers' cores (a link to each master neuron from each of the 16 core neurons) | 365 |
+| **mastershapes** | the mix varies around the wall: at each cilium it is the first master neuron's output plus the second's and third's (less a half) times the cosine and sine of the cilium's angle, kept within 0 and 1 | 301 |
+
+Each is one change from the master, and at its start (no links, the master's neurons at rest) it is stage 10b's master
+bit for bit, so it lives the reference generalist's life (to be tested, on both engines).
+
+**The runs:** five of each, the steps variant (the seekers' genes at 0.02, every other gene at 0.3), everything else as
+§15; fresh seeds. **The test:** the ten champions on stage 10b's test starts (seed 95; sitting still must match its own,
+bit for bit), against stage 10b's bars and stage 10b's master champions on the same starts; the readings as §16 (the
+links cut is, for masterhears, its links from the swimmers cut; for mastershapes, its mix held at its lifetime means).
+
+**Criteria:**
+- **R1:** masterhears's median champion beats the master's (stage 10b) in mean fitness over the four worlds, the
+  interval above 0.
+- **R2:** mastershapes's likewise.
+- **K':** at least 3 of either variant's 5 champions do the bar's job in all four worlds.
+
+**Predictions (mine):**
+1. R1 holds: knowing what each swimmer is doing lets the master time its mix, above all under flicker, where the master
+   fell short (0.56 of the gap).
+2. R2 fails: one number for the mix already turns the cell away; a pattern adds little.
+3. K' fails for both.
+4. In masterhears, cutting its links from the swimmers costs its champions at least 0.05 over the four worlds.
+
+**Where it runs, and its terms (to be put to the owner before any launch):** the ten runs on five cpu5c 16-vCPU pods at
+$0.56/h, two runs each (a master's run took about 45 minutes), deadlines 2.5 h: worst $7.00, about $4.80 expected. The
+test on one pod after them, a 1.5 h deadline: worst $0.84. Together worst $7.84.
