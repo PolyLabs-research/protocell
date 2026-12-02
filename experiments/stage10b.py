@@ -52,7 +52,8 @@ STEP_FILE = "step/summary.json"
 RUNS = 5
 SEEDS = {"pilot": {"grown": (10001,), "apart": (10002,)},
          "pilot2": {"grown": (10001,)},  # the second pilot's variants share the first grown run's seed: the same starts, paired
-         "run": {w: tuple(10100 + 10 * i + r for r in range(1, RUNS + 1)) for i, w in enumerate(keeper.WIRINGS)}}
+         "run": {w: tuple(10100 + 10 * i + r for r in range(1, RUNS + 1)) for i, w in enumerate(keeper.WIRINGS)},
+         "rich": {w: tuple(10160 + 10 * i + r for r in range(1, RUNS + 1)) for i, w in enumerate(keeper.RICHER)}}  # stage 10c (plan §20)
 # The second pilot (plan §14; D100): the search as the first pilot had it ("plain"), with steps that fit the parts
 # ("steps"), with a keeper that starts sensing ("senses"), and with both.
 VARIANTS = ("plain", "steps", "senses", "both")
@@ -332,7 +333,7 @@ def status(out_root: Path) -> List[Dict[str, Any]]:
     rows = []
     for phase, by_wiring in SEEDS.items():
         for wiring, seeds in by_wiring.items():
-            for seed, variant in ((s, v) for s in seeds for v in (VARIANTS[1:] if phase == "pilot2" else (RUN_VARIANT,) if phase == "run" else ("plain",))):
+            for seed, variant in ((s, v) for s in seeds for v in (VARIANTS[1:] if phase == "pilot2" else (RUN_VARIANT,) if phase in ("run", "rich") else ("plain",))):
                 out = out_root / phase / run_dir(phase, wiring, seed, variant)
                 done, at, info = (out / "manifest.json").exists(), None, None
                 if (out / "champion.json").exists():
@@ -348,9 +349,9 @@ def status(out_root: Path) -> List[Dict[str, Any]]:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--phase", required=True, choices=["step", "pilot", "pilot2", "run", "status", "pilot-read"])
+    parser.add_argument("--phase", required=True, choices=["step", "pilot", "pilot2", "run", "rich", "status", "pilot-read"])
     parser.add_argument("--variant", choices=list(VARIANTS), default="plain", help="the second pilot's: how the search starts")
-    parser.add_argument("--wiring", choices=list(keeper.WIRINGS))
+    parser.add_argument("--wiring", choices=list(keeper.WIRINGS + keeper.RICHER))
     parser.add_argument("--replicate", type=int, nargs="+", default=[1], help="one run, or several one after another")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--chunk", type=int, default=None, help="the genomes in a job (it changes no life)")

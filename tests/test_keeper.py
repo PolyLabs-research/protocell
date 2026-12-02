@@ -39,8 +39,9 @@ def life(cfg, mode: str, genome: np.ndarray, starts=None):
 
 def test_each_wiring_has_the_genes_its_plan_names() -> None:
     assert {m: keeper.layout(CFG, m).length for m in keeper.MODES} == {"k-apart": 167, "k-wire": 175, "k-bolted": 96, "k-grown": 231,
-                                                                         "k-one": 271, "k-master": 301}
-    assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, "k-master": 2 * PER + 4}
+                                                                         "k-one": 271, "k-master": 301, "k-masterhears": 365, "k-mastershapes": 301}
+    masters = {"k-" + w: 2 * PER + 4 for w in keeper.MASTERS}
+    assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, **masters}
     for m in keeper.MODES:
         lay, (lo, hi) = cell.layout(CFG, m), cell.genome_ranges(CFG, m)
         assert lo.shape == hi.shape == (lay.length,) and np.all(lo < hi)
@@ -82,7 +83,7 @@ def test_what_the_keeper_senses_reaches_the_seeker_only_through_a_link() -> None
     for mode in keeper.MODES:
         mine = world_for(mode, HARM, g)
         changed = life(mine, mode, talking(mode, g, mine)).run_hash() != alone
-        assert changed == (mode not in ("k-apart", "k-master")), mode  # the master's two seekers are one here, so its mix changes nothing
+        assert changed == (mode not in ("k-apart",) + tuple("k-" + w for w in keeper.MASTERS)), mode  # a master's two seekers are one here, so its mix changes nothing
 
 
 def test_the_only_weights_between_the_systems_are_the_wirings_own() -> None:
@@ -165,3 +166,44 @@ def test_a_batch_of_wired_cells_is_its_cells_alone() -> None:
         alone = life(HARM, "k-grown", genomes[c], starts)
         for i in range(2):
             assert batch.cell_hash(2 * c + i) == alone.cell_hash(i)
+
+
+def test_the_shaped_master_mixes_by_a_pattern_around_the_wall() -> None:
+    import math
+    a, b = seeker(5), seeker(9)
+    lay = keeper.layout(CFG, "k-mastershapes")
+    genome = keeper.embed(CFG, "k-mastershapes", a)
+    spot = cell.layout(CFG, "fourier1").alpha.start
+    genome[lay.blocks["seeker_b"]] = np.delete(b, spot)
+    b_here = b.copy()
+    b_here[spot] = a[spot]
+    q = keeper.KEEPER * keeper.KEEPER
+    k = genome[lay.blocks["keeper"]].copy()
+    k[q:q + 3] = (0.2, 1.5, -2.0)  # the biases of the first three master neurons: with no input their outputs stay put
+    genome[lay.blocks["keeper"]] = k
+    both = Network(CFG, cell.decode(CFG, "k-mastershapes", genome[None]))
+    one, two = Network(CFG, cell.decode(CFG, "fourier1", a[None])), Network(CFG, cell.decode(CFG, "fourier1", b_here[None]))
+    sig = lambda v: 1.0 / (1.0 + math.exp(-v))  # noqa: E731
+    theta = 2.0 * np.pi * np.arange(N) / N
+    mix = np.clip(sig(0.2) + (sig(1.5) - 0.5) * np.cos(theta) + (sig(-2.0) - 0.5) * np.sin(theta), 0.0, 1.0)
+    rng = np.random.default_rng(1)
+    for t in range(30):
+        sensed = rng.uniform(0.0, 2.0, size=(1, N))
+        both.body(np.array([0.7]), np.array([0.1]))
+        x, y = one.beats(sensed, t), two.beats(sensed, t)
+        assert np.allclose(both.beats(sensed, t), y + mix[None, :] * (x - y), rtol=0, atol=1e-12)
+    assert not np.allclose(mix, mix[0])  # the mix does vary around the wall
+    plain = keeper.embed(CFG, "k-mastershapes", a)
+    p0 = cell.decode(CFG, "k-mastershapes", plain[None])
+    assert p0.shaped and not cell.decode(CFG, "k-master", keeper.embed(CFG, "k-master", a)[None]).shaped
+
+
+def test_masterhears_hears_both_swimmers_cores() -> None:
+    lay = keeper.layout(CFG, "k-masterhears")
+    g = keeper.embed(CFG, "k-masterhears", seeker())
+    g[lay.blocks["hear"]] = np.arange(1, 4 * 2 * K + 1, dtype=float) / 100.0
+    p = cell.decode(CFG, "k-masterhears", g[None])
+    at = lay.neurons - keeper.KEEPER
+    hear = np.arange(1, 4 * 2 * K + 1, dtype=float).reshape(4, 2 * K) / 100.0
+    assert np.array_equal(p.W[0, at:, N:PER], hear[:, :K]) and np.array_equal(p.W[0, at:, PER + N:2 * PER], hear[:, K:])
+    assert not np.any(p.W[0, at:, :N]) and not np.any(p.W[0, at:, PER:PER + N]) and not np.any(p.W[0, :at, at:])

@@ -116,6 +116,7 @@ class Params:
     wall2: Optional[int] = None
     gain2: Optional[np.ndarray] = None
     mixer: Optional[int] = None
+    shaped: bool = False  # stage 10c's mastershapes: the mix varies around the wall (protocell/keeper.py)
 
     def __len__(self) -> int:
         return int(self.gain.shape[0])
@@ -124,7 +125,7 @@ class Params:
         idx = np.asarray(list(which), dtype=np.intp)
         return Params(self.W[idx].copy(), self.bias[idx].copy(), self.tau[idx].copy(), self.gain[idx].copy(), self.alpha[idx].copy(),
                       None if self.extra is None else self.extra[idx].copy(), None if self.body is None else self.body[idx].copy(),
-                      self.wall2, None if self.gain2 is None else self.gain2[idx].copy(), self.mixer)
+                      self.wall2, None if self.gain2 is None else self.gain2[idx].copy(), self.mixer, self.shaped)
 
 
 def topology_mask(cfg: Config) -> np.ndarray:

@@ -33,7 +33,7 @@ from protocell.config import Config
 from protocell.energy import damage_step, energy_step, overflow, start_energy
 from protocell.motion import cilia_motion, move
 from protocell.rng import stream
-from protocell.world import Sky, Starts, centre_light, daylight, lifetimes, node_light, source_distance
+from protocell.world import Sky, Starts, centre_light, daylight, lifetimes, node_angles, node_light, source_distance
 
 NOISE_CHUNK = 250  # ticks of draws made at once; chunking does not change a generator's sequence (tested)
 STREAM_SENSORS = "sensors"
@@ -544,6 +544,8 @@ class Network(Controller):
         self.sensory = np.zeros_like(params.bias)
         self.extra = params.extra  # a constant input, when a pathway is held at its average (stage 1b)
         self.reads_body = params.body is not None  # stage 10b: a cell with a second system senses its reserve and its damage
+        theta = node_angles(cfg)
+        self.cos_t, self.sin_t = np.cos(theta)[None, :], np.sin(theta)[None, :]  # stage 10c's shaped mix
         self.state: Optional[Tuple[np.ndarray, np.ndarray]] = None
 
     def body(self, energy: np.ndarray, damage: np.ndarray) -> None:
@@ -573,7 +575,12 @@ class Network(Controller):
         self.output = sigmoid(self.y + self.params.bias)
         if second is not None:  # the beats are the second swimmer's, moved toward the first's by the mixer's output
             mine, other = self.output[:, :self.n_wall], self.output[:, second:second + self.n_wall]
-            return other + self.output[:, self.params.mixer:self.params.mixer + 1] * (mine - other)
+            mx = self.params.mixer
+            if self.params.shaped:  # stage 10c: the mix varies around the wall
+                m = np.clip(self.output[:, mx:mx + 1] + (self.output[:, mx + 1:mx + 2] - 0.5) * self.cos_t
+                            + (self.output[:, mx + 2:mx + 3] - 0.5) * self.sin_t, 0.0, 1.0)
+                return other + m * (mine - other)
+            return other + self.output[:, mx:mx + 1] * (mine - other)
         return self.output[:, :self.n_wall]
 
 

@@ -4548,3 +4548,24 @@ reference here; data in `docs/data/stage10b/look/shade.json`.
    hears them, or mixes their beats by more than one number, acts where it works.
 
 **Impact:** this entry; `experiments/stage10b_look.py`; `docs/prereg/stage10b.md` (§19, §19a); `docs/data/stage10b/look/`.
+
+## D104 — Stage 10c: two richer masters, planned and built; awaiting the owner's word on the terms
+
+**Date:** 2026-12-02  
+**Why:** D102 C.2, D103 item 7; the owner: "Agree on all".
+
+1. **The plan** (`docs/prereg/stage10b.md` §20), written before anything was built: **masterhears** (the master's
+   neurons also hear both swimmers' cores; 365 numbers) and **mastershapes** (the mix varies around the wall, set by the
+   master's first three neurons; 301). Each is one change from stage 10b's master and acts on what the swimmers do, where
+   D103 says a second system can act; a master that speaks to its swimmers' cores is left out for D103's reason.
+   Criteria R1 and R2 (each beats stage 10b's master) and K'; four predictions.
+2. **Built** (`protocell/keeper.py`, `protocell/cell.py`, `protocell/sim.py`, `tools/make_fast2.py` and the kernel it
+   writes, `protocell/fast.py`; `experiments/stage10b.py` phase `rich`; `experiments/stage10b_test.py` parts `rich` and
+   `read-rich`). At its start each richer master is stage 10b's master, which lives the reference generalist's life bit
+   for bit (tested); the compiled life is the reference's bit for bit for both under the C library's maths (tested); the
+   shaped mix is the formula (tested); stage 10c's test runs beside stage 10b's at the smoke test's sizes (tested).
+3. **Terms to put to the owner before any launch:** ten runs on five cpu5c 16-vCPU pods at $0.56/h, two a pod, 2.5 h
+   deadlines (worst $7.00, about $4.80 expected); then the test's cells and readings on one pod, 1.5 h (worst $0.84).
+
+**Impact:** this entry; the files named in item 2; `tests/test_keeper.py`, `tests/test_stage10b.py`,
+`tests/test_stage10b_test.py`.

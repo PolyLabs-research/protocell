@@ -93,3 +93,34 @@ def test_splitting_the_jobs_changes_no_life(tmp_path) -> None:
     test.run_part("cells", whole, 1, True, ["wire", "master"], True)
     test.run_part("cells", split, 1, True, ["wire", "master"], True, split=True)
     assert (whole / "cells" / "per_start.csv").read_text() == (split / "cells" / "per_start.csv").read_text()
+
+
+def fake_rich(root, rng=np.random.default_rng(4)) -> None:
+    """Five champions of each richer master, drawn as fake_runs draws them, where stage 10c's runs leave theirs."""
+    for wiring in keeper.RICHER:
+        cfg = stage10b.world("home", wiring, True)
+        lo, hi = cell.genome_ranges(cfg, "k-" + wiring)
+        start = stage10b.start_genome(cfg, wiring, "plain")
+        lay = keeper.layout(cfg, "k-" + wiring)
+        for seed in stage10b.SEEDS["rich"][wiring]:
+            g = start.copy()
+            for name, sl in lay.blocks.items():
+                if name not in ("seeker", "seeker_b"):
+                    g[sl] = rng.uniform(lo[sl], hi[sl])
+            out = root / "rich" / stage10b.run_dir("rich", wiring, seed, stage10b.RUN_VARIANT)
+            out.mkdir(parents=True)
+            (out / "champion.json").write_text(json.dumps({"genome": g.tolist()}))
+
+
+def test_stage_10c_runs_beside_stage_10b(tmp_path) -> None:
+    fake_runs(tmp_path)
+    fake_rich(tmp_path)
+    out = tmp_path / "test"
+    test.run_parts(("bars", "cells"), out, 1, True, ["master"], True, split=True)
+    rich = test.run_parts(("cells", "readings"), test.rich_root(out), 1, True, list(keeper.RICHER), False, split=True)
+    for w in test.TRAINED:
+        assert set(rich["readings"][w]) == set(keeper.RICHER)
+        assert {"links cut", "switch", "senses held", "told hungry"} <= set(rich["readings"][w]["mastershapes"])
+    s = test.read_rich(out, True)  # also checks sitting still against stage 10b's
+    assert [p["number"] for p in s["predictions"]] == [1, 2, 3, 4] and set(s["wirings"]) == {"master", "masterhears", "mastershapes"}
+    assert len(s["hearing_worth"]) == 5 and {"less", "low", "high", "beats"} <= set(s["R1"])

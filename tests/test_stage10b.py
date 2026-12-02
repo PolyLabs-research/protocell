@@ -24,7 +24,7 @@ def test_the_harm_is_eased_in_and_then_full() -> None:
 
 def test_every_run_has_a_seed_of_its_own() -> None:
     seeds = [s for phase, by in stage10b.SEEDS.items() if phase != "pilot2" for ss in by.values() for s in ss]
-    assert len(seeds) == len(set(seeds)) == 2 + 5 * len(keeper.WIRINGS)
+    assert len(seeds) == len(set(seeds)) == 2 + 5 * len(keeper.WIRINGS) + 5 * len(keeper.RICHER)
     assert stage10b.SEEDS["pilot2"]["grown"] == stage10b.SEEDS["pilot"]["grown"]  # the second pilot pairs with the first grown run
     assert set(stage10b.SEEDS["run"]) == set(keeper.WIRINGS)
 
@@ -108,3 +108,12 @@ def test_each_wiring_runs_with_the_thirty_runs_steps(tmp_path, wiring: str) -> N
     assert m["variant"] == "steps" and m["keeper_step"] == 0.3 and m["senses"] is None
     mine = [r for r in stage10b.status(tmp_path) if r["phase"] == "run" and r["wiring"] == wiring]
     assert len(mine) == 5 and [r["done"] for r in mine] == [True, False, False, False, False]
+
+
+@pytest.mark.parametrize("wiring", keeper.RICHER)
+def test_each_richer_master_runs(tmp_path, wiring: str) -> None:
+    out = stage10b.run_phase("rich", wiring, 1, tmp_path, 1, True, None, variant=stage10b.RUN_VARIANT)
+    assert out.name == f"{wiring}-steps-{stage10b.SEEDS['rich'][wiring][0]}" and (out / "champion.json").exists()
+    assert stage10b.run_name(f"rich:{wiring}:1:steps") == f"rich/{out.name}"
+    m = json.loads((out / "manifest.json").read_text())["settings"]
+    assert m["wiring"] == wiring and m["genome_length"] == keeper.layout(stage10b.world("home", wiring, True), "k-" + wiring).length

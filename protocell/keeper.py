@@ -32,6 +32,13 @@ KEEPER, to l from l'), biases, log time constants and its weights from the body 
 The master's cell has other indices: seeker A's wall and core 0..N+K-1, seeker B's N+K..2(N+K)-1, the master's
 neurons after them. Both seekers sense the same light. The beats are B's moved toward A's by the output of the master's
 first neuron: ``b + m (a - b)``, so two seekers that beat alike beat so whatever the master says.
+
+Stage 10c's richer masters (docs/prereg/stage10b.md §20), each one change from the master:
+
+  ``masterhears``   the master's neurons also hear both swimmers' cores.   seeker | seeker_b | keeper | hear (KEEPER x 2K)
+  ``mastershapes``  the mix varies around the wall: at cilium i it is      seeker | seeker_b | keeper
+                    m0 + (m1 - 1/2) cos(theta_i) + (m2 - 1/2) sin(theta_i), kept within 0 and 1, with m0, m1, m2 the
+                    outputs of the master's first three neurons.
 """
 
 from __future__ import annotations
@@ -49,10 +56,13 @@ SPOKES = "fourier1"  # the seeker's spoke mode
 KEEPER = 4  # the second system's neurons
 SIGNALS = 2  # what it senses: the reserve, the damage
 WIRINGS = ("apart", "wire", "bolted", "grown", "one", "master")
-MODES = tuple(cell.WIRED + w for w in WIRINGS)
+RICHER = ("masterhears", "mastershapes")  # stage 10c's richer masters (docs/prereg/stage10b.md §20)
+MASTERS = ("master",) + RICHER
+MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER)
 BLOCKS = {"apart": ("seeker", "keeper"), "wire": ("seeker", "keeper", "wire"), "bolted": ("keeper", "down", "up"),
           "grown": ("seeker", "keeper", "down", "up"), "one": ("seeker", "keeper", "down", "up", "keeper_in", "keeper_out", "core_body"),
-          "master": ("seeker", "seeker_b", "keeper")}
+          "master": ("seeker", "seeker_b", "keeper"), "masterhears": ("seeker", "seeker_b", "keeper", "hear"),
+          "mastershapes": ("seeker", "seeker_b", "keeper")}
 
 
 @dataclass(frozen=True)
@@ -79,7 +89,8 @@ def wiring_of(mode: str) -> str:
 def _sizes(cfg: Config) -> Dict[str, int]:
     k, seeker = cfg.n_core, cell.layout(cfg, SPOKES).length
     return {"seeker": seeker, "seeker_b": seeker - 1, "keeper": KEEPER * KEEPER + 2 * KEEPER + KEEPER * SIGNALS, "wire": k, "down": k * KEEPER,
-            "up": KEEPER * k, "keeper_in": 3 * KEEPER, "keeper_out": 3 * KEEPER, "core_body": k * SIGNALS}
+            "up": KEEPER * k, "keeper_in": 3 * KEEPER, "keeper_out": 3 * KEEPER, "core_body": k * SIGNALS,
+            "hear": KEEPER * 2 * k}
 
 
 def layout(cfg: Config, mode: str) -> Layout:
@@ -91,7 +102,7 @@ def layout(cfg: Config, mode: str) -> Layout:
     a = cell.layout(cfg, SPOKES).alpha.start
     alpha = slice(blocks["seeker"].start + a, blocks["seeker"].start + a + 1) if "seeker" in blocks else slice(0, 0)
     per = cfg.n_wall + cfg.n_core
-    return Layout(mode, wiring, cfg.n_wall, cfg.n_core, blocks, alpha, at, 2 * per + KEEPER if wiring == "master" else per + KEEPER)
+    return Layout(mode, wiring, cfg.n_wall, cfg.n_core, blocks, alpha, at, 2 * per + KEEPER if wiring in MASTERS else per + KEEPER)
 
 
 def _keeper_ranges(cfg: Config) -> Tuple[np.ndarray, np.ndarray]:
@@ -146,11 +157,15 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
     kw, kb, kt, kbody = _keeper_parts(genomes[:, b["keeper"]])
     at = m - KEEPER  # the keeper's (or the master's) neurons come last
     W[:, at:, at:], bias[:, at:], tau[:, at:], body[:, at:, :] = kw, kb, kt, kbody
-    if lay.wiring == "master":
+    if lay.wiring in MASTERS:
         a = cell.layout(cfg, SPOKES).alpha.start
         second = cell.decode(cfg, SPOKES, np.insert(genomes[:, b["seeker_b"]], a, first.alpha, axis=1))  # the body's one cilium angle
         W[:, per:2 * per, per:2 * per], bias[:, per:2 * per], tau[:, per:2 * per] = second.W, second.bias, second.tau
-        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, wall2=per, gain2=second.gain, mixer=at)
+        if "hear" in b:  # masterhears: to each master neuron from each swimmer's core, the first's then the second's
+            hear = genomes[:, b["hear"]].reshape(p, KEEPER, 2 * k)
+            W[:, at:, n:per], W[:, at:, per + n:2 * per] = hear[:, :, :k], hear[:, :, k:]
+        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, wall2=per, gain2=second.gain, mixer=at,
+                           shaped=lay.wiring == "mastershapes")
     if "wire" in b:
         W[:, n:per, at] = genomes[:, b["wire"]]
     if "down" in b:
@@ -184,7 +199,8 @@ def embed(cfg: Config, mode: str, seeker: np.ndarray) -> np.ndarray:
 
 def free_links(cfg: Config, mode: str) -> np.ndarray:
     """Which weights cross between the two systems in this wiring, ``(M, M)`` bool, to row from column (the master's
-    cell has none: its systems meet only in the mix). The tests and the readings use it."""
+    cell has none: its systems meet only in the mix; masterhears's are its links from the swimmers' cores). The tests and
+    the readings use it."""
     lay = layout(cfg, mode)
     n, per, m = cfg.n_wall, cfg.n_wall + cfg.n_core, lay.neurons
     mask = np.zeros((m, m), dtype=bool)
@@ -194,6 +210,9 @@ def free_links(cfg: Config, mode: str) -> np.ndarray:
     if lay.wiring in ("bolted", "grown", "one"):
         mask[n:per, at:] = True
         mask[at:, n:per] = True
+    if lay.wiring == "masterhears":
+        mask[at:, n:per] = True
+        mask[at:, per + n:2 * per] = True
     if lay.wiring == "one":
         mask[at:, :n] = True
         mask[:n, at:] = True

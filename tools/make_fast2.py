@@ -40,7 +40,8 @@ from protocell.fast import (C_ADAPT, C_C0, C_C1, C_CLAMP, C_DAMAGE_AT, C_DAMAGE_
 DOC = '''    """``protocell.fast._life`` for stage 10's world and stage 10b's cells: the reserve that did not fit under the cap
     harms; every neuron takes in the reserve and the damage through ``body``; and where the cell has a second swimmer
     (``wall2`` its wall's first neuron, ``gain2s`` its sensory gain, ``mixer`` the neuron that mixes) the beats are the
-    second's moved toward the first's. ``wall2`` and ``mixer`` are -1 for a cell with one swimmer. The two last
+    second's moved toward the first's, by a mix that varies around the wall where ``shaped`` (stage 10c). ``wall2`` and
+    ``mixer`` are -1 for a cell with one swimmer. The two last
     arguments are scratch too. Everything else is that function, line for line."""
 
 '''
@@ -52,19 +53,19 @@ _life2_cpu = njit(nogil=True, cache=True)(_life2)
 
 @njit(nogil=True, cache=True)
 def run_cpu(cells, tracks, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
-            body, gain2s, wall2, mixer):
+            body, gain2s, wall2, mixer, shaped):
     nx, ny, lt, xs, tmp, dr, bt = np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n)
     acc, y, o = np.empty(m), np.empty(m), np.empty(m)
     for l in range(cells.shape[0]):
         _life2_cpu(l, cells[l], tracks[l], n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot,
-                   out, ys, os_, body, gain2s, wall2, mixer, nx, ny, lt, xs, tmp, acc, y, o, dr, bt)
+                   out, ys, os_, body, gain2s, wall2, mixer, shaped, nx, ny, lt, xs, tmp, acc, y, o, dr, bt)
 '''
 
 SWAPS = (
     ('''def _life(l, cell, track, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
           nx, ny, lt, xs, tmp, acc, y, o):''',
      '''def _life2(l, cell, track, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
-           body, gain2s, wall2, mixer, nx, ny, lt, xs, tmp, acc, y, o, dr, bt):'''),
+           body, gain2s, wall2, mixer, shaped, nx, ny, lt, xs, tmp, acc, y, o, dr, bt):'''),
     ('''    strict = consts[C_STRICT] != 0.0
 ''', '''    strict = consts[C_STRICT] != 0.0
     overflow_harm = consts[C_OVERFLOW]
@@ -95,10 +96,13 @@ SWAPS = (
             y[i] = y[i] + (-y[i] + acc[i] + (felt + (body[cell, i, 0] * energy + body[cell, i, 1] * damage))) / tau[cell, i]
 '''),
     ('''        # the cilia and the move (motion.cilia_motion, motion.move)
-''', '''        if mixer >= 0:  # the master's mix (sim.Network.beats)
+''', '''        if mixer >= 0:  # the master's mix (sim.Network.beats); stage 10c's shaped mix varies around the wall
             mix = o[mixer]
             for i in range(n):
-                bt[i] = o[wall2 + i] + mix * (o[i] - o[wall2 + i])
+                mi = mix
+                if shaped:
+                    mi = min(max(mix + (o[mixer + 1] - 0.5) * ct[i] + (o[mixer + 2] - 0.5) * st[i], 0.0), 1.0)
+                bt[i] = o[wall2 + i] + mi * (o[i] - o[wall2 + i])
         else:
             for i in range(n):
                 bt[i] = o[i]
