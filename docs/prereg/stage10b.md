@@ -604,3 +604,30 @@ in five-minute bins, and when it dies.
 - 11. On those starts the master's light at its wall falls within the first half hour, and its mix moves by more than
   0.2.
 - 12. B11 leaves: its light at its wall falls below 4 within ten minutes on those starts.
+
+### 19a. What the look found (2026-12-02)
+
+**Ran:** code `7931ae6`, on the reference here, one core beside the governor, 2.5 hours (most of it paused for other
+jobs); the test's starts 51–90; data in `docs/data/stage10b/look/shade.json`.
+
+- **When shaded, the cells through the core go to the light's source and stay.** On the 16 of 40 starts where grown's
+  median champion burns within three hours, it is 3 cell radii from the source after five to ten minutes, in light of
+  4.8 at its wall (the threshold is 4), and burns after 21 minutes. Bolted and one do the same on the same starts; the
+  reference generalist burns there too, in 64 minutes.
+- **Told from the start that it is hurt, it does exactly the same:** the light at its wall is 4.80 and then 4.72, as
+  untold, and it burns on all 16 starts. Its beat is a little stronger (0.24 against 0.19), its course the same.
+- **At home the same telling works:** told hurt from the start, grown, bolted and one keep to light of 0.02 to 0.09,
+  some 6,500 cell radii from the source, and burn on 0 to 2.5% of the 40 starts on which the reference burns.
+- **The master leaves:** on those shaded starts its light falls from 4.6 (five to ten minutes) to 1.4 (25 to 30
+  minutes), its mix moves by 0.63, and it burns on 2 of the reference's 32. B11 leaves faster (light 0.6 by half an
+  hour, 1,100 cell radii away).
+- **The keepers do sense the damage:** grown's heard output moves by 0.42, bolted's by 0.37. One's keeper does not move
+  (0.0003): one senses the body in its core, not through its keeper.
+
+**Expectations:** 10, 11 and 12 hold (12 narrowly: B11's light is 3.98 in the five to ten minutes). 9 holds for grown and
+bolted and fails for one, whose keeper is not what senses.
+
+**Reading:** when the cell shades itself, its swimmer steers by its lit side, at its wall, and nothing said to its core
+turns it away from the light in time; at home, where the body gives no direction, the core decides where it goes and the
+keeper's signal works. The master's mix acts on the beats themselves, after the wall, so it can turn the cell away
+either way.

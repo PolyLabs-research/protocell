@@ -4523,3 +4523,28 @@ are in the plan's §18.
 
 **Impact:** this entry; `docs/data/stage10b/run/`, `docs/data/stage10b/test/`; `docs/prereg/stage10b.md` (§15–§18);
 `experiments/stage10b_test.py`; `tests/test_stage10b_test.py`; `cloud/launch_stage8b.sh`.
+
+## D103 — Why the wirings through the core fail when shaded: the swimmer steers by its lit side at its wall, and nothing said to its core turns it away in time; the master's mix acts on the beats (a look)
+
+**Date:** 2026-12-02  
+**Why:** D102 C.2; the owner: "Agree on all".  
+**Ran:** `experiments/stage10b_look.py --part shade` (code `7931ae6`; plan §19, written before it ran), on the
+reference here; data in `docs/data/stage10b/look/shade.json`.
+
+1. **On the shaded starts where they burn,** grown's, bolted's and one's median champions reach the light's source in
+   five to ten minutes and burn there in about 21 minutes, as the reference does.
+2. **Told from the start that it is badly hurt,** grown does the same, to four digits of its light. At home the same
+   telling keeps it in dim light, far from the source.
+3. **The master's light falls from 4.6 to 1.4 within half an hour** on those starts, its mix moving by 0.63; it burns
+   on 2 of 32.
+4. **The keepers do sense the damage** (grown's heard output moves by 0.42); one's keeper does not, because one senses
+   the body in its core.
+5. **Expectations:** three of four hold; the fourth holds for two of the three wirings.
+6. **Reading:** where the body gives the cell a direction, its wall steers it, and a second system that can speak only
+   to the core cannot overrule that; a second system that acts on the beats can. So the wiring matters, though not on
+   the axis the thesis named (grown together against bolted on): what matters is where the second system's signal
+   enters the first.
+7. **For the richer master (D102 C.2):** a master that speaks to its swimmers' cores would meet the same wall; one that
+   hears them, or mixes their beats by more than one number, acts where it works.
+
+**Impact:** this entry; `experiments/stage10b_look.py`; `docs/prereg/stage10b.md` (§19, §19a); `docs/data/stage10b/look/`.

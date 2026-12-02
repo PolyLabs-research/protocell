@@ -12,6 +12,7 @@ starting with the simplest organism and few parts, each understood, and adding c
 
 - `docs/plan.md`: the plan and its stages
 - `docs/decisions.md`: the decisions log (D1, D2, ...)
+- `docs/chapter2.md`: chapter 2 so far, stages 10a and 10b: a second system that senses the cell's own state, wired six ways
 - `docs/stages-4-5.md`: stages 4 to 9b written up: the cells that beat the simple rules first tried, how far that travels, the rule read from them that matches them, and where the first chapter ends
 - `docs/prereg/`: a preregistration before every build and run
 - `docs/determinism.md`: what is claimed about reproducibility, and the rules
