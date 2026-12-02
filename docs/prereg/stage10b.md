@@ -578,3 +578,29 @@ grown beats it). **3, 4, 5, 6 and 8 fail:** K fails; grown does not beat bolted;
 grown; and what crosses is more than a switch in every grown champion.
 
 **Cost:** the thirty runs $8.38 (first half $4.08, second $4.30), the test $0.74, from the pods' own times.
+
+## 19. Why the keeper's signal through the core fails when shaded (2026-12-02; a look, written before it ran)
+
+**The owner's word** on D102 C ("Agree on all"): this look first, then the write-up, then a richer master (planned and
+put to him with its terms before any run).
+
+**Seen before this was written** (the test's own per-start lives, `docs/data/stage10b/test/`): when shaded, bolted's,
+grown's and one's median champions burn on the same 43 of the 100 reporting starts, and so do apart's and the
+reference generalist, most of them early (fitness 0.02 to 0.12). The master survives 95 of the 100, and the bar's rule
+B11 all of them. So on those starts the keeper's signal through the core saves no one.
+
+**The look** (`experiments/stage10b_look.py --part shade`; the reference; here, free): shaded under the full harm, the
+test's starts 51–90, the first three hours of each life. The median champions of grown, bolted, one and the master, the
+reference generalist and B11 at its chosen setting; grown, bolted and one also told from the start that they are hurt
+(reserve 0.5, damage 0.9), every sense of the body they have told the same. The same at home, for comparison. Each
+life's light at its wall, distance from the light's source, damage, beat, the heard keeper's output (the master's mix),
+in five-minute bins, and when it dies.
+
+**Expectations:**
+- 9. On the starts where they burn, grown's, bolted's and one's keepers do sense the damage: the heard output moves by
+  more than 0.1 before the burn.
+- 10. Told from the start that they are hurt, grown, bolted and one still burn on most of those starts when shaded, and
+  on few at home: what the core hears cannot make a shaded seeker leave the light in time.
+- 11. On those starts the master's light at its wall falls within the first half hour, and its mix moves by more than
+  0.2.
+- 12. B11 leaves: its light at its wall falls below 4 within ten minutes on those starts.
