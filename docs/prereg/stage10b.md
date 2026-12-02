@@ -670,3 +670,6 @@ links cut is, for masterhears, its links from the swimmers cut; for mastershapes
 **Where it runs, and its terms (to be put to the owner before any launch):** the ten runs on five cpu5c 16-vCPU pods at
 $0.56/h, two runs each (a master's run took about 45 minutes), deadlines 2.5 h: worst $7.00, about $4.80 expected. The
 test on one pod after them, a 1.5 h deadline: worst $0.84. Together worst $7.84.
+
+**The owner's word on §20's terms** (2026-12-02): "Yes launch". The ten runs launch on the terms above from this commit;
+the test's pod after they are in.
