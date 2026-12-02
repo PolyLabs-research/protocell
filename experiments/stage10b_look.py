@@ -31,6 +31,7 @@ from protocell.evolve import NOISE_CELL_ID
 from protocell.manifest import build_manifest, finish_manifest, write_manifest
 from protocell.sim import BURNT, Network, simulate
 from protocell.rng import stream
+from experiments import stage10a
 from protocell.world import clamp, daylight, mouth_position, sample_starts
 
 SEED = 93  # fresh
@@ -439,9 +440,109 @@ def deaf_look(out_root: Path, quick: bool) -> Dict[str, Any]:
     return out
 
 
+# --- shade (plan §19) -------------------------------------------------------------------------------------------------------
+
+SHADE_HOURS, SHADE_BIN = 3, 3000  # the first three hours of each life, in five-minute bins
+SHADE_TOLD = (0.5, 0.9)  # told from the start that it is hurt
+MEDIANS = {"grown": 10135, "bolted": 10123, "one": 10143, "master": 10153}  # the test's median champions (D102)
+
+
+class Course:
+    """Each life's course in bins: light at its wall, distance from the light's source, damage, beat, and the heard
+    neurons' mean output (an observer for ``simulate``)."""
+
+    def __init__(self, cfg: Config, population: int, ticks: int, heard: Sequence[int]) -> None:
+        bins = ticks // SHADE_BIN
+        self.cfg, self.heard = cfg, list(heard)
+        self.sums = {k: np.zeros((population, bins)) for k in ("light", "distance", "damage", "beat", "heard")}
+        self.count = np.zeros((population, bins))
+
+    def __call__(self, t: int, s: Dict[str, Any]) -> None:
+        b = t // SHADE_BIN
+        if b >= self.count.shape[1]:
+            return
+        on = s["active"] & s["alive"]
+        source = mouth_position(self.cfg, s["time"])
+        values = {"light": s["light"].mean(axis=1), "distance": np.hypot(*(s["pos"] - source).T), "damage": s["damage"],
+                  "beat": s["beats"].mean(axis=1)}
+        values["heard"] = s["controller"].output[:, self.heard].mean(axis=1) if self.heard else np.zeros(on.shape[0])
+        for k, v in values.items():
+            self.sums[k][:, b] += np.where(on, v, 0.0)
+        self.count[:, b] += on
+
+    def means(self) -> Dict[str, np.ndarray]:
+        n = np.where(self.count > 0, self.count, np.nan)
+        return {k: v / n for k, v in self.sums.items()}
+
+
+def shade_look(out_root: Path, quick: bool) -> Dict[str, Any]:
+    from experiments import stage10b_test as test
+    ticks = (300 if quick else SHADE_HOURS * 36_000)
+    ticks -= ticks % SHADE_BIN if not quick else 0
+    out: Dict[str, Any] = {"hours": SHADE_HOURS, "bin_ticks": SHADE_BIN, "told": list(SHADE_TOLD), "worlds": {}}
+    bars = json.loads((out_root / "test" / "bars" / "summary.json").read_text()) if not quick else None
+    t0 = time.time()
+    for w in ("shaded", "home"):
+        _, rep, _ = test.starts_for(w, quick)
+        starts = rep.take(range(0, 4 if quick else 40))
+        n = len(starts)
+        lives: Dict[str, Dict[str, Any]] = {}
+
+        def record(label: str, cfg: Config, spec: Dict[str, Any], heard: Sequence[int]) -> None:
+            course = Course(cfg, n, max(ticks, SHADE_BIN), heard)
+            r = simulate(cfg, starts, spec, seed=test.TEST_SEED, cell_ids=[NOISE_CELL_ID] * n, ticks=ticks, observe=course)
+            m = course.means()
+            lives[label] = {"burnt": (np.asarray(r.death_cause) == BURNT).tolist(), "death_tick": np.asarray(r.death_tick).tolist(),
+                            **{k: np.round(v, 5).tolist() for k, v in m.items()}}
+
+        ref_cfg = test.test_world(w, "grown", quick)
+        record("reference", ref_cfg, {"controller": "network", "mode": "fourier1", "genomes": np.repeat(stage10b.reference_genome()[None], n, axis=0)}, [])
+        if bars is not None:
+            b11 = bars[w]["B11"]["setting"]
+            record("B11", ref_cfg, {"controller": "bodyrule", "rest_below": ref_cfg.rest_below, "floor": stage10a.FLOOR, "alpha": 0.0, **b11}, [])
+        for wiring, seed in MEDIANS.items():
+            cfg = test.test_world(w, wiring, quick)
+            genome = np.asarray(json.loads((out_root / "run" / stage10b.run_dir("run", wiring, seed, stage10b.RUN_VARIANT) / "champion.json").read_text())["genome"])
+            params = cell.decode(cfg, "k-" + wiring, np.repeat(genome[None], n, axis=0))
+            heard = test.heard_neurons(cfg, wiring)
+            record(wiring, cfg, {"controller": "made", "make": lambda c, p, params=params, heard=heard: test.Altered(c, params, heard)}, heard)
+            if wiring != "master":
+                fixed = np.tile(SHADE_TOLD, (n, 1)).astype(np.float64)
+                record(f"{wiring} told hurt", cfg, {"controller": "made", "make": lambda c, p, params=params, heard=heard, fixed=fixed:
+                                                    test.Altered(c, params, heard, body=fixed)}, heard)
+        danger = np.asarray(lives["reference"]["burnt"])
+        cells_burn = np.asarray(lives["grown"]["burnt"])
+        summary = {}
+        for label, v in lives.items():
+            burnt, dt = np.asarray(v["burnt"]), np.asarray(v["death_tick"], dtype=float)
+            light = np.asarray(v["light"], dtype=float)
+            heard = np.asarray(v["heard"], dtype=float)
+            on = cells_burn if cells_burn.any() else danger
+
+            def med(x: np.ndarray) -> Optional[float]:
+                x = x[np.isfinite(x)]
+                return float(np.median(x)) if x.size else None
+
+            col = lambda j: med(light[on, j]) if on.any() and light.shape[1] > j else None  # noqa: E731
+            summary[label] = {"burnt_on_danger": float(burnt[danger].mean()) if danger.any() else None,
+                              "burnt_on_cells_burn": float(burnt[cells_burn].mean()) if cells_burn.any() else None,
+                              "minutes_to_burn": float(np.median(dt[burnt] / 600.0)) if burnt.any() else None,
+                              "light_first_5": col(0), "light_5_10": col(1), "light_25_30": col(5),
+                              "heard_moves": med(np.nanmax(heard[on], axis=1) - heard[on, 0]) if on.any() else None,
+                              "heard_range": med(np.nanmax(heard[on], axis=1) - np.nanmin(heard[on], axis=1)) if on.any() else None}
+        out["worlds"][w] = {"starts": starts.index.tolist(), "danger": int(danger.sum()), "cells_burn": int(cells_burn.sum()), "summary": summary, "lives": lives}
+        print(f"{time.time() - t0:6.0f}s {w}: the reference burns on {int(danger.sum())} of {n} starts within {SHADE_HOURS} h, grown on {int(cells_burn.sum())}", flush=True)
+        for label, x in summary.items():
+            print(f"   {label:18s} burnt on the reference's danger starts {x['burnt_on_danger']}; on grown's {x['burnt_on_cells_burn']}; minutes to burn {x['minutes_to_burn']}; "
+                  f"light 0-5 min {x['light_first_5']}, 5-10 {x['light_5_10']}, 25-30 {x['light_25_30']}; heard moves {x['heard_moves']}, range {x['heard_range']}", flush=True)
+    (out_root / "look").mkdir(parents=True, exist_ok=True)
+    (out_root / "look" / ("shade-quick.json" if quick else "shade.json")).write_text(json.dumps(out) + "\n")
+    return out
+
+
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", required=True, choices=["files", "lives", "switch", "avoid", "path", "deaf"])
+    parser.add_argument("--part", required=True, choices=["files", "lives", "switch", "avoid", "path", "deaf", "shade"])
     parser.add_argument("--worlds", nargs="+", choices=list(TRAINED))
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes and a 2,000-tick day")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -451,7 +552,8 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     t0 = time.time()
     result = {"files": lambda: files_look(args.out), "lives": lambda: lives_look(args.out, args.quick, args.worlds),
               "switch": lambda: switch_look(args.out, args.quick, args.worlds), "avoid": lambda: avoid_look(args.out, args.quick),
-              "path": lambda: path_look(args.out, args.quick), "deaf": lambda: deaf_look(args.out, args.quick)}[args.part]()
+              "path": lambda: path_look(args.out, args.quick), "deaf": lambda: deaf_look(args.out, args.quick),
+              "shade": lambda: shade_look(args.out, args.quick)}[args.part]()
     finish_manifest(manifest, wall_seconds=time.time() - t0)
     write_manifest(args.out / "look" / f"manifest-{args.part}{'-quick' if args.quick else ''}.json", manifest)
     return result
