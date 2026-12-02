@@ -503,3 +503,18 @@ and §7 left open, and changes nothing they fixed:
   - The readings' whole lives must equal the cells' on the same starts (checked when read).
 - **Run here,** one world at a time beside the governor, free: the bars now, the cells and the readings once all thirty
   runs are in.
+
+## 17. The second half, and the test on a pod (2026-12-02; written before they launch)
+
+**The owner's word** on both, put to him with their terms: "Launch".
+
+- **The second half** (§15): replicate 3 of apart, one and master, and 4 and 5 of every wiring, on five cpu5c 16-vCPU pods at
+  $0.56/h, three runs each: master with apart and one (3) or wire (4, 5), deadlines 2.5 h; grown, bolted and one (4, 5),
+  deadlines 2 h; worst $6.44. It stages the branch as it now stands. **The runs' code is the first half's:** between
+  `999d2a1` and this commit nothing changed in `protocell/`, `experiments/stage10b.py`, `cloud/` or `tools/`; what changed
+  is data and the test.
+- **The test** (§16) moves to a pod: here the bars part had 32 minutes of one core in four hours (other jobs hold this
+  machine at its thermal limit), and the whole test is about fifteen hours of one core. It was stopped before it wrote
+  anything. After the second half is in, one cpu5c 16-vCPU pod at $0.56/h, a 3 h deadline (worst $1.68), runs the
+  bars, the cells and the readings together, split into jobs by world and wiring (and the bars by world and rule
+  family). Splitting changes no life: a life is the same bits in any batch (tested).
