@@ -518,3 +518,63 @@ and §7 left open, and changes nothing they fixed:
   anything. After the second half is in, one cpu5c 16-vCPU pod at $0.56/h, a 3 h deadline (worst $1.68), runs the
   bars, the cells and the readings together, split into jobs by world and wiring (and the bars by world and rule
   family). Splitting changes no life: a life is the same bits in any batch (tested).
+
+## 18. Outcome (2026-12-02)
+
+**Ran:** the thirty runs on ten cpu5c pods (the first half at `999d2a1`, the second at `dd96184`, the same runs' code), and
+the test on one pod (`535120f`, 72 minutes, from a clean tree with warnings as errors); the reading here. Data in
+`docs/data/stage10b/run/` and `docs/data/stage10b/test/`. Sitting still matched the bars' bit for bit, and the
+readings' whole lives the cells'.
+
+**The bars** (starts 51–150; fitness, surviving): home B11 0.598 (98%); flicker B14 0.609 (97%); the spot B14 0.552
+(100%); shaded B11 0.605 (100%). The reference generalist scores 0.108 to 0.262 under the harm.
+
+**Each wiring's median champion** (fitness, surviving, share of the bar's gap from sitting still):
+
+| wiring | home | flicker | the spot | shaded | mean of the four | its five champions' means |
+|---|---|---|---|---|---|---|
+| apart | 0.239 (23%, 0.19) | 0.399 (55%, 0.54) | 0.406 (2%, 0.64) | 0.366 (56%, 0.48) | 0.353 | 0.345 to 0.366 |
+| wire | 0.601 (100%, 1.01) | 0.545 (87%, 0.86) | 0.529 (98%, 0.94) | 0.266 (20%, 0.26) | 0.485 | 0.344 to 0.496 |
+| bolted | 0.553 (91%, 0.90) | 0.541 (82%, 0.85) | 0.542 (100%, 0.98) | 0.373 (57%, 0.50) | 0.502 | 0.497 to 0.510 |
+| grown | 0.591 (98%, 0.98) | 0.539 (84%, 0.85) | 0.526 (97%, 0.94) | 0.374 (57%, 0.50) | 0.507 | 0.494 to 0.517 |
+| one | 0.545 (92%, 0.88) | 0.447 (68%, 0.65) | 0.501 (78%, 0.87) | 0.374 (57%, 0.50) | 0.467 | 0.464 to 0.486 |
+| master | 0.549 (92%, 0.89) | 0.407 (58%, 0.56) | 0.551 (100%, 1.00) | 0.598 (95%, 0.98) | 0.526 | 0.488 to 0.567 |
+
+**The criteria:**
+- **K fails:** no grown champion does the bar's job in all four worlds; none of any wiring does. Every one but the
+  master's falls short when shaded (0.50 of the gap or less there).
+- **T fails:** grown against bolted +0.005 [−0.004, +0.016] (level); against wire +0.022 [+0.012, +0.033] (grown
+  beats it); against the master −0.019 [−0.035, −0.003] (**the master beats grown**).
+- Every wiring with a link beats apart, by 0.11 to 0.17. The master's median beats every other wiring's; grown beats
+  wire and one, and is level with bolted.
+
+**The readings** (starts 51–100; means over the five champions and the four worlds):
+
+| wiring | whole | told hungry | told full and hurt | links cut | senses held at their means | two-level switch |
+|---|---|---|---|---|---|---|
+| apart | 0.356 | 0.356 | 0.356 | 0.356 | 0.356 | |
+| wire | 0.459 | 0.266 | 0.298 | 0.246 | 0.270 | 0.267 |
+| bolted | 0.505 | 0.191 | 0.241 | 0.181 | 0.195 | 0.238 |
+| grown | 0.505 | 0.207 | 0.286 | 0.193 | 0.215 | 0.342 |
+| one | 0.473 | 0.205 | 0.233 | 0.477 | 0.233 | 0.479 |
+| master | 0.527 | 0.189 | 0.208 | 0.194 (the mix held) | 0.187 | 0.174 |
+
+- **Behaviour depends on the cell's state in the same light.** Told it is hungry, every linked cell holds more light by
+  day (grown 3.93 → 4.61; the master 3.88 → 4.56); told it is full and hurt, less (grown 3.53, the master 2.82, one
+  1.79). Told any fixed state, each loses most of its fitness. Apart's cells are untouched by what their keeper is told.
+- **The whole is more than its parts.** Cut the links, or hold the senses at their lifetime means, and every linked
+  wiring falls to 0.18 to 0.27, below apart. **One** is the exception for the links: its core senses the body itself,
+  and with the keeper's links cut it keeps everything (0.477).
+- **What crosses is more than a switch** in all five grown champions: two levels keep 0.16 to 0.74 of what the links
+  are worth (the plan's mark is 0.9). In the master, two levels for the mix do worse than holding it at its mean.
+- **What the seekers became** (alone, without harm; the reference alone 0.605): grown's and one's stay within 0.02 of
+  it, wire's within 0.12; apart's have lost 0.08 to 0.13; **the master's two seekers alone score 0.36 to 0.43**, so
+  neither is a complete swimmer any more.
+- **When shaded** the linked cells of bolted, grown and one score alike (0.373 to 0.374, 57%) and the light they hold
+  hardly moves with what their keeper is told: their keeper does nothing there. The master's does.
+
+**Predictions:** 1, 2 and 7 hold (apart fails; wire survives every home start; one is within 0.05 of grown, though
+grown beats it). **3, 4, 5, 6 and 8 fail:** K fails; grown does not beat bolted; grown does beat wire; the master beats
+grown; and what crosses is more than a switch in every grown champion.
+
+**Cost:** the thirty runs $8.38 (first half $4.08, second $4.30), the test $0.74, from the pods' own times.

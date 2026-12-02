@@ -4475,3 +4475,51 @@ first pilot's grown run's seed (paired); the reading and a senses-cut check here
 
 **Impact:** this entry; `docs/prereg/stage10b.md` (§14a); `docs/data/stage10b/pilot2/`, `docs/data/stage10b/look/deaf.json`;
 `protocell/cmaes.py`, `experiments/stage10b.py`, `experiments/stage10b_look.py`, `cloud/run_stage8b.sh`; the tests.
+
+## D102 — Stage 10b: two systems that integrate. Every linked wiring's behaviour depends on the cell's state and fails without its links or senses; the master does best, by its parts specialising; K and T fail; five of eight predictions fail
+
+**Date:** 2026-12-02  
+**Why:** D93, D101; `docs/prereg/stage10b.md` §15–§17; the owner: "Agree, go with your recommendations", then "Launch".  
+**Ran:** thirty runs (five a wiring, the steps variant) on ten cpu5c pods; the test on one, on the reference. The tables
+are in the plan's §18.
+
+### A. Measured
+1. **Medians over the four worlds:** master 0.526, grown 0.507, bolted 0.502, wire 0.485, one 0.467, apart 0.353. The
+   bars are 0.552 to 0.609.
+2. **K fails:** no champion of any wiring does the bar's job in all four worlds. All but the master's fall short when
+   shaded (0.50 of the gap or less); the master's falls short under flicker (0.56).
+3. **T fails:** grown is level with bolted (+0.005 [−0.004, +0.016]), beats wire (+0.022 [+0.012, +0.033]), and is
+   beaten by the master (−0.019 [−0.035, −0.003]).
+4. **Integration, by every reading the plan named:** told a fixed state, each linked cell holds more light when told
+   it is hungry and less when told it is full and hurt, and loses most of its fitness; cut its links or hold its senses
+   at their means and it falls below a cell with no keeper; a two-level switch keeps at most 0.74 of what the links are
+   worth (grown), so what crosses is graded.
+5. **One** moved the body's sense into its core: its keeper's links are worth nothing (cut, 0.477 against 0.473).
+6. **The master's two seekers alone** score 0.36 to 0.43 without harm (the reference 0.605): they have specialised.
+   It is the only wiring that copes when shaded (0.598, 95% surviving).
+7. **Predictions:** 1, 2 and 7 hold; **3, 4, 5, 6 and 8 fail.**
+8. **Cost:** $9.12 in all for this stage's runs and test ($4.08, $4.30, $0.74), on top of the two pilots ($0.64,
+   $0.86).
+
+### B. Reading
+1. **The thesis's first claim holds in this cell: the systems integrate.** The same light, a different state,
+   different behaviour; and neither system does the job alone.
+2. **Its second claim, that how they are wired decides how well they do, is not shown as the owner expected.** Grown
+   together is level with bolted on; a single wire comes close; one network with no boundary does worse; and the master
+   over two swimmers, which the owner expected to do worst ("effectively daisy chaining"), does best.
+3. **The master did not daisy-chain.** Its two seekers stopped being complete swimmers and became parts of one
+   behaviour, switched by the cell's state through the master's mix. Evolution learned the relationships across the
+   boundary the owner worried about.
+4. **Shaded is where the wirings part.** Through the core, the keeper's signal does nothing there for bolted, grown
+   and one. Through a mix of two swimmers it works. Why is open.
+5. **Not shown:** that these differences hold beyond this world and this search; that the master's lead (0.019 over
+   grown) is more than a small margin from five runs each.
+
+### C. Decisions (the owner's)
+1. **The write-up and the progress page** carry stage 10b.
+2. **Next questions it raises:** why the keeper's signal through the core fails when shaded and the master's mix does
+   not (a reading of the champions, free); and whether a master that hears its swimmers, or switches by more than a
+   mix, does better again.
+
+**Impact:** this entry; `docs/data/stage10b/run/`, `docs/data/stage10b/test/`; `docs/prereg/stage10b.md` (§15–§18);
+`experiments/stage10b_test.py`; `tests/test_stage10b_test.py`; `cloud/launch_stage8b.sh`.
