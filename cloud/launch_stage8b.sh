@@ -89,5 +89,6 @@ sleep 25
 try "${RP[@]}" ssh "$POD" -- "grep -q 'job start' /root/protocell/pc-job/lifecycle.log" || fail "the job did not start"
 say "job started on $POD"
 # The campaign pulls the stage's whole data folder (its phase is "."), and looks for each run under its own phase's folder.
-EXPERIMENT=$STAGE PULL_EVERY=${PULL_EVERY:-180} setsid nohup bash cloud/campaign.sh "$POD" . "${names[@]}" > /dev/null 2>&1 < /dev/null &
-say "campaign started for $POD (log ~/protocell-runs/campaign-$STAGE-.-$POD.log)"
+# EXPERIMENT: the data's folder under docs/data/ when it is not the stage's module's name (stage 10b's test writes stage10b's)
+EXPERIMENT=${EXPERIMENT:-$STAGE} PULL_EVERY=${PULL_EVERY:-180} setsid nohup bash cloud/campaign.sh "$POD" . "${names[@]}" > /dev/null 2>&1 < /dev/null &
+say "campaign started for $POD (log ~/protocell-runs/campaign-${EXPERIMENT:-$STAGE}-.-$POD.log)"

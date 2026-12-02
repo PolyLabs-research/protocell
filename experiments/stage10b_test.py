@@ -109,24 +109,32 @@ def best_of(s: Mapping[str, np.ndarray]) -> int:
     return max(range(s["fitness"].shape[0]), key=lambda i: (s["fitness"][i].mean(), s["survived"][i].mean()))
 
 
+CHAINS = ("circles", "loops")  # B10 then B11 (with sitting still and the reference generalist), and B13 then B14
+
+
 def bars_job(job: Mapping[str, Any]) -> Dict[str, Any]:
-    """One world: sitting still, the reference generalist, and B10, B11, B13 and B14, each chosen on the choosing starts
-    over stage 10a's grids (B11 with B10's motor settings, B14 with B13's), all reported on the reporting starts."""
+    """One world, or one rule family in it (``chain``): sitting still, the reference generalist, and B10, B11, B13 and
+    B14, each chosen on the choosing starts over stage 10a's grids (B11 with B10's motor settings, B14 with B13's), all
+    reported on the reporting starts."""
     name, quick = job["world"], job["quick"]
+    chains = (job["chain"],) if job.get("chain") else CHAINS
     cfg = test_world(name, "grown", quick)
     sel, rep, _ = starts_for(name, quick)
     t0 = time.time()
     rows: List[Dict[str, Any]] = []
     out: Dict[str, Any] = {"world": name}
-    for label, spec in (("still", {"controller": "still"}),
-                        ("reference", {"controller": "network", "mode": "fourier1", "genomes": np.repeat(stage10b.reference_genome()[None], len(rep), axis=0)})):
+    firsts = (("still", {"controller": "still"}),
+              ("reference", {"controller": "network", "mode": "fourier1", "genomes": np.repeat(stage10b.reference_genome()[None], len(rep), axis=0)}))
+    for label, spec in (firsts if "circles" in chains else ()):
         o = outcome(lives(cfg, rep, spec), slice(None))
         rows += per_start(name, label, rep, o)
         out[label] = told(o)
     shaded = name == "shaded" and not quick
     plans = (("B10", "holdlevel", dict(stage10a.QUICK_B10 if quick else stage10a.B10_GRID), stage10a.B10_STEER_SHADED, stage10a.MOTOR_KEYS),
              ("B13", "loophold", dict(stage10a.QUICK_B13 if quick else stage10a.B13_GRID), stage10a.B13_STEER_SHADED, stage10a.LOOP_MOTOR_KEYS))
-    for (light, kind, grid, steer, motor_keys), (body, body_kind) in zip(plans, (("B11", "bodyrule"), ("B14", "loopbody"))):
+    for chain, (light, kind, grid, steer, motor_keys), (body, body_kind) in zip(CHAINS, plans, (("B11", "bodyrule"), ("B14", "loopbody"))):
+        if chain not in chains:
+            continue
         if shaded:
             grid["steer"] = steer
         c = stage10a.combos(grid)
@@ -142,13 +150,17 @@ def bars_job(job: Mapping[str, Any]) -> Dict[str, Any]:
         ob = {k: v[0] for k, v in rule_settings(cfg, rep, body_kind, [cb[j]]).items()}
         rows += per_start(name, body, rep, ob)
         out[body] = {**told(ob), "setting": cb[j], "select": float(sb["fitness"][j].mean()), "select_survival": float(sb["survived"][j].mean())}
+    out["seconds"] = time.time() - t0
+    if len(chains) == len(CHAINS):
+        bars_pick(out)
+    print(f"{out['seconds']:7.0f}s {name} bars ({', '.join(chains)}) done", flush=True)
+    return {"summary": out, "rows": rows}
+
+
+def bars_pick(out: Dict[str, Any]) -> None:
+    """The bars of a world: the better of B11 and B14, and of B10 and B13, by fitness on the choosing starts, then survival."""
     pick = lambda a, b: a if (out[a]["select"], out[a]["select_survival"]) >= (out[b]["select"], out[b]["select_survival"]) else b  # noqa: E731
     out["body_bar"], out["light_bar"] = pick("B11", "B14"), pick("B10", "B13")
-    out["seconds"] = time.time() - t0
-    print(f"{out['seconds']:7.0f}s {name}: still {out['still']['fitness']:.3f}; reference {out['reference']['fitness']:.3f} ({out['reference']['survival']:.0%}); "
-          + "; ".join(f"{k} {out[k]['fitness']:.3f} ({out[k]['survival']:.0%})" for k in ("B10", "B11", "B13", "B14"))
-          + f"; the bar: {out['body_bar']}, light only: {out['light_bar']}", flush=True)
-    return {"summary": out, "rows": rows}
 
 
 # --- cells ------------------------------------------------------------------------------------------------------------------
@@ -180,8 +192,9 @@ def cells_job(job: Mapping[str, Any]) -> Dict[str, Any]:
     _, rep, _ = starts_for(name, quick)
     rows: List[Dict[str, Any]] = []
     t0 = time.time()
-    still = outcome(lives(test_world(name, "grown", quick), rep, {"controller": "still"}), slice(None))
-    rows += per_start(name, "still", rep, still)
+    if job.get("still", True):
+        still = outcome(lives(test_world(name, "grown", quick), rep, {"controller": "still"}), slice(None))
+        rows += per_start(name, "still", rep, still)
     for wiring, cells in job["champions"].items():
         if not cells:
             continue
@@ -503,36 +516,100 @@ def read(out_root: Path, quick: bool) -> Dict[str, Any]:
 
 # --- the parts --------------------------------------------------------------------------------------------------------------
 
-def run_part(part: str, out_root: Path, workers: int, quick: bool, wirings: Sequence[str], partial: bool) -> Dict[str, Any]:
+PARTS = ("bars", "cells", "readings")
+FNS = {"bars": bars_job, "cells": cells_job, "readings": readings_job}
+
+
+def jobs_for(part: str, quick: bool, champs: Mapping[str, Mapping[str, np.ndarray]], split: bool) -> List[Dict[str, Any]]:
+    """A part's jobs: a world each, or (``split``) a world and rule family (the bars) or a world and wiring (the cells, with
+    sitting still a job of its own, and the readings). Splitting changes no life."""
+    if not split:
+        return [{"world": w, "quick": quick, "champions": champs} for w in TRAINED]
+    if part == "bars":
+        return [{"world": w, "quick": quick, "chain": c} for w in TRAINED for c in CHAINS]
+    jobs = [{"world": w, "quick": quick, "champions": {wiring: champs[wiring]}, "still": False} for w in TRAINED for wiring in champs if champs[wiring]]
+    if part == "cells":
+        jobs += [{"world": w, "quick": quick, "champions": {}, "still": True} for w in TRAINED]
+    return jobs
+
+
+def combine(part: str, results: Sequence[Mapping[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    rows = [r for res in results for r in res.get("rows", [])]
+    if part == "bars":
+        summary: Dict[str, Any] = {}
+        for res in results:
+            summary.setdefault(res["summary"]["world"], {"world": res["summary"]["world"]}).update(
+                {k: v for k, v in res["summary"].items() if k != "seconds"})
+        for out in summary.values():
+            bars_pick(out)
+        return rows, summary
+    if part == "readings":
+        summary = {}
+        for res in results:
+            summary.setdefault(res["world"], {}).update(res["readings"])
+        return rows, summary
+    return rows, {"worlds": list(TRAINED)}
+
+
+def write_part(part: str, out_root: Path, rows: List[Dict[str, Any]], summary: Mapping[str, Any], manifest: Dict[str, Any], seconds: float, workers: int) -> None:
     out = out_root / part
     out.mkdir(parents=True, exist_ok=True)
-    champs = {} if part == "bars" else all_champions(stage10b.DEFAULT_OUT if out_root == DEFAULT_OUT else out_root.parent, wirings, partial)
-    manifest = build_manifest(protocol=f"stage10b/test/{part}", settings={"part": part, "select": list(windows(quick)[0]), "report": list(windows(quick)[1]),
-                                                                          "read": list(windows(quick)[2]), "worlds": list(TRAINED), "wirings": list(wirings),
-                                                                          "champions": {w: list(c) for w, c in champs.items()},
-                                                                          "engine": "the reference (protocell.sim.simulate)", "quick": quick},
-                              seeds=[TEST_SEED, BOOTSTRAP_SEED], extra={"out": str(out)})
+    if part in ("bars", "cells"):
+        write_csv(out / "per_start.csv", ROW_COLUMNS, sorted(rows, key=lambda r: (TRAINED.index(r["world"]), r["cell"], r["start"])))
+    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    finish_manifest(manifest, wall_seconds=seconds, workers=workers)
+    write_manifest(out / "manifest.json", manifest)
+
+
+def part_manifest(part: str, out_root: Path, quick: bool, wirings: Sequence[str], champs: Mapping[str, Mapping[str, np.ndarray]], split: bool) -> Dict[str, Any]:
+    return build_manifest(protocol=f"stage10b/test/{part}", settings={"part": part, "select": list(windows(quick)[0]), "report": list(windows(quick)[1]),
+                                                                       "read": list(windows(quick)[2]), "worlds": list(TRAINED), "wirings": list(wirings),
+                                                                       "champions": {w: list(c) for w, c in champs.items()} if part != "bars" else None,
+                                                                       "split": split, "engine": "the reference (protocell.sim.simulate)", "quick": quick},
+                          seeds=[TEST_SEED, BOOTSTRAP_SEED], extra={"out": str(out_root / part)})
+
+
+def runs_root(out_root: Path) -> Path:
+    return stage10b.DEFAULT_OUT if out_root == DEFAULT_OUT else out_root.parent
+
+
+def run_parts(parts: Sequence[str], out_root: Path, workers: int, quick: bool, wirings: Sequence[str], partial: bool, split: bool) -> Dict[str, Any]:
+    """Every job of the parts named in one pool, the longest first (the bars, then the readings, then the cells); then each
+    part's files, as the part alone would write them."""
+    champs = all_champions(runs_root(out_root), wirings, partial) if any(p != "bars" for p in parts) else {}
+    manifests = {p: part_manifest(p, out_root, quick, wirings, champs, split) for p in parts}
+    jobs = [(p, j) for p in parts for j in jobs_for(p, quick, champs, split)]
+    order = {"bars": 0, "readings": 1, "cells": 2}
+    jobs.sort(key=lambda pj: order[pj[0]])
     t0 = time.time()
-    fn = {"bars": bars_job, "cells": cells_job, "readings": readings_job}[part]
-    jobs = [{"world": w, "quick": quick, "champions": champs} for w in TRAINED]
     if workers > 1:
         with ProcessPoolExecutor(max_workers=workers) as pool:
-            results = list(pool.map(fn, jobs))
+            futures = [pool.submit(FNS[p], j) for p, j in jobs]
+            results = [f.result() for f in futures]
     else:
-        results = [fn(j) for j in jobs]
-    if part in ("bars", "cells"):
-        write_csv(out / "per_start.csv", ROW_COLUMNS, [r for res in results for r in res["rows"]])
-    summary = ({res["summary"]["world"]: res["summary"] for res in results} if part == "bars"
-               else {res["world"]: res["readings"] for res in results} if part == "readings" else {"worlds": list(TRAINED)})
-    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
-    finish_manifest(manifest, wall_seconds=time.time() - t0, workers=workers)
-    write_manifest(out / "manifest.json", manifest)
-    return summary
+        results = [FNS[p](j) for p, j in jobs]
+    out: Dict[str, Any] = {}
+    for p in parts:
+        rows, summary = combine(p, [r for (q, _), r in zip(jobs, results) if q == p])
+        write_part(p, out_root, rows, summary, manifests[p], time.time() - t0, workers)
+        out[p] = summary
+    return out
+
+
+def run_part(part: str, out_root: Path, workers: int, quick: bool, wirings: Sequence[str], partial: bool, split: bool = False) -> Dict[str, Any]:
+    return run_parts((part,), out_root, workers, quick, wirings, partial, split)[part]
+
+
+def run_name(spec: str) -> str:
+    """A pod's runs leave no champion here (cloud/launch_stage8b.sh): the test's files are checked when read."""
+    return ""
 
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", required=True, choices=["bars", "cells", "readings", "read"])
+    parser.add_argument("--part", "--phase", dest="part", required=True, choices=["bars", "cells", "readings", "all", "read"],
+                        help="all: the bars, the cells and the readings in one pool, split by world and wiring (the pod's way)")
+    parser.add_argument("--replicate", type=int, nargs="+", default=[1], help="ignored: the pod runner passes it")
     parser.add_argument("--workers", type=int, default=1, help="the worlds spread over this many processes")
     parser.add_argument("--wirings", nargs="+", choices=list(WIRINGS), default=list(WIRINGS))
     parser.add_argument("--partial", action="store_true", help="run on the champions there are (a check, not the test)")
@@ -541,6 +618,8 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     args = parser.parse_args(argv)
     if args.part == "read":
         return read(args.out, args.quick)
+    if args.part == "all":
+        return run_parts(PARTS, args.out, args.workers, args.quick, args.wirings, args.partial, split=True)
     return run_part(args.part, args.out, args.workers, args.quick, args.wirings, args.partial)
 
 

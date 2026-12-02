@@ -35,10 +35,10 @@ def fake_runs(root, rng=np.random.default_rng(1)) -> None:
 def test_the_test_runs_end_to_end(tmp_path) -> None:
     fake_runs(tmp_path)
     out = tmp_path / "test"
-    bars = test.run_part("bars", out, 1, True, keeper.WIRINGS, False)
+    parts = test.run_parts(test.PARTS, out, 1, True, keeper.WIRINGS, False, split=True)  # the pod's way: every part, split by world and wiring
+    bars, rd = parts["bars"], parts["readings"]
     assert set(bars) == set(test.TRAINED) and all(bars[w]["body_bar"] in ("B11", "B14") and bars[w]["light_bar"] in ("B10", "B13") for w in bars)
-    test.run_part("cells", out, 1, True, keeper.WIRINGS, False)
-    rd = test.run_part("readings", out, 1, True, keeper.WIRINGS, False)
+    assert all({"B10", "B11", "B13", "B14", "still", "reference"} <= set(bars[w]) for w in bars)
     for w in test.TRAINED:
         assert set(rd[w]) == set(keeper.WIRINGS)
         g = rd[w]["grown"]
@@ -85,3 +85,11 @@ def test_cutting_the_links_leaves_each_system_whole() -> None:
         a, b = cell.decode(cfg, "k-" + wiring, g[None]), cell.decode(cfg, "k-" + wiring, test.cut_links(cfg, wiring, g)[None])
         crossing = keeper.free_links(cfg, "k-" + wiring)
         assert not np.any(b.W[0][crossing]) and np.array_equal(a.W[0][~crossing], b.W[0][~crossing]) and np.array_equal(a.body, b.body)
+
+
+def test_splitting_the_jobs_changes_no_life(tmp_path) -> None:
+    fake_runs(tmp_path)
+    whole, split = tmp_path / "whole", tmp_path / "split"
+    test.run_part("cells", whole, 1, True, ["wire", "master"], True)
+    test.run_part("cells", split, 1, True, ["wire", "master"], True, split=True)
+    assert (whole / "cells" / "per_start.csv").read_text() == (split / "cells" / "per_start.csv").read_text()
