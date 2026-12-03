@@ -1,0 +1,146 @@
+{
+ "command": "/root/protocell/experiments/stage10b.py --phase rich --wiring mastershapes --replicate 4 --variant steps --workers 16",
+ "created_at": "2026-12-03T00:24:34+00:00",
+ "git": {
+  "branch": "chapter2",
+  "dirty": false,
+  "sha": "cfced97347aadacc3389c767373eaa3752b83cf2"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage10b/rich/mastershapes-steps-10174",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.12.3",
+  "release": "6.8.0-147-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage10b/rich",
+ "seeds": [
+  10174
+ ],
+ "settings": {
+  "adapt_tau": 10.0,
+  "alpha_range": [
+   -3.141592653589793,
+   3.141592653589793
+  ],
+  "background": 0.0,
+  "c0": 1.6666666666666667e-05,
+  "c1": 1.6666666666666667e-05,
+  "cave_cycle": true,
+  "cave_falloff": 600.0,
+  "cave_path": "mouth",
+  "cave_sweep": true,
+  "cave_sweep_deg": 60.0,
+  "champion_from": 101,
+  "clamp_radius": 4999.0,
+  "cloud_shade": 1.0,
+  "cloud_shade_mean": 300.0,
+  "cloud_sun_mean": 600.0,
+  "cma": {
+   "chunk": 48,
+   "generations": 400,
+   "population": 96,
+   "sigma0": 0.02,
+   "train_starts": 8,
+   "validate_every": 10,
+   "validate_top": 3,
+   "validation_seed": 91,
+   "validation_starts": 48
+  },
+  "damage_rate": 4.6296296296296294e-05,
+  "damage_repair": 0.0001388888888888889,
+  "damage_threshold": 4.0,
+  "day_ticks": 86400,
+  "dish_radius": 5000.0,
+  "ease_generations": 100,
+  "energy_start": 0.5,
+  "engine": "the compiled life (protocell/fast.py, protocell/fast2.py)",
+  "eta": 5.500000000000001e-05,
+  "fill_light": 4.0,
+  "gain_range": [
+   0.0,
+   20.0
+  ],
+  "genome_length": 301,
+  "harm": "both",
+  "harms": {
+   "damage_rate": 4.6296296296296294e-05,
+   "damage_threshold": 4.0,
+   "overflow_harm": 24.999999999999986
+  },
+  "keeper_step": 0.3,
+  "lamp_peak": 4.0,
+  "lamp_scale": 20.0,
+  "lamp_start_min": 60.0,
+  "level_floor": 0.015,
+  "lifetime": 172800,
+  "log_tau_range": [
+   0.0,
+   8.1886891244442
+  ],
+  "mode": "k-mastershapes",
+  "mouth_light": 10.0,
+  "n_core": 8,
+  "n_wall": 16,
+  "numba": "0.68.1",
+  "omega_max": 1.0,
+  "overflow_harm": 24.999999999999986,
+  "path_period": 21600,
+  "path_radius": 2500.0,
+  "quick": false,
+  "rest_below": 0.01,
+  "retreat_on": "max",
+  "rotation_noise_sd": 0.158113883008419,
+  "search": "CMA-ES",
+  "seeker_fixed": false,
+  "sense_contrast": 1.0,
+  "sense_floor": 0.01,
+  "senses": null,
+  "sensing": "relative",
+  "sensor_noise_sd": 0.0031622776601683794,
+  "shade_floor": 1.0,
+  "soak_threshold": 1.0,
+  "spot_centre_within": 10.0,
+  "spot_peak": 4.0,
+  "spot_sigma": 16.0,
+  "spot_start_min": 38.0,
+  "start": "docs/data/stage8d/extend/fourier1-8219/champion.json",
+  "trained": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ],
+  "v_max": 10.0,
+  "validation_each": 12,
+  "variant": "steps",
+  "weight_range": [
+   -8.0,
+   8.0
+  ],
+  "wiring": "mastershapes",
+  "world": "stage 8's four trained worlds under both harms, eased in"
+ },
+ "timing": {
+  "generations": 400,
+  "wall_seconds": 2663.642866373062,
+  "workers": 16
+ }
+}
