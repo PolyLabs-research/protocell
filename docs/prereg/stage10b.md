@@ -673,3 +673,33 @@ test on one pod after them, a 1.5 h deadline: worst $0.84. Together worst $7.84.
 
 **The owner's word on §20's terms** (2026-12-02): "Yes launch". The ten runs launch on the terms above from this commit;
 the test's pod after they are in.
+
+### 20a. Stage 10c's outcome (2026-12-03)
+
+**Ran:** ten runs on five cpu5c pods (code `cfced97`; three of the pods found no free host at first and were placed by a
+patient relaunch, on the same terms); the test's cells and readings on one pod (`17e0adb`, 29 minutes); the reading
+here. Data in `docs/data/stage10b/rich/` and `docs/data/stage10b/test10c/`. Sitting still matched stage 10b's test
+bit for bit.
+
+**Median champions** (fitness, surviving, share of the bar's gap), beside stage 10b's master on the same starts:
+
+| wiring | home | flicker | the spot | shaded | mean of the four | its five champions' means |
+|---|---|---|---|---|---|---|
+| master (stage 10b) | 0.549 (92%, 0.89) | 0.407 (58%, 0.56) | 0.551 (100%, 1.00) | 0.598 (95%, 0.98) | 0.526 | 0.488 to 0.567 |
+| masterhears | 0.342 (52%, 0.42) | 0.379 (54%, 0.50) | 0.345 (0%, 0.49) | 0.360 (57%, 0.47) | 0.356 | 0.352 to 0.371 |
+| mastershapes | 0.608 (100%, 1.02) | 0.556 (87%, 0.89) | 0.522 (96%, 0.93) | 0.365 (54%, 0.48) | 0.513 | 0.466 to 0.548 |
+
+- **R1 fails:** masterhears less the master −0.170 [−0.196, −0.145]. **R2 fails:** mastershapes less the master −0.013
+  [−0.030, +0.004]. **K' fails for both:** no champion of either does the bar's job in all four worlds.
+- **Masterhears never came to use the body.** Told any fixed state, or with its senses held at their means, it scores
+  0.355 to 0.361, as whole (0.356); what it hears from its swimmers is worth −0.003 to 0.027. It scores as the cell
+  with no keeper does (0.353), and like that cell it does not survive the spot.
+- **Mastershapes integrates as the master does:** told any fixed state it falls to about 0.22; its mix held at its
+  means, to 0.22. It copes when shaded in 2 of its 5 champions (0.617, 0.622), where the master does in 4 of 5.
+- **Their seekers alone, without harm,** score 0.37 to 0.43 (masterhears) and 0.27 to 0.42 (mastershapes); the
+  reference alone 0.605.
+
+**Predictions:** 2 and 3 hold. **1 and 4 fail:** I expected hearing its swimmers to make the master better, above all
+under flicker, and the hearing to be worth at least 0.05; it made it much worse, and was worth nothing.
+
+**Cost:** the runs $4.23, the test $0.36, from the pods' own times.

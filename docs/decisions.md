@@ -4569,3 +4569,38 @@ reference here; data in `docs/data/stage10b/look/shade.json`.
 
 **Impact:** this entry; the files named in item 2; `tests/test_keeper.py`, `tests/test_stage10b.py`,
 `tests/test_stage10b_test.py`.
+
+## D105 — Stage 10c: neither richer master beats the master. One that hears its swimmers never came to use the body; one that shapes its mix is level with it; two of four predictions fail
+
+**Date:** 2026-12-03  
+**Why:** D104; the owner: "Yes launch".  
+**Ran:** ten runs on five cpu5c pods (`cfced97`), the test's cells and readings on one (`17e0adb`), the reading here; the
+tables in the plan's §20a.
+
+### A. Measured
+1. **Medians over the four worlds:** the master (stage 10b) 0.526, mastershapes 0.513, masterhears 0.356.
+2. **R1 fails** (−0.170 [−0.196, −0.145]); **R2 fails** (−0.013 [−0.030, +0.004]); **K' fails** for both.
+3. **Masterhears is not integrated:** what it is told, its senses held, or what it hears changes it by at most 0.03. It
+   scores as the cell with no keeper does, and survives none of the spot's starts.
+4. **Mastershapes is integrated as the master is** (told any fixed state, about 0.22), better at home (0.608, every
+   start surviving) and under flicker (0.556), worse when shaded: 2 of its 5 champions cope there, against 4 of the
+   master's 5.
+5. **Predictions:** 2 and 3 hold; **1 and 4 fail.**
+6. **Cost:** $4.23 for the runs, $0.36 for the test. Three pods found no free host at first; nothing was spent until
+   each was placed.
+
+### B. Reading
+1. **Hearing the swimmers did not help as searched.** My hypothesis, not tested: the search's first step for every gene
+   outside the seekers is 0.3 of its range (D101), so the 64 new links from the swimmers' cores began large and random,
+   and the master's neurons were driven by its swimmers from the first generation; the body's two weak inputs never
+   carried. A master that hears, started with those links small, is untried.
+2. **Shaping the mix trades worlds:** it reaches the bar at home and comes close under flicker, where the master fell
+   short, and copes less often when shaded.
+3. **The plain master stands as the best wiring tried.** Across the master's and mastershapes's ten champions, six cope
+   when shaded, and every wiring through the core copes in none (D103).
+
+### C. Decisions (the owner's)
+1. **Whether to try masterhears again with its hearing links started small** (one change, five runs, about $2.50).
+2. **The write-up** (`docs/chapter2.md`) and the progress page carry stage 10c.
+
+**Impact:** this entry; `docs/data/stage10b/rich/`, `docs/data/stage10b/test10c/`; `docs/prereg/stage10b.md` (§20a).
