@@ -703,3 +703,34 @@ bit for bit.
 under flicker, and the hearing to be worth at least 0.05; it made it much worse, and was worth nothing.
 
 **Cost:** the runs $4.23, the test $0.36, from the pods' own times.
+
+## 21. Stage 10d: masterhears again, its hearing links started small (2026-12-03; before anything is built or run)
+
+**The owner's word** on D105 C.1: "Let's do that extra hearing check."
+
+**The question:** did hearing its swimmers fail in itself, or because of how the search started (D105 B.1)? In stage 10c
+every gene outside the seekers took a first step of 0.3 of its range, so masterhears's 64 links from the swimmers'
+cores began large and random.
+
+**One change:** masterhears again with its hearing links' first step at the seekers' 0.02; every other gene as stage
+10c's (the master's own genes at 0.3, the seekers at 0.02). The links still start at zero, so the cell starts as the
+master, which lives the reference generalist's life. **The same five seeds as stage 10c's masterhears** (10161 to
+10165), so each run meets the same training starts as its stage 10c twin: the comparison is paired.
+
+**The test:** the five champions' cells and readings on stage 10b's test starts, as stage 10c's; sitting still must
+match bit for bit. Compared with masterhears (stage 10c) and the master (stage 10b), median against median, the
+difference of the mean over the four worlds, paired by start.
+
+**Criteria:**
+- **H1:** its median champion beats masterhears's (stage 10c), the interval above 0.
+- **H2:** it is integrated: told any fixed state, or with its senses held at their means, its champions lose at least
+  0.1 on average over the four worlds.
+- **R1 again:** its median champion beats the master's.
+
+**Predictions (mine):**
+1. H1 and H2 hold: the large first step was the cause.
+2. R1 fails: hearing adds nothing over the master.
+3. What it hears is worth less than 0.05 (links from the swimmers cut).
+4. Its median is within 0.05 of the master's.
+
+**Where it runs:** five runs on cpu5c pods and the test on one, the exact terms put to the owner before any launch.
