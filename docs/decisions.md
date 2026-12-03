@@ -4604,3 +4604,35 @@ tables in the plan's §20a.
 2. **The write-up** (`docs/chapter2.md`) and the progress page carry stage 10c.
 
 **Impact:** this entry; `docs/data/stage10b/rich/`, `docs/data/stage10b/test10c/`; `docs/prereg/stage10b.md` (§20a).
+
+## D106 — Stage 10d: started small, hearing lets two of five runs come to use the body, where none did; it still does not reach the master, and no master that hears copes when shaded
+
+**Date:** 2026-12-03  
+**Why:** D105 C.1; the owner: "Let's do that extra hearing check", then "Yes" to its terms.  
+**Ran:** masterhears with its hearing links' first step at 0.02, five runs on stage 10c's seeds (`bee6d85`), the test's
+cells and readings on one pod (`fb78882`); the tables in the plan's §21a.
+
+### A. Measured
+1. **Paired with stage 10c's runs:** two runs rose from 0.35 to about 0.50 and now use the body (told any fixed state,
+   they fall to about 0.20); one rose a little and uses it partly; two are as they were and do not use it.
+2. **H1 holds** (+0.024 [+0.015, +0.033] against stage 10c's masterhears); **H2 holds** on average; **R1 fails**
+   (−0.146 [−0.171, −0.122] against the master).
+3. **One champion leans on what it hears** (cut, it falls from 0.508 to 0.203); the other that uses the body hardly
+   does (0.496 to 0.464).
+4. **No masterhears champion copes when shaded,** in either stage.
+5. **Predictions:** 1 and 2 hold; **3 and 4 fail.**
+6. **Cost:** $2.17 for the runs (with $0.11 for four slow hosts held and given back), $0.41 for the test.
+
+### B. Reading
+1. **The large first step was part of the cause** (D105 B.1): with it no run came to use the body; without it two of
+   five did, and one partly.
+2. **Hearing still makes the search harder:** every one of the master's five runs came to use the body; here two of
+   five, on the same search. The best runs reach about the master's level elsewhere, and none copes when shaded.
+3. **The plain master stands as the best wiring tried** (D102, D105).
+
+### C. Decisions (the owner's)
+1. The write-up and the progress page carry stage 10d.
+2. Chapter 2's wiring experiments are complete unless he wants more.
+
+**Impact:** this entry; `docs/data/stage10b/rich/masterhears-hearsmall-*`, `docs/data/stage10b/test10d/`;
+`docs/prereg/stage10b.md` (§21, §21a); `experiments/stage10b.py`, `experiments/stage10b_test.py`; the tests.

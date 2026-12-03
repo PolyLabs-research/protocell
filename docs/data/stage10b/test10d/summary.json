@@ -1,0 +1,504 @@
+{
+ "cells": {
+  "master 10151": {
+   "home": {
+    "fitness": 0.58599721140758,
+    "survival": 0.99,
+    "gap_share": 0.972412868638195,
+    "job": true
+   },
+   "flicker": {
+    "fitness": 0.5346560617131471,
+    "survival": 0.86,
+    "gap_share": 0.8377777969940774,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.5259111486612599,
+    "survival": 0.98,
+    "gap_share": 0.9363006190837982,
+    "job": true
+   },
+   "shaded": {
+    "fitness": 0.62120224033253,
+    "survival": 1.0,
+    "gap_share": 1.0349239315080845,
+    "job": true
+   },
+   "mean": 0.5669416655286292,
+   "job_everywhere": false
+  },
+  "master 10152": {
+   "home": {
+    "fitness": 0.588814557825451,
+    "survival": 0.94,
+    "gap_share": 0.9787704558371032,
+    "job": true
+   },
+   "flicker": {
+    "fitness": 0.55132727278312,
+    "survival": 0.88,
+    "gap_share": 0.8742159170946351,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.5432835245862399,
+    "survival": 1.0,
+    "gap_share": 0.9794089641145756,
+    "job": true
+   },
+   "shaded": {
+    "fitness": 0.267820292225766,
+    "survival": 0.21,
+    "gap_share": 0.2690925627899984,
+    "job": false
+   },
+   "mean": 0.48781141185514426,
+   "job_everywhere": false
+  },
+  "master 10153": {
+   "home": {
+    "fitness": 0.549206269974658,
+    "survival": 0.92,
+    "gap_share": 0.8893909098169295,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.40748042659329003,
+    "survival": 0.58,
+    "gap_share": 0.5598111245722657,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.5508537705855301,
+    "survival": 1.0,
+    "gap_share": 0.9981940041064868,
+    "job": true
+   },
+   "shaded": {
+    "fitness": 0.5979975185975089,
+    "survival": 0.95,
+    "gap_share": 0.9846358398207169,
+    "job": true
+   },
+   "mean": 0.5263844964377468,
+   "job_everywhere": false
+  },
+  "master 10154": {
+   "home": {
+    "fitness": 0.440879188214428,
+    "survival": 0.71,
+    "gap_share": 0.6449414292967622,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.41179491448283495,
+    "survival": 0.61,
+    "gap_share": 0.5692412629846333,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.53729986479971,
+    "survival": 1.0,
+    "gap_share": 0.9645609276837261,
+    "job": true
+   },
+   "shaded": {
+    "fitness": 0.62488078644075,
+    "survival": 1.0,
+    "gap_share": 1.0428958893741935,
+    "job": true
+   },
+   "mean": 0.5037136884844308,
+   "job_everywhere": false
+  },
+  "master 10155": {
+   "home": {
+    "fitness": 0.594834144752274,
+    "survival": 0.99,
+    "gap_share": 0.9923541772232737,
+    "job": true
+   },
+   "flicker": {
+    "fitness": 0.47264188594638507,
+    "survival": 0.71,
+    "gap_share": 0.7022339558752789,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.5624662311082501,
+    "survival": 1.0,
+    "gap_share": 1.0270095188657482,
+    "job": true
+   },
+   "shaded": {
+    "fitness": 0.6297869477499901,
+    "survival": 1.0,
+    "gap_share": 1.0535282724111221,
+    "job": true
+   },
+   "mean": 0.5649323023892249,
+   "job_everywhere": false
+  },
+  "masterhears 10161": {
+   "home": {
+    "fitness": 0.293458800515358,
+    "survival": 0.39,
+    "gap_share": 0.3122745042254962,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.37946774900062397,
+    "survival": 0.54,
+    "gap_share": 0.4985840603730585,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.37104712879777,
+    "survival": 0.0,
+    "gap_share": 0.5520163029973001,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.365718571801754,
+    "survival": 0.56,
+    "gap_share": 0.4812527306890493,
+    "job": false
+   },
+   "mean": 0.3524230625288765,
+   "job_everywhere": false
+  },
+  "masterhears 10162": {
+   "home": {
+    "fitness": 0.399724261996325,
+    "survival": 0.56,
+    "gap_share": 0.552071759299296,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.40716591918745004,
+    "survival": 0.53,
+    "gap_share": 0.5591237084884304,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.31101810034225,
+    "survival": 0.0,
+    "gap_share": 0.403058435535893,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.36412349031195396,
+    "survival": 0.56,
+    "gap_share": 0.47779595128338087,
+    "job": false
+   },
+   "mean": 0.37050794295949474,
+   "job_everywhere": false
+  },
+  "masterhears 10163": {
+   "home": {
+    "fitness": 0.34172604277260793,
+    "survival": 0.52,
+    "gap_share": 0.4211937338789025,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.37892532162673986,
+    "survival": 0.54,
+    "gap_share": 0.4973984816102164,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.3447169241633099,
+    "survival": 0.0,
+    "gap_share": 0.4866797277922256,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.359790318165561,
+    "survival": 0.57,
+    "gap_share": 0.4684053211916575,
+    "job": false
+   },
+   "mean": 0.3562896516820547,
+   "job_everywhere": false
+  },
+  "masterhears 10164": {
+   "home": {
+    "fitness": 0.357629271301938,
+    "survival": 0.57,
+    "gap_share": 0.457080752059572,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.36126776532894,
+    "survival": 0.31,
+    "gap_share": 0.4588045153793855,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.32133239661124,
+    "survival": 0.0,
+    "gap_share": 0.42865264580588475,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.37304317040397506,
+    "survival": 0.57,
+    "gap_share": 0.49712622791464844,
+    "job": false
+   },
+   "mean": 0.3533181509115233,
+   "job_everywhere": false
+  },
+  "masterhears 10165": {
+   "home": {
+    "fitness": 0.3592964715679681,
+    "survival": 0.53,
+    "gap_share": 0.46084293444583996,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.3444031866871809,
+    "survival": 0.39,
+    "gap_share": 0.42194375346986,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.3540227130610399,
+    "survival": 0.0,
+    "gap_share": 0.5097713970215388,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.37207452321937096,
+    "survival": 0.57,
+    "gap_share": 0.49502702504601137,
+    "job": false
+   },
+   "mean": 0.35744922363389,
+   "job_everywhere": false
+  },
+  "masterhears_small 10161": {
+   "home": {
+    "fitness": 0.59912863618855,
+    "survival": 1.0,
+    "gap_share": 1.0020450706142685,
+    "job": true
+   },
+   "flicker": {
+    "fitness": 0.541969588684002,
+    "survival": 0.89,
+    "gap_share": 0.8537629088737216,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.4811280936510201,
+    "survival": 0.64,
+    "gap_share": 0.8251745764946686,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.3661499085650859,
+    "survival": 0.56,
+    "gap_share": 0.48218750176496483,
+    "job": false
+   },
+   "mean": 0.4970940567721645,
+   "job_everywhere": false
+  },
+  "masterhears_small 10162": {
+   "home": {
+    "fitness": 0.58339449398902,
+    "survival": 0.95,
+    "gap_share": 0.9665396104411726,
+    "job": true
+   },
+   "flicker": {
+    "fitness": 0.518508548372041,
+    "survival": 0.77,
+    "gap_share": 0.8024843184352017,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.54051792642313,
+    "survival": 1.0,
+    "gap_share": 0.9725463242346503,
+    "job": true
+   },
+   "shaded": {
+    "fitness": 0.36905844487725903,
+    "survival": 0.57,
+    "gap_share": 0.4884907335991072,
+    "job": false
+   },
+   "mean": 0.5028698534153625,
+   "job_everywhere": false
+  },
+  "masterhears_small 10163": {
+   "home": {
+    "fitness": 0.34572078335113005,
+    "survival": 0.49,
+    "gap_share": 0.43020821339192,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.3695571763388181,
+    "survival": 0.48,
+    "gap_share": 0.4769226084605089,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.43801780419882,
+    "survival": 0.21,
+    "gap_share": 0.718199385530151,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.36752924441513796,
+    "survival": 0.56,
+    "gap_share": 0.48517672820289304,
+    "job": false
+   },
+   "mean": 0.3802062520759765,
+   "job_everywhere": false
+  },
+  "masterhears_small 10164": {
+   "home": {
+    "fitness": 0.360667007353256,
+    "survival": 0.54,
+    "gap_share": 0.46393566763226024,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.36377849127772516,
+    "survival": 0.37,
+    "gap_share": 0.464292187107458,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.2918432920426,
+    "survival": 0.0,
+    "gap_share": 0.35547747967528703,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.373873905095213,
+    "survival": 0.57,
+    "gap_share": 0.49892655384821916,
+    "job": false
+   },
+   "mean": 0.34754067394219856,
+   "job_everywhere": false
+  },
+  "masterhears_small 10165": {
+   "home": {
+    "fitness": 0.287673516036417,
+    "survival": 0.35,
+    "gap_share": 0.29921950668878866,
+    "job": false
+   },
+   "flicker": {
+    "fitness": 0.38547991210418103,
+    "survival": 0.51,
+    "gap_share": 0.5117247926397223,
+    "job": false
+   },
+   "spot": {
+    "fitness": 0.37338129465389996,
+    "survival": 0.0,
+    "gap_share": 0.5578083735534307,
+    "job": false
+   },
+   "shaded": {
+    "fitness": 0.36692929770759497,
+    "survival": 0.56,
+    "gap_share": 0.4838765542391207,
+    "job": false
+   },
+   "mean": 0.3533660051255232,
+   "job_everywhere": false
+  }
+ },
+ "wirings": {
+  "master": {
+   "median": "master 10153",
+   "cells": [
+    "master 10152",
+    "master 10154",
+    "master 10153",
+    "master 10155",
+    "master 10151"
+   ],
+   "doing_the_job": 0
+  },
+  "masterhears": {
+   "median": "masterhears 10163",
+   "cells": [
+    "masterhears 10161",
+    "masterhears 10164",
+    "masterhears 10163",
+    "masterhears 10165",
+    "masterhears 10162"
+   ],
+   "doing_the_job": 0
+  },
+  "masterhears_small": {
+   "median": "masterhears_small 10163",
+   "cells": [
+    "masterhears_small 10164",
+    "masterhears_small 10165",
+    "masterhears_small 10163",
+    "masterhears_small 10161",
+    "masterhears_small 10162"
+   ],
+   "doing_the_job": 0
+  }
+ },
+ "H1": {
+  "less": 0.023916600393921766,
+  "low": 0.014889356916481088,
+  "high": 0.03332789521414267,
+  "beats": true
+ },
+ "R1": {
+  "less": -0.14617824436177024,
+  "low": -0.17118253343278947,
+  "high": -0.12154876789257361,
+  "beats": false
+ },
+ "H2": {
+  "losses": {
+   "told hungry": 0.14986821724468122,
+   "told full": 0.1409852068637044,
+   "told hungry, hurt": 0.11835786300417817,
+   "told full, hurt": 0.13272132280974933,
+   "senses held": 0.14022401594592362
+  },
+  "holds": true
+ },
+ "hearing_worth": 0.06886216978216331,
+ "predictions": [
+  {
+   "number": 1,
+   "text": "H1 and H2 hold: the large first step was the cause",
+   "holds": true
+  },
+  {
+   "number": 2,
+   "text": "R1 fails: hearing adds nothing over the master",
+   "holds": true
+  },
+  {
+   "number": 3,
+   "text": "what it hears is worth less than 0.05",
+   "holds": false
+  },
+  {
+   "number": 4,
+   "text": "its median is within 0.05 of the master's",
+   "holds": false
+  }
+ ]
+}

@@ -23,7 +23,7 @@ cope alone. The owner's thesis has two parts:
 | can a search find a second system that is used | Not as first set up: the cells became timid and their keeper's senses went unused. With larger first steps for the keeper and its links, or a keeper that starts sensing, yes | D99–D101 |
 | do the two systems integrate | Yes, by every reading the plan named, in every wiring with a link | D102 |
 | does the wiring decide how well they do, as the thesis expects | No. Grown together is level with bolted on and a little ahead of one wire; the master over two swimmers does best, by its swimmers specialising | D102 |
-| does a richer master do better | No: one that shapes its mix is level; one that hears its swimmers never came to use the body | D105 |
+| does a richer master do better | No: one that shapes its mix is level; one that hears its swimmers came to use the body in no run, and in two of five once its hearing started small | D105, D106 |
 | why the wirings through the core fail when the cell shades itself | The swimmer then steers by its lit side, at its wall, and nothing said to its core turns it away; the master's mix acts on the beats | D103 |
 
 ## 1. A world for a second system (stage 10a; D95–D97)
@@ -121,6 +121,13 @@ Five runs a wiring, 400 generations each; the test on the reference, the bars ch
 - **Mastershapes integrates as the master does,** reaches the bar at home and comes close under flicker, and copes when
   shaded less often (2 of 5 champions, against the master's 4 of 5).
 
+## 8. The master that hears, again, its hearing started small (stage 10d; D106)
+
+- **The same five seeds as stage 10c's masterhears,** one change: its hearing links' first step small.
+- **Two of five runs came to use the body** (about 0.50, falling to about 0.20 when told any fixed state), one partly,
+  two not at all; in stage 10c none did. So the large first step was part of the cause.
+- **It still falls short of the master** (median 0.380 against 0.526), and no master that hears copes when shaded.
+
 ## What this does and does not show
 
 - **Shown:** in this cell and world, two systems integrate under evolution: behaviour depends on the cell's state, and
@@ -138,7 +145,7 @@ Five runs a wiring, 400 generations each; the test on the reference, the bars ch
 ## Cost and conduct
 
 - **RunPod:** the pilots $0.64 and $0.86; the thirty runs $8.38; the test $0.74; stage 10c's runs $4.23 and its test
-  $0.36. Every launch agreed first.
+  $0.36; stage 10d's runs $2.17 and its test $0.41. Every launch agreed first.
 - **This machine:** the economy, the probes, the looks, and the reading of every pod's data.
 - **Errors of mine, disclosed where they happened:** a commit made with a failing test, because the command read the
   test run's last lines and not its exit (D100's looks); an expectation that the reserve sits at the brim before a burn
@@ -148,4 +155,4 @@ Five runs a wiring, 400 generations each; the test on the reference, the bars ch
 ## Next
 
 The owner agreed (D102 C): this write-up, the shaded-world look (§6), and a richer master (§7); all three are done.
-Open (D105 C): whether to try a master that hears its swimmers again, with its hearing links started small.
+The hearing check (§8) is done too. Chapter 2's wiring experiments are complete unless the owner wants more.

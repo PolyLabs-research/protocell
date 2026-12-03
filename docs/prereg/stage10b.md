@@ -737,3 +737,34 @@ difference of the mean over the four worlds, paired by start.
 
 **The owner's word on §21's terms** (2026-12-03; put to him: five runs on three cpu5c 16-vCPU pods at $0.56/h, deadlines
 2.5, 2.5 and 1.5 h, worst $3.64; the test on one, 1 h, worst $0.56): "Yes". The runs launch from this commit.
+
+### 21a. Stage 10d's outcome (2026-12-03)
+
+**Ran:** five runs on three cpu5c pods (`bee6d85`; four slow hosts were held and given back on the way, 12 minutes in
+all), the test's cells and readings on one pod (`fb78882`, 34 minutes), the reading here. Data in
+`docs/data/stage10b/rich/masterhears-hearsmall-*` and `docs/data/stage10b/test10d/`. Sitting still matched stage 10b's
+test bit for bit.
+
+Each run beside its stage 10c twin (the same seed, so the same training starts), mean fitness over the four worlds, and
+the readings on starts 51–100:
+
+| seed | stage 10c (hearing started large) | stage 10d (started small) | told it is hungry | told it is full and hurt | senses held | hearing cut |
+|---|---|---|---|---|---|---|
+| 10161 | 0.352 | **0.496** | 0.230 | 0.205 | 0.227 | 0.464 |
+| 10162 | 0.371 | **0.508** | 0.202 | 0.205 | 0.200 | 0.203 |
+| 10163 | 0.356 | 0.376 | 0.194 | 0.297 | 0.256 | 0.355 |
+| 10164 | 0.353 | 0.347 | 0.353 | 0.353 | 0.348 | 0.348 |
+| 10165 | 0.357 | 0.352 | 0.351 | 0.355 | 0.346 | 0.364 |
+
+- **H1 holds:** the median champion (10163, 0.380) beats stage 10c's masterhears by +0.024 [+0.015, +0.033].
+- **H2 holds on average:** told any fixed state, or with its senses held, its champions lose 0.12 to 0.15. Two of five
+  use the body fully (10161, 10162), one partly (10163), two not at all (10164, 10165).
+- **R1 fails:** against the master −0.146 [−0.171, −0.122].
+- **What it hears is worth +0.069 on average,** almost all of it in 10162, which falls to 0.203 without it; 10161 uses
+  the body and hardly what it hears (0.464).
+- **No champion copes when shaded** (0.366 to 0.374), where four of the master's five do.
+
+**Predictions:** 1 and 2 hold. **3 and 4 fail:** what it hears is worth more than 0.05 on average (through one
+champion), and its median is 0.146 below the master's, not within 0.05.
+
+**Cost:** the runs $2.06 and the held slow hosts $0.11; the test $0.41.
