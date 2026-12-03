@@ -734,3 +734,6 @@ difference of the mean over the four worlds, paired by start.
 4. Its median is within 0.05 of the master's.
 
 **Where it runs:** five runs on cpu5c pods and the test on one, the exact terms put to the owner before any launch.
+
+**The owner's word on §21's terms** (2026-12-03; put to him: five runs on three cpu5c 16-vCPU pods at $0.56/h, deadlines
+2.5, 2.5 and 1.5 h, worst $3.64; the test on one, 1 h, worst $0.56): "Yes". The runs launch from this commit.
