@@ -117,3 +117,21 @@ def test_each_richer_master_runs(tmp_path, wiring: str) -> None:
     assert stage10b.run_name(f"rich:{wiring}:1:steps") == f"rich/{out.name}"
     m = json.loads((out / "manifest.json").read_text())["settings"]
     assert m["wiring"] == wiring and m["genome_length"] == keeper.layout(stage10b.world("home", wiring, True), "k-" + wiring).length
+
+
+def test_stage_10d_starts_hearing_small(tmp_path) -> None:
+    cfg = stage10b.world("home", "masterhears", True)
+    lay = keeper.layout(cfg, "k-masterhears")
+    small, large = stage10b.step_scales(cfg, "masterhears", "hearsmall", 0.02), stage10b.step_scales(cfg, "masterhears", "steps", 0.02)
+    assert np.all(small[lay.blocks["hear"]] == 1.0) and np.allclose(large[lay.blocks["hear"]], 15.0)
+    others = np.ones(lay.length, dtype=bool)
+    others[lay.blocks["hear"]] = False
+    assert np.array_equal(small[others], large[others])  # the one change
+    assert np.array_equal(stage10b.start_genome(cfg, "masterhears", "hearsmall"), stage10b.start_genome(cfg, "masterhears", "steps"))
+    with pytest.raises(ValueError):
+        stage10b.start_genome(stage10b.world("home", "grown", True), "grown", "hearsmall")
+    out = stage10b.run_phase("rich", "masterhears", 1, tmp_path, 1, True, None, variant="hearsmall")
+    assert out.name == "masterhears-hearsmall-10161" and (out / "champion.json").exists()
+    assert stage10b.run_name("rich:masterhears:1:hearsmall") == "rich/masterhears-hearsmall-10161"
+    rows = [r for r in stage10b.status(tmp_path) if r["phase"] == "rich" and r["wiring"] == "masterhears"]
+    assert {r["variant"] for r in rows} == {"steps", "hearsmall"} and sum(r["done"] for r in rows) == 1

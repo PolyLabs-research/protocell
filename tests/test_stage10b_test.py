@@ -124,3 +124,34 @@ def test_stage_10c_runs_beside_stage_10b(tmp_path) -> None:
     s = test.read_rich(out, True)  # also checks sitting still against stage 10b's
     assert [p["number"] for p in s["predictions"]] == [1, 2, 3, 4] and set(s["wirings"]) == {"master", "masterhears", "mastershapes"}
     assert len(s["hearing_worth"]) == 5 and {"less", "low", "high", "beats"} <= set(s["R1"])
+
+
+def fake_small(root, rng=np.random.default_rng(6)) -> None:
+    """Five champions of stage 10d's masterhears where its runs leave theirs."""
+    cfg = stage10b.world("home", "masterhears", True)
+    lo, hi = cell.genome_ranges(cfg, "k-masterhears")
+    start = stage10b.start_genome(cfg, "masterhears", "hearsmall")
+    lay = keeper.layout(cfg, "k-masterhears")
+    for seed in stage10b.SEEDS["rich"]["masterhears"]:
+        g = start.copy()
+        for name, sl in lay.blocks.items():
+            if name not in ("seeker", "seeker_b"):
+                g[sl] = rng.uniform(lo[sl], hi[sl])
+        out = root / "rich" / stage10b.run_dir("rich", "masterhears", seed, "hearsmall")
+        out.mkdir(parents=True)
+        (out / "champion.json").write_text(json.dumps({"genome": g.tolist()}))
+
+
+def test_stage_10d_runs_beside_stages_10b_and_10c(tmp_path) -> None:
+    fake_runs(tmp_path)
+    fake_rich(tmp_path)
+    fake_small(tmp_path)
+    out = tmp_path / "test"
+    test.run_parts(("bars", "cells"), out, 1, True, ["master"], True, split=True)
+    test.run_parts(("cells",), test.rich_root(out), 1, True, ["masterhears"], False, split=True)
+    small = test.run_parts(("cells", "readings"), test.small_root(out), 1, True, [test.SMALL_WIRING], False, split=True)
+    assert set(small["readings"]["home"]) == {test.SMALL_WIRING} and "links cut" in small["readings"]["home"][test.SMALL_WIRING]
+    s = test.read_small(out, True)
+    assert [p["number"] for p in s["predictions"]] == [1, 2, 3, 4] and set(s["wirings"]) == {"master", "masterhears", test.SMALL_WIRING}
+    assert s["wirings"][test.SMALL_WIRING]["cells"][0].startswith("masterhears_small ") and set(s["H2"]["losses"]) == {
+        "told hungry", "told full", "told hungry, hurt", "told full, hurt", "senses held"}

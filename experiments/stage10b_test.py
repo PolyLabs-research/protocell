@@ -57,8 +57,20 @@ def windows(quick: bool) -> Tuple[Tuple[int, int], Tuple[int, int], Tuple[int, i
     return ((1, 3), (4, 7), (4, 5)) if quick else (SELECT, REPORT, READ)
 
 
+SMALL = "_small"  # stage 10d's masterhears, its hearing links started small: "masterhears_small" (plan §21)
+
+
+def base_of(wiring: str) -> str:
+    """The wiring a test label names: "masterhears_small" is masterhears, searched as stage 10d searched it."""
+    return wiring[:-len(SMALL)] if wiring.endswith(SMALL) else wiring
+
+
+def variant_of(wiring: str) -> str:
+    return stage10b.HEAR_VARIANT if wiring.endswith(SMALL) else stage10b.RUN_VARIANT
+
+
 def test_world(name: str, wiring: str, quick: bool) -> Config:
-    return stage10b.world(name, wiring, quick)
+    return stage10b.world(name, base_of(wiring), quick)
 
 
 def starts_for(name: str, quick: bool) -> Tuple[Starts, Starts, Starts]:
@@ -168,9 +180,10 @@ def bars_pick(out: Dict[str, Any]) -> None:
 def champions(out_root: Path, wiring: str) -> Dict[str, np.ndarray]:
     """A wiring's five champions, named "<wiring> <seed>", from the thirty runs (or stage 10c's for the richer masters)."""
     found = {}
-    phase = "rich" if wiring in keeper.RICHER else "run"
-    for seed in stage10b.SEEDS[phase][wiring]:
-        path = out_root / phase / stage10b.run_dir(phase, wiring, seed, stage10b.RUN_VARIANT) / "champion.json"
+    base = base_of(wiring)
+    phase = "rich" if base in keeper.RICHER else "run"
+    for seed in stage10b.SEEDS[phase][base]:
+        path = out_root / phase / stage10b.run_dir(phase, base, seed, variant_of(wiring)) / "champion.json"
         if path.exists():
             found[f"{wiring} {seed}"] = np.asarray(json.loads(path.read_text())["genome"], dtype=np.float64)
     return found
@@ -178,14 +191,14 @@ def champions(out_root: Path, wiring: str) -> Dict[str, np.ndarray]:
 
 def all_champions(out_root: Path, wirings: Sequence[str], partial: bool) -> Dict[str, Dict[str, np.ndarray]]:
     out = {w: champions(out_root, w) for w in wirings}
-    short = {w: len(c) for w, c in out.items() if len(c) != len(stage10b.SEEDS["rich" if w in keeper.RICHER else "run"][w])}
+    short = {w: len(c) for w, c in out.items() if len(c) != len(stage10b.SEEDS["rich" if base_of(w) in keeper.RICHER else "run"][base_of(w)])}
     if short and not partial:
         raise SystemExit(f"not every run is in: {short}")
     return out
 
 
 def network_spec(wiring: str, genomes: Sequence[np.ndarray], starts: int) -> Dict[str, Any]:
-    return {"controller": "network", "mode": "k-" + wiring, "genomes": np.repeat(np.stack(genomes), starts, axis=0)}
+    return {"controller": "network", "mode": "k-" + base_of(wiring), "genomes": np.repeat(np.stack(genomes), starts, axis=0)}
 
 
 def cells_job(job: Mapping[str, Any]) -> Dict[str, Any]:
@@ -316,6 +329,7 @@ class Altered(Network):
 def heard_neurons(cfg: Config, wiring: str) -> List[int]:
     """The neurons whose outputs cross to the seeker: the wire's one keeper neuron, every keeper neuron where links
     run from it, the master's mixer, none where nothing crosses."""
+    wiring = base_of(wiring)
     at = keeper.layout(cfg, "k-" + wiring).neurons - keeper.KEEPER
     return {"apart": [], "wire": [at], "bolted": list(range(at, at + 4)), "grown": list(range(at, at + 4)), "one": list(range(at, at + 4)),
             "master": [at], "masterhears": [at], "mastershapes": [at, at + 1, at + 2]}[wiring]
@@ -323,7 +337,7 @@ def heard_neurons(cfg: Config, wiring: str) -> List[int]:
 
 def cut_links(cfg: Config, wiring: str, genome: np.ndarray) -> np.ndarray:
     """The genome with every link between the two systems at zero (``keeper.free_links``); the master has none."""
-    lay = keeper.layout(cfg, "k-" + wiring)
+    lay = keeper.layout(cfg, "k-" + base_of(wiring))
     g = np.asarray(genome, dtype=np.float64).copy()
     for name in ("wire", "down", "up", "keeper_in", "keeper_out", "hear"):
         if name in lay.blocks:
@@ -345,7 +359,7 @@ def readings_job(job: Mapping[str, Any]) -> Dict[str, Any]:
             continue
         cfg = test_world(name, wiring, quick)
         genomes = list(cells.values())
-        params = cell.decode(cfg, "k-" + wiring, np.repeat(np.stack(genomes), n, axis=0))
+        params = cell.decode(cfg, "k-" + base_of(wiring), np.repeat(np.stack(genomes), n, axis=0))
         heard = heard_neurons(cfg, wiring)
         batch = rd.take(list(range(n)) * len(genomes))
         ids = [NOISE_CELL_ID] * len(batch)
@@ -367,10 +381,10 @@ def readings_job(job: Mapping[str, Any]) -> Dict[str, Any]:
         for label, (e, d) in TOLD.items():
             fixed = np.tile([e, d], (len(batch), 1)).astype(np.float64)
             res[f"told {label}"] = summary(*run(lambda c, p, fixed=fixed: Altered(c, params, heard, body=fixed)))
-        if wiring in ("master", "mastershapes"):  # no links between its systems: its mix held at its lifetime means
+        if base_of(wiring) in ("master", "mastershapes"):  # no links between its systems: its mix held at its lifetime means
             res["links cut"] = summary(*run(lambda c, p: Altered(c, params, heard, mix=o_mean.copy())))
         else:
-            cut = cell.decode(cfg, "k-" + wiring, np.repeat(np.stack([cut_links(cfg, wiring, g) for g in genomes]), n, axis=0))
+            cut = cell.decode(cfg, "k-" + base_of(wiring), np.repeat(np.stack([cut_links(cfg, wiring, g) for g in genomes]), n, axis=0))
             res["links cut"] = summary(*run(lambda c, p: Altered(c, cut, heard)))
         held = np.stack([e_mean, d_mean], axis=1)
         res["senses held"] = summary(*run(lambda c, p: Altered(c, params, heard, body=held)))
@@ -399,7 +413,7 @@ def readings_job(job: Mapping[str, Any]) -> Dict[str, Any]:
 
 def seeker_genomes(cfg: Config, wiring: str, genome: np.ndarray) -> List[np.ndarray]:
     """A champion's seeker as a cell of one system: the bolted wiring's is the reference; the master's are its two."""
-    lay = keeper.layout(cfg, "k-" + wiring)
+    lay = keeper.layout(cfg, "k-" + base_of(wiring))
     if "seeker" not in lay.blocks:
         return [np.asarray(cfg.seeker, dtype=np.float64)]
     first = np.asarray(genome[lay.blocks["seeker"]], dtype=np.float64)
@@ -684,6 +698,89 @@ def read_rich(out_root: Path, quick: bool) -> Dict[str, Any]:
     return out
 
 
+# --- stage 10d: masterhears, its hearing links started small (plan §21) -------------------------------------------------------
+
+SMALL_OUT, SMALL_WIRING = "test10d", "masterhears" + SMALL
+
+
+def small_root(out_root: Path) -> Path:
+    return out_root.parent / SMALL_OUT
+
+
+def read_small(out_root: Path, quick: bool) -> Dict[str, Any]:
+    """Stage 10d's criteria and predictions (plan §21): masterhears searched with its hearing links started small,
+    against stage 10c's masterhears and stage 10b's master, on the same starts."""
+    small, rich = small_root(out_root), rich_root(out_root)
+    bars = json.loads((out_root / "bars" / "summary.json").read_text())
+    base = load_rows(out_root / "bars" / "per_start.csv")
+    rows = {**base, **{k: v for k, v in load_rows(out_root / "cells" / "per_start.csv").items() if k[1].startswith("master ")},
+            **{k: v for k, v in load_rows(rich / "cells" / "per_start.csv").items() if k[1].startswith("masterhears ")},
+            **{k: v for k, v in load_rows(small / "cells" / "per_start.csv").items() if k[1] != "still"}}
+    again = load_rows(small / "cells" / "per_start.csv")
+    for w in TRAINED:
+        if again[(w, "still")] != base[(w, "still")]:
+            raise SystemExit(f"sitting still in {w} is not stage 10b's: the lives are not on the same starts with the same luck")
+    resamples = 200 if quick else RESAMPLES
+    bar = {w: bars[w]["body_bar"] for w in TRAINED}
+    out: Dict[str, Any] = {"cells": {}, "wirings": {}}
+    key = 2000
+    for wiring in ("master", "masterhears", SMALL_WIRING):
+        cells = sorted({c for (_, c) in rows if c.startswith(wiring + " ")})
+        for c in cells:
+            entry: Dict[str, Any] = {}
+            for w in TRAINED:
+                f, sv = series(rows, w, c)
+                b, _ = series(rows, w, bar[w])
+                st, _ = series(rows, w, "still")
+                share = stage7.gap_share(f, b, st, resamples, key, BOOTSTRAP_SEED)
+                key += 1
+                entry[w] = {"fitness": float(f.mean()), "survival": float(sv.mean()), "gap_share": share[0], "job": share[0] >= JOB}
+            entry["mean"] = float(np.mean([entry[w]["fitness"] for w in TRAINED]))
+            entry["job_everywhere"] = all(entry[w]["job"] for w in TRAINED)
+            out["cells"][c] = entry
+        ranked = sorted(cells, key=lambda c: out["cells"][c]["mean"])
+        out["wirings"][wiring] = {"median": ranked[len(ranked) // 2], "cells": ranked, "doing_the_job": sum(out["cells"][c]["job_everywhere"] for c in cells)}
+
+    def mean_over(c: str) -> np.ndarray:
+        return np.mean([series(rows, w, c)[0] for w in TRAINED], axis=0)
+
+    def versus(a: str, b: str) -> Dict[str, Any]:
+        nonlocal key
+        d, lo, hi = bootstrap_ci(mean_over(out["wirings"][a]["median"]) - mean_over(out["wirings"][b]["median"]), key, resamples, seed=BOOTSTRAP_SEED)
+        key += 1
+        return {"less": d, "low": lo, "high": hi, "beats": lo > 0.0}
+
+    out["H1"] = versus(SMALL_WIRING, "masterhears")
+    out["R1"] = versus(SMALL_WIRING, "master")
+    rd = json.loads((small / "readings" / "summary.json").read_text())
+    n = len(rd[TRAINED[0]][SMALL_WIRING]["cells"])
+    def loss(key_: str) -> float:
+        return float(np.mean([np.mean([rd[w][SMALL_WIRING]["whole"][i]["fitness"] - rd[w][SMALL_WIRING][key_][i]["fitness"] for w in TRAINED]) for i in range(n)]))
+    losses = {k: loss(k) for k in ("told hungry", "told full", "told hungry, hurt", "told full, hurt", "senses held")}
+    out["H2"] = {"losses": losses, "holds": min(losses.values()) >= 0.1}
+    out["hearing_worth"] = loss("links cut")
+    gap = out["cells"][out["wirings"][SMALL_WIRING]["median"]]["mean"] - out["cells"][out["wirings"]["master"]["median"]]["mean"]
+    out["predictions"] = [
+        {"number": 1, "text": "H1 and H2 hold: the large first step was the cause", "holds": out["H1"]["beats"] and out["H2"]["holds"]},
+        {"number": 2, "text": "R1 fails: hearing adds nothing over the master", "holds": not out["R1"]["beats"]},
+        {"number": 3, "text": "what it hears is worth less than 0.05", "holds": out["hearing_worth"] < 0.05},
+        {"number": 4, "text": "its median is within 0.05 of the master's", "holds": abs(gap) < 0.05},
+    ]
+    (small / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
+    for w in ("master", "masterhears", SMALL_WIRING):
+        m = out["wirings"][w]["median"]
+        c = out["cells"][m]
+        print(f"{w:18s} median {m}: mean {c['mean']:.3f}; " + "; ".join(f"{x} {c[x]['fitness']:.3f} ({c[x]['survival']:.0%}, share {c[x]['gap_share']:.2f})"
+                                                                             for x in TRAINED) + f"; its five: {[round(out['cells'][x]['mean'], 3) for x in out['wirings'][w]['cells']]}", flush=True)
+    for name in ("H1", "R1"):
+        v = out[name]
+        print(f"{name}: {v['less']:+.3f} [{v['low']:+.3f}, {v['high']:+.3f}] {'holds' if v['beats'] else 'fails'}", flush=True)
+    print(f"H2: {'holds' if out['H2']['holds'] else 'fails'}: losses {json.dumps({k: round(v, 3) for k, v in losses.items()})}; what it hears is worth {out['hearing_worth']:+.3f}", flush=True)
+    for p in out["predictions"]:
+        print(f"prediction {p['number']}: {'holds' if p['holds'] else 'FAILS'}: {p['text']}", flush=True)
+    return out
+
+
 def run_name(spec: str) -> str:
     """A pod's runs leave no champion here (cloud/launch_stage8b.sh): the test's files are checked when read."""
     return ""
@@ -691,7 +788,7 @@ def run_name(spec: str) -> str:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", "--phase", dest="part", required=True, choices=["bars", "cells", "readings", "all", "read", "rich", "read-rich"],
+    parser.add_argument("--part", "--phase", dest="part", required=True, choices=["bars", "cells", "readings", "all", "read", "rich", "read-rich", "small", "read-small"],
                         help="all: the bars, the cells and the readings in one pool, split by world and wiring (the pod's way)")
     parser.add_argument("--replicate", type=int, nargs="+", default=[1], help="ignored: the pod runner passes it")
     parser.add_argument("--workers", type=int, default=1, help="the worlds spread over this many processes")
@@ -708,6 +805,10 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
         return run_parts(("cells", "readings"), rich_root(args.out), args.workers, args.quick, list(keeper.RICHER), args.partial, split=True)
     if args.part == "read-rich":
         return read_rich(args.out, args.quick)
+    if args.part == "small":  # stage 10d: masterhears searched with its hearing links started small
+        return run_parts(("cells", "readings"), small_root(args.out), args.workers, args.quick, [SMALL_WIRING], args.partial, split=True)
+    if args.part == "read-small":
+        return read_small(args.out, args.quick)
     return run_part(args.part, args.out, args.workers, args.quick, args.wirings, args.partial)
 
 

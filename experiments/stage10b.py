@@ -58,6 +58,8 @@ SEEDS = {"pilot": {"grown": (10001,), "apart": (10002,)},
 # ("steps"), with a keeper that starts sensing ("senses"), and with both.
 VARIANTS = ("plain", "steps", "senses", "both")
 RUN_VARIANT = "steps"  # the thirty runs' (D101 C.1; the owner: "Agree, go with your recommendations"; plan §15)
+HEAR_VARIANT = "hearsmall"  # stage 10d (plan §21): the steps variant with masterhears's hearing links' first step at the seekers'
+HEAR_WIRING = "masterhears"
 KEEPER_STEP = 0.3  # the first step of every gene outside the seeker, as a share of its range (look 4's search found its input at this step)
 # The keeper's start in "senses" and "both", one row a neuron: its weights from the reserve and the damage, and its bias.
 # Each is nearly off while the cell is well (reserve about a half, no damage) and the links stay zero, so the cell is
@@ -109,8 +111,10 @@ def validation_worlds(wiring: str, quick: bool) -> List[Tuple[str, Config, Any]]
 def start_genome(cfg: Config, wiring: str, variant: str) -> np.ndarray:
     """Where a search starts: the reference generalist set in the wiring, its keeper silent and unsensing, or (variants
     "senses" and "both") sensing as ``SENSES`` sets it. Every link is zero either way."""
-    if variant not in VARIANTS:
-        raise ValueError(f"unknown variant {variant!r}; one of {VARIANTS}")
+    if variant not in VARIANTS + (HEAR_VARIANT,):
+        raise ValueError(f"unknown variant {variant!r}; one of {VARIANTS + (HEAR_VARIANT,)}")
+    if variant == HEAR_VARIANT and wiring != HEAR_WIRING:
+        raise ValueError(f"the {HEAR_VARIANT} variant is masterhears's")
     mode = mode_of(wiring)
     g = keeper.embed(cfg, mode, reference_genome())
     if variant in ("senses", "both"):
@@ -125,12 +129,13 @@ def start_genome(cfg: Config, wiring: str, variant: str) -> np.ndarray:
 
 def step_scales(cfg: Config, wiring: str, variant: str, sigma0: float) -> "np.ndarray | None":
     """Each gene's first step as a multiple of ``sigma0`` (variants "steps" and "both"): 1 for the seeker's genes, and
-    ``KEEPER_STEP`` / ``sigma0`` for every other. None (the same step for all) otherwise."""
-    if variant not in ("steps", "both"):
+    ``KEEPER_STEP`` / ``sigma0`` for every other; stage 10d's (``HEAR_VARIANT``) also 1 for masterhears's hearing links.
+    None (the same step for all) otherwise."""
+    if variant not in ("steps", "both", HEAR_VARIANT):
         return None
     lay = keeper.layout(cfg, mode_of(wiring))
     scales = np.full(lay.length, KEEPER_STEP / sigma0)
-    for name in ("seeker", "seeker_b"):
+    for name in ("seeker", "seeker_b") + (("hear",) if variant == HEAR_VARIANT else ()):
         if name in lay.blocks:
             scales[lay.blocks[name]] = 1.0
     return scales
@@ -333,7 +338,9 @@ def status(out_root: Path) -> List[Dict[str, Any]]:
     rows = []
     for phase, by_wiring in SEEDS.items():
         for wiring, seeds in by_wiring.items():
-            for seed, variant in ((s, v) for s in seeds for v in (VARIANTS[1:] if phase == "pilot2" else (RUN_VARIANT,) if phase in ("run", "rich") else ("plain",))):
+            variants = (VARIANTS[1:] if phase == "pilot2" else (RUN_VARIANT, HEAR_VARIANT) if phase == "rich" and wiring == HEAR_WIRING
+                        else (RUN_VARIANT,) if phase in ("run", "rich") else ("plain",))
+            for seed, variant in ((s, v) for s in seeds for v in variants):
                 out = out_root / phase / run_dir(phase, wiring, seed, variant)
                 done, at, info = (out / "manifest.json").exists(), None, None
                 if (out / "champion.json").exists():
@@ -350,7 +357,7 @@ def status(out_root: Path) -> List[Dict[str, Any]]:
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--phase", required=True, choices=["step", "pilot", "pilot2", "run", "rich", "status", "pilot-read"])
-    parser.add_argument("--variant", choices=list(VARIANTS), default="plain", help="the second pilot's: how the search starts")
+    parser.add_argument("--variant", choices=list(VARIANTS) + [HEAR_VARIANT], default="plain", help="how the search starts (the pilots', the runs', stage 10d's)")
     parser.add_argument("--wiring", choices=list(keeper.WIRINGS + keeper.RICHER))
     parser.add_argument("--replicate", type=int, nargs="+", default=[1], help="one run, or several one after another")
     parser.add_argument("--workers", type=int, default=8)
