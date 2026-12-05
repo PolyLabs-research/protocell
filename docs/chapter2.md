@@ -163,3 +163,13 @@ The owner agreed (D102 C): this write-up, the shaded-world look (§6), and a ric
   one; neither system was grown from nothing with the other.
 - **What follows (D107):** stage 10e, the chapter's champions in the five worlds held back from training, under both
   harms; then both systems grown from nothing.
+
+## After the close: the worlds held back (stage 10e; D109, 2026-12-05)
+
+- **Every champion of the chapter in stage 8's five held-back worlds,** under both harms, with the rules re-chosen there.
+  None of the five is shaded.
+- **The master's lead is gone:** it is level with grown (−0.009 [−0.022, +0.003]). **Grown together beats bolted on**
+  (+0.015 [+0.004, +0.026]) and wire (+0.030). Every linked wiring beats apart.
+- **No champion does the body rule's job in more than two of the five worlds,** and none does it where the economy is
+  tighter or the light flickers.
+

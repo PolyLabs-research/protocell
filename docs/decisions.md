@@ -4712,3 +4712,39 @@ cells and readings on one pod (`fb78882`); the tables in the plan's §21a.
 4. **`chapter2` fast-forwarded into `main`,** tagged `chapter-2`. Stage 10e (D107) follows on its own branch.
 
 **Impact:** this entry; `docs/chapter2.md`, `docs/plan.md`, `README.md`.
+
+## D109 — Stage 10e: in the five worlds held back, the master's lead is gone and grown together beats bolted on; no champion does the body rule's job where the economy is tighter or the light flickers
+
+**Date:** 2026-12-05  
+**Why:** D107 item 3 (his word: "test the existing champions").
+**Ran:** every champion of stages 10b–10d and the bars, re-chosen on fresh starts (seed 97), in stage 8's five held-back
+worlds under both harms, on one pod at `07857d1` (56 minutes, about $0.55); the data `aa2e849`; the tables in
+`docs/prereg/stage10e.md` §9.
+
+### A. Measured
+1. **Wirings' median champions,** mean over the five worlds: grown 0.517, master 0.508, bolted 0.502, wire 0.486, one
+   0.476, apart 0.336.
+2. **E1 fails:** the master against grown −0.009 [−0.022, +0.003], level. **E2 fails the other way:** grown beats bolted,
+   +0.015 [+0.004, +0.026]. **E3 holds:** grown beats wire, +0.030 [+0.021, +0.041]. **E4 holds:** every linked wiring
+   beats apart. **E5 holds:** no champion does the bar's job in more than two worlds, and none in tighter, sweep and
+   flicker, or slow clouds.
+3. **The richer masters** stay below the master (mastershapes −0.018, masterhears −0.165, masterhears started small
+   −0.133).
+4. **The master's five champions spread widely here** (0.435 to 0.516); its trained-world median (10153) scores 0.455.
+5. **Predictions:** 4, 5 and 6 hold; **1, 2 and 3 fail.**
+
+### B. Reading
+1. **The master's lead came from the shaded world** (D102, D103); without one it is level with grown.
+2. **Outside training, grown together edges bolted on** (0.015). The thesis predicts that direction, and the trained
+   worlds did not show it (+0.005, level). The effect is small and comes from five runs a wiring.
+3. **Every wiring generalises badly to a tighter economy and to flicker:** survival there is 28% to 89%, and the body
+   rule keeps 93% to 100%.
+
+### C. Decisions (the owner's)
+1. Whether `stage10e` merges into `main` as the coda of chapter 2 (it adds a plan, a module, its tests, the data and this
+   entry; the seed added to stage 10b's test changes none of its lives).
+2. Stage 11, both systems grown from nothing: its plan (`docs/prereg/stage11.md`, on branch `chapter3`) and the pilot's
+   terms.
+
+**Impact:** this entry; `docs/prereg/stage10e.md` §9; `docs/data/stage10e/`; `experiments/stage10e.py`;
+`experiments/stage10b_test.py` (the seed); `docs/chapter2.md` (after the close).

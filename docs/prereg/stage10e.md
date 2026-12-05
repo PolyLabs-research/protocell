@@ -94,3 +94,50 @@ tree; the pod runs the stage's tests first.
 - Anything about the shaded world's kind of difficulty (§2).
 - Whether integration holds outside training (no readings).
 - Anything beyond these five searches a wiring and this one search.
+
+## 9. Outcome (2026-12-05)
+
+**Ran:** one pod at `07857d1` from a clean tree (56 minutes, about $0.55); the data `aa2e849`; the reading here
+(`docs/data/stage10e/summary.json`). Sitting still matched the bars' bit for bit.
+
+**The bars** (starts 51–150; fitness, surviving): fixed mouth B11 0.641 (99%); tighter B14 0.515 (93%); sweep and
+flicker B14 0.584 (97%); slow clouds B14 0.606 (100%); slow spot B14 0.539 (99%). Under the slow spot the light-only bar
+(B13, 0.573) scored above the body bar on the reporting starts; the body bar was the better on the choosing starts, as
+the rule picks it. The reference generalist survives 0% to 5% of its starts in every world.
+
+**Each wiring's median champion** (by mean over the five held-back worlds; fitness, surviving, share of the bar's gap):
+
+| wiring | fixed mouth | tighter | sweep and flicker | slow clouds | slow spot | mean | its five | trained median here |
+|---|---|---|---|---|---|---|---|---|
+| apart 10105 | 0.391 (60%, 0.49) | 0.313 (2%, 0.49) | 0.318 (21%, 0.40) | 0.327 (21%, 0.40) | 0.333 (0%, 0.49) | 0.336 | 0.329–0.343 | |
+| wire 10113 | 0.587 (91%, 0.89) | 0.392 (31%, 0.69) | 0.432 (47%, 0.66) | 0.502 (72%, 0.78) | 0.518 (95%, 0.95) | 0.486 | 0.321–0.521 | 10115: 0.521 |
+| bolted 10121 | 0.537 (81%, 0.79) | 0.433 (36%, 0.79) | 0.478 (64%, 0.76) | 0.521 (87%, 0.82) | 0.540 (99%, 1.00) | 0.502 | 0.480–0.520 | 10123: 0.480 |
+| grown 10131 | 0.618 (96%, 0.95) | 0.430 (34%, 0.79) | 0.474 (63%, 0.75) | 0.527 (89%, 0.83) | 0.534 (97%, 0.99) | 0.517 | 0.507–0.522 | 10135: 0.513 |
+| one 10143 | 0.539 (79%, 0.79) | 0.414 (28%, 0.74) | 0.438 (47%, 0.67) | 0.488 (80%, 0.75) | 0.499 (75%, 0.90) | 0.476 | 0.464–0.482 | the same |
+| master 10155 | 0.562 (87%, 0.84) | 0.453 (42%, 0.84) | 0.453 (69%, 0.71) | 0.512 (88%, 0.80) | 0.558 (99%, 1.05) | 0.508 | 0.435–0.516 | 10153: 0.455 |
+
+**The criteria:**
+- **E1 fails:** the master against grown −0.009 [−0.022, +0.003]: **level.** The master's lead in the trained worlds does
+  not hold here.
+- **E2 fails, the other way:** **grown beats bolted,** +0.015 [+0.004, +0.026].
+- **E3 holds:** grown beats wire, +0.030 [+0.021, +0.041].
+- **E4 holds:** every wiring with a link beats apart, by 0.14 to 0.18.
+- **E5 holds:** no champion does the bar's job in more than two of the five worlds. Some do it in fixed mouth (15 of 45)
+  and under the slow spot (24 of 45), including all five of grown's in both. **None does it in tighter, sweep and
+  flicker, or slow clouds.**
+- **The ranking does not hold as it was.** Here grown is level with the master and beats bolted, wire, one and apart;
+  the master is level with bolted (+0.006 [−0.007, +0.018]).
+
+**The richer masters against the master:** mastershapes −0.018 [−0.027, −0.007] (below it here, level in the trained
+worlds); masterhears −0.165; masterhears started small −0.133.
+
+**Which champion is the median matters for the master:** its five span 0.435 to 0.516 here, and the champion that was its
+median in the trained worlds (10153) scores 0.455. Grown's five span 0.507 to 0.522.
+
+**Predictions:** 4, 5 and 6 hold. **1, 2 and 3 fail:** grown does not beat the master (they are level: the direction
+I expected, not the size); grown beats bolted (I expected level); grown beats wire (I expected level).
+
+**Reading:** without a shaded world the master loses its lead, as I expected from where that lead came from (§6.1).
+What I did not expect is that grown together then beats bolted on. The difference is small (0.015), but it is the
+direction the thesis gives and the trained worlds did not show. Every wiring falls short of the body rule where the
+economy is tighter or the light flickers.
