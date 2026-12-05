@@ -1,0 +1,103 @@
+# Plan: stage 11 — both systems grown from nothing
+
+**Written:** 2026-12-05, the first stage of the third chapter, on the owner's word (D107: "... then move on to grow both
+systems from nothing"). Before anything is built or run. **A draft until the owner has seen it:** the arms, the budget
+and the terms (§10) are his to agree; nothing here spends money without his word.
+
+## 1. The question
+
+When the seeker and the keeper start from random genomes together, in the world where both are needed, **does growing
+together beat finished parts with connectors, and beat a master?** This is the thesis in its strong form (D85): "systems
+that grow together in one network do better than finished parts with connectors, and better than a master".
+
+## 2. What chapter 2 left open (D108 B.3)
+
+Every arm of stage 10b started from the reference generalist, 8219: a swimmer that had 800 generations of its own
+(chapter 1, no harm, no keeper), set in the wiring with its keeper silent and its links zero, then 400 generations with
+the harm. The bolted wiring keeps that swimmer; the master copies it twice; grown together had to change it. So "grown
+together" was grown onto a finished part, and the comparison favoured the wirings that keep finished parts.
+
+## 3. The cells
+
+Three wirings, as `protocell/keeper.py` has them, unchanged, each from a random genome:
+
+| arm | mode | genes | what grows together |
+|---|---|---|---|
+| grown | k-grown | 231 | the seeker (16 wall + 8 core), the keeper (4 neurons sensing reserve and damage), and full links both ways |
+| one | k-one | 271 | one network: a core of 12 with the body's senses into every neuron, no boundary |
+| master | k-master | 301 | two swimmers on one wall and a 4-neuron master that senses the body and mixes their beats |
+
+**Not here:** bolted and wire need a finished seeker; they are chapter 2's "parts first" arms and the comparison (§7).
+Apart (no links) is not run: it is the generalist under the harm, which dies (D97, D102).
+
+## 4. The search: the same budget as chapter 2's lineage
+
+- **CMA-ES** as chapter 1's searches from nothing (stages 6 and 8): population 96, 8 training starts a generation shared
+  between the worlds, a first step of 0.3 of each gene's range for every gene, the mean starting at a random draw from
+  the run's seed. Nothing is finished, so there are no per-part steps (stage 10b's steps variant does not apply).
+- **1200 generations a run:** 8219's 800 plus stage 10b's 400, so each arm has the generations the parts-first lineage
+  had in all.
+- **The world, by generation:**
+  - 1–100: stage 4b's path at home, no harm (the shading fades over 1–50, the gain tightens over 51–100): the path
+    chapter 1 used to get off the still cell (stage 3b's amendment A1, D11; stage 4b's, D18), as stages 6 and 8 began;
+  - 101–200: the four trained worlds at once, both harms rising in a straight line from nothing to full size (as stage
+    10b eased them over 100 generations);
+  - 201–1200: the four trained worlds under both harms at full size.
+- **The champion:** the best on stage 10b's validation starts (seed 91, 12 a world, full harm) from generation 201 on.
+  Champions as they stand at 400 and 800 are also kept (400 is stage 10b's own budget).
+- **The engine:** the compiled life (`protocell/fast2.py`), as stage 10b's runs.
+- **Seeds:** grown 11011–11015, one 11021–11025, master 11031–11035.
+
+## 5. The pilot (not a result)
+
+Replicate 1 of grown and of master (seeds 11011, 11031), to generation 400 on the same schedule. **A run works** if its
+champion survives at least half of the validation starts in at least three of the four worlds (stage 8's pilot rule).
+- Both work and nothing is amended: each carries on from its checkpoint to 1200 as replicate 1, the same bits as a run
+  never stopped (the samples depend only on the seed and the generation).
+- Either fails: I look at why before anything else runs, and any amendment goes to the owner first.
+
+## 6. The test (built while the runs run)
+
+- **Stage 10b's test** on every champion: seed 95, starts 51–150, the four trained worlds, the same bars. Its starts and
+  luck are stage 10b's, so each comparison with a chapter 2 cell is paired by start.
+- **The readings** of stage 10b's plan §16 (told a fixed state; links cut; senses held; a two-level switch; each seeker
+  alone).
+- **Stage 10e's held-back worlds** (seed 97), paired with stage 10e's cells.
+- A wiring's median champion is the third of its five by mean fitness over the four trained worlds.
+
+## 7. Criteria
+
+- **S1, grown together beats parts with connectors:** grown-from-nothing's median champion beats bolted's (stage 10b),
+  the difference of the mean over the four worlds, paired by start, its interval above 0.
+- **S2, grown together beats a master:** grown-from-nothing's median beats master-from-nothing's.
+- **The thesis in its strong form holds** if S1 and S2 both hold.
+- **Reported beside them:** each from-nothing arm against its stage 10b twin (grown, one, master); one against grown from
+  nothing; how many champions do the bar's job in all four worlds; integration (told any fixed state, or with the senses
+  held at their means, the champions lose at least 0.1 on average, as stage 10d's H2).
+
+## 8. Predictions (mine; written before anything is built or run)
+
+1. **The pilot:** grown works by 400; master does not (it has two swimmers to find from nothing, 301 genes).
+2. **S1 fails:** at the same budget, grown from nothing is below bolted. A search from nothing loses more than growing
+   together gains (chapter 1 needed 800 generations for 63% of its runs to give a generalist, without the harm).
+3. **S2 holds:** grown from nothing beats master from nothing. The master's lead in chapter 2 came from two finished
+   swimmers it could specialise; from nothing it has neither.
+4. **One is level with grown** from nothing (the interval spans 0).
+5. **Grown and one from nothing are integrated** (§7's measure).
+6. **When shaded, grown from nothing copes better than chapter 2's grown** (its median above 0.45, against 0.374): a
+   swimmer grown with its keeper need not steer by its lit side alone (D103).
+
+## 9. What it cannot show
+
+- Whether another schedule (the harm from the first generation, a longer easing) would rank the arms differently.
+- Anything about more than five runs an arm, or another search.
+- Bolted and wire from nothing: they have no meaning without a finished part.
+
+## 10. Where it runs, and what it costs (the owner's word before any launch)
+
+At stage 10b's pace on cpu5c 16-vCPU pods at $0.56/h (400 generations: grown 26 minutes, one 25, master 49):
+- **The pilot:** one pod, grown then master to 400, a 1.75 h deadline: about $0.75, worst $0.98.
+- **The runs:** the pilot pair carried on (800 generations each) and thirteen fresh runs to 1200: grown about 80 minutes a
+  run, one 75, master 150; about 24 pod-hours in all, about $13.50, on pods of one or two runs each with deadlines set
+  per pod; the exact layout and worst case put to the owner with the pilot's outcome.
+- **The test:** one pod, about $1.
