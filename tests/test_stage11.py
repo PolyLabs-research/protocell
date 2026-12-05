@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import csv
 import json
 
 import protocell  # noqa: F401
@@ -11,10 +10,12 @@ import numpy as np
 from experiments import stage8, stage10b, stage11
 
 
-def test_the_schedule_is_the_plans() -> None:
-    s = stage11.schedule(False)
-    assert (s["fade"], s["tighten"], s["ease"], s["generations"], s["pilot"]) == (50, 50, 100, 1200, 400)
-    assert s["champion_from"] == 201 and s["keep_at"] == (400, 800)
+def test_the_schedules_are_the_plans() -> None:
+    early, lineage = stage11.schedule(False, "early"), stage11.schedule(False)
+    assert (early["fade"], early["tighten"], early["ease"], early["pilot"]) == (50, 50, 100, 400)
+    assert early["free_end"] == 100 and early["champion_from"] == 201 and early["keep_at"] == (400, 800)  # the plan's §4 (the first pilot)
+    assert lineage["kind"] == "lineage" and lineage["generations"] == 1200 and lineage["path_end"] == 100
+    assert lineage["free_end"] == 800 and lineage["champion_from"] == 901 and lineage["keep_at"] == ()  # amendment A1 (§11)
     assert stage11.SEEDS == {"grown": (11011, 11012, 11013, 11014, 11015), "one": (11021, 11022, 11023, 11024, 11025),
                              "master": (11031, 11032, 11033, 11034, 11035)}
     cma = stage11.cma_for(False, 1200)
@@ -23,45 +24,41 @@ def test_the_schedule_is_the_plans() -> None:
 
 
 def test_the_worlds_by_generation() -> None:
-    first, last_path = stage11.world_for("grown", False, 1), stage11.world_for("grown", False, 100)
-    assert not isinstance(first, list) and first.damage_rate == 0.0 and first.overflow_harm == 0.0  # the path: no harm
-    assert first.shade_floor < last_path.shade_floor == 1.0 and last_path.eta < first.eta  # shading fades, then the gain falls
-    eased = stage11.world_for("grown", False, 101)
-    assert [w.damage_rate for w in eased] == [0.0] * 4 and len(eased) == 4  # the four worlds, the harm not yet in
-    half = stage11.world_for("grown", False, 151)
-    full = stage11.world_for("grown", False, 201)
-    for h, f, w in zip(half, full, stage11.TRAINED):
+    for kind in stage11.SCHEDULES:
+        first, last_path = stage11.world_for("grown", False, 1, kind), stage11.world_for("grown", False, 100, kind)
+        assert not isinstance(first, list) and first.damage_rate == 0.0 and first.overflow_harm == 0.0  # the path: no harm
+        assert first.shade_floor < last_path.shade_floor == 1.0 and last_path.eta < first.eta  # shading fades, then the gain falls
+        assert stage11.world_for("grown", False, 1200, kind)[0].as_dict() == stage10b.world("home", "grown").as_dict()
+    assert [w.damage_rate for w in stage11.world_for("grown", False, 101, "early")] == [0.0] * 4
+    half = stage11.world_for("grown", False, 151, "early")
+    for kind, free in (("lineage", 800),):
+        assert all(w.damage_rate == 0.0 and w.overflow_harm == 0.0 for g in (101, 500, free, free + 1) for w in stage11.world_for("grown", False, g, kind))
+        assert [w.as_dict() for w in stage11.world_for("grown", False, free + 51, kind)] == [w.as_dict() for w in half]  # halfway, as the early one
+        full = stage11.world_for("grown", False, free + 101, kind)
+        for f, w in zip(full, stage11.TRAINED):
+            assert f.as_dict() == stage10b.world(w, "grown").as_dict()
+    for h, w in zip(half, stage11.TRAINED):
         ref = stage10b.world(w, "grown")
-        assert f.damage_rate == ref.damage_rate and f.overflow_harm == ref.overflow_harm and f.as_dict() == ref.as_dict()
         assert np.isclose(h.damage_rate, 0.5 * ref.damage_rate) and np.isclose(h.overflow_harm, 0.5 * ref.overflow_harm)
-    assert stage11.world_for("grown", False, 1200)[0].as_dict() == stage10b.world("home", "grown").as_dict()
 
 
-def _validation_rows(path):
-    with (path / "validation.csv").open() as f:
-        return [r for r in csv.DictReader(f)]
-
-
-def test_a_pilot_carried_on_is_the_same_run(tmp_path) -> None:
-    whole, split = tmp_path / "whole", tmp_path / "split"
-    stage11.run_phase("run", "grown", 1, whole, 1, True)
-    stage11.run_phase("pilot", "grown", 1, split, 1, True)
-    pilot = split / "pilot" / "grown-11011"
-    assert (pilot / "champion.json").exists() and stage11.pilot_outcome(split, True)["runs"]["grown"]["champion_generation"] >= 4
-    stage11.run_phase("run", "grown", 1, split, 1, True)
-    run = split / "run" / "grown-11011"
-    assert json.loads((run / "carried-on.json").read_text())["generation"] == stage11.schedule(True)["pilot"]
-    a, b = json.loads((whole / "run" / "grown-11011" / "champion.json").read_text()), json.loads((run / "champion.json").read_text())
-    assert a["genome"] == b["genome"] and a["validation_fitness"] == b["validation_fitness"]
-    assert _validation_rows(whole / "run" / "grown-11011") == _validation_rows(run)
-    assert json.loads((run / "champion-at-4.json").read_text())["genome"] == json.loads((pilot / "champion.json").read_text())["genome"]
+def test_the_amended_pilot_runs_and_reads(tmp_path) -> None:
+    for wiring in stage11.PILOT:
+        stage11.run_phase("run", wiring, 1, tmp_path, 1, True)
+    s = stage11.pilot_outcome(tmp_path, True, "run")
+    assert set(s["runs"]) == set(stage11.PILOT) and (tmp_path / "run" / "pilot-summary.json").exists()
+    for r in s["runs"].values():
+        assert r["champion_generation"] >= stage11.schedule(True)["champion_from"] and set(r["champion_by_world"]) == set(stage11.TRAINED)
+    m = json.loads((tmp_path / "run" / "grown-11011" / "manifest.json").read_text())
+    assert m["settings"]["schedule"]["kind"] == "lineage" and "without harm to generation 800" in m["settings"]["world"]
 
 
 def test_run_names_and_the_pilots_wirings() -> None:
     assert stage11.run_name("pilot:grown:1") == "pilot/grown-11011" and stage11.run_name("run:master:5") == "run/master-11035"
-    for bad in (lambda: stage11.run_phase("pilot", "one", 1, None, 1, True), lambda: stage11.seed_for("bolted", 1)):
+    for bad in (lambda: stage11.run_phase("pilot", "one", 1, None, 1, True), lambda: stage11.seed_for("bolted", 1),
+                lambda: stage11.schedule(False, "late")):
         try:
             bad()
-        except SystemExit:
+        except (SystemExit, ValueError):
             continue
         raise AssertionError("expected a refusal")
