@@ -4781,3 +4781,19 @@ outcome and a look at how the champions die in the plan's §5a.
 3. **A longer easing** of the harm (over 400 generations, say), keeping the early start.
 
 **Impact:** this entry; `docs/prereg/stage11.md` §5a; `docs/data/stage11/pilot/`.
+
+## D111 — The owner's word: stage 10e merged; stage 11 goes on with the lineage's schedule
+
+**Date:** 2026-12-05  
+**Why:** D109 C.1, D110 C.
+1. **His answer:** "merge and continue".
+2. **How I read it:**
+   - **Merge:** `stage10e` fast-forwarded into `main` (`fc15217`), the coda of chapter 2 (D109 C.1).
+   - **Continue:** D110 C.1, the option I recommended: stage 11 with the lineage's schedule (no harm to generation 800,
+     eased in over 801 to 900), its pilot two runs (grown and master) to 1200 on two pods, worst $2.80
+     (`docs/prereg/stage11.md` §11, amendment A1). Option C.2 (carrying the first pilot on) is not taken; it stays
+     available.
+3. **If I have read it wrongly it is mine to put right;** the merge is a fast-forward and the pilot's worst case is
+   $2.80.
+
+**Impact:** this entry; `main`; `docs/prereg/stage11.md` §11.

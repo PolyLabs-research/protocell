@@ -144,3 +144,23 @@ with staging); the data `7384be7`; `--phase pilot-read` (`docs/data/stage11/pilo
 **Prediction 1 fails:** I expected grown to work and the master not to; neither does.
 
 **Per §5, nothing more runs until the owner has chosen** (D110).
+
+## 11. Amendment A1: the lineage's schedule (2026-12-05; before it is built or run)
+
+**The owner's word** on D110 C: "merge and continue". I read it as C.1, the option I recommended (D111).
+
+- **The world, by generation:** 1–100 stage 4b's path at home, no harm (as before); **101–800 the four trained worlds
+  with no harm**; 801–900 both harms rising in a straight line to full size; 901–1200 full harm. This is the world 8219's
+  lineage had: 800 generations without harm (stages 8c and 8e), then stage 10b's easing and its 300 generations at full
+  harm. **The champion** is chosen from generation 901 on, as stage 10b chose from its generation 101. No champion is
+  kept at 400 or 800, since there is no harm before 801.
+- **Everything else as §4:** the three wirings from random genomes, CMA-ES, population 96, first step 0.05, the seeds.
+  So the one difference from chapter 2's arms is the thesis's: the keeper and the links are there and evolving from
+  generation 1, where chapter 2 added them at generation 801.
+- **The pilot as amended:** replicate 1 of grown and master (seeds 11011, 11031) run to 1200 as runs, and read by §5's
+  rule on their champions. If both work, the other thirteen launch on the owner's word on their terms. The pilot as
+  first run (`docs/data/stage11/pilot/`, the harm from generation 101) is kept as data and set aside; nothing carries on
+  from it.
+- **Prediction A1 (mine):** both work by the rule at 1200. Predictions 2 to 6 (§8) stand for the runs.
+- **Terms** (put to the owner with D110 C.1: about $2.10, worst about $2.80): two cpu5c 16-vCPU pods at $0.56/h, grown
+  with a 2 h deadline ($1.12) and master with 3 h ($1.68), worst $2.80.
