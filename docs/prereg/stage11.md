@@ -116,3 +116,31 @@ Sitting still must equal stage 10b's and stage 10e's bit for bit. Chapter 2's me
 held-back worlds by their mean there). The bootstrap's seed is 112 (fresh); 10,000 resamples, paired by start. A wiring
 is integrated when, told any fixed state or with its senses held, its champions lose at least 0.1 on average (stage
 10d's H2). Prediction 1 is read at the pilot.
+
+## 5a. The pilot's outcome (2026-12-05; not a result)
+
+**Ran:** grown and master from nothing to generation 400, one pod at `f0209e7` (grown 20 minutes, master 41; about $0.58
+with staging); the data `7384be7`; `--phase pilot-read` (`docs/data/stage11/pilot/summary.json`).
+
+**Neither run works by the rule** (at least half the validation starts surviving in at least three of four worlds):
+
+| champion | home | flicker | the spot | shaded | all |
+|---|---|---|---|---|---|
+| grown 11011 (generation 320) | 0.105 (0%) | 0.233 (25%) | 0.414 (17%) | 0.444 (75%) | 0.299 (29%) |
+| master 11031 (generation 330) | 0.088 (0%) | 0.305 (33%) | 0.403 (42%) | 0.426 (67%) | 0.305 (35%) |
+
+**The training, by generation** (the best sample's fitness on its training starts):
+- Both climbed on the path: grown 0.58 at 50, master 0.68.
+- Both fell when the four worlds came in at 101, with no harm yet: grown 0.52 to 0.30, master 0.57 to 0.42.
+- Both fell further as the harm came in: grown 0.22, master 0.34 at 200.
+- After that, grown climbed slowly (0.42 at 400, its best surviving half its starts); the master drifted down (0.29).
+
+**A look at how the champions die** (the reference simulator, the validation starts):
+- Grown burns at home (92%) and starves under the spot (100%). The master starves at home (67%) and under flicker (67%).
+- Chapter 2's grown 10135 survives every start at home and under the spot.
+- At 400 generations, with the harm arriving at 101, the cells from nothing have learned neither to follow the light
+  (what chapter 1 needed 400 to 800 generations for, without the harm) nor to keep out of harmful light.
+
+**Prediction 1 fails:** I expected grown to work and the master not to; neither does.
+
+**Per §5, nothing more runs until the owner has chosen** (D110).

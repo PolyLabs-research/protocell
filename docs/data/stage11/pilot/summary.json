@@ -1,0 +1,180 @@
+{
+ "runs": {
+  "grown": {
+   "seed": 11011,
+   "champion_generation": 320,
+   "champion_candidate": "sample 1",
+   "champion": {
+    "fitness": 0.29909594372804155,
+    "survival": 0.2916666666666667
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.104929942996,
+     "survival": 0.0
+    },
+    "flicker": {
+     "fitness": 0.233006981671,
+     "survival": 0.25
+    },
+    "spot": {
+     "fitness": 0.414048780356,
+     "survival": 0.166666666667
+    },
+    "shaded": {
+     "fitness": 0.44439806989,
+     "survival": 0.75
+    }
+   },
+   "worlds_surviving_half": 1,
+   "works": false,
+   "training": {
+    "1": {
+     "best": 0.1594720092,
+     "median": 0.139872203512,
+     "best_survives": 0.0
+    },
+    "50": {
+     "best": 0.577343609607,
+     "median": 0.275943789898,
+     "best_survives": 0.875
+    },
+    "100": {
+     "best": 0.515821937636,
+     "median": 0.13961081688,
+     "best_survives": 0.875
+    },
+    "101": {
+     "best": 0.302225724196,
+     "median": 0.104516304647,
+     "best_survives": 0.125
+    },
+    "150": {
+     "best": 0.318627847273,
+     "median": 0.161956693219,
+     "best_survives": 0.25
+    },
+    "200": {
+     "best": 0.221933811852,
+     "median": 0.148867933396,
+     "best_survives": 0.125
+    },
+    "201": {
+     "best": 0.295601436956,
+     "median": 0.214444383151,
+     "best_survives": 0.25
+    },
+    "250": {
+     "best": 0.294328923418,
+     "median": 0.232792151821,
+     "best_survives": 0.25
+    },
+    "300": {
+     "best": 0.316376693376,
+     "median": 0.275474486258,
+     "best_survives": 0.25
+    },
+    "350": {
+     "best": 0.354116802477,
+     "median": 0.236459100563,
+     "best_survives": 0.5
+    },
+    "400": {
+     "best": 0.417471445182,
+     "median": 0.207991033109,
+     "best_survives": 0.5
+    }
+   },
+   "seconds": 1229.7579999999998
+  },
+  "master": {
+   "seed": 11031,
+   "champion_generation": 330,
+   "champion_candidate": "sample 1",
+   "champion": {
+    "fitness": 0.3054520222902701,
+    "survival": 0.3541666666666667
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.0878505303077,
+     "survival": 0.0
+    },
+    "flicker": {
+     "fitness": 0.305147779135,
+     "survival": 0.333333333333
+    },
+    "spot": {
+     "fitness": 0.40311485815,
+     "survival": 0.416666666667
+    },
+    "shaded": {
+     "fitness": 0.425694921569,
+     "survival": 0.666666666667
+    }
+   },
+   "worlds_surviving_half": 1,
+   "works": false,
+   "training": {
+    "1": {
+     "best": 0.286648247198,
+     "median": 0.179233772357,
+     "best_survives": 0.25
+    },
+    "50": {
+     "best": 0.679284268824,
+     "median": 0.318348441751,
+     "best_survives": 1.0
+    },
+    "100": {
+     "best": 0.573365187835,
+     "median": 0.220216946755,
+     "best_survives": 1.0
+    },
+    "101": {
+     "best": 0.418706333111,
+     "median": 0.23245282761,
+     "best_survives": 0.625
+    },
+    "150": {
+     "best": 0.434153070241,
+     "median": 0.174990767342,
+     "best_survives": 0.625
+    },
+    "200": {
+     "best": 0.334734751808,
+     "median": 0.227909446515,
+     "best_survives": 0.375
+    },
+    "201": {
+     "best": 0.372846735594,
+     "median": 0.233811380626,
+     "best_survives": 0.375
+    },
+    "250": {
+     "best": 0.392941911972,
+     "median": 0.262844930214,
+     "best_survives": 0.375
+    },
+    "300": {
+     "best": 0.343249808475,
+     "median": 0.193313156444,
+     "best_survives": 0.375
+    },
+    "350": {
+     "best": 0.32822926054,
+     "median": 0.209797742165,
+     "best_survives": 0.25
+    },
+    "400": {
+     "best": 0.29065435405,
+     "median": 0.182348771117,
+     "best_survives": 0.25
+    }
+   },
+   "seconds": 2431.313000000002
+  }
+ },
+ "both_work": false,
+ "quick": false
+}

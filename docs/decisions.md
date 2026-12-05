@@ -4748,3 +4748,36 @@ worlds under both harms, on one pod at `07857d1` (56 minutes, about $0.55); the 
 
 **Impact:** this entry; `docs/prereg/stage10e.md` §9; `docs/data/stage10e/`; `experiments/stage10e.py`;
 `experiments/stage10b_test.py` (the seed); `docs/chapter2.md` (after the close).
+
+## D110 — Stage 11's pilot: from nothing, with the harm arriving at generation 101, neither grown nor the master works by generation 400
+
+**Date:** 2026-12-05  
+**Why:** D107 item 3; the owner's "Go" to the pilot's terms (`docs/prereg/stage11.md` §10).
+**Ran:** grown and master from nothing to generation 400 on one pod at `f0209e7` (about $0.58); the data `7384be7`; the
+outcome and a look at how the champions die in the plan's §5a.
+
+### A. Measured
+1. **Neither run works:** each survives half its validation starts in one world of four (shaded). Grown 0.299 (29%), the
+   master 0.305 (35%). Both die on every start at home.
+2. **The training fell twice:** when the four worlds came in (generation 101) and as the harm came in (101 to 200).
+   Grown climbed slowly after it; the master did not.
+3. **How they die:** grown burns at home and starves under the spot. The master starves at home and under flicker.
+4. **Prediction 1 fails.**
+
+### B. Reading
+1. **Learning to swim and learning to keep out of harm at the same time is too much for this search in 400
+   generations.** Chapter 1's cells needed 400 to 800 generations to learn to swim with no harm at all (D63, D79).
+2. **This schedule differs from chapter 2's lineage in two ways,** not one: both systems grow from nothing, and the harm
+   comes 700 generations earlier (generation 101 against 801). A failure here cannot say which matters.
+
+### C. Put to the owner (his call; nothing runs until he chooses)
+1. **(Recommended) The lineage's schedule:** both systems from nothing as planned, the world as 8219's lineage had it:
+   stage 8's path, the four worlds without harm to generation 800, the harm eased in over 801 to 900, full to 1200. The
+   one difference from chapter 2's arms is then the thesis's: the keeper and the links are there and evolving from
+   generation 1, not added at 801. A new pilot of two runs (grown and master) to 1200 on two pods, about $2.10, worst
+   about $2.80, then the thirteen others.
+2. **Carry the two pilot runs on to 1200 on the plan as written** (about $1.35): whether the early harm is fatal or only
+   slow. It can go alongside 1, as a side look.
+3. **A longer easing** of the harm (over 400 generations, say), keeping the early start.
+
+**Impact:** this entry; `docs/prereg/stage11.md` §5a; `docs/data/stage11/pilot/`.
