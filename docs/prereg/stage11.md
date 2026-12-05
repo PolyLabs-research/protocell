@@ -102,3 +102,7 @@ At stage 10b's pace on cpu5c 16-vCPU pods at $0.56/h (400 generations: grown 26 
   run, one 75, master 150; about 24 pod-hours in all, about $13.50, on pods of one or two runs each with deadlines set
   per pod; the exact layout and worst case put to the owner with the pilot's outcome.
 - **The test:** one pod, about $1.
+
+**The owner's word on the pilot's terms** (2026-12-05; put to him: one cpu5c 16-vCPU pod at $0.56/h, a 1.75 h
+deadline, worst $0.98, running grown then master from nothing to generation 400): "Go". The pilot launches from this
+commit. The runs' terms go to him with the pilot's outcome.
