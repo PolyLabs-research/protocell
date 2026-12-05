@@ -1,0 +1,447 @@
+{
+ "fixed mouth": {
+  "world": "fixed mouth",
+  "still": {
+   "fitness": 0.15027867746824145,
+   "survival": 0.01,
+   "burnt": 0.03,
+   "starved": 0.96
+  },
+  "reference": {
+   "fitness": 0.10083817437099209,
+   "survival": 0.0,
+   "burnt": 0.99,
+   "starved": 0.01
+  },
+  "B10": {
+   "fitness": 0.39347207207122004,
+   "survival": 0.61,
+   "burnt": 0.21,
+   "starved": 0.18,
+   "setting": {
+    "target": 1.5,
+    "gain": 80.0,
+    "tau": 20.0,
+    "base": 0.25,
+    "steer": 0.0
+   },
+   "select": 0.391195714265263,
+   "select_survival": 0.5
+  },
+  "B11": {
+   "fitness": 0.6409189644300263,
+   "survival": 0.99,
+   "burnt": 0.01,
+   "starved": 0.0,
+   "setting": {
+    "base": 0.25,
+    "gain": 80.0,
+    "tau": 20.0,
+    "steer": 0.0,
+    "target": 8.0,
+    "low": 0.6,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.6159378470659228,
+   "select_survival": 1.0
+  },
+  "B13": {
+   "fitness": 0.349270455863959,
+   "survival": 0.54,
+   "burnt": 0.41,
+   "starved": 0.05,
+   "setting": {
+    "target": 2.5,
+    "turn": 0.08,
+    "lean": 8.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 5.0,
+    "steer": 0.0
+   },
+   "select": 0.4075081990449851,
+   "select_survival": 0.62
+  },
+  "B14": {
+   "fitness": 0.6343293247487698,
+   "survival": 1.0,
+   "burnt": 0.0,
+   "starved": 0.0,
+   "setting": {
+    "turn": 0.08,
+    "lean": 8.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 5.0,
+    "steer": 0.0,
+    "target": 8.0,
+    "low": 0.6,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.5941340507108616,
+   "select_survival": 1.0
+  },
+  "body_bar": "B11",
+  "light_bar": "B13"
+ },
+ "tighter": {
+  "world": "tighter",
+  "still": {
+   "fitness": 0.12242352730648237,
+   "survival": 0.0,
+   "burnt": 0.0,
+   "starved": 1.0
+  },
+  "reference": {
+   "fitness": 0.13588885445085855,
+   "survival": 0.0,
+   "burnt": 0.99,
+   "starved": 0.01
+  },
+  "B10": {
+   "fitness": 0.47120766065398106,
+   "survival": 0.73,
+   "burnt": 0.09,
+   "starved": 0.18,
+   "setting": {
+    "target": 7.0,
+    "gain": 40.0,
+    "tau": 20.0,
+    "base": 0.5,
+    "steer": 0.0
+   },
+   "select": 0.4876865968284209,
+   "select_survival": 0.82
+  },
+  "B11": {
+   "fitness": 0.4786826312811259,
+   "survival": 0.64,
+   "burnt": 0.0,
+   "starved": 0.36,
+   "setting": {
+    "base": 0.5,
+    "gain": 40.0,
+    "tau": 20.0,
+    "steer": 0.0,
+    "target": 8.0,
+    "low": 1.0,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.4858040778333402,
+   "select_survival": 0.72
+  },
+  "B13": {
+   "fitness": 0.5008376438789689,
+   "survival": 0.85,
+   "burnt": 0.13,
+   "starved": 0.02,
+   "setting": {
+    "target": 7.0,
+    "turn": 0.04,
+    "lean": 2.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 20.0,
+    "steer": 0.0
+   },
+   "select": 0.5200274393836272,
+   "select_survival": 0.94
+  },
+  "B14": {
+   "fitness": 0.514720700417612,
+   "survival": 0.93,
+   "burnt": 0.0,
+   "starved": 0.07,
+   "setting": {
+    "turn": 0.04,
+    "lean": 2.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 20.0,
+    "steer": 0.0,
+    "target": 4.0,
+    "low": 1.0,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.3
+   },
+   "select": 0.5060020433829358,
+   "select_survival": 0.94
+  },
+  "body_bar": "B14",
+  "light_bar": "B13"
+ },
+ "sweep and flicker": {
+  "world": "sweep and flicker",
+  "still": {
+   "fitness": 0.13745510465415575,
+   "survival": 0.0,
+   "burnt": 0.01,
+   "starved": 0.99
+  },
+  "reference": {
+   "fitness": 0.17232726112487634,
+   "survival": 0.05,
+   "burnt": 0.86,
+   "starved": 0.09
+  },
+  "B10": {
+   "fitness": 0.3793202429804894,
+   "survival": 0.46,
+   "burnt": 0.15,
+   "starved": 0.39,
+   "setting": {
+    "target": 7.0,
+    "gain": 40.0,
+    "tau": 20.0,
+    "base": 0.25,
+    "steer": 3.0
+   },
+   "select": 0.3951033162750376,
+   "select_survival": 0.52
+  },
+  "B11": {
+   "fitness": 0.4377099637745075,
+   "survival": 0.44,
+   "burnt": 0.0,
+   "starved": 0.56,
+   "setting": {
+    "base": 0.25,
+    "gain": 40.0,
+    "tau": 20.0,
+    "steer": 3.0,
+    "target": 8.0,
+    "low": 0.6,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.4526988199964236,
+   "select_survival": 0.56
+  },
+  "B13": {
+   "fitness": 0.3819935870619611,
+   "survival": 0.61,
+   "burnt": 0.35,
+   "starved": 0.04,
+   "setting": {
+    "target": 4.0,
+    "turn": 0.08,
+    "lean": 2.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 20.0,
+    "steer": 0.0
+   },
+   "select": 0.43411963695044115,
+   "select_survival": 0.72
+  },
+  "B14": {
+   "fitness": 0.5835252710299884,
+   "survival": 0.97,
+   "burnt": 0.02,
+   "starved": 0.01,
+   "setting": {
+    "turn": 0.08,
+    "lean": 2.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 20.0,
+    "steer": 0.0,
+    "target": 8.0,
+    "low": 1.0,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.5783952264639195,
+   "select_survival": 0.98
+  },
+  "body_bar": "B14",
+  "light_bar": "B13"
+ },
+ "slow clouds": {
+  "world": "slow clouds",
+  "still": {
+   "fitness": 0.13743934048652368,
+   "survival": 0.0,
+   "burnt": 0.01,
+   "starved": 0.99
+  },
+  "reference": {
+   "fitness": 0.15655246010497337,
+   "survival": 0.05,
+   "burnt": 0.9,
+   "starved": 0.05
+  },
+  "B10": {
+   "fitness": 0.379817960444335,
+   "survival": 0.55,
+   "burnt": 0.25,
+   "starved": 0.2,
+   "setting": {
+    "target": 4.0,
+    "gain": 80.0,
+    "tau": 20.0,
+    "base": 0.5,
+    "steer": 3.0
+   },
+   "select": 0.42284126032477787,
+   "select_survival": 0.62
+  },
+  "B11": {
+   "fitness": 0.5308947794830046,
+   "survival": 0.87,
+   "burnt": 0.0,
+   "starved": 0.13,
+   "setting": {
+    "base": 0.5,
+    "gain": 80.0,
+    "tau": 20.0,
+    "steer": 3.0,
+    "target": 8.0,
+    "low": 0.6,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.5312430102911262,
+   "select_survival": 0.84
+  },
+  "B13": {
+   "fitness": 0.36416775143677976,
+   "survival": 0.6,
+   "burnt": 0.34,
+   "starved": 0.06,
+   "setting": {
+    "target": 2.5,
+    "turn": 0.04,
+    "lean": 2.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 20.0,
+    "steer": 0.0
+   },
+   "select": 0.4093262039398431,
+   "select_survival": 0.7
+  },
+  "B14": {
+   "fitness": 0.6062527148619044,
+   "survival": 1.0,
+   "burnt": 0.0,
+   "starved": 0.0,
+   "setting": {
+    "turn": 0.04,
+    "lean": 2.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 20.0,
+    "steer": 0.0,
+    "target": 8.0,
+    "low": 0.6,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.5953130195860372,
+   "select_survival": 1.0
+  },
+  "body_bar": "B14",
+  "light_bar": "B10"
+ },
+ "slow spot": {
+  "world": "slow spot",
+  "still": {
+   "fitness": 0.13306215233761617,
+   "survival": 0.0,
+   "burnt": 0.0,
+   "starved": 1.0
+  },
+  "reference": {
+   "fitness": 0.14803974597448116,
+   "survival": 0.0,
+   "burnt": 1.0,
+   "starved": 0.0
+  },
+  "B10": {
+   "fitness": 0.533705367725237,
+   "survival": 0.96,
+   "burnt": 0.0,
+   "starved": 0.04,
+   "setting": {
+    "target": 7.0,
+    "gain": 80.0,
+    "tau": 5.0,
+    "base": 0.5,
+    "steer": 3.0
+   },
+   "select": 0.5241092593935186,
+   "select_survival": 0.9
+  },
+  "B11": {
+   "fitness": 0.5243052552923292,
+   "survival": 0.92,
+   "burnt": 0.0,
+   "starved": 0.08,
+   "setting": {
+    "base": 0.5,
+    "gain": 80.0,
+    "tau": 5.0,
+    "steer": 3.0,
+    "target": 8.0,
+    "low": 1.0,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.513780476402241,
+   "select_survival": 0.84
+  },
+  "B13": {
+   "fitness": 0.5727750261502752,
+   "survival": 0.98,
+   "burnt": 0.02,
+   "starved": 0.0,
+   "setting": {
+    "target": 7.0,
+    "turn": 0.04,
+    "lean": 8.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 5.0,
+    "steer": 0.0
+   },
+   "select": 0.5683687628145214,
+   "select_survival": 1.0
+  },
+  "B14": {
+   "fitness": 0.5386722170064541,
+   "survival": 0.99,
+   "burnt": 0.0,
+   "starved": 0.01,
+   "setting": {
+    "turn": 0.04,
+    "lean": 8.0,
+    "base": 0.5,
+    "gain": 15.0,
+    "tau": 5.0,
+    "steer": 0.0,
+    "target": 8.0,
+    "low": 1.0,
+    "full": 0.98,
+    "band": 0.02,
+    "hurt": 0.7
+   },
+   "select": 0.5289318323611836,
+   "select_survival": 1.0
+  },
+  "body_bar": "B14",
+  "light_bar": "B13"
+ }
+}
