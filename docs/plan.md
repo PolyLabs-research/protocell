@@ -96,3 +96,17 @@ two are to integrate, and how they are wired is the experiment: no links, one wi
 network, and a master over two complete swimmers. The world is one in which the right light depends on the cell's own
 state (stage 10a): light above a threshold harms, and so does light a full cell cannot store. Each stage still ends with
 the owner's go or stop.
+
+## The second chapter as it ran (added 2026-12-05, at its close; D108)
+
+| stage | what happened | where |
+|---|---|---|
+| 10a | Done: the world. Light above a threshold harms, and so does light a full cell cannot store; under both, a rule that reads the body is needed in three of four worlds | D95–D97 |
+| 10b | Done: the keeper, wired six ways, thirty runs from the reference generalist. The systems integrate in every wiring with a link; the master does best, grown together is level with bolted on; no wiring does the best body rule's job in all four worlds | D98–D102 |
+| the shaded look | Done: the wirings through the core fail when shaded because the swimmer steers by its lit side at its wall; the master's mix acts on the beats | D103 |
+| 10c, 10d | Done: two richer masters (one that hears its swimmers, one that shapes its mix), and the one that hears again with its hearing started small; neither beats the master | D104–D106 |
+
+- **Every arm started from a finished swimmer,** so grown together was grown onto one. Next (D107): the chapter's
+  champions in the five worlds held back from training (stage 10e), then both systems grown from nothing.
+- **Learning within a lifetime** and **more than one cell** (D85) have not been started.
+- **Where the chapter ended:** `docs/chapter2.md`, "Where the chapter ends".

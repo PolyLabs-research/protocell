@@ -1,8 +1,8 @@
-# Chapter 2, so far: a second system, and how it is wired (stages 10a and 10b)
+# Chapter 2: a second system, and how it is wired (stages 10a to 10d)
 
 **Written:** 2026-12-02, at the owner's request ("Agree on all", D102 C), from the decisions log (D95 to D103) and the
-data under `docs/data/stage10a/` and `docs/data/stage10b/`. It adds no result; each number is from the entry named
-beside it.
+data under `docs/data/stage10a/` and `docs/data/stage10b/`; stages 10c and 10d added 2026-12-03 (D105, D106); closed
+2026-12-05 (D108). It adds no result; each number is from the entry named beside it.
 
 ## The question
 
@@ -152,7 +152,14 @@ Five runs a wiring, 400 generations each; the test on the reference, the bars ch
   (it was the threshold's harm); a reading that neither change to the search alone would give a slope (D101); a pilot
   launch delayed by one slow host chosen five times running, mended by holding slow hosts.
 
-## Next
+## Where the chapter ends (2026-12-05; D107, D108)
 
-The owner agreed (D102 C): this write-up, the shaded-world look (§6), and a richer master (§7); all three are done.
-The hearing check (§8) is done too. Chapter 2's wiring experiments are complete unless the owner wants more.
+The owner agreed (D102 C): this write-up, the shaded-world look (§6), and a richer master (§7); then the hearing check
+(§8). All are done, and with them the chapter's wiring experiments. It closed on 2026-12-05 at his word (D107), tagged
+`chapter-2`; the reference cells and rules are named in D108 C.
+
+- **What the chapter leaves open:** whether the ranking of the wirings holds in worlds the cells were not trained in,
+  and the thesis in its strong form. Every arm here started from a finished swimmer, so grown together was grown onto
+  one; neither system was grown from nothing with the other.
+- **What follows (D107):** stage 10e, the chapter's champions in the five worlds held back from training, under both
+  harms; then both systems grown from nothing.

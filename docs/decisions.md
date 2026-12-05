@@ -4636,3 +4636,79 @@ cells and readings on one pod (`fb78882`); the tables in the plan's §21a.
 
 **Impact:** this entry; `docs/data/stage10b/rich/masterhears-hearsmall-*`, `docs/data/stage10b/test10d/`;
 `docs/prereg/stage10b.md` (§21, §21a); `experiments/stage10b.py`, `experiments/stage10b_test.py`; the tests.
+
+## D107 — The owner's word on what follows: chapter 2 closed, its champions tested in the worlds held back, then both systems grown from nothing
+
+**Date:** 2026-12-05  
+**Why:** D106 C.2 (the wiring experiments complete unless he wants more).
+
+1. **What was put to him** (2026-12-05): where chapter 2 stands (D95–D106), and four ways on: close the chapter; test
+   the existing champions in the five worlds held back from training (one pod, about $1, no new search); grow both
+   systems from nothing, since every arm of stage 10b started from a finished swimmer (8219), which favours the bolted
+   wiring and the master, so "grown together" was never grown from the start; or one of D85's other ways (learning
+   within a lifetime, more than one cell). I recommended the first two now and the third as the next experiment.
+2. **His answer:** "close chapter 2, test the existing champions then move on to grow both systems from nothing".
+3. **How I read it:**
+   - **Close chapter 2 first,** as the first was closed (D94): the write-up, the plan and the README brought up to date,
+     the reference cells named, `chapter2` fast-forwarded into `main` and tagged `chapter-2`.
+   - **Then the held-back worlds, as stage 10e,** a coda to the chapter on its own branch from `main`: a plan before
+     it is built, the test on one pod. His word covers the terms I gave (about $1); I put them as one cpu5c 16-vCPU pod
+     at $0.56/h with a 2 h deadline, worst $1.12, and will ask again if the build needs more.
+   - **Then both systems grown from nothing:** a plan first, with predictions; its arms and terms go to him before
+     anything launches.
+
+**Impact:** this entry.
+
+## D108 — The second chapter closed: a second system, and how it is wired. What it shows and does not, the reference cells and rules named, the plan brought up to date
+
+**Date:** 2026-12-05  
+**Why:** D107 item 3.
+
+### A. What the chapter shows
+1. **A world in which the right light depends on the cell's own state** (D95–D97): light above a threshold harms, and
+   so does light a full cell cannot store. Under both, a rule that reads the body beats the best rule that reads only
+   the light by 0.16 to 0.23 in three of four worlds; under the spot a level held is enough.
+2. **The two systems integrate under evolution** (D102), in every wiring with a link: told a fixed state, a cell holds
+   different light in the same world and loses most of its fitness; cut the links or hold the senses at their means
+   and it falls below the cell with no links; what crosses is more than a switch.
+3. **The wiring does not rank as the thesis expected** (D102): grown together is level with bolted on (+0.005) and a
+   little ahead of one wire (+0.022); the master over two swimmers is best (+0.019 over grown), and its swimmers
+   specialised, so it is not daisy chaining.
+4. **Where the second system's signal enters decides where it works** (D103): into the core it works where the body
+   gives no direction and fails where the cell shades itself, because the swimmer then steers by its lit side at its
+   wall; onto the beats (the master's mix) it works in both.
+5. **Two richer masters are no better** (D105, D106): one that shapes its mix is level; one that hears its swimmers
+   makes the search harder (two of five runs come to use the body, and only once its hearing starts small).
+
+### B. What it does not show
+1. **That any wiring does the best body rule's job in all four worlds;** none does (K fails, D102).
+2. **That the ranking holds outside the four trained worlds,** or under another search. Stage 10e tests the first.
+3. **The thesis in its strong form:** every arm started from a finished generalist (8219), with its second system and
+   links added. Bolted on and the master keep or copy that swimmer; grown together had to change it. Neither system was
+   grown from nothing with the other.
+4. **That the master's lead of 0.019 is a property of masters** and not of five runs; the interval is
+   [−0.035, −0.003] for grown against it.
+5. **Learning within a lifetime,** and more than one cell (D85), not started.
+
+### C. The reference cells and rules, each named by a rule stated here
+1. **The world: the four trained worlds under both harms at full size** (`experiments/stage10b.world`; the harm's
+   constants are set once from home's economy, `experiments/stage10a.harms`).
+2. **The bar in each world: the better body rule on stage 10b's test's choosing starts** (seed 95, starts 1–50): B11 at
+   home and when shaded, B14 under flicker and the spot (`docs/data/stage10b/test/summary.json`); the light-only bars
+   B10 and B13 beside them.
+3. **The reference wired cell: master 10153,** the master's median champion (the third of five by mean fitness over the
+   four worlds on starts 51–150: 0.526). A typical cell of the best wiring.
+4. **The best cell of the chapter: master 10151** (0.567 by the same measure).
+5. **The thesis's wiring: grown 10135,** grown's median champion (0.507).
+6. **The search as run:** CMA-ES from the reference generalist embedded in the wiring, 400 generations, the harm eased
+   in over the first 100, first steps 0.02 of range for the seeker and 0.3 for the keeper and the links (the steps
+   variant, D101).
+7. **The reference generalist (8219 at 800) and sitting still** stay as chapter 1 named them (D94 C).
+
+### D. Done at the close
+1. **The write-up** (`docs/chapter2.md`): its title, and its closing section.
+2. **The plan** (`docs/plan.md`): what happened to the second chapter's stages, and what follows.
+3. **The README's** status.
+4. **`chapter2` fast-forwarded into `main`,** tagged `chapter-2`. Stage 10e (D107) follows on its own branch.
+
+**Impact:** this entry; `docs/chapter2.md`, `docs/plan.md`, `README.md`.
