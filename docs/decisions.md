@@ -4822,3 +4822,42 @@ outcome and a look at how the champions die in the plan's §5a.
    pod, worst $1.12.
 
 **Impact:** this entry; `docs/prereg/stage11.md` §11a; `docs/data/stage11/run/`.
+
+## D113 — Stage 11: grown from nothing, the systems do not do better grown together. Every wiring is below its chapter 2 twin, grown together furthest; the master grown from nothing is best and builds its own parts first
+
+**Date:** 2026-12-05  
+**Why:** D111, D112; the owner's "Yes launch".
+**Ran:** fifteen runs from nothing on the lineage's schedule (about $13.70 with the pilot pair) and the test on one pod
+($0.60); the tables in `docs/prereg/stage11.md` §12.
+
+### A. Measured
+1. **Medians in the trained worlds:** grown 0.357, one 0.430, master 0.487 (chapter 2's on the same starts: bolted
+   0.502, grown 0.507, one 0.467, master 0.526).
+2. **S1 fails** (grown against bolted −0.145 [−0.161, −0.130]); **S2 fails the other way** (the master beats grown by
+   0.130 [0.110, 0.150]). **The thesis in its strong form does not hold here.**
+3. **Each from-nothing wiring is below its chapter 2 twin:** grown −0.151, one −0.036, master −0.040. The master from
+   nothing is level with chapter 2's bolted cell.
+4. **Runs:** grown gives a cell surviving most of its starts in 2 of 5, one in 3 of 5, master in 4 of 5; one run each
+   of grown and one dies everywhere. No champion does the bar's job in all four worlds.
+5. **All three wirings are integrated.**
+6. **The masters grew one complete swimmer** (0.51 to 0.60 alone) **and a partner that is not one** (0.08 to 0.11 alone),
+   in all five runs.
+7. **The held-back worlds give the same order.**
+8. **Predictions:** 2 and 5 hold; 1, 3, 4 and 6 fail; A1 held.
+
+### B. Reading
+1. **Growing together from the start did not beat building the parts first.** At the same budget and in the same world,
+   the finished swimmer's lineage gives better cells in every wiring.
+2. **The wiring that does best from nothing is the one that lets evolution build a part first:** the master's
+   specialised swimmers are close to "bolted on", grown by the search itself.
+3. **What decides is how reliably the search finds a working cell.** Grown together fails more often than the master
+   does, and so has the lowest median.
+
+### C. Put to the owner
+1. The write-up: chapter 3 so far (`docs/chapter3.md`), the README; merging `chapter3` into `main`.
+2. What next, his call. **(Recommended first) a free look at the runs:** what separates the grown runs that work from
+   those that fail (by generation 800, before the harm, do the good runs already use the keeper?), and what the master's
+   partner swimmer does. Or: more grown runs to pin its rate; another search for grown (its per-part steps); or D85's
+   other ways (learning within a lifetime, more than one cell).
+
+**Impact:** this entry; `docs/prereg/stage11.md` §12; `docs/data/stage11/`; `docs/chapter3.md`; `README.md`.

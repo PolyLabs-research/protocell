@@ -1,0 +1,1455 @@
+{
+ "trained": {
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ],
+  "bars": {
+   "home": "B11",
+   "flicker": "B14",
+   "spot": "B14",
+   "shaded": "B11"
+  },
+  "cells": {
+   "grown 11011": {
+    "home": {
+     "fitness": 0.5767448792357619,
+     "survival": 0.94,
+     "gap_share": 0.9515341764750751,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.4740303126474851,
+     "survival": 0.71,
+     "gap_share": 0.7052686279619773,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.5307758727364801,
+     "survival": 0.98,
+     "gap_share": 0.9483720942130336,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.37029277657496107,
+     "survival": 0.6,
+     "gap_share": 0.49116571441962636,
+     "job": false
+    },
+    "mean": 0.48796096029867203,
+    "job_everywhere": false
+   },
+   "grown 11012": {
+    "home": {
+     "fitness": 0.33766595219202705,
+     "survival": 0.41,
+     "gap_share": 0.4120317864031588,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.34452057526264496,
+     "survival": 0.39,
+     "gap_share": 0.42220032865166535,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.16318254658789802,
+     "survival": 0.0,
+     "gap_share": 0.03621477024916085,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.36418154040069306,
+     "survival": 0.56,
+     "gap_share": 0.4779217544806054,
+     "job": false
+    },
+    "mean": 0.30238765361081577,
+    "job_everywhere": false
+   },
+   "grown 11013": {
+    "home": {
+     "fitness": 0.260965956419453,
+     "survival": 0.25,
+     "gap_share": 0.23895157582383023,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.3355165570828891,
+     "survival": 0.41,
+     "gap_share": 0.4025203249348099,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.46643327446122,
+     "survival": 0.55,
+     "gap_share": 0.7887104026514169,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.3644377210969029,
+     "survival": 0.57,
+     "gap_share": 0.4784769362443278,
+     "job": false
+    },
+    "mean": 0.3568383772651163,
+    "job_everywhere": false
+   },
+   "grown 11014": {
+    "home": {
+     "fitness": 0.535344349729988,
+     "survival": 0.88,
+     "gap_share": 0.858110281300399,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.435204513481877,
+     "survival": 0.67,
+     "gap_share": 0.6204074185958088,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.5247622257203499,
+     "survival": 0.99,
+     "gap_share": 0.9334496465533625,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.317647220617906,
+     "survival": 0.39,
+     "gap_share": 0.3770749455178281,
+     "job": false
+    },
+    "mean": 0.45323957738753023,
+    "job_everywhere": false
+   },
+   "grown 11015": {
+    "home": {
+     "fitness": 0.15655543455024698,
+     "survival": 0.0,
+     "gap_share": 0.003340153296455741,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.15129175164015804,
+     "survival": 0.01,
+     "gap_share": -0.00013821966935232248,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.142691801771495,
+     "survival": 0.0,
+     "gap_share": -0.014631590737822643,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.141145321156743,
+     "survival": 0.0,
+     "gap_share": -0.00543098600996629,
+     "job": false
+    },
+    "mean": 0.14792107727966075,
+    "job_everywhere": false
+   },
+   "one 11021": {
+    "home": {
+     "fitness": 0.5524974143674181,
+     "survival": 0.96,
+     "gap_share": 0.8968176633494188,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.47024485141245603,
+     "survival": 0.72,
+     "gap_share": 0.6969947784774349,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.47777483011991995,
+     "survival": 0.56,
+     "gap_share": 0.8168536857942817,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.3871948297476839,
+     "survival": 0.65,
+     "gap_share": 0.5277949836416679,
+     "job": false
+    },
+    "mean": 0.47192798141186953,
+    "job_everywhere": false
+   },
+   "one 11022": {
+    "home": {
+     "fitness": 0.152573927914049,
+     "survival": 0.0,
+     "gap_share": -0.005644462674834211,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.144444637887562,
+     "survival": 0.0,
+     "gap_share": -0.015103896260697832,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.14652750382690102,
+     "survival": 0.0,
+     "gap_share": -0.0051135623257190345,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.143169633126373,
+     "survival": 0.0,
+     "gap_share": -0.0010440001587654593,
+     "job": false
+    },
+    "mean": 0.14667892568872126,
+    "job_everywhere": false
+   },
+   "one 11023": {
+    "home": {
+     "fitness": 0.3383167183202191,
+     "survival": 0.38,
+     "gap_share": 0.41350029676448075,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.35372593383972506,
+     "survival": 0.46,
+     "gap_share": 0.44232040031247527,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.165278944651148,
+     "survival": 0.0,
+     "gap_share": 0.041416836530865385,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.370677801753081,
+     "survival": 0.57,
+     "gap_share": 0.49200012138560256,
+     "job": false
+    },
+    "mean": 0.30699984964104327,
+    "job_everywhere": false
+   },
+   "one 11024": {
+    "home": {
+     "fitness": 0.44924404353927266,
+     "survival": 0.75,
+     "gap_share": 0.6638174527763805,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.43059910645907806,
+     "survival": 0.67,
+     "gap_share": 0.6103414207805121,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.46988765547229,
+     "survival": 0.52,
+     "gap_share": 0.7972822093597237,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.37166685579831094,
+     "survival": 0.57,
+     "gap_share": 0.4941435489637587,
+     "job": false
+    },
+    "mean": 0.4303494153172379,
+    "job_everywhere": false
+   },
+   "one 11025": {
+    "home": {
+     "fitness": 0.515778761994561,
+     "survival": 0.88,
+     "gap_share": 0.8139588310787168,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.41289301225486197,
+     "survival": 0.58,
+     "gap_share": 0.5716413656725144,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.52790678647885,
+     "survival": 0.99,
+     "gap_share": 0.9412526558097272,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.3676560169075209,
+     "survival": 0.58,
+     "gap_share": 0.48545146309492015,
+     "job": false
+    },
+    "mean": 0.4560586444089485,
+    "job_everywhere": false
+   },
+   "master 11031": {
+    "home": {
+     "fitness": 0.5662553254017769,
+     "survival": 0.95,
+     "gap_share": 0.9278635860378522,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.487884961939712,
+     "survival": 0.77,
+     "gap_share": 0.7355506136403033,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.51269210902366,
+     "survival": 0.9,
+     "gap_share": 0.9034984897645852,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.552792055450121,
+     "survival": 0.95,
+     "gap_share": 0.8866688613115606,
+     "job": false
+    },
+    "mean": 0.5299061129538175,
+    "job_everywhere": false
+   },
+   "master 11032": {
+    "home": {
+     "fitness": 0.498238203165728,
+     "survival": 0.73,
+     "gap_share": 0.774377034688852,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.41439309738000796,
+     "survival": 0.59,
+     "gap_share": 0.5749200885992236,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.172570401484059,
+     "survival": 0.0,
+     "gap_share": 0.05951008055733025,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.62513754602221,
+     "survival": 1.0,
+     "gap_share": 1.0434523256685613,
+     "job": true
+    },
+    "mean": 0.4275848120130012,
+    "job_everywhere": false
+   },
+   "master 11033": {
+    "home": {
+     "fitness": 0.48907256432788804,
+     "survival": 0.83,
+     "gap_share": 0.7536939735730304,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.43963070503214297,
+     "survival": 0.67,
+     "gap_share": 0.630081706721592,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.48247012347622004,
+     "survival": 0.66,
+     "gap_share": 0.828504730354805,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.5359370478894211,
+     "survival": 0.89,
+     "gap_share": 0.8501415469449969,
+     "job": false
+    },
+    "mean": 0.4867776101814181,
+    "job_everywhere": false
+   },
+   "master 11034": {
+    "home": {
+     "fitness": 0.46421672824822097,
+     "survival": 0.78,
+     "gap_share": 0.6976046179027874,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.48883553652022,
+     "survival": 0.78,
+     "gap_share": 0.7376282761798577,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.50821593969008,
+     "survival": 0.87,
+     "gap_share": 0.8923911862569118,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.5666960547188039,
+     "survival": 0.92,
+     "gap_share": 0.916800900731338,
+     "job": true
+    },
+    "mean": 0.5069910647943312,
+    "job_everywhere": false
+   },
+   "master 11035": {
+    "home": {
+     "fitness": 0.3565442370053829,
+     "survival": 0.58,
+     "gap_share": 0.4546322778107546,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.40858359556503204,
+     "survival": 0.57,
+     "gap_share": 0.562222311336972,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.34693639690765,
+     "survival": 0.0,
+     "gap_share": 0.4921871953523676,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.361330531982603,
+     "survival": 0.57,
+     "gap_share": 0.47174319417001187,
+     "job": false
+    },
+    "mean": 0.368348690365167,
+    "job_everywhere": false
+   }
+  },
+  "medians": {
+   "grown": "grown 11013",
+   "one": "one 11024",
+   "master": "master 11033"
+  },
+  "chapter2": {
+   "bolted": "bolted 10123",
+   "grown": "grown 10135",
+   "one": "one 10143",
+   "master": "master 10153"
+  },
+  "S1": {
+   "a": "grown 11013",
+   "b": "bolted 10123",
+   "less": -0.14545278683484525,
+   "low": -0.16136110704032486,
+   "high": -0.13009895566228905,
+   "beats": false,
+   "level": false
+  },
+  "S2": {
+   "a": "grown 11013",
+   "b": "master 11033",
+   "less": -0.12993923291630174,
+   "low": -0.15046972312690646,
+   "high": -0.10996450542005935,
+   "beats": false,
+   "level": false
+  },
+  "one vs grown": {
+   "a": "one 11024",
+   "b": "grown 11013",
+   "less": 0.07351103805212167,
+   "low": 0.058003681625040916,
+   "high": 0.08891633633900023,
+   "beats": true,
+   "level": false
+  },
+  "twins": {
+   "grown": {
+    "a": "grown 11013",
+    "b": "grown 10135",
+    "less": -0.15060132283368147,
+    "low": -0.16625496822132743,
+    "high": -0.13537535753051022,
+    "beats": false,
+    "level": false
+   },
+   "one": {
+    "a": "one 11024",
+    "b": "one 10143",
+    "less": -0.03622763079289734,
+    "low": -0.05218370280285374,
+    "high": -0.021428272633306503,
+    "beats": false,
+    "level": false
+   },
+   "master": {
+    "a": "master 11033",
+    "b": "master 10153",
+    "less": -0.039606886256328744,
+    "low": -0.05801988816758292,
+    "high": -0.02263621684653182,
+    "beats": false,
+    "level": false
+   }
+  },
+  "against chapter 2": {
+   "grown vs bolted": {
+    "a": "grown 11013",
+    "b": "bolted 10123",
+    "less": -0.14545278683484525,
+    "low": -0.1611946832844712,
+    "high": -0.1298972261348015,
+    "beats": false,
+    "level": false
+   },
+   "grown vs grown": {
+    "a": "grown 11013",
+    "b": "grown 10135",
+    "less": -0.15060132283368147,
+    "low": -0.16664175474480486,
+    "high": -0.1351457784565385,
+    "beats": false,
+    "level": false
+   },
+   "grown vs one": {
+    "a": "grown 11013",
+    "b": "one 10143",
+    "less": -0.10973866884501902,
+    "low": -0.12337667448225047,
+    "high": -0.09610106051319663,
+    "beats": false,
+    "level": false
+   },
+   "grown vs master": {
+    "a": "grown 11013",
+    "b": "master 10153",
+    "less": -0.1695461191726305,
+    "low": -0.1938396751482907,
+    "high": -0.1461207145894662,
+    "beats": false,
+    "level": false
+   },
+   "one vs bolted": {
+    "a": "one 11024",
+    "b": "bolted 10123",
+    "less": -0.07194174878272358,
+    "low": -0.09030417020582124,
+    "high": -0.05447017736785387,
+    "beats": false,
+    "level": false
+   },
+   "one vs grown": {
+    "a": "one 11024",
+    "b": "grown 10135",
+    "less": -0.07709028478155983,
+    "low": -0.09648136981915689,
+    "high": -0.05922945043741281,
+    "beats": false,
+    "level": false
+   },
+   "one vs one": {
+    "a": "one 11024",
+    "b": "one 10143",
+    "less": -0.03622763079289734,
+    "low": -0.052279893852151184,
+    "high": -0.021078448461544223,
+    "beats": false,
+    "level": false
+   },
+   "one vs master": {
+    "a": "one 11024",
+    "b": "master 10153",
+    "less": -0.09603508112050883,
+    "low": -0.11960240228618764,
+    "high": -0.07362155637241205,
+    "beats": false,
+    "level": false
+   },
+   "master vs bolted": {
+    "a": "master 11033",
+    "b": "bolted 10123",
+    "less": -0.0155135539185435,
+    "low": -0.03388446741201728,
+    "high": 0.002025706314260872,
+    "beats": false,
+    "level": true
+   },
+   "master vs grown": {
+    "a": "master 11033",
+    "b": "grown 10135",
+    "less": -0.020662089917379743,
+    "low": -0.0377170940116686,
+    "high": -0.004315779565692718,
+    "beats": false,
+    "level": false
+   },
+   "master vs one": {
+    "a": "master 11033",
+    "b": "one 10143",
+    "less": 0.020200564071282748,
+    "low": 0.004213563687556335,
+    "high": 0.03721970757294603,
+    "beats": true,
+    "level": false
+   },
+   "master vs master": {
+    "a": "master 11033",
+    "b": "master 10153",
+    "less": -0.039606886256328744,
+    "low": -0.05803340679472803,
+    "high": -0.021658674839411515,
+    "beats": false,
+    "level": false
+   }
+  },
+  "doing_the_job": {
+   "grown": 0,
+   "one": 0,
+   "master": 0
+  }
+ },
+ "held": {
+  "worlds": [
+   "fixed mouth",
+   "tighter",
+   "sweep and flicker",
+   "slow clouds",
+   "slow spot"
+  ],
+  "bars": {
+   "fixed mouth": "B11",
+   "tighter": "B14",
+   "sweep and flicker": "B14",
+   "slow clouds": "B14",
+   "slow spot": "B14"
+  },
+  "cells": {
+   "grown 11011": {
+    "fixed mouth": {
+     "fitness": 0.5950055798476179,
+     "survival": 0.92,
+     "gap_share": 0.9064214949271056,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.3467542744782239,
+     "survival": 0.37,
+     "gap_share": 0.5718388062618429,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.3935401101635779,
+     "survival": 0.44,
+     "gap_share": 0.574091308526699,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.5023677601011479,
+     "survival": 0.78,
+     "gap_share": 0.7784087220225973,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5343113437219,
+     "survival": 1.0,
+     "gap_share": 0.9892486068162266,
+     "job": true
+    },
+    "mean": 0.47439581366249356,
+    "job_everywhere": false
+   },
+   "grown 11012": {
+    "fixed mouth": {
+     "fitness": 0.37570637162539,
+     "survival": 0.54,
+     "gap_share": 0.45945614363034587,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.296694169951034,
+     "survival": 0.09,
+     "gap_share": 0.4442311966270554,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.30999466485465904,
+     "survival": 0.25,
+     "gap_share": 0.3867991477715976,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.327132019383709,
+     "survival": 0.22,
+     "gap_share": 0.4046230104888602,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.252651444962188,
+     "survival": 0.01,
+     "gap_share": 0.2948380798247288,
+     "job": false
+    },
+    "mean": 0.312435734155396,
+    "job_everywhere": false
+   },
+   "grown 11013": {
+    "fixed mouth": {
+     "fitness": 0.21771261562591301,
+     "survival": 0.15,
+     "gap_share": 0.1374406870973704,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.33675162437354894,
+     "survival": 0.2,
+     "gap_share": 0.5463411713302688,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.30696002546915496,
+     "survival": 0.26,
+     "gap_share": 0.37999609387055006,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.324677663322773,
+     "survival": 0.34,
+     "gap_share": 0.39938775869126375,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.50384649275809,
+     "survival": 0.88,
+     "gap_share": 0.914139891285002,
+     "job": true
+    },
+    "mean": 0.337989684309896,
+    "job_everywhere": false
+   },
+   "grown 11014": {
+    "fixed mouth": {
+     "fitness": 0.3950134824589949,
+     "survival": 0.49,
+     "gap_share": 0.4988069905678452,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.44327341959640004,
+     "survival": 0.4,
+     "gap_share": 0.8178745968150557,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.48203525713992496,
+     "survival": 0.76,
+     "gap_share": 0.77247970938152,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.4952296367642523,
+     "survival": 0.83,
+     "gap_share": 0.7631827840970723,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.49160712001815,
+     "survival": 0.76,
+     "gap_share": 0.8839646717673741,
+     "job": false
+    },
+    "mean": 0.46143178319554445,
+    "job_everywhere": false
+   },
+   "grown 11015": {
+    "fixed mouth": {
+     "fitness": 0.140154223057738,
+     "survival": 0.0,
+     "gap_share": -0.020635187691550257,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.119680333538042,
+     "survival": 0.0,
+     "gap_share": -0.006992642202056404,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.13511355539098,
+     "survival": 0.0,
+     "gap_share": -0.005249284618590897,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.13649372640642102,
+     "survival": 0.0,
+     "gap_share": -0.002017037336733064,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.132137615907561,
+     "survival": 0.0,
+     "gap_share": -0.0022793725073142214,
+     "job": false
+    },
+    "mean": 0.1327158908601484,
+    "job_everywhere": false
+   },
+   "one 11021": {
+    "fixed mouth": {
+     "fitness": 0.568982407665081,
+     "survival": 0.93,
+     "gap_share": 0.8533822870306644,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.39976833514520005,
+     "survival": 0.23,
+     "gap_share": 0.70697630992151,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.437902783611361,
+     "survival": 0.48,
+     "gap_share": 0.673543540018022,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.5030869579465,
+     "survival": 0.68,
+     "gap_share": 0.7799428033535967,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.4842229344472201,
+     "survival": 0.66,
+     "gap_share": 0.865759537787379,
+     "job": false
+    },
+    "mean": 0.47879268376307244,
+    "job_everywhere": false
+   },
+   "one 11022": {
+    "fixed mouth": {
+     "fitness": 0.148065096091353,
+     "survival": 0.02,
+     "gap_share": -0.004511617646779838,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.12199065173740001,
+     "survival": 0.0,
+     "gap_share": -0.0011034379005413109,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.134158510482957,
+     "survival": 0.0,
+     "gap_share": -0.007390304081475853,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.133668833988946,
+     "survival": 0.0,
+     "gap_share": -0.008042659837880054,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.13288897544784703,
+     "survival": 0.0,
+     "gap_share": -0.0004269541239105667,
+     "job": false
+    },
+    "mean": 0.13415441354970062,
+    "job_everywhere": false
+   },
+   "one 11023": {
+    "fixed mouth": {
+     "fitness": 0.34791442841552195,
+     "survival": 0.42,
+     "gap_share": 0.4028119096601514,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.28081762081163203,
+     "survival": 0.08,
+     "gap_share": 0.4037604763985762,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.277144566954136,
+     "survival": 0.2,
+     "gap_share": 0.31315580558752315,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.303666739941626,
+     "survival": 0.16,
+     "gap_share": 0.3545705147098179,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.257669642775602,
+     "survival": 0.0,
+     "gap_share": 0.30721005540061025,
+     "job": false
+    },
+    "mean": 0.29344259977970355,
+    "job_everywhere": false
+   },
+   "one 11024": {
+    "fixed mouth": {
+     "fitness": 0.4984736353690137,
+     "survival": 0.78,
+     "gap_share": 0.70967461733913,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.373112756331395,
+     "survival": 0.26,
+     "gap_share": 0.6390288949492967,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.3709637904220843,
+     "survival": 0.41,
+     "gap_share": 0.5234797199398226,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.43406939310415255,
+     "survival": 0.6,
+     "gap_share": 0.6327252353089552,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.41761220326087,
+     "survival": 0.21,
+     "gap_share": 0.701535971883653,
+     "job": false
+    },
+    "mean": 0.41884635569750317,
+    "job_everywhere": false
+   },
+   "one 11025": {
+    "fixed mouth": {
+     "fitness": 0.465983625030346,
+     "survival": 0.65,
+     "gap_share": 0.6434550034956449,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.40838972812323004,
+     "survival": 0.31,
+     "gap_share": 0.7289529989444226,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.378451583383468,
+     "survival": 0.43,
+     "gap_share": 0.5402658525391383,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.4797055898670501,
+     "survival": 0.71,
+     "gap_share": 0.7300692942827403,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.52133447718604,
+     "survival": 0.92,
+     "gap_share": 0.9572551538271927,
+     "job": true
+    },
+    "mean": 0.45077300071802684,
+    "job_everywhere": false
+   },
+   "master 11031": {
+    "fixed mouth": {
+     "fitness": 0.585770616704087,
+     "survival": 0.95,
+     "gap_share": 0.8875992265791137,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.41029997959930997,
+     "survival": 0.3,
+     "gap_share": 0.7338223979791666,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.44341311329737393,
+     "survival": 0.57,
+     "gap_share": 0.6858965958854035,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.498294648042748,
+     "survival": 0.79,
+     "gap_share": 0.7697205909217586,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5162648258595101,
+     "survival": 0.95,
+     "gap_share": 0.944756323625162,
+     "job": true
+    },
+    "mean": 0.49080863670060576,
+    "job_everywhere": false
+   },
+   "master 11032": {
+    "fixed mouth": {
+     "fitness": 0.5400385542263271,
+     "survival": 0.91,
+     "gap_share": 0.7943902837078576,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.325984313039666,
+     "survival": 0.19,
+     "gap_share": 0.5188943476672444,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.34542383882304806,
+     "survival": 0.33,
+     "gap_share": 0.4662242621123262,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.3958520680369789,
+     "survival": 0.46,
+     "gap_share": 0.5512059631292932,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.3188810738075,
+     "survival": 0.03,
+     "gap_share": 0.4581220676108624,
+     "job": false
+    },
+    "mean": 0.385235969586704,
+    "job_everywhere": false
+   },
+   "master 11033": {
+    "fixed mouth": {
+     "fitness": 0.36759648671292294,
+     "survival": 0.52,
+     "gap_share": 0.44292695691662143,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.39438703674514,
+     "survival": 0.26,
+     "gap_share": 0.6932589069706192,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.42714789203553205,
+     "survival": 0.5,
+     "gap_share": 0.6494332264698002,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.4717998913136459,
+     "survival": 0.81,
+     "gap_share": 0.7132060839190492,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.46404568899452003,
+     "survival": 0.52,
+     "gap_share": 0.8160141117975774,
+     "job": false
+    },
+    "mean": 0.42499539916035217,
+    "job_everywhere": false
+   },
+   "master 11034": {
+    "fixed mouth": {
+     "fitness": 0.48981087757390207,
+     "survival": 0.8,
+     "gap_share": 0.692018591070366,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.3975843617087999,
+     "survival": 0.25,
+     "gap_share": 0.7014091695338281,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.4501736446421081,
+     "survival": 0.52,
+     "gap_share": 0.7010523535538908,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.475181053906329,
+     "survival": 0.78,
+     "gap_share": 0.720418255707424,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.48557564207626996,
+     "survival": 0.68,
+     "gap_share": 0.8690945330127919,
+     "job": false
+    },
+    "mean": 0.4596651159814818,
+    "job_everywhere": false
+   },
+   "master 11035": {
+    "fixed mouth": {
+     "fitness": 0.335301623714508,
+     "survival": 0.44,
+     "gap_share": 0.3771050832209362,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.3419689783656099,
+     "survival": 0.04,
+     "gap_share": 0.5596406655649204,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.354458465488616,
+     "survival": 0.43,
+     "gap_share": 0.4864780861664453,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.384291794221257,
+     "survival": 0.44,
+     "gap_share": 0.5265473794634071,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.35367141690914006,
+     "survival": 0.0,
+     "gap_share": 0.543894946866333,
+     "job": false
+    },
+    "mean": 0.3539384557398262,
+    "job_everywhere": false
+   }
+  },
+  "medians": {
+   "grown": "grown 11013",
+   "one": "one 11024",
+   "master": "master 11033"
+  },
+  "chapter2": {
+   "bolted": "bolted 10121",
+   "grown": "grown 10131",
+   "one": "one 10143",
+   "master": "master 10155"
+  },
+  "S1": {
+   "a": "grown 11013",
+   "b": "bolted 10121",
+   "less": -0.16401656502845557,
+   "low": -0.1788969111020119,
+   "high": -0.14944005559999787,
+   "beats": false,
+   "level": false
+  },
+  "S2": {
+   "a": "grown 11013",
+   "b": "master 11033",
+   "less": -0.0870057148504562,
+   "low": -0.10055723373252638,
+   "high": -0.07350930838831791,
+   "beats": false,
+   "level": false
+  },
+  "one vs grown": {
+   "a": "one 11024",
+   "b": "grown 11013",
+   "less": 0.08085667138760709,
+   "low": 0.06727763822726418,
+   "high": 0.09433046999566773,
+   "beats": true,
+   "level": false
+  },
+  "twins": {
+   "grown": {
+    "a": "grown 11013",
+    "b": "grown 10131",
+    "less": -0.17867409430263836,
+    "low": -0.19417996399989884,
+    "high": -0.16308813236792744,
+    "beats": false,
+    "level": false
+   },
+   "one": {
+    "a": "one 11024",
+    "b": "one 10143",
+    "less": -0.0570681620811641,
+    "low": -0.07052854542342503,
+    "high": -0.04386265021340361,
+    "beats": false,
+    "level": false
+   },
+   "master": {
+    "a": "master 11033",
+    "b": "master 10155",
+    "less": -0.08256420175005125,
+    "low": -0.09879467955346706,
+    "high": -0.0668066236975099,
+    "beats": false,
+    "level": false
+   }
+  },
+  "against chapter 2": {
+   "grown vs bolted": {
+    "a": "grown 11013",
+    "b": "bolted 10121",
+    "less": -0.16401656502845557,
+    "low": -0.17892424290884992,
+    "high": -0.14910864849392164,
+    "beats": false,
+    "level": false
+   },
+   "grown vs grown": {
+    "a": "grown 11013",
+    "b": "grown 10131",
+    "less": -0.17867409430263836,
+    "low": -0.1944661933049152,
+    "high": -0.1630228397901925,
+    "beats": false,
+    "level": false
+   },
+   "grown vs one": {
+    "a": "grown 11013",
+    "b": "one 10143",
+    "less": -0.1379248334687712,
+    "low": -0.15139888617042752,
+    "high": -0.12478656603355155,
+    "beats": false,
+    "level": false
+   },
+   "grown vs master": {
+    "a": "grown 11013",
+    "b": "master 10155",
+    "less": -0.16956991660050744,
+    "low": -0.18536514441644092,
+    "high": -0.1541144841641615,
+    "beats": false,
+    "level": false
+   },
+   "one vs bolted": {
+    "a": "one 11024",
+    "b": "bolted 10121",
+    "less": -0.08315989364084851,
+    "low": -0.09746857812305658,
+    "high": -0.06980719605762643,
+    "beats": false,
+    "level": false
+   },
+   "one vs grown": {
+    "a": "one 11024",
+    "b": "grown 10131",
+    "less": -0.0978174229150313,
+    "low": -0.11508884490872151,
+    "high": -0.08177257357848226,
+    "beats": false,
+    "level": false
+   },
+   "one vs one": {
+    "a": "one 11024",
+    "b": "one 10143",
+    "less": -0.0570681620811641,
+    "low": -0.07073336127383326,
+    "high": -0.04393510510687993,
+    "beats": false,
+    "level": false
+   },
+   "one vs master": {
+    "a": "one 11024",
+    "b": "master 10155",
+    "less": -0.08871324521290036,
+    "low": -0.10326085759694531,
+    "high": -0.07485929115835528,
+    "beats": false,
+    "level": false
+   },
+   "master vs bolted": {
+    "a": "master 11033",
+    "b": "bolted 10121",
+    "less": -0.07701085017799941,
+    "low": -0.09159918604033916,
+    "high": -0.06320717228343725,
+    "beats": false,
+    "level": false
+   },
+   "master vs grown": {
+    "a": "master 11033",
+    "b": "grown 10131",
+    "less": -0.09166837945218219,
+    "low": -0.10869465803106074,
+    "high": -0.07594519145527591,
+    "beats": false,
+    "level": false
+   },
+   "master vs one": {
+    "a": "master 11033",
+    "b": "one 10143",
+    "less": -0.05091911861831499,
+    "low": -0.06575414169670141,
+    "high": -0.037125271704250146,
+    "beats": false,
+    "level": false
+   },
+   "master vs master": {
+    "a": "master 11033",
+    "b": "master 10155",
+    "less": -0.08256420175005125,
+    "low": -0.09870604547504161,
+    "high": -0.06680659613340584,
+    "beats": false,
+    "level": false
+   }
+  },
+  "doing_the_job": {
+   "grown": 0,
+   "one": 0,
+   "master": 0
+  }
+ },
+ "integration": {
+  "grown": {
+   "losses": {
+    "told hungry": 0.12425020515924076,
+    "told full": 0.11182180767022391,
+    "told hungry, hurt": 0.10239203171967096,
+    "told full, hurt": 0.12525283785135016,
+    "senses held": 0.11724456132831082,
+    "links cut": 0.15473365377403858
+   },
+   "integrated": true,
+   "seekers_alone": [
+    [
+     0.2891
+    ],
+    [
+     0.3464
+    ],
+    [
+     0.2779
+    ],
+    [
+     0.3488
+    ],
+    [
+     0.145
+    ]
+   ]
+  },
+  "one": {
+   "losses": {
+    "told hungry": 0.15223984501116414,
+    "told full": 0.15669746151949648,
+    "told hungry, hurt": 0.11639948956607389,
+    "told full, hurt": 0.13827898027550276,
+    "senses held": 0.14720045194819015,
+    "links cut": 0.1734599077630598
+   },
+   "integrated": true,
+   "seekers_alone": [
+    [
+     0.4734
+    ],
+    [
+     0.1548
+    ],
+    [
+     0.2801
+    ],
+    [
+     0.2427
+    ],
+    [
+     0.2186
+    ]
+   ]
+  },
+  "master": {
+   "losses": {
+    "told hungry": 0.21837247743138452,
+    "told full": 0.21643952176251893,
+    "told hungry, hurt": 0.21670902328750258,
+    "told full, hurt": 0.2509092101813281,
+    "senses held": 0.21399762185119475,
+    "links cut": 0.20391676636743372
+   },
+   "integrated": true,
+   "seekers_alone": [
+    [
+     0.5829,
+     0.0864
+    ],
+    [
+     0.4366,
+     0.0985
+    ],
+    [
+     0.5924,
+     0.0974
+    ],
+    [
+     0.6013,
+     0.0819
+    ],
+    [
+     0.508,
+     0.1098
+    ]
+   ]
+  }
+ },
+ "thesis_holds": false,
+ "predictions": [
+  {
+   "number": 1,
+   "text": "the pilot: grown works by 400 and master does not",
+   "holds": null,
+   "where": "the pilot's reading (docs/data/stage11/pilot/summary.json)"
+  },
+  {
+   "number": 2,
+   "text": "S1 fails: grown from nothing does not beat bolted",
+   "holds": true
+  },
+  {
+   "number": 3,
+   "text": "S2 holds: grown from nothing beats master from nothing",
+   "holds": false
+  },
+  {
+   "number": 4,
+   "text": "one is level with grown from nothing",
+   "holds": false
+  },
+  {
+   "number": 5,
+   "text": "grown and one from nothing are integrated",
+   "holds": true
+  },
+  {
+   "number": 6,
+   "text": "when shaded, grown from nothing's median scores above 0.45",
+   "holds": false
+  }
+ ]
+}

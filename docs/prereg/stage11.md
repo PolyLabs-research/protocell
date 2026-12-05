@@ -191,3 +191,53 @@ $1.12).
 **The owner's word on §11a's terms** (2026-12-05; put to him: the other thirteen runs on nine cpu5c 16-vCPU pods at
 $0.56/h, worst $15.96, expected about $13.50; then the test on one pod, worst $1.12): "Yes launch". The thirteen launch
 from this commit.
+
+## 12. Outcome (2026-12-05)
+
+**Ran:** fifteen runs from nothing on the lineage's schedule (the pilot pair at `2609449`, the other thirteen at `7d778cb`,
+the same code; $2.31 and about $11.40), and the test on one pod at `ed6aca8` (about an hour, $0.60); the data `e9f0c88`,
+`ed6aca8`, `98a77d0`; the reading here (`docs/data/stage11/test/summary.json`). Sitting still matched stage 10b's and
+stage 10e's bit for bit, and the readings' whole lives the cells'.
+
+**Each wiring's five champions in the trained worlds** (mean fitness over the four; mean survival):
+
+| wiring from nothing | its five, worst to best | median champion |
+|---|---|---|
+| grown | 0.148 (0%), 0.302 (34%), 0.357 (45%), 0.453 (73%), 0.488 (81%) | grown 11013: home 0.261, flicker 0.336, spot 0.466, shaded 0.364 |
+| one | 0.147 (0%), 0.307 (35%), 0.430 (63%), 0.456 (76%), 0.472 (72%) | one 11024: 0.449, 0.431, 0.470, 0.372 |
+| master | 0.368 (43%), 0.428 (58%), 0.487 (76%), 0.507 (84%), 0.530 (89%) | master 11033: 0.489, 0.440, 0.482, 0.536 |
+
+Chapter 2's medians (from the finished swimmer), on the same starts: bolted 0.502, grown 0.507, one 0.467, master 0.526.
+
+**The criteria (trained worlds; the difference of the mean over the four, median against median, paired by start):**
+- **S1 fails:** grown from nothing against bolted −0.145 [−0.161, −0.130].
+- **S2 fails, the other way:** **the master from nothing beats grown from nothing,** +0.130 [+0.110, +0.150].
+- **The thesis in its strong form does not hold.**
+
+**Reported beside them:**
+- **One from nothing beats grown from nothing,** +0.074 [+0.058, +0.089]. The master from nothing beats one, +0.057.
+- **Against their chapter 2 twins:** grown −0.151 [−0.166, −0.135], one −0.036, master −0.040. **The master from nothing
+  is level with chapter 2's bolted cell** (−0.016 [−0.034, +0.002]) and below chapter 2's master.
+- **Doing the bar's job in all four worlds:** none, in any wiring.
+- **Runs that give a cell surviving most of its starts** (mean survival at least 0.5): grown 2 of 5, one 3 of 5, master
+  4 of 5. One run each of grown and one gives a cell that dies everywhere.
+- **Integrated, all three** (told any fixed state, or with the senses held, they lose 0.10 to 0.25 on average).
+- **What the seekers became:** grown's seeker alone, without harm, scores 0.15 to 0.35 and one's 0.15 to 0.47: neither is
+  a complete swimmer apart from the rest. **In every master, one swimmer alone is a complete swimmer (0.51 to 0.60) and the
+  other is not (0.08 to 0.11):** it grows one swimmer and a partner that only modifies it.
+
+**In the held-back worlds** (stage 10e's starts): the same order. Grown from nothing 0.338, one 0.419, master 0.425 at
+the medians; grown against bolted −0.164, against the master −0.087; every from-nothing arm below its chapter 2 twin
+(−0.18, −0.06, −0.08).
+
+**Predictions:** 2 and 5 hold; **1, 3, 4 and 6 fail** (1 at the first pilot: neither worked; 3: the master beats grown;
+4: one beats grown; 6: grown when shaded 0.364, not above 0.45). Prediction A1 (the amended pilot) held.
+
+**Reading:**
+1. **Growing both systems together from nothing did not beat building the parts first.** At the same budget and in the
+   same world, every wiring grown from nothing scores below the same wiring grown onto a finished swimmer. Grown
+   together falls furthest.
+2. **The search, more than the wiring, decides the result.** Grown and one from nothing fail outright in one run in
+   five and give a good cell in two or three. The master gives a working cell in four of five.
+3. **The master grown from nothing builds its own parts first.** One swimmer becomes complete and the other a modifier
+   of it. That is close to what "bolted on" does by hand, and it does about as well as bolted.
