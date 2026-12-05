@@ -187,3 +187,7 @@ $2.31 with staging); the data `e9f0c88`; `--phase pilot2-read` (`docs/data/stage
 a pod with 3.25 h deadlines; grown 2+3 and 4+5 two a pod with 3.25 h; one 1+2 and 3+4 two a pod with 3.5 h, and one 5
 alone with 2 h. Worst $15.96; expected about $13.50 at the pilot's pace. Then the test on one pod (about $0.70, worst
 $1.12).
+
+**The owner's word on §11a's terms** (2026-12-05; put to him: the other thirteen runs on nine cpu5c 16-vCPU pods at
+$0.56/h, worst $15.96, expected about $13.50; then the test on one pod, worst $1.12): "Yes launch". The thirteen launch
+from this commit.
