@@ -106,3 +106,13 @@ At stage 10b's pace on cpu5c 16-vCPU pods at $0.56/h (400 generations: grown 26 
 **The owner's word on the pilot's terms** (2026-12-05; put to him: one cpu5c 16-vCPU pod at $0.56/h, a 1.75 h
 deadline, worst $0.98, running grown then master from nothing to generation 400): "Go". The pilot launches from this
 commit. The runs' terms go to him with the pilot's outcome.
+
+## 6a. The test as built (2026-12-05; written while the pilot ran, before any run is read)
+
+`experiments/stage11_test.py`; tested in `tests/test_stage11_test.py`. Parts `cells` (trained worlds, seed 95), `readings`
+(stage 10b's, starts 51–100) and `held` (stage 10e's worlds, seed 97), one pool on a pod (`--part all`), and `read`.
+Sitting still must equal stage 10b's and stage 10e's bit for bit. Chapter 2's median champions are found again by stage
+10b's rule from its committed rows (in the trained worlds: bolted 10123, grown 10135, one 10143, master 10153; in the
+held-back worlds by their mean there). The bootstrap's seed is 112 (fresh); 10,000 resamples, paired by start. A wiring
+is integrated when, told any fixed state or with its senses held, its champions lose at least 0.1 on average (stage
+10d's H2). Prediction 1 is read at the pilot.
