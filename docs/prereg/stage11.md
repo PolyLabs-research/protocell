@@ -164,3 +164,26 @@ with staging); the data `7384be7`; `--phase pilot-read` (`docs/data/stage11/pilo
 - **Prediction A1 (mine):** both work by the rule at 1200. Predictions 2 to 6 (§8) stand for the runs.
 - **Terms** (put to the owner with D110 C.1: about $2.10, worst about $2.80): two cpu5c 16-vCPU pods at $0.56/h, grown
   with a 2 h deadline ($1.12) and master with 3 h ($1.68), worst $2.80.
+
+### 11a. The amended pilot's outcome (2026-12-05; not a result)
+
+**Ran:** replicate 1 of grown and master to 1200 on the lineage's schedule, two pods at `2609449` (82 and 152 minutes,
+$2.31 with staging); the data `e9f0c88`; `--phase pilot2-read` (`docs/data/stage11/run/pilot-summary.json`).
+
+**Both work by §5's rule, in all four worlds** (compiled validation, 12 starts a world, full harm):
+
+| champion | home | flicker | the spot | shaded | all |
+|---|---|---|---|---|---|
+| grown 11011 (generation 1020) | 0.571 (100%) | 0.451 (75%) | 0.496 (100%) | 0.448 (75%) | 0.491 (88%) |
+| master 11031 (generation 1200) | 0.568 (100%) | 0.474 (67%) | 0.488 (92%) | 0.568 (100%) | 0.525 (90%) |
+
+- **The training:** both climbed through the 700 generations without harm (best sample 0.62 and 0.60 by 800), dipped
+  as the harm came in (grown 0.53, master 0.46 at 901), and climbed back (0.54 and 0.58 at 1200). The master's champion
+  is from the last generation, so it was still improving.
+- **Prediction A1 holds.**
+- These are the runs' replicate 1 and stand as such. The test (§6) reads them with the other thirteen.
+
+**The other thirteen** launch on the owner's word on their terms: nine cpu5c 16-vCPU pods at $0.56/h; the four masters one
+a pod with 3.25 h deadlines; grown 2+3 and 4+5 two a pod with 3.25 h; one 1+2 and 3+4 two a pod with 3.5 h, and one 5
+alone with 2 h. Worst $15.96; expected about $13.50 at the pilot's pace. Then the test on one pod (about $0.70, worst
+$1.12).

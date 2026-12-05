@@ -1,0 +1,350 @@
+{
+ "runs": {
+  "grown": {
+   "seed": 11011,
+   "champion_generation": 1020,
+   "champion_candidate": "sample 2",
+   "champion": {
+    "fitness": 0.4913895301330003,
+    "survival": 0.875
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.570935199753,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.450799479064,
+     "survival": 0.75
+    },
+    "spot": {
+     "fitness": 0.4956933405,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.448130101214,
+     "survival": 0.75
+    }
+   },
+   "worlds_surviving_half": 4,
+   "works": true,
+   "training": {
+    "1": {
+     "best": 0.1594720092,
+     "median": 0.139872203512,
+     "best_survives": 0.0
+    },
+    "50": {
+     "best": 0.577343609607,
+     "median": 0.275943789898,
+     "best_survives": 0.875
+    },
+    "100": {
+     "best": 0.515821937636,
+     "median": 0.13961081688,
+     "best_survives": 0.875
+    },
+    "101": {
+     "best": 0.302225724196,
+     "median": 0.104516304647,
+     "best_survives": 0.125
+    },
+    "150": {
+     "best": 0.346599386747,
+     "median": 0.273737691407,
+     "best_survives": 0.375
+    },
+    "200": {
+     "best": 0.411579105017,
+     "median": 0.236852142305,
+     "best_survives": 0.625
+    },
+    "250": {
+     "best": 0.372534229027,
+     "median": 0.258002586148,
+     "best_survives": 0.25
+    },
+    "300": {
+     "best": 0.3365664122,
+     "median": 0.267108328775,
+     "best_survives": 0.25
+    },
+    "350": {
+     "best": 0.394751711397,
+     "median": 0.261677751914,
+     "best_survives": 0.5
+    },
+    "400": {
+     "best": 0.522826809431,
+     "median": 0.293227760697,
+     "best_survives": 0.625
+    },
+    "450": {
+     "best": 0.529300324017,
+     "median": 0.257837579466,
+     "best_survives": 0.875
+    },
+    "500": {
+     "best": 0.545258879313,
+     "median": 0.377933382534,
+     "best_survives": 0.875
+    },
+    "550": {
+     "best": 0.578652476505,
+     "median": 0.34189137815,
+     "best_survives": 1.0
+    },
+    "600": {
+     "best": 0.581671085192,
+     "median": 0.432336619966,
+     "best_survives": 1.0
+    },
+    "650": {
+     "best": 0.61702841102,
+     "median": 0.509722937587,
+     "best_survives": 1.0
+    },
+    "700": {
+     "best": 0.582369137293,
+     "median": 0.476597275522,
+     "best_survives": 0.875
+    },
+    "750": {
+     "best": 0.603427545341,
+     "median": 0.517703921232,
+     "best_survives": 1.0
+    },
+    "800": {
+     "best": 0.620542376626,
+     "median": 0.501948697362,
+     "best_survives": 1.0
+    },
+    "801": {
+     "best": 0.583645475726,
+     "median": 0.505306456699,
+     "best_survives": 1.0
+    },
+    "850": {
+     "best": 0.564286958783,
+     "median": 0.430768652889,
+     "best_survives": 1.0
+    },
+    "900": {
+     "best": 0.54311120353,
+     "median": 0.269079499571,
+     "best_survives": 0.75
+    },
+    "901": {
+     "best": 0.52865363449,
+     "median": 0.302751654054,
+     "best_survives": 0.75
+    },
+    "950": {
+     "best": 0.544690731196,
+     "median": 0.350258421721,
+     "best_survives": 0.875
+    },
+    "1000": {
+     "best": 0.520140528641,
+     "median": 0.329017630877,
+     "best_survives": 0.75
+    },
+    "1050": {
+     "best": 0.522444334608,
+     "median": 0.301113377481,
+     "best_survives": 0.875
+    },
+    "1100": {
+     "best": 0.499480201114,
+     "median": 0.309530626051,
+     "best_survives": 0.75
+    },
+    "1150": {
+     "best": 0.570994455842,
+     "median": 0.474490369339,
+     "best_survives": 0.875
+    },
+    "1200": {
+     "best": 0.536421411574,
+     "median": 0.397289802654,
+     "best_survives": 0.875
+    }
+   },
+   "seconds": 4898.659000000001
+  },
+  "master": {
+   "seed": 11031,
+   "champion_generation": 1200,
+   "champion_candidate": "sample 2",
+   "champion": {
+    "fitness": 0.5245204470494881,
+    "survival": 0.8958333333333334
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.5675487191,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.474489759752,
+     "survival": 0.666666666667
+    },
+    "spot": {
+     "fitness": 0.48771985373,
+     "survival": 0.916666666667
+    },
+    "shaded": {
+     "fitness": 0.568323455615,
+     "survival": 1.0
+    }
+   },
+   "worlds_surviving_half": 4,
+   "works": true,
+   "training": {
+    "1": {
+     "best": 0.286648247198,
+     "median": 0.179233772357,
+     "best_survives": 0.25
+    },
+    "50": {
+     "best": 0.679284268824,
+     "median": 0.318348441751,
+     "best_survives": 1.0
+    },
+    "100": {
+     "best": 0.573365187835,
+     "median": 0.220216946755,
+     "best_survives": 1.0
+    },
+    "101": {
+     "best": 0.418706333111,
+     "median": 0.23245282761,
+     "best_survives": 0.625
+    },
+    "150": {
+     "best": 0.518180556333,
+     "median": 0.234860656105,
+     "best_survives": 0.875
+    },
+    "200": {
+     "best": 0.548649809454,
+     "median": 0.275363356907,
+     "best_survives": 0.875
+    },
+    "250": {
+     "best": 0.552054410231,
+     "median": 0.363146769962,
+     "best_survives": 1.0
+    },
+    "300": {
+     "best": 0.57949818256,
+     "median": 0.38917676564,
+     "best_survives": 0.875
+    },
+    "350": {
+     "best": 0.560655913967,
+     "median": 0.399349979498,
+     "best_survives": 0.875
+    },
+    "400": {
+     "best": 0.544513849386,
+     "median": 0.390750837479,
+     "best_survives": 0.875
+    },
+    "450": {
+     "best": 0.603085464248,
+     "median": 0.510411153868,
+     "best_survives": 1.0
+    },
+    "500": {
+     "best": 0.587790457834,
+     "median": 0.487980528671,
+     "best_survives": 1.0
+    },
+    "550": {
+     "best": 0.559827225556,
+     "median": 0.381495103551,
+     "best_survives": 1.0
+    },
+    "600": {
+     "best": 0.578972367602,
+     "median": 0.489979663213,
+     "best_survives": 1.0
+    },
+    "650": {
+     "best": 0.53635977714,
+     "median": 0.458954695714,
+     "best_survives": 0.875
+    },
+    "700": {
+     "best": 0.597269695896,
+     "median": 0.518126343465,
+     "best_survives": 1.0
+    },
+    "750": {
+     "best": 0.585712693089,
+     "median": 0.524938299814,
+     "best_survives": 1.0
+    },
+    "800": {
+     "best": 0.594744923073,
+     "median": 0.509807981469,
+     "best_survives": 1.0
+    },
+    "801": {
+     "best": 0.61602573252,
+     "median": 0.565443569105,
+     "best_survives": 1.0
+    },
+    "850": {
+     "best": 0.575351784985,
+     "median": 0.423881360913,
+     "best_survives": 1.0
+    },
+    "900": {
+     "best": 0.539579354249,
+     "median": 0.409109215245,
+     "best_survives": 0.75
+    },
+    "901": {
+     "best": 0.454968640137,
+     "median": 0.342080353143,
+     "best_survives": 0.75
+    },
+    "950": {
+     "best": 0.548047012265,
+     "median": 0.457294620424,
+     "best_survives": 0.75
+    },
+    "1000": {
+     "best": 0.554522468012,
+     "median": 0.464434964856,
+     "best_survives": 0.75
+    },
+    "1050": {
+     "best": 0.543054459725,
+     "median": 0.353823512416,
+     "best_survives": 0.875
+    },
+    "1100": {
+     "best": 0.558872972599,
+     "median": 0.435215090714,
+     "best_survives": 0.875
+    },
+    "1150": {
+     "best": 0.581009781512,
+     "median": 0.405159578052,
+     "best_survives": 1.0
+    },
+    "1200": {
+     "best": 0.576546309824,
+     "median": 0.515662152408,
+     "best_survives": 1.0
+    }
+   },
+   "seconds": 9107.071999999995
+  }
+ },
+ "both_work": true,
+ "quick": false
+}

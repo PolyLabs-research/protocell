@@ -4797,3 +4797,28 @@ outcome and a look at how the champions die in the plan's §5a.
    $2.80.
 
 **Impact:** this entry; `main`; `docs/prereg/stage11.md` §11.
+
+## D112 — Stage 11's amended pilot: from nothing on the lineage's schedule, grown and the master both work in all four worlds
+
+**Date:** 2026-12-05  
+**Why:** D111 (amendment A1).
+**Ran:** replicate 1 of grown and master to 1200, two pods at `2609449` ($2.31); the data `e9f0c88`; the plan's §11a.
+
+### A. Measured
+1. **Both work,** each surviving at least half of the validation starts in all four worlds. Grown 0.491 (88%), master
+   0.525 (90%). Under the early harm (D110) each did so in only one world.
+2. **The training** climbed through the generations without harm, dipped as the harm came in, and climbed back. The
+   master's champion is from the last generation.
+3. **Prediction A1 holds.**
+
+### B. Reading
+1. **What stopped the first pilot was the early harm, not growing from nothing.** Given chapter 2's lineage's world,
+   both systems grown together from random genomes give cells that work everywhere.
+2. **Nothing here is yet a comparison with chapter 2.** These numbers are the compiled life's validation; the test
+   (§6) on the reference simulator makes the comparison.
+
+### C. Put to the owner
+1. The other thirteen runs on the terms in §11a: nine pods, worst $15.96, expected about $13.50. Then the test on one
+   pod, worst $1.12.
+
+**Impact:** this entry; `docs/prereg/stage11.md` §11a; `docs/data/stage11/run/`.
