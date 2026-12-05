@@ -33,8 +33,9 @@ Apart (no links) is not run: it is the generalist under the harm, which dies (D9
 ## 4. The search: the same budget as chapter 2's lineage
 
 - **CMA-ES** as chapter 1's searches from nothing (stages 6 and 8): population 96, 8 training starts a generation shared
-  between the worlds, a first step of 0.3 of each gene's range for every gene, the mean starting at a random draw from
-  the run's seed. Nothing is finished, so there are no per-part steps (stage 10b's steps variant does not apply).
+  between the worlds, a first step of 0.05 of each gene's range for every gene (stage 4c's revision R1, which stages 6
+  and 8 kept), the mean starting at a random draw from the run's seed. Nothing is finished, so there are no per-part
+  steps (stage 10b's steps variant does not apply).
 - **1200 generations a run:** 8219's 800 plus stage 10b's 400, so each arm has the generations the parts-first lineage
   had in all.
 - **The world, by generation:**
