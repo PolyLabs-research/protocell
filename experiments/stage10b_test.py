@@ -73,20 +73,20 @@ def test_world(name: str, wiring: str, quick: bool) -> Config:
     return stage10b.world(name, base_of(wiring), quick)
 
 
-def starts_for(name: str, quick: bool) -> Tuple[Starts, Starts, Starts]:
+def starts_for(name: str, quick: bool, seed: int = TEST_SEED) -> Tuple[Starts, Starts, Starts]:
     """The choosing, reporting and reading starts of a world (the same for every wiring: the harm and the held seeker do
-    not change how starts are drawn)."""
+    not change how starts are drawn). ``seed``: stage 10b's test's by default; stage 10e gives its own."""
     select, report, read = windows(quick)
     cfg = test_world(name, "grown", quick)
-    starts = sample_starts(cfg, "cave", report[1], TEST_SEED)
+    starts = sample_starts(cfg, "cave", report[1], seed)
     take = lambda w: starts.take(np.arange(w[0] - 1, w[1]))  # noqa: E731
     return take(select), take(report), take(read)
 
 
-def lives(cfg: Config, starts: Starts, spec: Mapping[str, Any], copies: int = 1, observe: Any = None) -> Any:
+def lives(cfg: Config, starts: Starts, spec: Mapping[str, Any], copies: int = 1, observe: Any = None, seed: int = TEST_SEED) -> Any:
     """``copies`` cells on every start (cell c's lives are rows c*n to c*n+n-1)."""
     n = len(starts)
-    return simulate(cfg, starts.take(list(range(n)) * copies), spec, seed=TEST_SEED, cell_ids=[NOISE_CELL_ID] * (n * copies), observe=observe)
+    return simulate(cfg, starts.take(list(range(n)) * copies), spec, seed=seed, cell_ids=[NOISE_CELL_ID] * (n * copies), observe=observe)
 
 
 def outcome(r: Any, rows: slice) -> Dict[str, np.ndarray]:
@@ -106,12 +106,12 @@ def told(o: Mapping[str, np.ndarray]) -> Dict[str, float]:
 
 # --- bars -------------------------------------------------------------------------------------------------------------------
 
-def rule_settings(cfg: Config, starts: Starts, kind: str, chosen: Sequence[Mapping[str, float]]) -> Dict[str, np.ndarray]:
+def rule_settings(cfg: Config, starts: Starts, kind: str, chosen: Sequence[Mapping[str, float]], seed: int = TEST_SEED) -> Dict[str, np.ndarray]:
     n = len(starts)
     spec: Dict[str, Any] = {"controller": kind, "rest_below": cfg.rest_below, "floor": stage10a.FLOOR, "alpha": 0.0}
     for k in chosen[0]:
         spec[k] = np.repeat(np.array([c[k] for c in chosen], dtype=np.float64), n)
-    r = lives(cfg, starts, spec, len(chosen))
+    r = lives(cfg, starts, spec, len(chosen), seed=seed)
     shape = (len(chosen), n)
     return {"fitness": np.asarray(r.fitness, dtype=float).reshape(shape), "survived": np.asarray(r.survived, dtype=float).reshape(shape),
             "cause": np.asarray(r.death_cause).reshape(shape)}
@@ -127,18 +127,18 @@ CHAINS = ("circles", "loops")  # B10 then B11 (with sitting still and the refere
 def bars_job(job: Mapping[str, Any]) -> Dict[str, Any]:
     """One world, or one rule family in it (``chain``): sitting still, the reference generalist, and B10, B11, B13 and
     B14, each chosen on the choosing starts over stage 10a's grids (B11 with B10's motor settings, B14 with B13's), all
-    reported on the reporting starts."""
-    name, quick = job["world"], job["quick"]
+    reported on the reporting starts. ``seed`` in the job: the starts' and the lives' seed (stage 10b's test's by default)."""
+    name, quick, seed = job["world"], job["quick"], job.get("seed", TEST_SEED)
     chains = (job["chain"],) if job.get("chain") else CHAINS
     cfg = test_world(name, "grown", quick)
-    sel, rep, _ = starts_for(name, quick)
+    sel, rep, _ = starts_for(name, quick, seed)
     t0 = time.time()
     rows: List[Dict[str, Any]] = []
     out: Dict[str, Any] = {"world": name}
     firsts = (("still", {"controller": "still"}),
               ("reference", {"controller": "network", "mode": "fourier1", "genomes": np.repeat(stage10b.reference_genome()[None], len(rep), axis=0)}))
     for label, spec in (firsts if "circles" in chains else ()):
-        o = outcome(lives(cfg, rep, spec), slice(None))
+        o = outcome(lives(cfg, rep, spec, seed=seed), slice(None))
         rows += per_start(name, label, rep, o)
         out[label] = told(o)
     shaded = name == "shaded" and not quick
@@ -150,16 +150,16 @@ def bars_job(job: Mapping[str, Any]) -> Dict[str, Any]:
         if shaded:
             grid["steer"] = steer
         c = stage10a.combos(grid)
-        s = rule_settings(cfg, sel, kind, c)
+        s = rule_settings(cfg, sel, kind, c, seed)
         i = best_of(s)
-        o = {k: v[0] for k, v in rule_settings(cfg, rep, kind, [c[i]]).items()}
+        o = {k: v[0] for k, v in rule_settings(cfg, rep, kind, [c[i]], seed).items()}
         rows += per_start(name, light, rep, o)
         out[light] = {**told(o), "setting": c[i], "select": float(s["fitness"][i].mean()), "select_survival": float(s["survived"][i].mean())}
         motor = {k: c[i][k] for k in motor_keys}
         cb = [{**motor, **b} for b in stage10a.combos(stage10a.QUICK_B11 if quick else stage10a.B11_GRID) if b["low"] <= b["target"]]
-        sb = rule_settings(cfg, sel, body_kind, cb)
+        sb = rule_settings(cfg, sel, body_kind, cb, seed)
         j = best_of(sb)
-        ob = {k: v[0] for k, v in rule_settings(cfg, rep, body_kind, [cb[j]]).items()}
+        ob = {k: v[0] for k, v in rule_settings(cfg, rep, body_kind, [cb[j]], seed).items()}
         rows += per_start(name, body, rep, ob)
         out[body] = {**told(ob), "setting": cb[j], "select": float(sb["fitness"][j].mean()), "select_survival": float(sb["survived"][j].mean())}
     out["seconds"] = time.time() - t0
@@ -202,18 +202,18 @@ def network_spec(wiring: str, genomes: Sequence[np.ndarray], starts: int) -> Dic
 
 
 def cells_job(job: Mapping[str, Any]) -> Dict[str, Any]:
-    name, quick = job["world"], job["quick"]
-    _, rep, _ = starts_for(name, quick)
+    name, quick, seed = job["world"], job["quick"], job.get("seed", TEST_SEED)
+    _, rep, _ = starts_for(name, quick, seed)
     rows: List[Dict[str, Any]] = []
     t0 = time.time()
     if job.get("still", True):
-        still = outcome(lives(test_world(name, "grown", quick), rep, {"controller": "still"}), slice(None))
+        still = outcome(lives(test_world(name, "grown", quick), rep, {"controller": "still"}, seed=seed), slice(None))
         rows += per_start(name, "still", rep, still)
     for wiring, cells in job["champions"].items():
         if not cells:
             continue
         cfg = test_world(name, wiring, quick)
-        r = simulate(cfg, rep.take(list(range(len(rep))) * len(cells)), network_spec(wiring, list(cells.values()), len(rep)), seed=TEST_SEED,
+        r = simulate(cfg, rep.take(list(range(len(rep))) * len(cells)), network_spec(wiring, list(cells.values()), len(rep)), seed=seed,
                      cell_ids=[NOISE_CELL_ID] * (len(rep) * len(cells)))
         for c, cell_name in enumerate(cells):
             rows += per_start(name, cell_name, rep, outcome(r, slice(c * len(rep), (c + 1) * len(rep))))
