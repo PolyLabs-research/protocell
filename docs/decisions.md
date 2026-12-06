@@ -4877,3 +4877,29 @@ outcome and a look at how the champions die in the plan's §5a.
    0.60** (`docs/data/stage11/test/summary.json`, integration, seekers alone). The partner's range (0.08 to 0.11) and
    the reading stand. The plan's §12 and `docs/chapter3.md` carry the corrected range.
 
+
+## D115 — The owner's word: criticality, a look first; the hold lifted for it
+
+**Date:** 2026-12-06  
+**Why:** the owner's idea, put to me: "introducing criticality to the network. one hypothesis I have, thats counter
+intuitive, is that criticality will help by introducing noise. I'm thinking this could be a layer between core models
+and a master network."
+
+1. **What I put to him:**
+   - Criticality and noise are two claims. A critical network adds no noise of its own; it amplifies small
+     differences, including the noise already in the cell, into large and varied behaviour.
+   - The record has one fact on noise already: in stage 3c, switching the sensor noise off took the evolved cell from
+     0.364 to 0.651 (D14). Noise in what the cell senses costs it.
+   - A layer between the swimmers' cores and the master is close to masterhears (D105, D106), where hearing the cores
+     made the search harder unless its links started small. The search's reliability is what separated the wirings
+     in chapter 3 (D113).
+   - A test that tells the two mechanisms apart: a fixed random layer between the cores and the master, its regime set
+     by one gain (ordered, critical, chaotic), against no layer and a layer replaced by noise matched in size and
+     timescale.
+   - First, a free look at the cells we have: how near to criticality they sit, and what the noise does to them.
+2. **His answer:** "Yes, please": the look, and a plan with predictions for the five-arm test.
+3. **How I read it:** the hold (D114) is lifted for these two things only. The look runs here, on the reference, one
+   throttled process (`docs/prereg/stage12.md`). The five-arm test is a plan; nothing of it runs without his word on
+   its terms.
+
+**Impact:** this entry; `docs/prereg/stage12.md`.
