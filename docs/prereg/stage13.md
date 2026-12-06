@@ -1,0 +1,116 @@
+# Plan: stage 13 — a critical layer between the swimmers and the master, and noise in its place
+
+**Written:** 2026-12-06, after stage 12's look (D116), on the owner's word (D115). Before anything is built or run.
+**A draft until the owner has seen it:** the arms, the layer's settings and the terms (§9) are his to agree; nothing
+here is built or spends money without his word.
+
+## 1. The question
+
+The owner's hypothesis: a critical layer between the core networks and a master network will help the cell, and it
+will help by introducing noise. Two claims, tested apart:
+- **Does a layer at the critical point help more than the same layer ordered or chaotic, and more than no layer?**
+- **If it helps, is noise enough?** The same place filled with noise matched to the critical layer's output.
+
+What stage 12 found shapes it. Every evolved cell is ordered (loop gain 0.03 to 0.80), so a critical layer puts the
+network where no search here went by itself. Noise costs the good cells (29 of 60 do better without it) and helps
+nine weaker ones through the body's random turning.
+
+## 2. The cell: chapter 2's master, with a layer
+
+- **The base is the master wiring** (stage 10b): two complete swimmers share the wall, and a master of 4 neurons senses
+  the body and mixes their beats. It is the best wiring of chapter 2 in the trained worlds (0.526), and the only one
+  with a network to put a layer in front of.
+- **The layer:** 32 neurons of the cell's own kind (sigmoid, with a time constant), between the swimmers' cores and the
+  master.
+  - **What it hears:** both swimmers' 8 core neurons, through fixed random weights.
+  - **Its own links:** fixed random weights among its 32, scaled so that at the middle of each neuron's range (slope
+    1/4) the loop gain is a set number: **g₀ = 0.5 (ordered), 1.0 (critical) or 1.5 (chaotic)**.
+  - **Its biases** put each neuron at the middle of its range when every core neuron outputs 0.5.
+  - **Its time constants** are fixed, spread evenly in logarithm from 1 to 60 seconds.
+  - Everything above is drawn once from one fixed seed and is not searched: the layer is a fixed reservoir, and its
+    regime is the one setting that differs between the arms.
+- **What evolves:** the master cell's genes as in stage 10b, and a **readout**, from the layer's 32 neurons to the
+  master's 4 (128 numbers). The readout starts at zero, so every run starts as stage 10b's master started: the
+  reference generalist in both swimmers, the master silent, a cell that lives the generalist's life bit for bit.
+- **The readout's first step is small** (0.02 of its range, as the seekers'), the lesson of stage 10d: links into the
+  master that start large drown the body's signal.
+
+## 3. The five arms
+
+| arm | between the cores and the master | runs |
+|---|---|---|
+| **A0: no layer** | nothing; stage 10b's master | stage 10b's five, already run and tested |
+| **A1: ordered** | the layer at g₀ = 0.5 | five new |
+| **A2: critical** | the layer at g₀ = 1.0 | five new |
+| **A3: chaotic** | the layer at g₀ = 1.5 | five new |
+| **A4: matched noise** | no layer: 32 noise signals in its place, each matched in mean, spread and timescale to one neuron of A2's layer | five new |
+
+**A4's noise is fixed before any run:** each of A2's layer neurons is recorded in the starting cell (the generalist in
+both swimmers, the readout silent) on stage 10b's validation starts, and its noise signal is an Ornstein–Uhlenbeck
+process with that neuron's mean, standard deviation and autocorrelation time, from a noise stream of its own.
+
+## 4. The searches
+
+As stage 10b's master runs, so that A0 is comparable: CMA-ES, 96 cells a generation on 8 starts (2 in each trained
+world), 400 generations, both harms eased in over the first 100, the champion chosen from generation 101 on stage 10b's
+validation starts. First steps 0.02 of range for the seekers and the readout, 0.3 for the master's own genes (stage
+10b's steps variant). New seeds for the new arms.
+
+## 5. The test
+
+- **Stage 10b's test** on every champion: seed 95, starts 51 to 150 in the four trained worlds, the same bars; and stage
+  10e's five held-back worlds (seed 97). Both paired by start with A0's records.
+- **Readings** on starts 51 to 100:
+  - the layer's measured loop gain during the lives (stage 12's measure), to see where the layer actually sits;
+  - the readout cut (the master hears nothing from the layer);
+  - **the swap:** each A2 champion with its layer replaced by A4's matched noise, the readout unchanged. If the
+    critical champion keeps its fitness on noise, noise is what it uses.
+
+## 6. Criteria (fixed now)
+
+A wiring's median champion is the third of its five by mean fitness over the four trained worlds; differences are of
+that mean, paired by start, with 95% bootstrap intervals.
+
+- **C1, criticality helps:** A2 beats A0, and beats A1 and A3.
+- **C2, by noise:** A4 beats A0, and A4 is level with A2 (the interval spans 0).
+
+| C1 | C2 | reading |
+|---|---|---|
+| holds | holds | the critical layer helps, and matched noise does as well: noise is the mechanism, as the owner expects |
+| holds | fails | the critical layer helps, but not through noise: through its sensitivity or memory |
+| fails | holds | noise helps, and criticality adds nothing to it |
+| fails | fails | neither helps here |
+
+The swap reading (§5) is the second, direct test of the mechanism: a critical champion that keeps its fitness on
+matched noise uses the layer as noise.
+
+## 7. Predictions (mine)
+
+1. **C1 fails:** A2 is within 0.02 of A0, and of A1.
+2. **A3, chaotic, is below A0:** its irregular signal is something the search has to learn to ignore.
+3. **A4, matched noise, is below A0,** since noise costs good cells (D116).
+4. **The layer sits below its nominal gain during the lives:** the measured median g of A2's layer is between 0.5 and
+   1.0, because the cores' drive pushes its neurons away from the middle of their range.
+5. **The readouts stay small** in every arm: cutting them costs each median champion less than 0.03.
+6. **If any arm gains, it gains under flickering clouds,** the master's weakest world (0.407).
+
+## 8. What it cannot show
+
+- Criticality as power laws: 32 neurons are too few. g₀ is a setting, and the measured g says where the layer sits.
+- Anything about a layer that is searched, not fixed. A sixth arm in which evolution sets g₀ itself (one gene) would ask
+  whether it goes to the critical point; it is left as an option.
+- Any other place for the layer, or any wiring but the master.
+
+## 9. The build, and the terms (the owner's word before anything)
+
+- **Build, here and free:** a new mode `k-masterlayer` in `protocell/keeper.py` (the layer fixed from the seed and g₀,
+  the readout in the genome); a noise source for A4 in the reference and the compiled life (`tools/make_fast2.py`),
+  each held bit for bit to the other by tests; A4's matching measured from the starting cell; the runner and the test as
+  stage 10b's.
+- **A pilot:** one run each of A2 and A4 on two cpu5c 16-vCPU pods at $0.56/h. The layer makes a cell about 1.6 times
+  as long to simulate as the master (84 neurons against 52), so a run takes about 80 minutes: about $1.60 expected,
+  worst $2.80 with 2.5 h deadlines. Rule: each pilot run's champion must survive at least half the validation starts in
+  three of four worlds, as the master's did.
+- **The runs:** the other 18 (A1 and A3 five each, A2 and A4 four more each, the pilot pair standing as replicate 1),
+  two a pod with 3.5 h deadlines: about $14 expected, worst about $18.
+- **The test:** one pod, about $1, worst $1.68.
