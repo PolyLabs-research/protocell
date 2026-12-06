@@ -1,0 +1,151 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-ch3/experiments/stage12_look.py --part run --workers 2",
+ "created_at": "2026-12-06T17:19:41+00:00",
+ "git": {
+  "branch": "stage12",
+  "dirty": false,
+  "sha": "f6bd632e8d8be5c122208d2efb37fe31d2d86b13"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage12/look",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage12/look",
+ "seeds": [
+  95,
+  121
+ ],
+ "settings": {
+  "conditions": [
+   "as it is",
+   "sensor noise off",
+   "rotation noise off",
+   "both off",
+   "draw 1",
+   "draw 2"
+  ],
+  "engine": "the reference (protocell.sim.simulate)",
+  "every": 300,
+  "first_starts": 16,
+  "groups": {
+   "10 apart": [
+    "apart 10101",
+    "apart 10102",
+    "apart 10103",
+    "apart 10104",
+    "apart 10105"
+   ],
+   "10 bolted": [
+    "bolted 10121",
+    "bolted 10122",
+    "bolted 10123",
+    "bolted 10124",
+    "bolted 10125"
+   ],
+   "10 grown": [
+    "grown 10131",
+    "grown 10132",
+    "grown 10133",
+    "grown 10134",
+    "grown 10135"
+   ],
+   "10 master": [
+    "master 10151",
+    "master 10152",
+    "master 10153",
+    "master 10154",
+    "master 10155"
+   ],
+   "10 masterhears": [
+    "masterhears 10161",
+    "masterhears 10162",
+    "masterhears 10163",
+    "masterhears 10164",
+    "masterhears 10165"
+   ],
+   "10 masterhears_small": [
+    "masterhears_small 10161",
+    "masterhears_small 10162",
+    "masterhears_small 10163",
+    "masterhears_small 10164",
+    "masterhears_small 10165"
+   ],
+   "10 mastershapes": [
+    "mastershapes 10171",
+    "mastershapes 10172",
+    "mastershapes 10173",
+    "mastershapes 10174",
+    "mastershapes 10175"
+   ],
+   "10 one": [
+    "one 10141",
+    "one 10142",
+    "one 10143",
+    "one 10144",
+    "one 10145"
+   ],
+   "10 wire": [
+    "wire 10111",
+    "wire 10112",
+    "wire 10113",
+    "wire 10114",
+    "wire 10115"
+   ],
+   "11 grown": [
+    "grown 11011 (11)",
+    "grown 11012 (11)",
+    "grown 11013 (11)",
+    "grown 11014 (11)",
+    "grown 11015 (11)"
+   ],
+   "11 master": [
+    "master 11031 (11)",
+    "master 11032 (11)",
+    "master 11033 (11)",
+    "master 11034 (11)",
+    "master 11035 (11)"
+   ],
+   "11 one": [
+    "one 11021 (11)",
+    "one 11022 (11)",
+    "one 11023 (11)",
+    "one 11024 (11)",
+    "one 11025 (11)"
+   ],
+   "reference": [
+    "reference 8219"
+   ]
+  },
+  "quick": false,
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 9487.560286045074,
+  "workers": 2
+ }
+}
