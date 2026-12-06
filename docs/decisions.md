@@ -4861,3 +4861,14 @@ outcome and a look at how the champions die in the plan's §5a.
    other ways (learning within a lifetime, more than one cell).
 
 **Impact:** this entry; `docs/prereg/stage11.md` §12; `docs/data/stage11/`; `docs/chapter3.md`; `README.md`.
+
+## D114 — The owner's word: stage 11 merged; the research holds here for now
+
+**Date:** 2026-12-06  
+**Why:** D113 C.
+1. **His answer:** "Merge, and hold for now. Give me an html that visually explains where we're up to with this research."
+2. **Done:** `chapter3` fast-forwarded into `main` (stage 11: its plan, code, tests, data and write-up). Nothing is
+   running and nothing new is planned; D113 C.2's options stay open for when he picks the work up again.
+3. **The page he asked for** is made outside the repository: a summary of where the project stands, from this log.
+
+**Impact:** this entry; `main`.
