@@ -45,7 +45,7 @@ the keeper and the links are there from generation 1. Grown and master both work
 - The master from nothing is level with chapter 2's bolted cell (−0.016 [−0.034, +0.002]).
 - In the five held-back worlds the order is the same.
 - All three wirings are integrated: told a fixed state, or with their senses held, they lose 0.10 to 0.25.
-- Every master grown from nothing has one complete swimmer (0.51 to 0.60 alone) and one that is not (about 0.09 alone).
+- Every master grown from nothing has one complete swimmer (0.44 to 0.60 alone; corrected 2026-12-06) and one that is not (about 0.09 alone).
 
 ## What this does and does not show
 

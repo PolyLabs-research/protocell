@@ -4872,3 +4872,8 @@ outcome and a look at how the champions die in the plan's §5a.
 3. **The page he asked for** is made outside the repository: a summary of where the project stands, from this log.
 
 **Impact:** this entry; `main`.
+4. **A correction to D113 (2026-12-06), found while checking the numbers for the page.** D113 A.6 gives the masters'
+   complete swimmer, alone and without harm, as 0.51 to 0.60. Master 11032's scores 0.437, so the range is **0.44 to
+   0.60** (`docs/data/stage11/test/summary.json`, integration, seekers alone). The partner's range (0.08 to 0.11) and
+   the reading stand. The plan's §12 and `docs/chapter3.md` carry the corrected range.
+

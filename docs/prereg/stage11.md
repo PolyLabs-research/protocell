@@ -223,7 +223,7 @@ Chapter 2's medians (from the finished swimmer), on the same starts: bolted 0.50
   4 of 5. One run each of grown and one gives a cell that dies everywhere.
 - **Integrated, all three** (told any fixed state, or with the senses held, they lose 0.10 to 0.25 on average).
 - **What the seekers became:** grown's seeker alone, without harm, scores 0.15 to 0.35 and one's 0.15 to 0.47: neither is
-  a complete swimmer apart from the rest. **In every master, one swimmer alone is a complete swimmer (0.51 to 0.60) and the
+  a complete swimmer apart from the rest. **In every master, one swimmer alone is a complete swimmer (0.44 to 0.60; corrected 2026-12-06, D114) and the
   other is not (0.08 to 0.11):** it grows one swimmer and a partner that only modifies it.
 
 **In the held-back worlds** (stage 10e's starts): the same order. Grown from nothing 0.338, one 0.419, master 0.425 at
