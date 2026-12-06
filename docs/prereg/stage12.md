@@ -84,3 +84,46 @@ Here, on the reference simulator, one process beside the governor (`governor2.sh
 The plan for the five-arm test, a draft for the owner, written after this look has been read: no layer, a fixed random
 layer between the swimmers' cores and the master at three gains (ordered, critical, chaotic), and that layer replaced by
 noise matched to the critical layer's output.
+
+## 9. Outcome (2026-12-06; a look)
+
+**Ran:** here at `f6bd632` from a clean tree, one unit beside the governor, 2 h 38 min; the data `c360893`; the reading
+here (`docs/data/stage12/look/summary.json`). **Every life as it is equals its test's record** (3,904 of 3,904, to
+twelve digits). Disclosed: a timing run of one job before the look showed me eight lives' median g (0.10 to 0.21, stage
+10b's grown at home); the predictions were already committed.
+
+**Where the cells sit:**
+- **Every champion is ordered.** The median loop gain g lies between 0.03 and 0.80, and none of the 60 is near 1.
+  The share of readings with g above 1 runs from 1% to 29%.
+- **By group:** stage 10b's wirings 0.03 to 0.42; the richer masters 0.09 to 0.39; grown from nothing 0.07 to 0.46,
+  one 0.08 to 0.29, and the master from nothing 0.21 to 0.80. The cells from nothing sit a little nearer 1: median g
+  0.213 against chapter 2's 0.174, and above 1 for 8% of readings against 4%. The reference generalist: 0.141.
+- **Closeness to criticality goes with nothing measured here:** with fitness, rank correlation −0.064; with how varied
+  the outcomes are across noise draws, +0.018.
+
+**What the noise does** (64 paired lives a cell, starts 51 to 66 in the four worlds):
+- **The sensor noise off:** 44 of 60 champions score higher, most by under 0.03. The effect is much smaller than stage
+  3c's (0.364 to 0.651), where the cell read direction across its wall.
+- **The rotation noise off:** the mean change is −0.002, but it hides a wide spread: master 11032 loses 0.277, one
+  11023 0.144, grown 11012 0.112, masterhears 10163 0.107 and one 11024 0.084.
+- **Both off:** 29 champions score higher with an interval clear of zero, and **9 score lower**: apart 10101 and 10105,
+  masterhears 10161 and 10163 (stage 10c, which never came to use the body), and from nothing grown 11012, one 11021,
+  11023 and 11024, and master 11032. **None of the 35 champions of chapter 2's other wirings** (one wire, bolted,
+  grown, one, master, mastershapes, masterhears started small) is worse without noise.
+
+**Predictions:** 1 to 5 hold (1 more strongly than written: 60 of 60 below 1; 5 holds on average only). **6 and 7
+fail:** noise helps 9 champions, not at most 3; and cells nearer g = 1 are no more varied.
+
+**After the fact, not predicted:** how much a cell relies on the noise does not go with its g (rank correlation
+−0.052), and goes weakly with its share of readings above 1 (−0.29: cells that are above 1 more often lose a little
+more without noise).
+
+**Reading:**
+1. **Evolution did not choose criticality here.** Every cell it made, in every wiring and both chapters, damps a
+   change in its network's state strongly. A critical layer would put the network where none of these searches went.
+2. **The noise that helps is in how the body turns, not in what it senses, and it helps the weaker cells.** The cells
+   that rely on it are those without the body-using solution: no links, the masters that never came to use the body,
+   and runs from nothing. The good cells all do better without noise. One reading, not tested: random turning is
+   part of how a cell without direction searches.
+3. **For the owner's hypothesis:** nothing here links criticality to noise, or to fitness, in these cells. That says
+   where evolution left them, not what a critical layer would do. The five-arm test is the way to ask it.

@@ -4903,3 +4903,30 @@ and a master network."
    its terms.
 
 **Impact:** this entry; `docs/prereg/stage12.md`.
+
+## D116 — Stage 12's look: every evolved cell is ordered, far from criticality; noise helps nine weaker cells through the body's turning, and costs the good ones
+
+**Date:** 2026-12-06  
+**Why:** D115.
+**Ran:** `experiments/stage12_look.py` here at `f6bd632` (2 h 38 min); the data `c360893`; the outcome in
+`docs/prereg/stage12.md` §9.
+
+### A. Measured
+1. **The lives as they are equal the tests' records** (3,904 of 3,904).
+2. **All 60 champions are ordered:** median loop gain 0.03 to 0.80, none near 1. Cells from nothing sit a little
+   nearer (median 0.213 against 0.174).
+3. **Closeness to g = 1 goes with neither fitness (−0.064) nor how varied the outcomes are (+0.018).**
+4. **Noise:** with both noises off 29 champions do better and 9 worse, the 9 all weaker cells (apart, stage 10c's
+   masterhears, five from nothing), and mostly through the rotation noise; none of the 35 champions of chapter 2's
+   other wirings does worse.
+5. **Predictions:** 1 to 5 hold; 6 and 7 fail.
+
+### B. Reading
+1. Evolution in this cell and world did not choose criticality; the hypothesis is not tested by that.
+2. The noise that helps is the body's random turning, and it helps cells that lack a better way to find the light.
+
+### C. Next
+1. The plan for the five-arm test, a draft for the owner, follows (`docs/prereg/stage13.md`); its arms and terms are
+   his to agree.
+
+**Impact:** this entry; `docs/prereg/stage12.md` §9; `docs/data/stage12/look/`.
