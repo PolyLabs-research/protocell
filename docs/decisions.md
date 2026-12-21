@@ -5026,3 +5026,23 @@ and a master network."
    place; or hold.
 
 **Impact:** this entry; `docs/prereg/stage13.md` §11; `docs/data/stage13/`.
+
+## D121 — The owner's word: stages 12 and 13 merged; two looks before a supervisor over frozen cells
+
+**Date:** 2026-12-21  
+**Why:** D120 C.
+1. **What was put to him:** after stage 13 he asked for ideas from his Geometric AI research, where small readers
+   and exact parts are attached to a frozen network, and a small supervisor chooses among frozen specialists. Put to
+   him: a supervisor over frozen champions here, with two looks first; and a look at the records already made (not a
+   result): over all 80 champions, the best cell for each world, picked on starts 51 to 100 and scored on 101 to 150,
+   averages 0.586 over the four trained worlds, against 0.567 for the best single cell and 0.591 for the bars.
+2. **His answer:** "Two free looks, it's ok for this to be public, merge".
+3. **How I read it:**
+   - **Merge:** `stage12` (stages 12 and 13) fast-forwarded into `main`, with the chapter 3 write-up and the README
+     brought up to date.
+   - **Two free looks, as stage 14,** planned with predictions before they run, here and free: where a signal can act
+     in a swimmer, and what can be read from a cell's states (`docs/prereg/stage14.md`).
+   - **Public:** this record may say where the two methods come from. No result or design of that programme is copied
+     here; it stays under its own hold.
+
+**Impact:** this entry; `main`; `docs/chapter3.md`, `README.md`.

@@ -1,7 +1,8 @@
-# Chapter 3, so far: both systems grown from nothing (stage 11)
+# Chapter 3, so far: both systems grown from nothing, and criticality (stages 11 to 13)
 
-**Written:** 2026-12-05, from the decisions log (D107, D110 to D113) and the data under `docs/data/stage11/`. It adds no
-result; each number is from the entry named beside it.
+**Written:** 2026-12-05, from the decisions log (D107, D110 to D113) and the data under `docs/data/stage11/`; stages 12
+and 13 added 2026-12-21 (D115 to D120, `docs/data/stage12/`, `docs/data/stage13/`). It adds no result; each number is
+from the entry named beside it.
 
 ## The question
 
@@ -19,6 +20,10 @@ grown together, one network, and a master over two swimmers.
 | does grown together beat a master, both from nothing | No. The master beats it by 0.130, and one network beats it by 0.074 | D113 |
 | are the systems integrated | Yes, in all three wirings | D113 |
 | what does the master grown from nothing build | One complete swimmer and a partner that only modifies it, in every run | D113 |
+| do the evolved cells sit near criticality | No. All 60 champions are ordered: their networks' loop gain is 0.03 to 0.80, where 1 is critical | D116 |
+| does noise help them | It costs the good cells and helps nine weaker ones, through the body's random turning | D116 |
+| does a critical layer between the swimmers and the master help | No: 0.503 against 0.526 with no layer, level with an ordered layer and below an over-driven one | D120 |
+| does noise do the layer's job | No across the arm (0.490). In the one cell that relies on its critical layer, matched noise gives back about two-thirds of it | D120 |
 
 ## 1. The first pilot: the harm from the start (D110)
 
@@ -47,14 +52,45 @@ the keeper and the links are there from generation 1. Grown and master both work
 - All three wirings are integrated: told a fixed state, or with their senses held, they lose 0.10 to 0.25.
 - Every master grown from nothing has one complete swimmer (0.44 to 0.60 alone; corrected 2026-12-06) and one that is not (about 0.09 alone).
 
+## 4. Where the evolved cells sit, and what noise does to them (stage 12; D115, D116)
+
+The owner's hypothesis: criticality will help the cell, and it will help by introducing noise. A look first, at the
+sixty champions of chapters 2 and 3 and the reference generalist.
+
+- **Every champion is ordered.** A network's loop gain is 1 at the critical point; theirs lie between 0.03 and 0.80.
+  Closeness to 1 goes with neither fitness nor how varied a cell's outcomes are.
+- **With all noise off, 29 champions do better and 9 do worse.** The nine are weaker cells (no links, masters that never
+  came to use the body, runs from nothing), and what they rely on is the body's random turning. None of the 35
+  champions of chapter 2's stronger wirings needs noise.
+
+## 5. A critical layer, and noise in its place (stage 13; D117 to D120)
+
+A fixed random layer of 32 neurons between the master's two swimmers and the master, with a readout to the master that
+starts silent; and the same place filled by noise matched to the critical layer's output. Five arms, five runs each, as
+stage 10b's master runs.
+
+- **The plan's first settings did not make the regimes they named** (amendment A1): in operation all three were
+  ordered, and a layer of this kind limits itself near a loop gain of 1. The critical layer was calibrated to operate at
+  0.99, the ordered one at 0.54, and the third arm became an over-driven layer (0.21, most of its neurons pinned).
+- **Medians in the trained worlds:** no layer 0.526, ordered 0.509, critical 0.503, over-driven 0.523, noise 0.490.
+  The critical arm is below no layer (−0.023 [−0.039, −0.006]); noise is below both.
+- **Few champions use their layer.** One critical champion does (0.477, and 0.194 with its readout cut); with matched
+  noise in the layer's place it keeps about two-thirds of what the layer is worth.
+- **A trade between worlds:** the ordered, critical and noise arms' median cells do better under flickering clouds
+  (+0.12 to +0.13) and much worse when shaded (−0.22), where the plain master's lead came from.
+
 ## What this does and does not show
 
 - **Shown:** in this cell, world and search, building both systems together from the start gives worse cells than
   growing one part first, in every wiring. The wiring that does best from nothing grows a part first by itself.
+- **Shown:** evolution here left every cell ordered, and a layer held at the critical point between the swimmers and
+  the master does not help; nor does matched noise in its place.
 - **Not shown:** why the grown runs fail more often; whether another search (per-part steps, a larger population, more
-  generations) would change the order; anything beyond five runs a wiring.
+  generations) would change the order; anything beyond five runs a wiring; criticality anywhere else in the cell, or
+  as power laws (the networks are too small); noise put into the cell's beating directly.
 
 ## Cost
 
-The first pilot $0.58; the amended pilot $2.31; the other thirteen runs about $11.40; the test $0.60. Every launch
+Stage 11: the first pilot $0.58; the amended pilot $2.31; the other thirteen runs about $11.40; the test $0.60. Stage
+12 ran here. Stage 13: the pilot about $1.50, the other eighteen runs about $14, the test about $1.10. Every launch
 agreed first.
