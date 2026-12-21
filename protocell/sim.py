@@ -40,6 +40,11 @@ STREAM_SENSORS = "sensors"
 STREAM_MOTION = "motion"
 STREAM_BEATS = "beats"
 STREAM_WALK = "walk"  # B7's run directions (docs/prereg/stage3c.md §5)
+STREAM_LAYER = "layer"  # stage 13's master-noise: one key a life, from which every draw is a hash (layer_draws)
+# splitmix64's constants: the draws of stage 13's noise are hashes of a counter, so the reference and the compiled life
+# make the same bits with integer arithmetic alone (protocell/fast2.py's _layer_xi is the same function, scalar)
+_GAMMA, _MIX1, _MIX2 = np.uint64(0x9E3779B97F4A7C15), np.uint64(0xBF58476D1CE4E5B9), np.uint64(0x94D049BB133111EB)
+_SQRT12 = 3.4641016151377544  # math.sqrt(12): a uniform draw on [-1/2, 1/2) times this has variance 1
 BASELINE_CELL_ID = 0  # B0–B2 share this id, so every baseline (and every reflex gain) sees the same noise on a start
 STARVED, BURNT = 1, 2  # a death's cause
 Observer = Callable[[int, Mapping[str, Any]], None]
@@ -521,13 +526,28 @@ class BodyRule(HoldLevel):
         return np.where(self.feeding & (self.damage < self.hurt), self.target, self.low)
 
 
+def layer_key(seed: int, cell_id: int, number: int) -> np.uint64:
+    """A life's key for stage 13's noise: one draw from stream ``layer`` keyed as the other noise is, by (cell, start)."""
+    return stream(seed, STREAM_LAYER, (int(cell_id), int(number))).integers(0, 2 ** 64, dtype=np.uint64, endpoint=False)
+
+
+def layer_draws(keys: np.ndarray, tick: int, count: int) -> np.ndarray:
+    """Tick ``tick``'s ``count`` draws for each life, ``(P, count)``: splitmix64 of key + tick count + j, its top 53 bits
+    a uniform number u in [0, 1), and (u - 1/2) sqrt(12), of mean 0 and variance 1."""
+    z = np.asarray(keys, dtype=np.uint64)[:, None] + np.uint64(tick * count) + np.arange(count, dtype=np.uint64)[None, :] + _GAMMA
+    z = (z ^ (z >> np.uint64(30))) * _MIX1
+    z = (z ^ (z >> np.uint64(27))) * _MIX2
+    z = z ^ (z >> np.uint64(31))
+    return ((z >> np.uint64(11)).astype(np.float64) * (1.0 / 9007199254740992.0) - 0.5) * _SQRT12
+
+
 class Network(Controller):
     """The cell of §3: the CTRNN's wall outputs are the beats. The state starts at y = 0; the output sigma(y + bias)
     is computed after each update and serves both as this tick's beats and as the next update's input (§11 C1).
     With ``cfg.sensing == "relative"`` (stage 5) the wall takes in each node's light relative to the cell's recent mean
     light (``protocell.config.Config``), the level kept by the cell and starting at its first reading."""
 
-    def __init__(self, cfg: Config, params: Params) -> None:
+    def __init__(self, cfg: Config, params: Params, noise_keys: Optional[np.ndarray] = None) -> None:
         if cfg.sensing not in ("absolute", "relative"):
             raise ValueError(f"sensing is 'absolute' or 'relative', not {cfg.sensing!r}")
         if cfg.sensing == "relative" and not (cfg.adapt_tau >= 1.0 and cfg.sense_floor > 0.0 and cfg.level_floor > 0.0):
@@ -547,6 +567,15 @@ class Network(Controller):
         theta = node_angles(cfg)
         self.cos_t, self.sin_t = np.cos(theta)[None, :], np.sin(theta)[None, :]  # stage 10c's shaped mix
         self.state: Optional[Tuple[np.ndarray, np.ndarray]] = None
+        # stage 13's master-noise: these neurons follow their processes, each starting at its mean
+        self.noise_rows = None
+        if params.noise_at is not None:
+            if noise_keys is None or len(noise_keys) != self.y.shape[0]:
+                raise ValueError("a cell with noise neurons needs one noise key a life")
+            self.noise_rows = slice(params.noise_at, params.noise_at + len(params.noise_mean))
+            self.noise_keys = np.asarray(noise_keys, dtype=np.uint64)
+            self.y[:, self.noise_rows] = params.noise_mean
+            self.output[:, self.noise_rows] = np.minimum(np.maximum(self.y[:, self.noise_rows], 0.0), 1.0)
 
     def body(self, energy: np.ndarray, damage: np.ndarray) -> None:
         self.state = (energy, damage)
@@ -571,8 +600,15 @@ class Network(Controller):
         if self.reads_body:
             energy, damage = self.state
             inputs = inputs + (self.params.body[:, :, 0] * energy[:, None] + self.params.body[:, :, 1] * damage[:, None])
+        rows = self.noise_rows
+        before = None if rows is None else self.y[:, rows].copy()
         self.y = ctrnn_step(self.y, self.output, self.Wt, self.params.tau, inputs)
+        if rows is not None:  # stage 13: x <- mean + a (x - mean) + c xi, in place of the step
+            p = self.params
+            self.y[:, rows] = p.noise_mean + p.noise_a * (before - p.noise_mean) + p.noise_c * layer_draws(self.noise_keys, tick, len(p.noise_mean))
         self.output = sigmoid(self.y + self.params.bias)
+        if rows is not None:
+            self.output[:, rows] = np.minimum(np.maximum(self.y[:, rows], 0.0), 1.0)
         if second is not None:  # the beats are the second swimmer's, moved toward the first's by the mixer's output
             mine, other = self.output[:, :self.n_wall], self.output[:, second:second + self.n_wall]
             mx = self.params.mixer
@@ -642,7 +678,8 @@ def build_controller(cfg: Config, spec: Mapping[str, Any], population: int, seed
             params = apply_removal(cfg, params, spec["removal"])
         if spec.get("hold"):
             params = hold_at_average(cfg, params, spec["hold"]["pathway"], spec["hold"]["means"])
-        return Network(cfg, params)
+        noise_keys = None if params.noise_at is None else np.array([layer_key(seed, c, s) for c, s in keys], dtype=np.uint64)
+        return Network(cfg, params, noise_keys)
     raise ValueError(f"unknown controller {kind!r}")
 
 

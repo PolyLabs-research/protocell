@@ -28,6 +28,27 @@ def test_the_gain_of_a_known_loop() -> None:
     assert np.allclose(batched_matvec(c.Wt, c.output), [[w / 2, w / 2]]) and sigmoid(np.zeros(1))[0] == 0.5
 
 
+def test_the_readings_match_the_update_s_own_matrix() -> None:
+    """The readings use W as the update applies it (to row from column). With the slopes D and the time constants
+    diagonal, the transposed form has the same eigenvalues (D J D^-1 is the transposed form's transpose, up to a cyclic
+    swap), so stage 12's readings, made with it, are the same: checked here on a lopsided W with unequal slopes."""
+    class C:
+        pass
+    c = C()
+    W = np.array([[0.0, 12.0, -3.0], [2.0, 0.0, 7.0], [-9.0, 1.0, 4.0]])
+    o = np.array([[0.3, 0.6, 0.9]])
+    c.Wt, c.output, c.y = np.transpose(W)[None], o, np.zeros((1, 3))
+    c.params = C()
+    c.params.tau = np.array([[1.0, 10.0, 100.0]])
+    gain = look.Gain(1, 1)
+    gain(0, {"active": np.array([True]), "alive": np.array([True]), "controller": c})
+    D = (o * (1 - o))[0]
+    for M in (W * D[None, :], W.T * D[None, :]):  # the update's own matrix, and the transposed form stage 12 read
+        J = np.diag(1.0 / c.params.tau[0]) @ (-np.eye(3) + M)
+        assert gain.unstable[0][0] == bool(np.linalg.eigvals(J).real.max() > 0.0)
+        assert abs(gain.g[0][0] - np.linalg.eigvals(M).real.max()) < 1e-9
+
+
 def test_the_look_runs_end_to_end(tmp_path) -> None:
     fake_runs(tmp_path)
     fake_rich(tmp_path)

@@ -38,9 +38,11 @@ def life(cfg, mode: str, genome: np.ndarray, starts=None):
 
 
 def test_each_wiring_has_the_genes_its_plan_names() -> None:
+    layered = {"k-" + w: 301 + 4 * keeper.LAYER for w in keeper.LAYERS}  # stage 13: the master and its readout
     assert {m: keeper.layout(CFG, m).length for m in keeper.MODES} == {"k-apart": 167, "k-wire": 175, "k-bolted": 96, "k-grown": 231,
-                                                                         "k-one": 271, "k-master": 301, "k-masterhears": 365, "k-mastershapes": 301}
-    masters = {"k-" + w: 2 * PER + 4 for w in keeper.MASTERS}
+                                                                         "k-one": 271, "k-master": 301, "k-masterhears": 365, "k-mastershapes": 301,
+                                                                         **layered}
+    masters = {"k-" + w: 2 * PER + (keeper.LAYER if w in keeper.LAYERS else 0) + 4 for w in keeper.MASTERS}
     assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, **masters}
     for m in keeper.MODES:
         lay, (lo, hi) = cell.layout(CFG, m), cell.genome_ranges(CFG, m)
@@ -95,9 +97,13 @@ def test_the_only_weights_between_the_systems_are_the_wirings_own() -> None:
         m = keeper.layout(cfg, mode).neurons
         assert p.W.shape == (3, m, m) and p.body.shape == (3, m, 2)
         own = np.zeros((m, m), dtype=bool)
-        for a in range(0, m - keeper.KEEPER, PER):  # each seeker's own weights, as the cell of one system has them
+        wiring = keeper.wiring_of(mode)
+        for a in range(0, PER * (2 if wiring in keeper.MASTERS else 1), PER):  # each seeker's own weights, as one system's cell has them
             own[a:a + PER, a:a + PER] = cell.topology_mask(cfg)
         own[m - keeper.KEEPER:, m - keeper.KEEPER:] = True
+        if wiring in keeper.LAYERED:  # stage 13's fixed layer: from both swimmers' cores, and its own links
+            rows = slice(2 * PER, 2 * PER + keeper.LAYER)
+            own[rows, N:PER] = own[rows, PER + N:2 * PER] = own[rows, rows] = True
         allowed = own | keeper.free_links(cfg, mode)
         assert not np.any(p.W[:, ~allowed]) and np.all(p.W[:, keeper.free_links(cfg, mode)] != 0.0)
         senses = np.zeros(m, dtype=bool)

@@ -35,14 +35,26 @@ from protocell.fast import (C_ADAPT, C_C0, C_C1, C_CLAMP, C_DAMAGE_AT, C_DAMAGE_
                             S_SCALE, S_X, S_Y)
 
 
+@njit(nogil=True, cache=True)
+def _layer_xi(key, idx):
+    """``protocell.sim.layer_draws`` for one draw: splitmix64 of key + idx, its top 53 bits a uniform number u in
+    [0, 1), and (u - 1/2) sqrt(12). Integer arithmetic, so it is the reference's draw bit for bit."""
+    z = key + np.uint64(idx) + np.uint64(0x9E3779B97F4A7C15)
+    z = (z ^ (z >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
+    z = (z ^ (z >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
+    z = z ^ (z >> np.uint64(31))
+    return (float(z >> np.uint64(11)) * (1.0 / 9007199254740992.0) - 0.5) * 3.4641016151377544
+
+
 '''
 
 DOC = '''    """``protocell.fast._life`` for stage 10's world and stage 10b's cells: the reserve that did not fit under the cap
     harms; every neuron takes in the reserve and the damage through ``body``; and where the cell has a second swimmer
     (``wall2`` its wall's first neuron, ``gain2s`` its sensory gain, ``mixer`` the neuron that mixes) the beats are the
     second's moved toward the first's, by a mix that varies around the wall where ``shaped`` (stage 10c). ``wall2`` and
-    ``mixer`` are -1 for a cell with one swimmer. The two last
-    arguments are scratch too. Everything else is that function, line for line."""
+    ``mixer`` are -1 for a cell with one swimmer. Stage 13's master-noise: from neuron ``nat`` (-1: none) on, its
+    neurons follow random processes (``nmean``, ``na``, ``nc``, the life's key in ``nkey``) in place of the step. The
+    three last arguments are scratch too. Everything else is that function, line for line."""
 
 '''
 
@@ -53,19 +65,30 @@ _life2_cpu = njit(nogil=True, cache=True)(_life2)
 
 @njit(nogil=True, cache=True)
 def run_cpu(cells, tracks, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
-            body, gain2s, wall2, mixer, shaped):
+            body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey):
     nx, ny, lt, xs, tmp, dr, bt = np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n)
-    acc, y, o = np.empty(m), np.empty(m), np.empty(m)
+    acc, y, o, nz = np.empty(m), np.empty(m), np.empty(m), np.empty(nmean.shape[0])
     for l in range(cells.shape[0]):
         _life2_cpu(l, cells[l], tracks[l], n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot,
-                   out, ys, os_, body, gain2s, wall2, mixer, shaped, nx, ny, lt, xs, tmp, acc, y, o, dr, bt)
+                   out, ys, os_, body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey, nx, ny, lt, xs, tmp, acc, y, o, dr, bt, nz)
 '''
 
 SWAPS = (
     ('''def _life(l, cell, track, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
           nx, ny, lt, xs, tmp, acc, y, o):''',
      '''def _life2(l, cell, track, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
-           body, gain2s, wall2, mixer, shaped, nx, ny, lt, xs, tmp, acc, y, o, dr, bt):'''),
+           body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey, nx, ny, lt, xs, tmp, acc, y, o, dr, bt, nz):'''),
+    ('''        for i in range(m):
+            y[i] = 0.0
+            o[i] = 1.0 / (1.0 + math.exp(-min(max(0.0 + bias[cell, i], -500.0), 500.0)))
+''', '''        for i in range(m):
+            y[i] = 0.0
+            o[i] = 1.0 / (1.0 + math.exp(-min(max(0.0 + bias[cell, i], -500.0), 500.0)))
+        if nat >= 0:  # stage 13's master-noise: its neurons start at their means (sim.Network)
+            for j in range(nmean.shape[0]):
+                y[nat + j] = nmean[j]
+                o[nat + j] = min(max(nmean[j], 0.0), 1.0)
+'''),
     ('''    strict = consts[C_STRICT] != 0.0
 ''', '''    strict = consts[C_STRICT] != 0.0
     overflow_harm = consts[C_OVERFLOW]
@@ -87,16 +110,25 @@ SWAPS = (
             y[i] = y[i] + (-y[i] + acc[i] + xs[i]) / tau[cell, i]
         for i in range(n, m):
             y[i] = y[i] + (-y[i] + acc[i] + 0.0) / tau[cell, i]
-''', '''        for i in range(n):
+''', '''        if nat >= 0:  # stage 13: x <- mean + a (x - mean) + c xi, from the state before the step (sim.Network.beats)
+            for j in range(nmean.shape[0]):
+                nz[j] = nmean[j] + na[j] * (y[nat + j] - nmean[j]) + nc[j] * _layer_xi(nkey[track], t * nmean.shape[0] + j)
+        for i in range(n):
             y[i] = y[i] + (-y[i] + acc[i] + (xs[i] + (body[cell, i, 0] * energy + body[cell, i, 1] * damage))) / tau[cell, i]
         for i in range(n, m):
             felt = 0.0
             if wall2 >= 0 and i >= wall2 and i < wall2 + n:  # the second swimmer's wall senses the same light
                 felt = gain2 * dr[i - wall2]
             y[i] = y[i] + (-y[i] + acc[i] + (felt + (body[cell, i, 0] * energy + body[cell, i, 1] * damage))) / tau[cell, i]
+        if nat >= 0:
+            for j in range(nmean.shape[0]):
+                y[nat + j] = nz[j]
 '''),
     ('''        # the cilia and the move (motion.cilia_motion, motion.move)
-''', '''        if mixer >= 0:  # the master's mix (sim.Network.beats); stage 10c's shaped mix varies around the wall
+''', '''        if nat >= 0:  # stage 13: the noise neurons' outputs are their processes, kept within 0 and 1
+            for j in range(nmean.shape[0]):
+                o[nat + j] = min(max(y[nat + j], 0.0), 1.0)
+        if mixer >= 0:  # the master's mix (sim.Network.beats); stage 10c's shaped mix varies around the wall
             mix = o[mixer]
             for i in range(n):
                 mi = mix

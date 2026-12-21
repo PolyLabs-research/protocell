@@ -114,3 +114,38 @@ matched noise uses the layer as noise.
 - **The runs:** the other 18 (A1 and A3 five each, A2 and A4 four more each, the pilot pair standing as replicate 1),
   two a pod with 3.5 h deadlines: about $14 expected, worst about $18.
 - **The test:** one pod, about $1, worst $1.68.
+
+**The owner's word on this plan** (2026-12-21): "Agreed proceed". I read it as the build and the pilot on §9's terms;
+the other runs on his word after the pilot's reading (D117).
+
+## 10. Amendment A1: the critical layer calibrated in operation (2026-12-21; before any run)
+
+**What the build found.** In the starting cell (the reference generalist in both swimmers, the readout zero, so the
+layer changes nothing the cell does), on stage 10b's validation starts, the layers as §2 set them do not operate at their
+settings. Five of the generalist's eight core neurons sit at 0 or 1 throughout its lives, and the layer's own links push
+its neurons away from the middle of their range. Read as stage 12 reads a network, the layer's own loop gain in
+operation has median 0.32 at setting 0.5, 0.54 at 1.0 and 0.74 at 1.5, at home and under flicker: all three ordered,
+none critical. Raising the setting raises it only so far. At home the median is 0.90 at setting 2, 0.98 at 3 and 0.85
+at 4, and then falls as the layer's neurons pin at 0 or 1: 0.21 at 6 (74% of their outputs pinned) and 0.13 at 8 (82%). A
+layer of this kind limits itself near 1. An operating gain of 1.5 cannot be reached with it.
+
+**The change, for the pilot's two arms:**
+- **The critical layer's setting is calibrated:** of the settings tried, the one whose median operating loop gain in the
+  starting cell, in the four worlds, lies nearest 1. That is 2.5: median 0.992, quartiles 0.85 to 1.10
+  (`--part calibrate`, `docs/data/stage13/calibration.json`, the settings 0.5 to 3.0). Disclosed: an exploratory sweep
+  in scratch chose it first; the recorded calibration is the same runs and gives the same numbers.
+- **Master-noise's spec is measured from this layer,** as §3 says, now at 2.5 (`--part noise-spec`).
+- **The spec's estimates:** each neuron's mean and spread over every living tick, and its lag-one autocorrelation as the
+  correlation of each tick's output with the tick's before, kept at most 0.9999 so that the process is stationary;
+  both the measured and the used value are recorded.
+- **The noise processes' increments are uniform** with mean 0 and variance 1, from a counter-based hash so that the
+  reference and the compiled life make the same bits. Each process has the mean, spread and lag-one autocorrelation
+  of an Ornstein–Uhlenbeck process with those settings; its values are not exactly normal.
+- **Prediction 4 is restated before any run,** since its setting has changed: during the runs' lives, the critical
+  arm's layer operates at a median loop gain between 0.7 and 1.3.
+- **The ordered and chaotic arms do not run** until their settings are put to the owner with the pilot's outcome. The
+  ordered arm can stay at 0.5 (operating 0.32) or be calibrated to operate at 0.5. A chaotic arm cannot be an operating
+  gain above 1 with this layer. The choices are an over-driven layer (setting 6: operating 0.21, mostly pinned, beyond
+  the critical point and frozen), or chaos measured by how fast nearby states part, a Lyapunov exponent, with a layer of
+  another kind.
+- **The pilot's terms are unchanged** (§9: two pods, worst $2.80).

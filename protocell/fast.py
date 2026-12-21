@@ -38,7 +38,7 @@ from protocell.cell import Params, decode
 from protocell.config import Config
 from protocell.energy import start_energy
 from protocell.rng import stream
-from protocell.sim import STREAM_MOTION, STREAM_SENSORS
+from protocell.sim import STREAM_MOTION, STREAM_SENSORS, layer_key
 from protocell.world import Sky, Starts, daylight, lifetimes, mouth_position, node_angles
 
 # the constants a life reads, in ``consts``
@@ -349,6 +349,7 @@ class Track:
     sched: np.ndarray  # (ticks, N_SCHED)
     sens: np.ndarray  # (ticks, n_wall)
     mot: np.ndarray  # (ticks,)
+    noise_key: int = 0  # stage 13's master-noise: the life's key (protocell.sim.layer_key); unused by every other cell
 
 
 def build_track(cfg: Config, starts: Starts, row: int, seed: int, *, cell_id: int = evolve.NOISE_CELL_ID,
@@ -383,7 +384,7 @@ def build_track(cfg: Config, starts: Starts, row: int, seed: int, *, cell_id: in
     numbers[K_X], numbers[K_Y], numbers[K_HEADING] = one.pos[0, 0], one.pos[0, 1], one.heading[0]
     numbers[K_ENERGY] = start_energy(cfg, one.kind, one.phase)[0]
     numbers[K_SHADE], numbers[K_ETA] = cfg.shade_floor, cfg.eta
-    return Track(T, numbers, sched, np.ascontiguousarray(sens), mot)
+    return Track(T, numbers, sched, np.ascontiguousarray(sens), mot, int(layer_key(seed, cell_id, number)))
 
 
 def stack_tracks(tracks: Sequence[Track]) -> Dict[str, np.ndarray]:
@@ -391,12 +392,14 @@ def stack_tracks(tracks: Sequence[Track]) -> Dict[str, np.ndarray]:
     k, longest, n = len(tracks), max(tr.ticks for tr in tracks), tracks[0].sens.shape[1]
     tracki = np.array([tr.ticks for tr in tracks], dtype=np.int64)
     trackf = np.stack([tr.numbers for tr in tracks])
+    nkey = np.array([tr.noise_key for tr in tracks], dtype=np.uint64)
     if k == 1:  # the usual case on the CPU: no copy
-        return {"tracki": tracki, "trackf": trackf, "sched": tracks[0].sched[None], "sens": tracks[0].sens[None], "mot": tracks[0].mot[None]}
+        return {"tracki": tracki, "trackf": trackf, "sched": tracks[0].sched[None], "sens": tracks[0].sens[None], "mot": tracks[0].mot[None],
+                "nkey": nkey}
     sched, sens, mot = np.zeros((k, longest, N_SCHED)), np.zeros((k, longest, n)), np.zeros((k, longest))
     for i, tr in enumerate(tracks):
         sched[i, :tr.ticks], sens[i, :tr.ticks], mot[i, :tr.ticks] = tr.sched, tr.sens, tr.mot
-    return {"tracki": tracki, "trackf": trackf, "sched": sched, "sens": sens, "mot": mot}
+    return {"tracki": tracki, "trackf": trackf, "sched": sched, "sens": sens, "mot": mot, "nkey": nkey}
 
 
 def cell_arrays(cfg: Config, params: Params) -> Dict[str, np.ndarray]:
@@ -473,8 +476,8 @@ def run_lives(cfg: Config, params: Params, tracks: Sequence[Track], cells: Seque
     consts = constants(cfg, strict)
     n, m = cfg.n_wall, int(params.bias.shape[1])
     second = second_kernel(cfg, params)
-    if m > MAX_NEURONS:
-        raise ValueError(f"at most {MAX_NEURONS} neurons")
+    if m > MAX_NEURONS and device != "cpu":  # the GPU's scratch is a fixed size; the CPU's is made to fit
+        raise ValueError(f"at most {MAX_NEURONS} neurons on the GPU")
     if second and device != "cpu":
         raise ValueError("stage 10's world and cells run on the CPU only")
     if device == "cpu":
@@ -487,11 +490,16 @@ def run_lives(cfg: Config, params: Params, tracks: Sequence[Track], cells: Seque
             from protocell import fast2  # it imports this module
 
             wall2, mixer = (-1 if params.wall2 is None else int(params.wall2)), (-1 if params.mixer is None else int(params.mixer))
+            # stage 13's master-noise: its neurons' processes (none: -1 and arrays of one, unused)
+            nat = -1 if params.noise_at is None else int(params.noise_at)
+            nmean, na, nc = ((np.zeros(1), np.zeros(1), np.zeros(1)) if params.noise_at is None else
+                             (np.ascontiguousarray(params.noise_mean), np.ascontiguousarray(params.noise_a), np.ascontiguousarray(params.noise_c)))
         for t0 in range(0, longest, max(step, 1)):
             if second:
                 fast2.run_cpu(cells_, on_, n, m, t0, t0 + step, consts, arrays["Wt"], arrays["bias"], arrays["tau"], arrays["cellf"], arrays["cta"],
                               arrays["sta"], arrays["theta"], arrays["ct"], arrays["st"], stacked["tracki"], stacked["trackf"], stacked["sched"],
-                              stacked["sens"], stacked["mot"], out, ys, os_, arrays["body"], arrays["gain2"], wall2, mixer, 1 if params.shaped else 0)
+                              stacked["sens"], stacked["mot"], out, ys, os_, arrays["body"], arrays["gain2"], wall2, mixer, 1 if params.shaped else 0,
+                              nat, nmean, na, nc, stacked["nkey"])
                 continue
             _run_cpu(cells_, on_, n, m, t0, t0 + step, consts, arrays["Wt"], arrays["bias"], arrays["tau"], arrays["cellf"], arrays["cta"],
                      arrays["sta"], arrays["theta"], arrays["ct"], arrays["st"], stacked["tracki"], stacked["trackf"], stacked["sched"],

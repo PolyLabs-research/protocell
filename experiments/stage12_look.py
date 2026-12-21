@@ -87,7 +87,9 @@ class Gain:
             return
         c = s["controller"]
         o = c.output[on]
-        m = c.Wt[on] * (o * (1.0 - o))[:, None, :]
+        # the update's matrix: W (to row from column; the controller keeps it transposed) times each neuron's slope. The
+        # transposed form, which stage 12's look read, has the same eigenvalues, so its readings stand (tested).
+        m = np.transpose(c.Wt[on], (0, 2, 1)) * (o * (1.0 - o))[:, None, :]
         g = np.linalg.eigvals(m).real.max(axis=1)
         tau = np.broadcast_to(c.params.tau, c.y.shape)[on]
         j = (m - np.eye(m.shape[1])[None]) / tau[:, :, None]

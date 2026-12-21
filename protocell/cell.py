@@ -117,6 +117,13 @@ class Params:
     gain2: Optional[np.ndarray] = None
     mixer: Optional[int] = None
     shaped: bool = False  # stage 10c's mastershapes: the mix varies around the wall (protocell/keeper.py)
+    # stage 13's master-noise (protocell/keeper.py): from neuron ``noise_at`` on, len(noise_mean) neurons follow random
+    # processes in place of the network's step: x <- mean + a (x - mean) + c xi, the neuron's output x kept within 0 and 1.
+    # Shared by every cell of the population.
+    noise_at: Optional[int] = None
+    noise_mean: Optional[np.ndarray] = None
+    noise_a: Optional[np.ndarray] = None
+    noise_c: Optional[np.ndarray] = None
 
     def __len__(self) -> int:
         return int(self.gain.shape[0])
@@ -125,7 +132,8 @@ class Params:
         idx = np.asarray(list(which), dtype=np.intp)
         return Params(self.W[idx].copy(), self.bias[idx].copy(), self.tau[idx].copy(), self.gain[idx].copy(), self.alpha[idx].copy(),
                       None if self.extra is None else self.extra[idx].copy(), None if self.body is None else self.body[idx].copy(),
-                      self.wall2, None if self.gain2 is None else self.gain2[idx].copy(), self.mixer, self.shaped)
+                      self.wall2, None if self.gain2 is None else self.gain2[idx].copy(), self.mixer, self.shaped, self.noise_at,
+                      self.noise_mean, self.noise_a, self.noise_c)
 
 
 def topology_mask(cfg: Config) -> np.ndarray:

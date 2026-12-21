@@ -39,12 +39,26 @@ Stage 10c's richer masters (docs/prereg/stage10b.md §20), each one change from 
   ``mastershapes``  the mix varies around the wall: at cilium i it is      seeker | seeker_b | keeper
                     m0 + (m1 - 1/2) cos(theta_i) + (m2 - 1/2) sin(theta_i), kept within 0 and 1, with m0, m1, m2 the
                     outputs of the master's first three neurons.
+
+Stage 13's layered masters (docs/prereg/stage13.md), each the master with ``LAYER`` neurons between the swimmers' cores
+and the master, after the second swimmer and before the master (indices 2(N+K) .. 2(N+K)+LAYER-1):
+
+  ``master-ordered``, ``master-critical``, ``master-chaotic``   a fixed random layer: it hears both swimmers' cores and
+                    itself through weights drawn once from ``LAYER_SEED``, its own links scaled so that at the middle of
+                    each neuron's range the loop gain is 0.5, 1.0 or 1.5; the master hears it through a readout.
+                                                                 seeker | seeker_b | keeper | readout (KEEPER x LAYER)
+  ``master-noise``  the layer's place filled by noise: each of its neurons follows its own random process, matched in
+                    mean, spread and lag-one autocorrelation to one neuron of the critical layer (``noise_spec``).
+                                                                 seeker | seeker_b | keeper | readout
 """
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
-from typing import Dict, Tuple
+from functools import lru_cache
+from pathlib import Path
+from typing import Dict, Optional, Tuple
 
 import numpy as np
 
@@ -57,12 +71,23 @@ KEEPER = 4  # the second system's neurons
 SIGNALS = 2  # what it senses: the reserve, the damage
 WIRINGS = ("apart", "wire", "bolted", "grown", "one", "master")
 RICHER = ("masterhears", "mastershapes")  # stage 10c's richer masters (docs/prereg/stage10b.md §20)
-MASTERS = ("master",) + RICHER
-MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER)
+# stage 13: the scale of each layer's own links, as its loop gain at the middle of every neuron's range. The critical
+# layer's is calibrated (plan §10, amendment A1): at 2.5 its loop gain in operation, in the starting cell, has median
+# 0.992. The other two are the plan's first settings, which operate at 0.32 and 0.74; they run only once calibrated.
+LAYERED = {"master-ordered": 0.5, "master-critical": 2.5, "master-chaotic": 1.5}
+NOISY = "master-noise"  # stage 13: noise in the layer's place
+LAYERS = tuple(LAYERED) + (NOISY,)
+MASTERS = ("master",) + RICHER + LAYERS
+MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS)
+LAYER = 32  # the layer's neurons
+LAYER_SEED = 13001  # the layer's fixed weights are drawn once from this seed
+LAYER_IN = 4.0  # the scale of the weights from the swimmers' cores: each is normal with spread LAYER_IN / sqrt(2K)
+LAYER_TAUS = (1.0, 60.0)  # the layer's time constants, spread evenly in logarithm between these, in ticks
+NOISE_SPEC = Path(__file__).resolve().parent.parent / "docs" / "data" / "stage13" / "noise.json"  # master-noise's processes
 BLOCKS = {"apart": ("seeker", "keeper"), "wire": ("seeker", "keeper", "wire"), "bolted": ("keeper", "down", "up"),
           "grown": ("seeker", "keeper", "down", "up"), "one": ("seeker", "keeper", "down", "up", "keeper_in", "keeper_out", "core_body"),
           "master": ("seeker", "seeker_b", "keeper"), "masterhears": ("seeker", "seeker_b", "keeper", "hear"),
-          "mastershapes": ("seeker", "seeker_b", "keeper")}
+          "mastershapes": ("seeker", "seeker_b", "keeper"), **{w: ("seeker", "seeker_b", "keeper", "readout") for w in LAYERS}}
 
 
 @dataclass(frozen=True)
@@ -90,7 +115,7 @@ def _sizes(cfg: Config) -> Dict[str, int]:
     k, seeker = cfg.n_core, cell.layout(cfg, SPOKES).length
     return {"seeker": seeker, "seeker_b": seeker - 1, "keeper": KEEPER * KEEPER + 2 * KEEPER + KEEPER * SIGNALS, "wire": k, "down": k * KEEPER,
             "up": KEEPER * k, "keeper_in": 3 * KEEPER, "keeper_out": 3 * KEEPER, "core_body": k * SIGNALS,
-            "hear": KEEPER * 2 * k}
+            "hear": KEEPER * 2 * k, "readout": KEEPER * LAYER}
 
 
 def layout(cfg: Config, mode: str) -> Layout:
@@ -102,7 +127,8 @@ def layout(cfg: Config, mode: str) -> Layout:
     a = cell.layout(cfg, SPOKES).alpha.start
     alpha = slice(blocks["seeker"].start + a, blocks["seeker"].start + a + 1) if "seeker" in blocks else slice(0, 0)
     per = cfg.n_wall + cfg.n_core
-    return Layout(mode, wiring, cfg.n_wall, cfg.n_core, blocks, alpha, at, 2 * per + KEEPER if wiring in MASTERS else per + KEEPER)
+    neurons = 2 * per + (LAYER if wiring in LAYERS else 0) + KEEPER if wiring in MASTERS else per + KEEPER
+    return Layout(mode, wiring, cfg.n_wall, cfg.n_core, blocks, alpha, at, neurons)
 
 
 def _keeper_ranges(cfg: Config) -> Tuple[np.ndarray, np.ndarray]:
@@ -164,8 +190,20 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
         if "hear" in b:  # masterhears: to each master neuron from each swimmer's core, the first's then the second's
             hear = genomes[:, b["hear"]].reshape(p, KEEPER, 2 * k)
             W[:, at:, n:per], W[:, at:, per + n:2 * per] = hear[:, :, :k], hear[:, :, k:]
+        noise = {}
+        if lay.wiring in LAYERS:  # stage 13: the layer, fixed, or noise in its place; the master hears it through the readout
+            lo = 2 * per
+            rows = slice(lo, lo + LAYER)
+            if lay.wiring in LAYERED:
+                w_in, w_rec, b_layer, t_layer = layer(k, LAYERED[lay.wiring])
+                W[:, rows, n:per], W[:, rows, per + n:2 * per], W[:, rows, rows] = w_in[:, :k], w_in[:, k:], w_rec
+                bias[:, rows], tau[:, rows] = b_layer, t_layer
+            else:
+                spec = noise_spec()
+                noise = {"noise_at": lo, "noise_mean": spec["mean"], "noise_a": spec["a"], "noise_c": spec["c"]}
+            W[:, at:, rows] = genomes[:, b["readout"]].reshape(p, KEEPER, LAYER)
         return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, wall2=per, gain2=second.gain, mixer=at,
-                           shaped=lay.wiring == "mastershapes")
+                           shaped=lay.wiring == "mastershapes", **noise)
     if "wire" in b:
         W[:, n:per, at] = genomes[:, b["wire"]]
     if "down" in b:
@@ -177,6 +215,48 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
         W[:, :n, at:] = np.transpose(cell._spoke_weights(spokes, genomes[:, b["keeper_out"]], theta), (0, 2, 1))
         body[:, n:per, :] = genomes[:, b["core_body"]].reshape(p, k, SIGNALS)
     return cell.Params(W, bias, tau, first.gain, first.alpha, body=body)
+
+
+@lru_cache(maxsize=None)
+def _layer_base(k: int) -> Tuple[np.ndarray, np.ndarray]:
+    """The layer's fixed weights before scaling: from the swimmers' 2K core neurons (LAYER x 2K, spread 1 / sqrt(2K)),
+    and among its own neurons (LAYER x LAYER, spread 1 / sqrt(LAYER)), drawn once from ``LAYER_SEED``."""
+    rng = np.random.Generator(np.random.PCG64(np.random.SeedSequence(entropy=LAYER_SEED)))
+    w_in = rng.standard_normal((LAYER, 2 * k)) / np.sqrt(2 * k)
+    w_rec = rng.standard_normal((LAYER, LAYER)) / np.sqrt(LAYER)
+    return w_in, w_rec
+
+
+def layer(k: int, gain: float) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Stage 13's fixed layer at loop gain ``gain``: its weights from the cores (LAYER x 2K, to row from column, the
+    first swimmer's core then the second's), its own weights scaled so that the largest real part of the eigenvalues of
+    W/4 (each neuron's slope at the middle of its range) is ``gain``, its biases (each neuron at the middle of its range
+    when every core neuron and every layer neuron outputs 1/2) and its time constants."""
+    base_in, base_rec = _layer_base(k)
+    w_in = LAYER_IN * base_in
+    w_rec = base_rec * (4.0 * gain / float(np.linalg.eigvals(base_rec).real.max()))
+    b_layer = -0.5 * (w_in.sum(axis=1) + w_rec.sum(axis=1))
+    t_layer = np.exp(np.linspace(np.log(LAYER_TAUS[0]), np.log(LAYER_TAUS[1]), LAYER))
+    return w_in, w_rec, b_layer, t_layer
+
+
+@lru_cache(maxsize=None)
+def _noise_spec_cached(path: str) -> Dict[str, np.ndarray]:
+    data = json.loads(Path(path).read_text())
+    mean, sd, a = (np.asarray(data[key], dtype=np.float64) for key in ("mean", "sd", "a"))
+    if not (mean.shape == sd.shape == a.shape == (LAYER,)) or (np.abs(a) >= 1.0).any():
+        raise ValueError(f"{path} is not a noise spec for {LAYER} neurons")
+    return {"mean": mean, "a": a, "c": sd * np.sqrt(1.0 - a * a)}
+
+
+def noise_spec(path: Optional[Path] = None) -> Dict[str, np.ndarray]:
+    """master-noise's processes, one a layer neuron: x <- mean + a (x - mean) + c xi, with xi of mean 0 and variance 1
+    (uniform), so x has the given mean, spread sd = c / sqrt(1 - a^2) and lag-one autocorrelation a. Measured from the
+    critical layer in the starting cell before any run (experiments/stage13.py, part noise-spec)."""
+    target = NOISE_SPEC if path is None else Path(path)
+    if not target.exists():
+        raise ValueError(f"master-noise needs its measured spec, {target}: run stage 13's part noise-spec first")
+    return _noise_spec_cached(str(target))
 
 
 def embed(cfg: Config, mode: str, seeker: np.ndarray) -> np.ndarray:
@@ -213,6 +293,8 @@ def free_links(cfg: Config, mode: str) -> np.ndarray:
     if lay.wiring == "masterhears":
         mask[at:, n:per] = True
         mask[at:, per + n:2 * per] = True
+    if lay.wiring in LAYERS:  # stage 13: the readout, from the layer to the master
+        mask[at:, 2 * per:2 * per + LAYER] = True
     if lay.wiring == "one":
         mask[at:, :n] = True
         mask[:n, at:] = True

@@ -4930,3 +4930,30 @@ and a master network."
    his to agree.
 
 **Impact:** this entry; `docs/prereg/stage12.md` §9; `docs/data/stage12/look/`.
+
+## D117 — The owner's word on stage 13, and amendment A1: the critical layer calibrated to operate at a loop gain near 1
+
+**Date:** 2026-12-21  
+**Why:** D116 C.1; the plan's draft (`docs/prereg/stage13.md`).
+
+1. **His answer:** "Agreed proceed". I read it as the build and the pilot (replicate 1 of master-critical and
+   master-noise on two pods, worst $2.80); the other runs and the test on his word after the pilot's reading, as in
+   stage 11.
+2. **Built:** the layered masters in `protocell/keeper.py` (a fixed random layer of 32 neurons, or noise in its place,
+   and a readout to the master), the noise in both the reference and the compiled life (one key a life, each draw a
+   hash: the same bits in both, tested), the compiled life's 64-neuron cap kept for the GPU alone, `experiments/stage13.py`
+   and tests. The compiled life is the reference bit for bit for every wiring, these four among them.
+3. **Amendment A1 (the plan's §10), before any run:**
+   - The layers as first set do not operate at their settings in the starting cell: their own loop gain in operation
+     has median 0.32, 0.54 and 0.74, none critical.
+   - Their operating gain rises to about 1 and then falls as their neurons pin, so an operating gain of 1.5 cannot be
+     reached.
+   - The critical layer's setting is calibrated to 2.5, where its operating gain has median 0.992; master-noise's
+     spec is measured from it.
+   - The ordered and chaotic arms wait for the owner with the pilot's outcome.
+4. **A check on stage 12, not a correction.** While building I suspected stage 12's stability reading used the wrong
+   orientation of the weights; with the slopes and time constants diagonal the two forms have the same eigenvalues, so
+   its readings stand (tested). I raised the doubt in conversation before checking it; it was mistaken.
+
+**Impact:** this entry; `docs/prereg/stage13.md` §10; `protocell/keeper.py`, `protocell/sim.py`, `protocell/fast.py`,
+`protocell/fast2.py`, `protocell/cell.py`, `tools/make_fast2.py`; `experiments/stage13.py`; the tests.
