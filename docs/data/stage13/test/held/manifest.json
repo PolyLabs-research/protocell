@@ -1,0 +1,103 @@
+{
+ "command": "/root/protocell/experiments/stage13_test.py --phase all --workers 16",
+ "created_at": "2026-12-21T19:05:41+00:00",
+ "git": {
+  "branch": "stage12",
+  "dirty": false,
+  "sha": "4dae99c8a80fceb1a50231daff9fc7b51bdb188f"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage13/test/held",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.12.3",
+  "release": "6.8.0-147-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage13/test/held",
+ "seeds": [
+  97,
+  131
+ ],
+ "settings": {
+  "arms": [
+   "master-ordered",
+   "master-critical",
+   "master-overdriven",
+   "master-noise"
+  ],
+  "champions": {
+   "master-critical": [
+    "master-critical 13021",
+    "master-critical 13022",
+    "master-critical 13023",
+    "master-critical 13024",
+    "master-critical 13025"
+   ],
+   "master-noise": [
+    "master-noise 13041",
+    "master-noise 13042",
+    "master-noise 13043",
+    "master-noise 13044",
+    "master-noise 13045"
+   ],
+   "master-ordered": [
+    "master-ordered 13011",
+    "master-ordered 13012",
+    "master-ordered 13013",
+    "master-ordered 13014",
+    "master-ordered 13015"
+   ],
+   "master-overdriven": [
+    "master-overdriven 13031",
+    "master-overdriven 13032",
+    "master-overdriven 13033",
+    "master-overdriven 13034",
+    "master-overdriven 13035"
+   ]
+  },
+  "engine": "the reference (protocell.sim.simulate)",
+  "layer_settings": {
+   "master-critical": 2.5,
+   "master-ordered": 1.0,
+   "master-overdriven": 6.0
+  },
+  "part": "held",
+  "quick": false,
+  "read": [
+   51,
+   100
+  ],
+  "report": [
+   51,
+   150
+  ],
+  "worlds": [
+   "fixed mouth",
+   "tighter",
+   "sweep and flicker",
+   "slow clouds",
+   "slow spot"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 6540.224188566208,
+  "workers": 16
+ }
+}
