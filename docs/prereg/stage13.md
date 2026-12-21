@@ -149,3 +149,30 @@ layer of this kind limits itself near 1. An operating gain of 1.5 cannot be reac
   the critical point and frozen), or chaos measured by how fast nearby states part, a Lyapunov exponent, with a layer of
   another kind.
 - **The pilot's terms are unchanged** (§9: two pods, worst $2.80).
+
+### 10a. The pilot's outcome (2026-12-21; not a result)
+
+**Ran:** the calibration and master-noise's spec here (`f97f89d`'s data: the recorded calibration gives the exploratory
+sweep's numbers exactly; over the four worlds the first settings 0.5, 1.0 and 1.5 operate at 0.299, 0.544 and 0.736); then
+replicate 1 of master-critical and master-noise on two pods at `f97f89d` (77 and 78 minutes, about $1.50); the data
+`4b665c6`; `--part pilot-read` (`docs/data/stage13/run/pilot-summary.json`).
+
+**Both work by the rule** (compiled validation, 12 starts a world, full harm):
+
+| champion | home | flicker | the spot | shaded | all |
+|---|---|---|---|---|---|
+| master-critical 13021 (generation 380) | 0.571 (100%) | 0.508 (75%) | 0.494 (100%) | 0.617 (100%) | 0.548 (94%) |
+| master-noise 13041 (generation 390) | 0.596 (100%) | 0.530 (83%) | 0.477 (67%) | 0.342 (42%) | 0.486 (73%) |
+
+For scale only: stage 10b's five master runs (A0) validated at 0.484 to 0.557 on the same starts. One run each and the
+compiled life's numbers: the test (§5) makes the comparison.
+
+**What is left to settle before the other runs** (the owner's):
+- **The ordered arm's setting:** 0.5 (operating at 0.30) as first written, or 1.0, which operates at 0.54, nearest the
+  plan's "0.5".
+- **The arm beyond the critical point:** with this layer the operating gain goes no higher than about 1.07 (setting 3.0),
+  so a chaotic arm in the plan's sense cannot be made. Options: an over-driven layer (setting 6: at home it operates
+  at 0.21 with most outputs pinned, beyond the critical point and frozen; to be calibrated in the four worlds first), the
+  edge just past it (setting 3.0, 1.07), or no third layered arm.
+- **The terms:** each run took about 77 minutes, so the other 18 (two a pod, 3.5 h deadlines) are about $14 expected and
+  $17.64 at worst, and the test $1.68 at worst. The balance is $16.31.

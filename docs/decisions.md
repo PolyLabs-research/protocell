@@ -4957,3 +4957,25 @@ and a master network."
 
 **Impact:** this entry; `docs/prereg/stage13.md` §10; `protocell/keeper.py`, `protocell/sim.py`, `protocell/fast.py`,
 `protocell/fast2.py`, `protocell/cell.py`, `tools/make_fast2.py`; `experiments/stage13.py`; the tests.
+
+## D118 — Stage 13's pilot: the critical layer's run and the noise run both work; the other arms' settings and the terms put to the owner
+
+**Date:** 2026-12-21  
+**Why:** D117.
+**Ran:** the calibration and the noise spec here, then replicate 1 of master-critical and master-noise on two pods
+(about $1.50); the data `f97f89d`, `4b665c6`; the plan's §10a.
+
+### A. Measured (not a result)
+1. **The recorded calibration repeats the exploratory sweep** to the digit; the critical layer at setting 2.5 operates
+   at a median loop gain of 0.992 in the starting cell.
+2. **Both pilot runs work:** master-critical 0.548 (94% surviving), master-noise 0.486 (73%), on the compiled life's
+   validation. The noise run falls short when shaded (0.342, 42%), the world where the master's lead came from.
+
+### B. Put to the owner
+1. **The ordered arm:** setting 0.5 (operating 0.30), or 1.0 (operating 0.54). I recommend 1.0, nearest the plan's 0.5.
+2. **Beyond the critical point:** an over-driven layer (setting 6, calibrated in the four worlds first), the edge just
+   past it (3.0), or none. I recommend the over-driven layer: it gives the critical setting a neighbour on each side.
+3. **The other 18 runs** (two a pod, 3.5 h deadlines; about $14 expected, $17.64 worst) and the test ($1.68 worst). The
+   balance is $16.31, so the whole needs a top-up of about $5, or the runs go in two halves.
+
+**Impact:** this entry; `docs/prereg/stage13.md` §10a; `docs/data/stage13/`.
