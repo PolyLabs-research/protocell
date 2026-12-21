@@ -4979,3 +4979,15 @@ and a master network."
    balance is $16.31, so the whole needs a top-up of about $5, or the runs go in two halves.
 
 **Impact:** this entry; `docs/prereg/stage13.md` §10a; `docs/data/stage13/`.
+
+## D119 — The owner's word: the ordered layer at 1.0, an over-driven layer in place of the chaotic one, and the other runs
+
+**Date:** 2026-12-21  
+**Why:** D118 B.
+1. **His answer:** "proceed with your recommendations".
+2. **How I read it:** the ordered arm at setting 1.0; the third layered arm over-driven at setting 6.0, renamed
+   `master-overdriven`, calibrated in the four worlds before its runs; the other 18 runs and then the test, in two halves
+   since the balance ($16.27) does not cover the whole at its worst ($17.64 and $1.68) and there was no top-up. The
+   plan's §10b holds the details.
+
+**Impact:** this entry; `docs/prereg/stage13.md` §10b; `protocell/keeper.py`, `experiments/stage13.py`, the tests.

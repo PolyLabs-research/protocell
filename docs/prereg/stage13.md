@@ -176,3 +176,18 @@ compiled life's numbers: the test (§5) makes the comparison.
   edge just past it (setting 3.0, 1.07), or no third layered arm.
 - **The terms:** each run took about 77 minutes, so the other 18 (two a pod, 3.5 h deadlines) are about $14 expected and
   $17.64 at worst, and the test $1.68 at worst. The balance is $16.31.
+
+## 10b. Amendment A2: the owner's settings for the other arms (2026-12-21; before their runs)
+
+**The owner's word** on §10a's three questions: "proceed with your recommendations" (D119).
+
+- **The ordered arm, master-ordered, at setting 1.0:** in the starting cell it operates at a median loop gain of 0.544
+  (`docs/data/stage13/calibration.json`), nearest the plan's 0.5.
+- **The arm beyond the critical point is over-driven, not chaotic:** `master-overdriven` (the plan's A3, renamed from
+  `master-chaotic`, its seeds 13031 to 13035 unchanged) at setting 6.0. Its operating gain in the four worlds is recorded
+  before its runs (`--part calibrate --settings 6.0`, `docs/data/stage13/calibration-more.json`).
+- **Prediction 2 reads for this arm:** A3, over-driven, is below A0. C1 reads as written: A2 beats A0, A1 and A3.
+- **The other runs go in two halves,** the balance not covering the whole at its worst. The first, before the
+  over-driven layer's calibration is in: master-ordered 1 to 5, master-critical 2 to 5 and master-noise 2, on five pods,
+  two runs each with 3.5 h deadlines (worst $9.80). The second: master-noise 3 to 5 and master-overdriven 1 to 5, on
+  four pods (worst $7.84). Then the test.

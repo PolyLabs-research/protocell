@@ -76,9 +76,10 @@ def test_the_calibration_reads_the_layer_in_operation(tmp_path) -> None:
     assert all(v["readings"] > 0 and v["q25"] <= v["median"] <= v["q75"] for v in out["settings"].values())
 
 
-def test_only_a_calibrated_layer_runs() -> None:
+def test_only_a_calibrated_layer_runs(monkeypatch) -> None:
+    monkeypatch.setattr(stage13, "CALIBRATED", ("master-critical",))
     try:
-        stage13.run_phase("master-chaotic", 1, None, 1, False)
+        stage13.run_phase("master-overdriven", 1, None, 1, False)
     except SystemExit as e:
         assert "not calibrated" in str(e)
     else:

@@ -43,9 +43,10 @@ Stage 10c's richer masters (docs/prereg/stage10b.md §20), each one change from 
 Stage 13's layered masters (docs/prereg/stage13.md), each the master with ``LAYER`` neurons between the swimmers' cores
 and the master, after the second swimmer and before the master (indices 2(N+K) .. 2(N+K)+LAYER-1):
 
-  ``master-ordered``, ``master-critical``, ``master-chaotic``   a fixed random layer: it hears both swimmers' cores and
-                    itself through weights drawn once from ``LAYER_SEED``, its own links scaled so that at the middle of
-                    each neuron's range the loop gain is 0.5, 1.0 or 1.5; the master hears it through a readout.
+  ``master-ordered``, ``master-critical``, ``master-overdriven``   a fixed random layer: it hears both swimmers' cores
+                    and itself through weights drawn once from ``LAYER_SEED``, its own links scaled by a setting (the
+                    loop gain at the middle of each neuron's range: 1.0, 2.5, 6.0, calibrated in operation, plan §10);
+                    the master hears it through a readout.
                                                                  seeker | seeker_b | keeper | readout (KEEPER x LAYER)
   ``master-noise``  the layer's place filled by noise: each of its neurons follows its own random process, matched in
                     mean, spread and lag-one autocorrelation to one neuron of the critical layer (``noise_spec``).
@@ -71,10 +72,11 @@ KEEPER = 4  # the second system's neurons
 SIGNALS = 2  # what it senses: the reserve, the damage
 WIRINGS = ("apart", "wire", "bolted", "grown", "one", "master")
 RICHER = ("masterhears", "mastershapes")  # stage 10c's richer masters (docs/prereg/stage10b.md §20)
-# stage 13: the scale of each layer's own links, as its loop gain at the middle of every neuron's range. The critical
-# layer's is calibrated (plan §10, amendment A1): at 2.5 its loop gain in operation, in the starting cell, has median
-# 0.992. The other two are the plan's first settings, which operate at 0.32 and 0.74; they run only once calibrated.
-LAYERED = {"master-ordered": 0.5, "master-critical": 2.5, "master-chaotic": 1.5}
+# stage 13: the scale of each layer's own links, as its loop gain at the middle of every neuron's range, set by how the
+# layer operates in the starting cell (plan §10, amendments A1 and A2): the ordered layer at 1.0 operates at a median loop
+# gain of 0.544, the critical at 2.5 at 0.992; the over-driven layer at 6.0 is past the critical point, most of its
+# neurons pinned (D119). A chaotic layer, in operation above 1, cannot be made of this kind (A1).
+LAYERED = {"master-ordered": 1.0, "master-critical": 2.5, "master-overdriven": 6.0}
 NOISY = "master-noise"  # stage 13: noise in the layer's place
 LAYERS = tuple(LAYERED) + (NOISY,)
 MASTERS = ("master",) + RICHER + LAYERS

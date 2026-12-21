@@ -1,4 +1,4 @@
-"""Stage 13 (docs/prereg/stage13.md): a layer between the master's swimmers and the master, ordered, critical or chaotic,
+"""Stage 13 (docs/prereg/stage13.md): a layer between the master's swimmers and the master, ordered, critical or over-driven,
 and noise matched to the critical layer in its place.
 
 Every run starts as stage 10b's master runs started (the reference generalist in both swimmers, the master silent) with
@@ -43,7 +43,7 @@ from protocell.manifest import build_manifest, finish_manifest, write_manifest
 from protocell.sim import simulate
 
 TRAINED = stage10b.TRAINED
-WIRINGS = keeper.LAYERS  # master-ordered, master-critical, master-chaotic, master-noise
+WIRINGS = keeper.LAYERS  # master-ordered, master-critical, master-overdriven, master-noise
 SEEDS = {w: tuple(13000 + 10 * (i + 1) + r for r in range(1, 6)) for i, w in enumerate(WIRINGS)}  # 13011-5, 13021-5, 13031-5, 13041-5
 PILOT = ("master-critical", "master-noise")  # replicate 1 of each (plan §9)
 WORKS_SURVIVAL, WORKS_WORLDS = 0.5, 3
@@ -136,11 +136,11 @@ def noise_spec_part(out_root: Path, quick: bool) -> Dict[str, Any]:
 # --- the calibration (plan §10, amendment A1) ------------------------------------------------------------------------------
 
 CALIBRATION = (0.5, 1.0, 1.5, 2.0, 2.5, 2.75, 3.0)  # the settings tried: the scale of the layer's own links, as its gain at the middle
-CALIBRATED = ("master-critical",)  # the layered wirings whose setting is calibrated; the others do not run until theirs is
+CALIBRATED = ("master-ordered", "master-critical")  # the layered wirings whose setting is calibrated; the others do not run until theirs is
 EVERY = 300  # ticks between readings, as stage 12's
 
 
-def calibrate_part(out_root: Path, quick: bool, settings: Sequence[float] = CALIBRATION) -> Dict[str, Any]:
+def calibrate_part(out_root: Path, quick: bool, settings: Sequence[float] = CALIBRATION, name: str = "calibration.json") -> Dict[str, Any]:
     """The layer's loop gain in operation, in the starting cell (the reference generalist in both swimmers, the readout
     zero, so the layer changes nothing the cell does) on stage 10b's validation starts in the four worlds under the full
     harm: at each setting, the largest real part of the eigenvalues of the layer's own links times each layer neuron's
@@ -184,7 +184,7 @@ def calibrate_part(out_root: Path, quick: bool, settings: Sequence[float] = CALI
     best = min(out["settings"], key=lambda k: abs(out["settings"][k]["median"] - 1.0))
     out["closest_to_1"] = float(best)
     out_root.mkdir(parents=True, exist_ok=True)
-    (out_root / "calibration.json").write_text(json.dumps(out, indent=1) + "\n")
+    (out_root / name).write_text(json.dumps(out, indent=1) + "\n")
     print(f"closest to 1: setting {best} (median {out['settings'][best]['median']:.3f}); the critical layer is set at {kept}", flush=True)
     return out
 
@@ -320,10 +320,13 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser.add_argument("--replicate", type=int, nargs="+", default=[1])
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--stop-after", type=int, default=None)
+    parser.add_argument("--settings", type=float, nargs="+", default=None, help="calibrate: these settings, written to calibration-more.json")
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes: not a result")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
     if args.part == "calibrate":
+        if args.settings:
+            return calibrate_part(args.out, args.quick, args.settings, "calibration-more.json")
         return calibrate_part(args.out, args.quick)
     if args.part == "noise-spec":
         return noise_spec_part(args.out, args.quick)
