@@ -197,3 +197,54 @@ compiled life's numbers: the test (§5) makes the comparison.
   Disclosed: the calibration wrote its file under the last world's name, `shaded`, because the loop's world name hid the
   file's name in `calibrate_part`; the file was renamed by hand, its contents unchanged, and the bug fixed and tested.
 
+
+## 11. Outcome (2026-12-21)
+
+**Ran:** the pilot pair (`f97f89d`), the first half (`35527ae`) and the second half (`3c68828`) on pods: twenty runs,
+the cells and search of each arm the same across those commits. The test on one pod at `4dae99c` (1 h 51 min); the data
+`9d85932`; the reading here (`docs/data/stage13/test/summary.json`). Sitting still matched stage 10b's and stage 10e's
+bit for bit.
+
+**Each arm's median champion** (mean fitness; A0 is stage 10b's master on the same starts):
+
+| arm | trained worlds | its five | held-back worlds | layer's loop gain in the runs' lives |
+|---|---|---|---|---|
+| A0, no layer (master 10153; held-back 10155) | 0.526 | 0.488 to 0.567 | 0.508 | |
+| A1, ordered (setting 1.0) | 0.509 | 0.354 to 0.547 | 0.505 | 0.54 |
+| A2, critical (setting 2.5) | 0.503 | 0.340 to 0.559 | 0.487 | 0.99 |
+| A3, over-driven (setting 6.0) | 0.523 | 0.496 to 0.554 | 0.492 | 0.21 |
+| A4, matched noise | 0.490 | 0.348 to 0.507 | 0.512 | |
+
+**The criteria (trained worlds, median against median, paired by start):**
+- **C1 fails.** A2 against A0: −0.023 [−0.039, −0.006], below it. A2 against A1: −0.005 [−0.011, +0.000], level. A2
+  against A3: −0.019 [−0.033, −0.006], below it.
+- **C2 fails.** A4 against A0: −0.037 [−0.055, −0.018], below it. A4 against A2: −0.014 [−0.027, −0.002], below it.
+- **Each arm against A0:** A1 −0.017 [−0.034, −0.001]; A3 −0.003 [−0.019, +0.013], level.
+- **In the held-back worlds:** A2 against A0 −0.021 [−0.034, −0.007]; A4 against A0 +0.005 [−0.007, +0.018], level;
+  A4 against A2 +0.025 [+0.012, +0.039]; A1 level with A0; A3 −0.016.
+
+**The readings** (starts 51 to 100):
+- **The layers operated where they were set:** median loop gain 0.54, 0.99 and 0.21 in the champions' lives, as in the
+  starting cell.
+- **Few champions use their layer.** With the readout cut, most lose under 0.05. The exceptions are critical 13024
+  (0.477 to 0.194), ordered 13013 (0.503 to 0.236) and over-driven 13031 and 13035 (about 0.10 each).
+- **The swap, in the one critical champion that relies on its layer:** with matched noise in the layer's place, 13024
+  scores 0.374. It keeps about two-thirds of what its layer is worth: (0.374 − 0.194) / (0.477 − 0.194) = 0.64. The other
+  four critical champions' layers are worth almost nothing, so their swap says nothing.
+- **A trade between worlds:** A1's, A2's and A4's median champions do better than A0's under flickering clouds (+0.133,
+  +0.134, +0.116) and at home, and much worse when shaded (−0.22 each), where A0's lead came from. A3's median keeps
+  A0's shaded coping (+0.010).
+
+**Predictions:** 3 and 4 hold. **1, 2 and 5 fail:** A2 is 0.023 below A0, not within 0.02; A3 is level with A0, not
+below it; one arm's median, A3's, uses its readout (0.107). Prediction 6 has no arm to read: none gains over A0 overall.
+
+**Reading:**
+1. **A critical layer does not help this cell,** and a layer at the critical point does no better than one ordered or
+   over-driven. The layers did operate where set, so this is a test of a critical layer, not of a mislabelled one.
+2. **Noise does not stand in for the layer across the arm:** matched noise is below both A0 and the critical layer in
+   the worlds trained in. Where one critical champion relies on its layer, matched noise gives back about two-thirds of
+   what the layer gives it. In that one cell, much of the layer's effect is what noise also gives.
+3. **Adding the layer changes what the search finds more than how well it does:** three of the four arms' median
+   champions trade the master's coping in the shaded world for better scores under flicker.
+
+**Cost:** the pilot about $1.50, the eighteen runs about $14 from the pods' times, the test about $1.10.

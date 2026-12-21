@@ -1,0 +1,1717 @@
+{
+ "trained": {
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ],
+  "cells": {
+   "master 10151": {
+    "home": {
+     "fitness": 0.58599721140758,
+     "survival": 0.99
+    },
+    "flicker": {
+     "fitness": 0.5346560617131471,
+     "survival": 0.86
+    },
+    "spot": {
+     "fitness": 0.5259111486612599,
+     "survival": 0.98
+    },
+    "shaded": {
+     "fitness": 0.62120224033253,
+     "survival": 1.0
+    },
+    "mean": 0.5669416655286292
+   },
+   "master 10152": {
+    "home": {
+     "fitness": 0.588814557825451,
+     "survival": 0.94
+    },
+    "flicker": {
+     "fitness": 0.55132727278312,
+     "survival": 0.88
+    },
+    "spot": {
+     "fitness": 0.5432835245862399,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.267820292225766,
+     "survival": 0.21
+    },
+    "mean": 0.48781141185514426
+   },
+   "master 10153": {
+    "home": {
+     "fitness": 0.549206269974658,
+     "survival": 0.92
+    },
+    "flicker": {
+     "fitness": 0.40748042659329003,
+     "survival": 0.58
+    },
+    "spot": {
+     "fitness": 0.5508537705855301,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.5979975185975089,
+     "survival": 0.95
+    },
+    "mean": 0.5263844964377468
+   },
+   "master 10154": {
+    "home": {
+     "fitness": 0.440879188214428,
+     "survival": 0.71
+    },
+    "flicker": {
+     "fitness": 0.41179491448283495,
+     "survival": 0.61
+    },
+    "spot": {
+     "fitness": 0.53729986479971,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.62488078644075,
+     "survival": 1.0
+    },
+    "mean": 0.5037136884844308
+   },
+   "master 10155": {
+    "home": {
+     "fitness": 0.594834144752274,
+     "survival": 0.99
+    },
+    "flicker": {
+     "fitness": 0.47264188594638507,
+     "survival": 0.71
+    },
+    "spot": {
+     "fitness": 0.5624662311082501,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.6297869477499901,
+     "survival": 1.0
+    },
+    "mean": 0.5649323023892249
+   },
+   "master-ordered 13011": {
+    "home": {
+     "fitness": 0.197483554562056,
+     "survival": 0.09
+    },
+    "flicker": {
+     "fitness": 0.3563454962866139,
+     "survival": 0.42
+    },
+    "spot": {
+     "fitness": 0.4869806580766,
+     "survival": 0.71
+    },
+    "shaded": {
+     "fitness": 0.37344602146290595,
+     "survival": 0.58
+    },
+    "mean": 0.353563932597044
+   },
+   "master-ordered 13012": {
+    "home": {
+     "fitness": 0.59611737951009,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.54085425524108,
+     "survival": 0.85
+    },
+    "spot": {
+     "fitness": 0.52395467963314,
+     "survival": 0.97
+    },
+    "shaded": {
+     "fitness": 0.37462377072460107,
+     "survival": 0.57
+    },
+    "mean": 0.5088875212772278
+   },
+   "master-ordered 13013": {
+    "home": {
+     "fitness": 0.572894428593928,
+     "survival": 0.95
+    },
+    "flicker": {
+     "fitness": 0.5354925546434081,
+     "survival": 0.83
+    },
+    "spot": {
+     "fitness": 0.5230758441449899,
+     "survival": 0.97
+    },
+    "shaded": {
+     "fitness": 0.3702001570088181,
+     "survival": 0.57
+    },
+    "mean": 0.500415746097786
+   },
+   "master-ordered 13014": {
+    "home": {
+     "fitness": 0.57209376819331,
+     "survival": 0.99
+    },
+    "flicker": {
+     "fitness": 0.490777348941602,
+     "survival": 0.74
+    },
+    "spot": {
+     "fitness": 0.52614313563025,
+     "survival": 0.98
+    },
+    "shaded": {
+     "fitness": 0.600773096593719,
+     "survival": 0.96
+    },
+    "mean": 0.5474468373397203
+   },
+   "master-ordered 13015": {
+    "home": {
+     "fitness": 0.5986232993680999,
+     "survival": 0.99
+    },
+    "flicker": {
+     "fitness": 0.5476664665117201,
+     "survival": 0.86
+    },
+    "spot": {
+     "fitness": 0.53341280885746,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.37553277389751094,
+     "survival": 0.57
+    },
+    "mean": 0.5138088371586977
+   },
+   "master-critical 13021": {
+    "home": {
+     "fitness": 0.5859701380963901,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.49994634671547095,
+     "survival": 0.79
+    },
+    "spot": {
+     "fitness": 0.52624290922119,
+     "survival": 0.99
+    },
+    "shaded": {
+     "fitness": 0.62528168954376,
+     "survival": 1.0
+    },
+    "mean": 0.5593602708942027
+   },
+   "master-critical 13022": {
+    "home": {
+     "fitness": 0.57708912808456,
+     "survival": 0.92
+    },
+    "flicker": {
+     "fitness": 0.5413748108354869,
+     "survival": 0.87
+    },
+    "spot": {
+     "fitness": 0.52138597070231,
+     "survival": 0.95
+    },
+    "shaded": {
+     "fitness": 0.374013828124422,
+     "survival": 0.57
+    },
+    "mean": 0.5034659344366947
+   },
+   "master-critical 13023": {
+    "home": {
+     "fitness": 0.160450618068072,
+     "survival": 0.03
+    },
+    "flicker": {
+     "fitness": 0.4081922555471759,
+     "survival": 0.6
+    },
+    "spot": {
+     "fitness": 0.42394338182939995,
+     "survival": 0.08
+    },
+    "shaded": {
+     "fitness": 0.36627196353628294,
+     "survival": 0.56
+    },
+    "mean": 0.3397145547452327
+   },
+   "master-critical 13024": {
+    "home": {
+     "fitness": 0.5275433645521921,
+     "survival": 0.86
+    },
+    "flicker": {
+     "fitness": 0.4685412036845091,
+     "survival": 0.74
+    },
+    "spot": {
+     "fitness": 0.5154930377038799,
+     "survival": 0.94
+    },
+    "shaded": {
+     "fitness": 0.3993157285560299,
+     "survival": 0.61
+    },
+    "mean": 0.47772333362415276
+   },
+   "master-critical 13025": {
+    "home": {
+     "fitness": 0.5541902210050891,
+     "survival": 0.95
+    },
+    "flicker": {
+     "fitness": 0.49927259154862313,
+     "survival": 0.75
+    },
+    "spot": {
+     "fitness": 0.5142911146322099,
+     "survival": 0.9
+    },
+    "shaded": {
+     "fitness": 0.59470061795587,
+     "survival": 1.0
+    },
+    "mean": 0.540613636285448
+   },
+   "master-overdriven 13031": {
+    "home": {
+     "fitness": 0.5680585769103099,
+     "survival": 0.99
+    },
+    "flicker": {
+     "fitness": 0.5003586197357269,
+     "survival": 0.75
+    },
+    "spot": {
+     "fitness": 0.52547432724639,
+     "survival": 0.99
+    },
+    "shaded": {
+     "fitness": 0.6208936843275901,
+     "survival": 1.0
+    },
+    "mean": 0.5536963020550043
+   },
+   "master-overdriven 13032": {
+    "home": {
+     "fitness": 0.6011212791115801,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.55993303751395,
+     "survival": 0.86
+    },
+    "spot": {
+     "fitness": 0.48398881042826014,
+     "survival": 0.72
+    },
+    "shaded": {
+     "fitness": 0.33941140462106395,
+     "survival": 0.45
+    },
+    "mean": 0.4961136329187135
+   },
+   "master-overdriven 13033": {
+    "home": {
+     "fitness": 0.5695442671654499,
+     "survival": 0.97
+    },
+    "flicker": {
+     "fitness": 0.4849951280655829,
+     "survival": 0.71
+    },
+    "spot": {
+     "fitness": 0.5371902288861701,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.59881293288393,
+     "survival": 0.99
+    },
+    "mean": 0.5476356392502832
+   },
+   "master-overdriven 13034": {
+    "home": {
+     "fitness": 0.493052608837359,
+     "survival": 0.8
+    },
+    "flicker": {
+     "fitness": 0.44223039263733305,
+     "survival": 0.65
+    },
+    "spot": {
+     "fitness": 0.5282843814933199,
+     "survival": 0.99
+    },
+    "shaded": {
+     "fitness": 0.61439353636842,
+     "survival": 1.0
+    },
+    "mean": 0.519490229834108
+   },
+   "master-overdriven 13035": {
+    "home": {
+     "fitness": 0.5060863985159461,
+     "survival": 0.85
+    },
+    "flicker": {
+     "fitness": 0.46065530094998697,
+     "survival": 0.72
+    },
+    "spot": {
+     "fitness": 0.51687317473923,
+     "survival": 0.96
+    },
+    "shaded": {
+     "fitness": 0.60801358883251,
+     "survival": 1.0
+    },
+    "mean": 0.5229071157594183
+   },
+   "master-noise 13041": {
+    "home": {
+     "fitness": 0.601308301616695,
+     "survival": 0.98
+    },
+    "flicker": {
+     "fitness": 0.54219473874645,
+     "survival": 0.85
+    },
+    "spot": {
+     "fitness": 0.5105900252492701,
+     "survival": 0.92
+    },
+    "shaded": {
+     "fitness": 0.374484079591712,
+     "survival": 0.57
+    },
+    "mean": 0.5071442863010318
+   },
+   "master-noise 13042": {
+    "home": {
+     "fitness": 0.182072426241496,
+     "survival": 0.1
+    },
+    "flicker": {
+     "fitness": 0.393312394930851,
+     "survival": 0.57
+    },
+    "spot": {
+     "fitness": 0.44989286635351,
+     "survival": 0.32
+    },
+    "shaded": {
+     "fitness": 0.3651999896837899,
+     "survival": 0.56
+    },
+    "mean": 0.34761941930241175
+   },
+   "master-noise 13043": {
+    "home": {
+     "fitness": 0.576718377664978,
+     "survival": 0.95
+    },
+    "flicker": {
+     "fitness": 0.5234211871385289,
+     "survival": 0.84
+    },
+    "spot": {
+     "fitness": 0.49164637795331,
+     "survival": 0.71
+    },
+    "shaded": {
+     "fitness": 0.3670423716710969,
+     "survival": 0.56
+    },
+    "mean": 0.4897070786069785
+   },
+   "master-noise 13044": {
+    "home": {
+     "fitness": 0.58617574655219,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.540175146767631,
+     "survival": 0.89
+    },
+    "spot": {
+     "fitness": 0.48208040227989996,
+     "survival": 0.63
+    },
+    "shaded": {
+     "fitness": 0.356417671538963,
+     "survival": 0.51
+    },
+    "mean": 0.49121224178467093
+   },
+   "master-noise 13045": {
+    "home": {
+     "fitness": 0.59968548112042,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.526125868679078,
+     "survival": 0.82
+    },
+    "spot": {
+     "fitness": 0.51513204474303,
+     "survival": 0.9
+    },
+    "shaded": {
+     "fitness": 0.266375481984147,
+     "survival": 0.2
+    },
+    "mean": 0.47682971913166877
+   }
+  },
+  "medians": {
+   "master": "master 10153",
+   "master-ordered": "master-ordered 13012",
+   "master-critical": "master-critical 13022",
+   "master-overdriven": "master-overdriven 13035",
+   "master-noise": "master-noise 13043"
+  },
+  "pairs": {
+   "master-ordered vs master": {
+    "a": "master-ordered 13012",
+    "b": "master 10153",
+    "less": -0.017496975160519006,
+    "low": -0.03402388261348022,
+    "high": -0.0007771224750653174,
+    "beats": false,
+    "level": false
+   },
+   "master-ordered vs master-critical": {
+    "a": "master-ordered 13012",
+    "b": "master-critical 13022",
+    "less": 0.005421586840532994,
+    "low": -3.650425235934561e-05,
+    "high": 0.011202626820287874,
+    "beats": false,
+    "level": true
+   },
+   "master-ordered vs master-overdriven": {
+    "a": "master-ordered 13012",
+    "b": "master-overdriven 13035",
+    "less": -0.014019594482190504,
+    "low": -0.027122493310514022,
+    "high": -0.001250602151959226,
+    "beats": false,
+    "level": false
+   },
+   "master-ordered vs master-noise": {
+    "a": "master-ordered 13012",
+    "b": "master-noise 13043",
+    "less": 0.019180442670249247,
+    "low": 0.009237841961134141,
+    "high": 0.030339975206985302,
+    "beats": true,
+    "level": false
+   },
+   "master-critical vs master": {
+    "a": "master-critical 13022",
+    "b": "master 10153",
+    "less": -0.022918562001052002,
+    "low": -0.03940142053034523,
+    "high": -0.005861915948269922,
+    "beats": false,
+    "level": false
+   },
+   "master-critical vs master-ordered": {
+    "a": "master-critical 13022",
+    "b": "master-ordered 13012",
+    "less": -0.005421586840532994,
+    "low": -0.011221466231176465,
+    "high": 8.21002705921305e-05,
+    "beats": false,
+    "level": true
+   },
+   "master-critical vs master-overdriven": {
+    "a": "master-critical 13022",
+    "b": "master-overdriven 13035",
+    "less": -0.019441181322723503,
+    "low": -0.03317176548081983,
+    "high": -0.005795669512018995,
+    "beats": false,
+    "level": false
+   },
+   "master-critical vs master-noise": {
+    "a": "master-critical 13022",
+    "b": "master-noise 13043",
+    "less": 0.013758855829716254,
+    "low": 0.0018748246031808434,
+    "high": 0.026840935553129355,
+    "beats": true,
+    "level": false
+   },
+   "master-overdriven vs master": {
+    "a": "master-overdriven 13035",
+    "b": "master 10153",
+    "less": -0.0034773806783285,
+    "low": -0.01908461212877195,
+    "high": 0.012722376949547786,
+    "beats": false,
+    "level": true
+   },
+   "master-overdriven vs master-ordered": {
+    "a": "master-overdriven 13035",
+    "b": "master-ordered 13012",
+    "less": 0.014019594482190504,
+    "low": 0.0012302385378668795,
+    "high": 0.027209293620073776,
+    "beats": true,
+    "level": false
+   },
+   "master-overdriven vs master-critical": {
+    "a": "master-overdriven 13035",
+    "b": "master-critical 13022",
+    "less": 0.019441181322723503,
+    "low": 0.0061243957353239184,
+    "high": 0.033378366981198504,
+    "beats": true,
+    "level": false
+   },
+   "master-overdriven vs master-noise": {
+    "a": "master-overdriven 13035",
+    "b": "master-noise 13043",
+    "less": 0.03320003715243976,
+    "low": 0.01680753967642724,
+    "high": 0.05017995310014054,
+    "beats": true,
+    "level": false
+   },
+   "master-noise vs master": {
+    "a": "master-noise 13043",
+    "b": "master 10153",
+    "less": -0.03667741783076826,
+    "low": -0.05494102886800142,
+    "high": -0.01823208465187125,
+    "beats": false,
+    "level": false
+   },
+   "master-noise vs master-ordered": {
+    "a": "master-noise 13043",
+    "b": "master-ordered 13012",
+    "less": -0.019180442670249247,
+    "low": -0.030077273163840935,
+    "high": -0.009435984857941457,
+    "beats": false,
+    "level": false
+   },
+   "master-noise vs master-critical": {
+    "a": "master-noise 13043",
+    "b": "master-critical 13022",
+    "less": -0.013758855829716254,
+    "low": -0.026674558251661165,
+    "high": -0.001610789471478467,
+    "beats": false,
+    "level": false
+   },
+   "master-noise vs master-overdriven": {
+    "a": "master-noise 13043",
+    "b": "master-overdriven 13035",
+    "less": -0.03320003715243976,
+    "low": -0.04998871905500643,
+    "high": -0.017301003139436374,
+    "beats": false,
+    "level": false
+   }
+  },
+  "C1": {
+   "vs A0": {
+    "a": "master-critical 13022",
+    "b": "master 10153",
+    "less": -0.022918562001052002,
+    "low": -0.03940142053034523,
+    "high": -0.005861915948269922,
+    "beats": false,
+    "level": false
+   },
+   "vs ordered": {
+    "a": "master-critical 13022",
+    "b": "master-ordered 13012",
+    "less": -0.005421586840532994,
+    "low": -0.011221466231176465,
+    "high": 8.21002705921305e-05,
+    "beats": false,
+    "level": true
+   },
+   "vs over-driven": {
+    "a": "master-critical 13022",
+    "b": "master-overdriven 13035",
+    "less": -0.019441181322723503,
+    "low": -0.03317176548081983,
+    "high": -0.005795669512018995,
+    "beats": false,
+    "level": false
+   },
+   "holds": false
+  },
+  "C2": {
+   "vs A0": {
+    "a": "master-noise 13043",
+    "b": "master 10153",
+    "less": -0.03667741783076826,
+    "low": -0.05494102886800142,
+    "high": -0.01823208465187125,
+    "beats": false,
+    "level": false
+   },
+   "vs critical": {
+    "a": "master-noise 13043",
+    "b": "master-critical 13022",
+    "less": -0.013758855829716254,
+    "low": -0.026674558251661165,
+    "high": -0.001610789471478467,
+    "beats": false,
+    "level": false
+   },
+   "holds": false
+  },
+  "less_A0_by_world": {
+   "master-ordered": {
+    "home": 0.04691110953543198,
+    "flicker": 0.13337382864778996,
+    "spot": -0.02689909095239007,
+    "shaded": -0.22337374787290787
+   },
+   "master-critical": {
+    "home": 0.027882858109901987,
+    "flicker": 0.13389438424219685,
+    "spot": -0.029467799883220125,
+    "shaded": -0.22398369047308692
+   },
+   "master-overdriven": {
+    "home": -0.04311987145871199,
+    "flicker": 0.05317487435669693,
+    "spot": -0.03398059584630009,
+    "shaded": 0.010016070235001062
+   },
+   "master-noise": {
+    "home": 0.027512107690319976,
+    "flicker": 0.11594076054523889,
+    "spot": -0.05920739263222008,
+    "shaded": -0.23095514692641206
+   }
+  }
+ },
+ "held": {
+  "worlds": [
+   "fixed mouth",
+   "tighter",
+   "sweep and flicker",
+   "slow clouds",
+   "slow spot"
+  ],
+  "cells": {
+   "master 10151": {
+    "fixed mouth": {
+     "fitness": 0.61763677601394,
+     "survival": 1.0
+    },
+    "tighter": {
+     "fitness": 0.43821398580306004,
+     "survival": 0.33
+    },
+    "sweep and flicker": {
+     "fitness": 0.45583008988270096,
+     "survival": 0.6
+    },
+    "slow clouds": {
+     "fitness": 0.5071529909289091,
+     "survival": 0.83
+    },
+    "slow spot": {
+     "fitness": 0.5231920889414199,
+     "survival": 0.93
+    },
+    "mean": 0.508405186314006
+   },
+   "master 10152": {
+    "fixed mouth": {
+     "fitness": 0.6195162952170991,
+     "survival": 0.96
+    },
+    "tighter": {
+     "fitness": 0.39450610101639105,
+     "survival": 0.44
+    },
+    "sweep and flicker": {
+     "fitness": 0.4874001750253061,
+     "survival": 0.75
+    },
+    "slow clouds": {
+     "fitness": 0.53421468048195,
+     "survival": 0.9
+    },
+    "slow spot": {
+     "fitness": 0.54425627261057,
+     "survival": 0.98
+    },
+    "mean": 0.5159787048702633
+   },
+   "master 10153": {
+    "fixed mouth": {
+     "fitness": 0.45264862416830903,
+     "survival": 0.62
+    },
+    "tighter": {
+     "fitness": 0.386469154271705,
+     "survival": 0.4
+    },
+    "sweep and flicker": {
+     "fitness": 0.405478518404203,
+     "survival": 0.41
+    },
+    "slow clouds": {
+     "fitness": 0.48863868807898797,
+     "survival": 0.79
+    },
+    "slow spot": {
+     "fitness": 0.54364940842093,
+     "survival": 0.99
+    },
+    "mean": 0.455376878668827
+   },
+   "master 10154": {
+    "fixed mouth": {
+     "fitness": 0.34599499906643805,
+     "survival": 0.39
+    },
+    "tighter": {
+     "fitness": 0.4196005682296399,
+     "survival": 0.31
+    },
+    "sweep and flicker": {
+     "fitness": 0.4079782993527431,
+     "survival": 0.49
+    },
+    "slow clouds": {
+     "fitness": 0.4778023282912674,
+     "survival": 0.72
+    },
+    "slow spot": {
+     "fitness": 0.52360466917589,
+     "survival": 0.94
+    },
+    "mean": 0.4349961728231957
+   },
+   "master 10155": {
+    "fixed mouth": {
+     "fitness": 0.562366816333599,
+     "survival": 0.87
+    },
+    "tighter": {
+     "fitness": 0.45313184341942,
+     "survival": 0.42
+    },
+    "sweep and flicker": {
+     "fitness": 0.45295706535601754,
+     "survival": 0.69
+    },
+    "slow clouds": {
+     "fitness": 0.5116623664747308,
+     "survival": 0.88
+    },
+    "slow spot": {
+     "fitness": 0.5576799129682501,
+     "survival": 0.99
+    },
+    "mean": 0.5075596009104035
+   },
+   "master-ordered 13011": {
+    "fixed mouth": {
+     "fitness": 0.16609707812420701,
+     "survival": 0.01
+    },
+    "tighter": {
+     "fitness": 0.271220973319072,
+     "survival": 0.12
+    },
+    "sweep and flicker": {
+     "fitness": 0.283447765409354,
+     "survival": 0.23
+    },
+    "slow clouds": {
+     "fitness": 0.34710820910887596,
+     "survival": 0.35
+    },
+    "slow spot": {
+     "fitness": 0.4048039585176021,
+     "survival": 0.6
+    },
+    "mean": 0.2945355968958222
+   },
+   "master-ordered 13012": {
+    "fixed mouth": {
+     "fitness": 0.62059555341011,
+     "survival": 0.99
+    },
+    "tighter": {
+     "fitness": 0.44315811972048,
+     "survival": 0.36
+    },
+    "sweep and flicker": {
+     "fitness": 0.48086699594126103,
+     "survival": 0.71
+    },
+    "slow clouds": {
+     "fitness": 0.53082141258903,
+     "survival": 0.89
+    },
+    "slow spot": {
+     "fitness": 0.5193192364033901,
+     "survival": 0.95
+    },
+    "mean": 0.5189522636128543
+   },
+   "master-ordered 13013": {
+    "fixed mouth": {
+     "fitness": 0.597469920655021,
+     "survival": 0.94
+    },
+    "tighter": {
+     "fitness": 0.4318558335561399,
+     "survival": 0.32
+    },
+    "sweep and flicker": {
+     "fitness": 0.44979652197246006,
+     "survival": 0.52
+    },
+    "slow clouds": {
+     "fitness": 0.523722532002423,
+     "survival": 0.88
+    },
+    "slow spot": {
+     "fitness": 0.5226359507352999,
+     "survival": 0.94
+    },
+    "mean": 0.5050961517842688
+   },
+   "master-ordered 13014": {
+    "fixed mouth": {
+     "fitness": 0.5996328905286971,
+     "survival": 0.97
+    },
+    "tighter": {
+     "fitness": 0.414485834189611,
+     "survival": 0.32
+    },
+    "sweep and flicker": {
+     "fitness": 0.43651732646882707,
+     "survival": 0.53
+    },
+    "slow clouds": {
+     "fitness": 0.4953983244964719,
+     "survival": 0.8
+    },
+    "slow spot": {
+     "fitness": 0.5240286485802,
+     "survival": 0.96
+    },
+    "mean": 0.49401260485276144
+   },
+   "master-ordered 13015": {
+    "fixed mouth": {
+     "fitness": 0.63105154960521,
+     "survival": 1.0
+    },
+    "tighter": {
+     "fitness": 0.43410838404622,
+     "survival": 0.34
+    },
+    "sweep and flicker": {
+     "fitness": 0.4902457191671541,
+     "survival": 0.73
+    },
+    "slow clouds": {
+     "fitness": 0.53057263201436,
+     "survival": 0.91
+    },
+    "slow spot": {
+     "fitness": 0.5238275160006399,
+     "survival": 0.95
+    },
+    "mean": 0.5219611601667167
+   },
+   "master-critical 13021": {
+    "fixed mouth": {
+     "fitness": 0.5877502789450161,
+     "survival": 0.94
+    },
+    "tighter": {
+     "fitness": 0.4392052646156901,
+     "survival": 0.36
+    },
+    "sweep and flicker": {
+     "fitness": 0.46211833818596604,
+     "survival": 0.57
+    },
+    "slow clouds": {
+     "fitness": 0.5058413582297122,
+     "survival": 0.8
+    },
+    "slow spot": {
+     "fitness": 0.52184237718623,
+     "survival": 0.96
+    },
+    "mean": 0.503351523432523
+   },
+   "master-critical 13022": {
+    "fixed mouth": {
+     "fitness": 0.602712744103008,
+     "survival": 0.94
+    },
+    "tighter": {
+     "fitness": 0.36696603152324203,
+     "survival": 0.35
+    },
+    "sweep and flicker": {
+     "fitness": 0.4883022926738161,
+     "survival": 0.78
+    },
+    "slow clouds": {
+     "fitness": 0.5292388605012001,
+     "survival": 0.89
+    },
+    "slow spot": {
+     "fitness": 0.5180489909477801,
+     "survival": 0.95
+    },
+    "mean": 0.5010537839498093
+   },
+   "master-critical 13023": {
+    "fixed mouth": {
+     "fitness": 0.18260342849893899,
+     "survival": 0.06
+    },
+    "tighter": {
+     "fitness": 0.23848057666568803,
+     "survival": 0.08
+    },
+    "sweep and flicker": {
+     "fitness": 0.345350344947987,
+     "survival": 0.34
+    },
+    "slow clouds": {
+     "fitness": 0.3710243980146549,
+     "survival": 0.44
+    },
+    "slow spot": {
+     "fitness": 0.435846052384098,
+     "survival": 0.34
+    },
+    "mean": 0.31466096010227346
+   },
+   "master-critical 13024": {
+    "fixed mouth": {
+     "fitness": 0.5554122761453071,
+     "survival": 0.86
+    },
+    "tighter": {
+     "fitness": 0.42933071284865,
+     "survival": 0.31
+    },
+    "sweep and flicker": {
+     "fitness": 0.43996998866899595,
+     "survival": 0.65
+    },
+    "slow clouds": {
+     "fitness": 0.49685348786261097,
+     "survival": 0.82
+    },
+    "slow spot": {
+     "fitness": 0.51362207851644,
+     "survival": 0.93
+    },
+    "mean": 0.4870377088084008
+   },
+   "master-critical 13025": {
+    "fixed mouth": {
+     "fitness": 0.5777601704024129,
+     "survival": 0.96
+    },
+    "tighter": {
+     "fitness": 0.41289012295815,
+     "survival": 0.34
+    },
+    "sweep and flicker": {
+     "fitness": 0.43922689077960697,
+     "survival": 0.51
+    },
+    "slow clouds": {
+     "fitness": 0.47993922821561097,
+     "survival": 0.72
+    },
+    "slow spot": {
+     "fitness": 0.48861064682553007,
+     "survival": 0.74
+    },
+    "mean": 0.4796854118362622
+   },
+   "master-overdriven 13031": {
+    "fixed mouth": {
+     "fitness": 0.58493914220197,
+     "survival": 0.95
+    },
+    "tighter": {
+     "fitness": 0.4249308637275201,
+     "survival": 0.34
+    },
+    "sweep and flicker": {
+     "fitness": 0.44288546721896593,
+     "survival": 0.53
+    },
+    "slow clouds": {
+     "fitness": 0.49598605308087995,
+     "survival": 0.74
+    },
+    "slow spot": {
+     "fitness": 0.5173864617947,
+     "survival": 0.92
+    },
+    "mean": 0.4932255976048072
+   },
+   "master-overdriven 13032": {
+    "fixed mouth": {
+     "fitness": 0.6289501803637599,
+     "survival": 1.0
+    },
+    "tighter": {
+     "fitness": 0.43069666905472004,
+     "survival": 0.4
+    },
+    "sweep and flicker": {
+     "fitness": 0.5028112692340599,
+     "survival": 0.7
+    },
+    "slow clouds": {
+     "fitness": 0.5377269320771001,
+     "survival": 0.9
+    },
+    "slow spot": {
+     "fitness": 0.48761481260965,
+     "survival": 0.77
+    },
+    "mean": 0.5175599726678579
+   },
+   "master-overdriven 13033": {
+    "fixed mouth": {
+     "fitness": 0.60308039245269,
+     "survival": 0.99
+    },
+    "tighter": {
+     "fitness": 0.42454594713083915,
+     "survival": 0.33
+    },
+    "sweep and flicker": {
+     "fitness": 0.41742259130743703,
+     "survival": 0.47
+    },
+    "slow clouds": {
+     "fitness": 0.4740885642961689,
+     "survival": 0.64
+    },
+    "slow spot": {
+     "fitness": 0.5409501159454799,
+     "survival": 0.99
+    },
+    "mean": 0.49201752222652295
+   },
+   "master-overdriven 13034": {
+    "fixed mouth": {
+     "fitness": 0.49794938177875503,
+     "survival": 0.78
+    },
+    "tighter": {
+     "fitness": 0.388061462070866,
+     "survival": 0.32
+    },
+    "sweep and flicker": {
+     "fitness": 0.44607634224660203,
+     "survival": 0.63
+    },
+    "slow clouds": {
+     "fitness": 0.46018709422674503,
+     "survival": 0.74
+    },
+    "slow spot": {
+     "fitness": 0.50725412910037,
+     "survival": 0.89
+    },
+    "mean": 0.4599056818846677
+   },
+   "master-overdriven 13035": {
+    "fixed mouth": {
+     "fitness": 0.48579284284182805,
+     "survival": 0.76
+    },
+    "tighter": {
+     "fitness": 0.406253404104217,
+     "survival": 0.29
+    },
+    "sweep and flicker": {
+     "fitness": 0.42519250623758104,
+     "survival": 0.49
+    },
+    "slow clouds": {
+     "fitness": 0.46380829491126396,
+     "survival": 0.62
+    },
+    "slow spot": {
+     "fitness": 0.50768217932028,
+     "survival": 0.9
+    },
+    "mean": 0.457745845483034
+   },
+   "master-noise 13041": {
+    "fixed mouth": {
+     "fitness": 0.6125934216443261,
+     "survival": 0.96
+    },
+    "tighter": {
+     "fitness": 0.432989037518884,
+     "survival": 0.38
+    },
+    "sweep and flicker": {
+     "fitness": 0.48895439449161304,
+     "survival": 0.71
+    },
+    "slow clouds": {
+     "fitness": 0.530935682796508,
+     "survival": 0.93
+    },
+    "slow spot": {
+     "fitness": 0.5204951305341601,
+     "survival": 0.95
+    },
+    "mean": 0.5171935333970982
+   },
+   "master-noise 13042": {
+    "fixed mouth": {
+     "fitness": 0.17253388247068202,
+     "survival": 0.1
+    },
+    "tighter": {
+     "fitness": 0.24767397224779597,
+     "survival": 0.05
+    },
+    "sweep and flicker": {
+     "fitness": 0.332369523887242,
+     "survival": 0.27
+    },
+    "slow clouds": {
+     "fitness": 0.3432478749950419,
+     "survival": 0.47
+    },
+    "slow spot": {
+     "fitness": 0.44283067801980996,
+     "survival": 0.31
+    },
+    "mean": 0.30773118632411434
+   },
+   "master-noise 13043": {
+    "fixed mouth": {
+     "fitness": 0.614365104562858,
+     "survival": 0.97
+    },
+    "tighter": {
+     "fitness": 0.43156929498945007,
+     "survival": 0.3
+    },
+    "sweep and flicker": {
+     "fitness": 0.495147240778316,
+     "survival": 0.73
+    },
+    "slow clouds": {
+     "fitness": 0.5237621244149911,
+     "survival": 0.86
+    },
+    "slow spot": {
+     "fitness": 0.4967577864493499,
+     "survival": 0.75
+    },
+    "mean": 0.5123203102389929
+   },
+   "master-noise 13044": {
+    "fixed mouth": {
+     "fitness": 0.6104571166634599,
+     "survival": 1.0
+    },
+    "tighter": {
+     "fitness": 0.42293966179345,
+     "survival": 0.3
+    },
+    "sweep and flicker": {
+     "fitness": 0.4750961768845391,
+     "survival": 0.64
+    },
+    "slow clouds": {
+     "fitness": 0.52214892780317,
+     "survival": 0.87
+    },
+    "slow spot": {
+     "fitness": 0.48736906296157,
+     "survival": 0.68
+    },
+    "mean": 0.5036021892212378
+   },
+   "master-noise 13045": {
+    "fixed mouth": {
+     "fitness": 0.6258879555933501,
+     "survival": 1.0
+    },
+    "tighter": {
+     "fitness": 0.43187706549663296,
+     "survival": 0.35
+    },
+    "sweep and flicker": {
+     "fitness": 0.49498839070383993,
+     "survival": 0.69
+    },
+    "slow clouds": {
+     "fitness": 0.522490955730853,
+     "survival": 0.92
+    },
+    "slow spot": {
+     "fitness": 0.51915102170886,
+     "survival": 0.93
+    },
+    "mean": 0.5188790778467072
+   }
+  },
+  "medians": {
+   "master": "master 10155",
+   "master-ordered": "master-ordered 13013",
+   "master-critical": "master-critical 13024",
+   "master-overdriven": "master-overdriven 13033",
+   "master-noise": "master-noise 13043"
+  },
+  "pairs": {
+   "master-ordered vs master": {
+    "a": "master-ordered 13013",
+    "b": "master 10155",
+    "less": -0.0024634491261346513,
+    "low": -0.015256007280920435,
+    "high": 0.01089089847844298,
+    "beats": false,
+    "level": true
+   },
+   "master-ordered vs master-critical": {
+    "a": "master-ordered 13013",
+    "b": "master-critical 13024",
+    "less": 0.01805844297586801,
+    "low": 0.00588859059475471,
+    "high": 0.03144085479763704,
+    "beats": true,
+    "level": false
+   },
+   "master-ordered vs master-overdriven": {
+    "a": "master-ordered 13013",
+    "b": "master-overdriven 13033",
+    "less": 0.013078629557745804,
+    "low": 0.0029921845187438644,
+    "high": 0.023094243005447115,
+    "beats": true,
+    "level": false
+   },
+   "master-ordered vs master-noise": {
+    "a": "master-ordered 13013",
+    "b": "master-noise 13043",
+    "less": -0.007224158454724187,
+    "low": -0.01623690046905912,
+    "high": 0.0017781714070013444,
+    "beats": false,
+    "level": true
+   },
+   "master-critical vs master": {
+    "a": "master-critical 13024",
+    "b": "master 10155",
+    "less": -0.020521892102002663,
+    "low": -0.033557277821974395,
+    "high": -0.007429507407217535,
+    "beats": false,
+    "level": false
+   },
+   "master-critical vs master-ordered": {
+    "a": "master-critical 13024",
+    "b": "master-ordered 13013",
+    "less": -0.01805844297586801,
+    "low": -0.03132283722922761,
+    "high": -0.005476412307252166,
+    "beats": false,
+    "level": false
+   },
+   "master-critical vs master-overdriven": {
+    "a": "master-critical 13024",
+    "b": "master-overdriven 13033",
+    "less": -0.004979813418122203,
+    "low": -0.019469733533299633,
+    "high": 0.008202405940000853,
+    "beats": false,
+    "level": true
+   },
+   "master-critical vs master-noise": {
+    "a": "master-critical 13024",
+    "b": "master-noise 13043",
+    "less": -0.0252826014305922,
+    "low": -0.0391584107022986,
+    "high": -0.012207606758423395,
+    "beats": false,
+    "level": false
+   },
+   "master-overdriven vs master": {
+    "a": "master-overdriven 13033",
+    "b": "master 10155",
+    "less": -0.015542078683880457,
+    "low": -0.02631136737897511,
+    "high": -0.003554776850004171,
+    "beats": false,
+    "level": false
+   },
+   "master-overdriven vs master-ordered": {
+    "a": "master-overdriven 13033",
+    "b": "master-ordered 13013",
+    "less": -0.013078629557745804,
+    "low": -0.02333292638355841,
+    "high": -0.0029561942748295767,
+    "beats": false,
+    "level": false
+   },
+   "master-overdriven vs master-critical": {
+    "a": "master-overdriven 13033",
+    "b": "master-critical 13024",
+    "less": 0.004979813418122203,
+    "low": -0.008516843467407722,
+    "high": 0.01901967081479901,
+    "beats": false,
+    "level": true
+   },
+   "master-overdriven vs master-noise": {
+    "a": "master-overdriven 13033",
+    "b": "master-noise 13043",
+    "less": -0.020302788012469996,
+    "low": -0.030848073484989417,
+    "high": -0.010104018142932387,
+    "beats": false,
+    "level": false
+   },
+   "master-noise vs master": {
+    "a": "master-noise 13043",
+    "b": "master 10155",
+    "less": 0.004760709328589535,
+    "low": -0.0070375052725730304,
+    "high": 0.017590523053364206,
+    "beats": false,
+    "level": true
+   },
+   "master-noise vs master-ordered": {
+    "a": "master-noise 13043",
+    "b": "master-ordered 13013",
+    "less": 0.007224158454724187,
+    "low": -0.001763790160873772,
+    "high": 0.016013486169982973,
+    "beats": false,
+    "level": true
+   },
+   "master-noise vs master-critical": {
+    "a": "master-noise 13043",
+    "b": "master-critical 13024",
+    "less": 0.0252826014305922,
+    "low": 0.01227080399228728,
+    "high": 0.03933415634993454,
+    "beats": true,
+    "level": false
+   },
+   "master-noise vs master-overdriven": {
+    "a": "master-noise 13043",
+    "b": "master-overdriven 13033",
+    "less": 0.020302788012469996,
+    "low": 0.009981639662656736,
+    "high": 0.03098882494064102,
+    "beats": true,
+    "level": false
+   }
+  },
+  "C1": {
+   "vs A0": {
+    "a": "master-critical 13024",
+    "b": "master 10155",
+    "less": -0.020521892102002663,
+    "low": -0.033557277821974395,
+    "high": -0.007429507407217535,
+    "beats": false,
+    "level": false
+   },
+   "vs ordered": {
+    "a": "master-critical 13024",
+    "b": "master-ordered 13013",
+    "less": -0.01805844297586801,
+    "low": -0.03132283722922761,
+    "high": -0.005476412307252166,
+    "beats": false,
+    "level": false
+   },
+   "vs over-driven": {
+    "a": "master-critical 13024",
+    "b": "master-overdriven 13033",
+    "less": -0.004979813418122203,
+    "low": -0.019469733533299633,
+    "high": 0.008202405940000853,
+    "beats": false,
+    "level": true
+   },
+   "holds": false
+  },
+  "C2": {
+   "vs A0": {
+    "a": "master-noise 13043",
+    "b": "master 10155",
+    "less": 0.004760709328589535,
+    "low": -0.0070375052725730304,
+    "high": 0.017590523053364206,
+    "beats": false,
+    "level": true
+   },
+   "vs critical": {
+    "a": "master-noise 13043",
+    "b": "master-critical 13024",
+    "less": 0.0252826014305922,
+    "low": 0.01227080399228728,
+    "high": 0.03933415634993454,
+    "beats": true,
+    "level": false
+   },
+   "holds": false
+  },
+  "less_A0_by_world": {
+   "master-ordered": {
+    "fixed mouth": 0.03510310432142205,
+    "tighter": -0.0212760098632801,
+    "sweep and flicker": -0.003160543383557479,
+    "slow clouds": 0.01206016552769218,
+    "slow spot": -0.035043962232950254
+   },
+   "master-critical": {
+    "fixed mouth": -0.006954540188291891,
+    "tighter": -0.02380113057076999,
+    "sweep and flicker": -0.012987076687021593,
+    "slow clouds": -0.01480887861211988,
+    "slow spot": -0.04405783445181011
+   },
+   "master-overdriven": {
+    "fixed mouth": 0.04071357611909099,
+    "tighter": -0.028585896288580825,
+    "sweep and flicker": -0.03553447404858051,
+    "slow clouds": -0.03757380217856193,
+    "slow spot": -0.01672979702277022
+   },
+   "master-noise": {
+    "fixed mouth": 0.051998288229259004,
+    "tighter": -0.021562548429969908,
+    "sweep and flicker": 0.04219017542229847,
+    "slow clouds": 0.012099757940260303,
+    "slow spot": -0.06092212651890022
+   }
+  }
+ },
+ "readings": {
+  "master-ordered": {
+   "cells": [
+    "master-ordered 13011",
+    "master-ordered 13012",
+    "master-ordered 13013",
+    "master-ordered 13014",
+    "master-ordered 13015"
+   ],
+   "whole": [
+    0.35335311747352316,
+    0.5058264813678135,
+    0.5034573944039231,
+    0.5514997545005966,
+    0.5101062783678574
+   ],
+   "readout cut": [
+    0.3448607910457187,
+    0.4929223965976018,
+    0.2358416881885919,
+    0.519625760011047,
+    0.4583576832367745
+   ],
+   "readout_worth": [
+    0.008492326427804453,
+    0.01290408477021171,
+    0.2676157062153312,
+    0.03187399448954964,
+    0.051748595131082875
+   ],
+   "layer_g_median": 0.5435763299454284
+  },
+  "master-critical": {
+   "cells": [
+    "master-critical 13021",
+    "master-critical 13022",
+    "master-critical 13023",
+    "master-critical 13024",
+    "master-critical 13025"
+   ],
+   "whole": [
+    0.5583604919979479,
+    0.502673523058765,
+    0.3370088583279264,
+    0.47677685245316265,
+    0.5418366827831645
+   ],
+   "readout cut": [
+    0.5485478274883079,
+    0.49053764089108165,
+    0.34343159507880394,
+    0.19385774913237327,
+    0.5404566475213067
+   ],
+   "swap": [
+    0.547642295888875,
+    0.45344317965523906,
+    0.3457688531078429,
+    0.37406042299701986,
+    0.5178391763853429
+   ],
+   "readout_worth": [
+    0.009812664509640023,
+    0.012135882167683354,
+    -0.006422736750877567,
+    0.2829191033207894,
+    0.0013800352618578149
+   ],
+   "swap_keeps": [
+    -0.09228192796597211,
+    -3.0565937212723973,
+    null,
+    0.6369406369152909,
+    -16.389053063409385
+   ],
+   "layer_g_median": 0.9915396036059353
+  },
+  "master-overdriven": {
+   "cells": [
+    "master-overdriven 13031",
+    "master-overdriven 13032",
+    "master-overdriven 13033",
+    "master-overdriven 13034",
+    "master-overdriven 13035"
+   ],
+   "whole": [
+    0.5613508394596397,
+    0.4982577213489082,
+    0.5442966828333783,
+    0.5251824129315565,
+    0.5223015425016677
+   ],
+   "readout cut": [
+    0.45828713863941445,
+    0.4970009457350455,
+    0.5230934079200662,
+    0.5328173451949161,
+    0.4150409766807535
+   ],
+   "readout_worth": [
+    0.10306370082022526,
+    0.0012567756138627262,
+    0.021203274913312087,
+    -0.0076349322633595396,
+    0.1072605658209142
+   ],
+   "layer_g_median": 0.2078780334466256
+  },
+  "master-noise": {
+   "cells": [
+    "master-noise 13041",
+    "master-noise 13042",
+    "master-noise 13043",
+    "master-noise 13044",
+    "master-noise 13045"
+   ],
+   "whole": [
+    0.5042315337214341,
+    0.34499591843368127,
+    0.49155455446116786,
+    0.49276685618508204,
+    0.47419300763446215
+   ],
+   "readout cut": [
+    0.4555834838533824,
+    0.3459073107371389,
+    0.5063733746943099,
+    0.48584172152344246,
+    0.46135129169044786
+   ],
+   "readout_worth": [
+    0.04864804986805177,
+    -0.0009113923034576032,
+    -0.014818820233142016,
+    0.006925134661639576,
+    0.012841715944014287
+   ],
+   "layer_g_median": null
+  }
+ },
+ "predictions": [
+  {
+   "number": 1,
+   "text": "C1 fails: the critical arm is within 0.02 of A0 and of the ordered arm",
+   "holds": false
+  },
+  {
+   "number": 2,
+   "text": "the over-driven arm is below A0",
+   "holds": false
+  },
+  {
+   "number": 3,
+   "text": "the noise arm is below A0",
+   "holds": true
+  },
+  {
+   "number": 4,
+   "text": "the critical layer operates at a median loop gain between 0.7 and 1.3 in the runs' lives",
+   "holds": true,
+   "value": 0.9915396036059353
+  },
+  {
+   "number": 5,
+   "text": "cutting the readout costs each arm's median champion less than 0.03",
+   "holds": false,
+   "values": {
+    "master-ordered": 0.01290408477021171,
+    "master-critical": 0.012135882167683354,
+    "master-overdriven": 0.1072605658209142,
+    "master-noise": -0.014818820233142016
+   }
+  },
+  {
+   "number": 6,
+   "text": "an arm that gains over A0 gains most under flickering clouds",
+   "holds": null,
+   "gained": []
+  }
+ ]
+}

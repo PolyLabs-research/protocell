@@ -4991,3 +4991,38 @@ and a master network."
    plan's §10b holds the details.
 
 **Impact:** this entry; `docs/prereg/stage13.md` §10b; `protocell/keeper.py`, `experiments/stage13.py`, the tests.
+
+## D120 — Stage 13: a critical layer between the swimmers and the master does not help, and matched noise does no better; in the one champion that relies on its critical layer, noise gives back two-thirds of it
+
+**Date:** 2026-12-21  
+**Why:** D117, D118, D119.
+**Ran:** twenty runs and the test (about $16.60 in all); the outcome in `docs/prereg/stage13.md` §11.
+
+### A. Measured
+1. **Medians in the trained worlds:** no layer 0.526, ordered 0.509, critical 0.503, over-driven 0.523, matched noise
+   0.490.
+2. **C1 fails** (critical against no layer −0.023 [−0.039, −0.006]; level with ordered; below over-driven by 0.019).
+   **C2 fails** (noise against no layer −0.037; against critical −0.014).
+3. **The layers operated at their calibrated gains** in the champions' lives (0.54, 0.99, 0.21).
+4. **One of five critical champions relies on its layer;** with matched noise in its place it keeps 0.64 of the layer's
+   worth.
+5. **Three arms' medians trade the shaded world for flicker** (−0.22 shaded, +0.12 to +0.13 under flicker).
+6. **In the held-back worlds** noise is level with no layer and above the critical layer (+0.025).
+7. **Predictions:** 3 and 4 hold; 1, 2 and 5 fail; 6 has nothing to read.
+
+### B. Reading
+1. **The owner's hypothesis is not supported here:** criticality between the swimmers and the master does not help
+   this cell, and noise in its place does no better.
+2. **Its mechanism shows in one cell:** the one critical champion that uses its layer gets most of the layer's worth
+   from noise of the same mean, spread and timescale.
+3. **A disclosure.** The over-driven layer's calibration file was written under the name `shaded`, because
+   `calibrate_part`'s loop over the worlds reused the variable that held the file's name. It was renamed by hand with its
+   contents unchanged, and the bug was fixed and tested before that arm's runs (`3c68828`).
+
+### C. Put to the owner
+1. Whether to merge `stage12` (stages 12 and 13) into `main`, and write chapter 3 up to here.
+2. What next. Options: look inside critical champion 13024, the one cell that uses its layer; put the noise directly
+   into the cell (in the swimmers' beats, where stage 12 found noise helps weak cells) rather than in the layer's
+   place; or hold.
+
+**Impact:** this entry; `docs/prereg/stage13.md` §11; `docs/data/stage13/`.
