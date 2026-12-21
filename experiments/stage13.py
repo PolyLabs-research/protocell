@@ -136,7 +136,7 @@ def noise_spec_part(out_root: Path, quick: bool) -> Dict[str, Any]:
 # --- the calibration (plan §10, amendment A1) ------------------------------------------------------------------------------
 
 CALIBRATION = (0.5, 1.0, 1.5, 2.0, 2.5, 2.75, 3.0)  # the settings tried: the scale of the layer's own links, as its gain at the middle
-CALIBRATED = ("master-ordered", "master-critical")  # the layered wirings whose setting is calibrated; the others do not run until theirs is
+CALIBRATED = ("master-ordered", "master-critical", "master-overdriven")  # the layered wirings whose setting is calibrated (plan §10b)
 EVERY = 300  # ticks between readings, as stage 12's
 
 
@@ -153,7 +153,7 @@ def calibrate_part(out_root: Path, quick: bool, settings: Sequence[float] = CALI
         for setting in settings:
             keeper.LAYERED[wiring] = float(setting)  # the decode reads it; restored below
             readings, by_world = [], {}
-            for name, cfg, starts in stage10b.validation_worlds(wiring, quick):
+            for world, cfg, starts in stage10b.validation_worlds(wiring, quick):
                 n, k = len(starts), cfg.n_wall + cfg.n_core
                 rows = slice(2 * k, 2 * k + keeper.LAYER)
                 w_rec = keeper.layer(cfg.n_core, float(setting))[1]
@@ -173,7 +173,7 @@ def calibrate_part(out_root: Path, quick: bool, settings: Sequence[float] = CALI
                 simulate(cfg, starts, {"controller": "network", "mode": mode, "genomes": np.repeat(genome[None], n, axis=0)},
                          seed=stage10b.VALIDATION_SEED, cell_ids=[NOISE_CELL_ID] * n, observe=observe)
                 readings += here
-                by_world[name] = {"median": float(np.median(here)), "pinned": float(np.mean(pinned))}
+                by_world[world] = {"median": float(np.median(here)), "pinned": float(np.mean(pinned))}
             g = np.asarray(readings)
             out["settings"][str(setting)] = {"median": float(np.median(g)), "q25": float(np.percentile(g, 25)), "q75": float(np.percentile(g, 75)),
                                              "readings": int(len(g)), "by_world": by_world}

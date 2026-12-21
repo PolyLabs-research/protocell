@@ -191,3 +191,9 @@ compiled life's numbers: the test (§5) makes the comparison.
   over-driven layer's calibration is in: master-ordered 1 to 5, master-critical 2 to 5 and master-noise 2, on five pods,
   two runs each with 3.5 h deadlines (worst $9.80). The second: master-noise 3 to 5 and master-overdriven 1 to 5, on
   four pods (worst $7.84). Then the test.
+- **The over-driven layer's calibration** (recorded before its runs, `docs/data/stage13/calibration-more.json`): at setting
+  6.0 its operating loop gain has median 0.258 (quartiles 0.207 to 0.367): 0.21 at home, under flicker and under the
+  spot, 0.48 when shaded, with 67% to 75% of its outputs pinned. Past the critical point and largely frozen, as intended.
+  Disclosed: the calibration wrote its file under the last world's name, `shaded`, because the loop's world name hid the
+  file's name in `calibrate_part`; the file was renamed by hand, its contents unchanged, and the bug fixed and tested.
+

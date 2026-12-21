@@ -71,6 +71,8 @@ def test_the_steps_are_the_plans() -> None:
 
 
 def test_the_calibration_reads_the_layer_in_operation(tmp_path) -> None:
+    stage13.calibrate_part(tmp_path, True, settings=(6.0,), name="calibration-more.json")
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["calibration-more.json"]  # its own name, not a world's (a bug, D120)
     out = stage13.calibrate_part(tmp_path, True, settings=(0.5, 2.5))
     assert set(out["settings"]) == {"0.5", "2.5"} and out["closest_to_1"] in (0.5, 2.5) and keeper.LAYERED["master-critical"] == 2.5
     assert all(v["readings"] > 0 and v["q25"] <= v["median"] <= v["q75"] for v in out["settings"].values())
