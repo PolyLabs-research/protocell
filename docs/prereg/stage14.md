@@ -194,3 +194,34 @@ The look's best write is one number on 32 starts and one swimmer. Before anythin
 13. Written 8219 is level with master 10151 (the interval spans 0) and beats master 10153 and grown 10135.
 14. Written 8224 scores within 0.03 of written 8219 (mean of the four worlds): the socket is the swimmer kind's, not one
     cell's.
+
+### 8a. The follow-up's outcome (2026-12-22)
+
+**Ran:** here at `b7678b6` from a clean tree (11 minutes); the data `095b058`; `--part read-confirm`
+(`docs/data/stage14/confirm/summary.json`). The 256 lives shared with the look equal the look's, and the untouched 8219
+equals the test's record of the reference generalist on all 400.
+
+**On the 100 reporting starts** (fitness, lives surviving, share of the gap from sitting still to the bar with its 95%
+interval; the bar's job is 0.9):
+
+| cell | home | flicker | the spot | shaded | mean |
+|---|---|---|---|---|---|
+| 8219 untouched | 0.108 (0%) | 0.172 (4%) | 0.173 (0%) | 0.262 (19%) | 0.179 |
+| **8219, senses reversed on "go dim"** | 0.578 (100%, 0.95) | 0.533 (87%, 0.83 [0.79, 0.88]) | 0.529 (99%, 0.94) | 0.606 (100%, 1.00) | **0.561** |
+| 8224 untouched | 0.109 (0%) | 0.161 (2%) | 0.160 (0%) | 0.228 (7%) | 0.165 |
+| **8224, senses reversed on "go dim"** | 0.573 (98%, 0.94) | 0.558 (93%, 0.89 [0.86, 0.92]) | 0.535 (100%, 0.96) | 0.607 (100%, 1.00) | **0.568** |
+
+- **The bar's job in three of four worlds, for both swimmers;** under flicker they close 0.83 and 0.89 of the gap. No
+  evolved champion of chapters 2 and 3 does the bar's job in all four either.
+- **Against chapter 2's cells on the same starts** (the difference of the mean over the four worlds): written 8219 is
+  0.006 below the chapter's best cell, master 10151 (−0.006 [−0.009, −0.002]), and written 8224 is level with it (+0.001
+  [−0.004, +0.007]). Both beat the master's median champion (+0.035 and +0.042) and grown's (+0.054 and +0.061).
+- **The two swimmers agree** (8224 less 8219: +0.007 [+0.003, +0.011]).
+
+**Predictions:** 12 and 14 hold. **13 fails:** written 8219 is not level with master 10151 but 0.006 below it, the
+interval clear of zero; it beats the other two as predicted.
+
+**Reading:** a finished chapter 1 swimmer, with the exact body rule deciding and one multiplier on its senses, does as
+well as the best of the eighty cells evolved in chapters 2 and 3, and better than their typical cells. What those
+searches had to find through the core or a second swimmer, the senses give in one number. Flickering light is where it,
+like every evolved cell, falls short.

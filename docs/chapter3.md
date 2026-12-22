@@ -1,8 +1,8 @@
-# Chapter 3, so far: both systems grown from nothing, and criticality (stages 11 to 13)
+# Chapter 3, so far: both systems grown from nothing, criticality, and where a signal can act (stages 11 to 14)
 
 **Written:** 2026-12-05, from the decisions log (D107, D110 to D113) and the data under `docs/data/stage11/`; stages 12
-and 13 added 2026-12-21 (D115 to D120, `docs/data/stage12/`, `docs/data/stage13/`). It adds no result; each number is
-from the entry named beside it.
+and 13 added 2026-12-21 (D115 to D120, `docs/data/stage12/`, `docs/data/stage13/`); stage 14 added 2026-12-22 (D121,
+D122, `docs/data/stage14/`). It adds no result; each number is from the entry named beside it.
 
 ## The question
 
@@ -24,6 +24,8 @@ grown together, one network, and a master over two swimmers.
 | does noise help them | It costs the good cells and helps nine weaker ones, through the body's random turning | D116 |
 | does a critical layer between the swimmers and the master help | No: 0.503 against 0.526 with no layer, level with an ordered layer and below an over-driven one | D120 |
 | does noise do the layer's job | No across the arm (0.490). In the one cell that relies on its critical layer, matched noise gives back about two-thirds of it | D120 |
+| where can a second system's signal act | In every world only at the senses: reversing the sign of what the swimmer senses. No wiring of chapter 2 could reach it | D122 |
+| how good is an untouched swimmer with the exact body rule written there | 0.561 to 0.568 on the test, level with the best evolved cell (0.567) and above the typical ones | D122 |
 
 ## 1. The first pilot: the harm from the start (D110)
 
@@ -79,13 +81,32 @@ stage 10b's master runs.
 - **A trade between worlds:** the ordered, critical and noise arms' median cells do better under flickering clouds
   (+0.12 to +0.13) and much worse when shaded (−0.22), where the plain master's lead came from.
 
+## 6. Where a signal can act, and what can be read (stage 14; D121, D122)
+
+Two looks on cells already made, with no search. Their methods are borrowed from the owner's Geometric AI research:
+write a signal known to be right at each place it could enter, and fit linear readers on recorded states.
+
+- **The sockets.** The body rule's exact decision, "go dim", was written into the untouched generalist at five places.
+  Only the senses act in all four worlds: reversing the sign of what the wall takes in. A wire to the core or a constant
+  at the wall fails when the cell shades itself; the beats act only under the spot and when shaded.
+- **On the whole test** the generalist written this way scores 0.561, and the best generalist 0.568, against 0.179 and
+  0.165 untouched, 0.567 for chapter 2's best cell and 0.526 for its median master. They do the bar's job in three
+  worlds and fall short under flicker, as every evolved cell does.
+- **The readers.** Whether the cell is shaded reads from anything (98% or more). Which of the four worlds reads about
+  four times in five with ten minutes of memory, from plain summaries of the light as well as from the cell's states.
+- **What it means for chapter 2:** its wirings all lacked the one place where the signal works everywhere. The keeper
+  could add to the core or the wall, or mix in another swimmer's beats; it could not change what the swimmer senses.
+
 ## What this does and does not show
 
 - **Shown:** in this cell, world and search, building both systems together from the start gives worse cells than
   growing one part first, in every wiring. The wiring that does best from nothing grows a part first by itself.
 - **Shown:** evolution here left every cell ordered, and a layer held at the critical point between the swimmers and
   the master does not help; nor does matched noise in its place.
-- **Not shown:** why the grown runs fail more often; whether another search (per-part steps, a larger population, more
+- **Shown:** the place a second system needs is the swimmer's senses, and an exact rule writing one number there makes
+  a chapter 1 swimmer as good as the best cell evolved since.
+- **Not shown:** whether evolution finds and uses that place when it is offered, and whether grown together then beats
+  bolted on; why the grown runs fail more often; whether another search (per-part steps, a larger population, more
   generations) would change the order; anything beyond five runs a wiring; criticality anywhere else in the cell, or
   as power laws (the networks are too small); noise put into the cell's beating directly.
 

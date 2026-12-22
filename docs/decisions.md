@@ -5046,3 +5046,51 @@ and a master network."
      here; it stays under its own hold.
 
 **Impact:** this entry; `main`; `docs/chapter3.md`, `README.md`.
+
+## D122 — Stage 14's two looks: the place where a second system acts in every world is the sign of what the swimmer senses, which no wiring of chapter 2 could reach; with it and the exact body rule, an untouched generalist matches the best evolved cell
+
+**Date:** 2026-12-22  
+**Why:** D121 (the owner's "Two free looks").
+**Ran:** `experiments/stage14_looks.py` here: the sockets and the readers at `104302f` (the data `5781cd9`), then a
+follow-up registered before it ran, at `b7678b6` (the data `095b058`). The tables are in `docs/prereg/stage14.md` §7 and
+§8a. The unit waited six hours behind another job on this machine; nothing was lost.
+
+### A. Measured
+1. **The sockets** (the exact body rule's decision written into the untouched generalist, 54 candidates at five sites,
+   32 reporting starts): only the senses act in all four worlds. Reversing the sign of what the wall takes in, while
+   the rule says "go dim", closes 0.97, 0.85, 0.95 and 1.00 of the gap from the untouched swimmer to the bar. The core's
+   wire and a constant at the wall act at home, under flicker and under the spot, and not when shaded; a single core
+   neuron and most writes act under the spot; the beats act under the spot and when shaded only.
+2. **On the whole test** (100 starts): the written generalist scores 0.561, and the best generalist written the same
+   way 0.568. Untouched they score 0.179 and 0.165; the bars 0.591; chapter 2's best cell 0.567, its median master 0.526,
+   grown's median 0.507. Both do the bar's job at home, under the spot and when shaded, and fall short under flicker
+   (0.83 and 0.89 of the gap).
+3. **The readers:** shaded or not is read 98% to 99.5% right from anything, even one moment's lopsidedness of the light
+   across the wall. The world of four is read about four times in five with ten minutes of memory, from plain summaries
+   of the light as well as from the cell's states. A third of the variance of the light's level is in the generalist's
+   core at one moment, three-quarters with ten minutes.
+4. **Predictions:** of fourteen, 7 hold (3, 6, 7, 8, 11, 12, 14) and 7 fail (1, 2, 4, 5, 9, 10, 13).
+
+### B. Reading
+1. **Chapter 2's wirings were compared without the place that matters.** The keeper could add to the core, add to the
+   wall or mix in another swimmer's beats. It could not change the sign or the size of what the swimmer senses, and that
+   is the one place where a "go dim" signal works in every world, with one number.
+2. **So chapter 2's verdict on the thesis rests on wirings that all lacked the same thing.** Grown together against
+   bolted on, and both against a master, have not been compared with the second system able to reach the senses.
+3. **The hand-written cell is a new bar from below:** an untouched swimmer, an exact rule and one multiplier reach the
+   best evolved cell. Evolution spent its searches finding ways round a missing socket.
+4. **My reading of D103 was too broad.** I took "onto the beats works" to mean the beats are where any signal acts; they
+   are not. The master's mix works because it brings in another swimmer's beats.
+
+### C. Put to the owner
+1. **(Recommended) Give the second system the senses, and ask chapter 2's question again:** a wiring in which the
+   keeper's output multiplies what the swimmer senses, from +1 through 0 to −1. First bolted onto the untouched
+   generalist (only the keeper is searched, 32 numbers), against the hand-written rule here; then grown together against
+   bolted on, as the thesis asks. A plan with predictions first; pods on his word.
+2. The supervisor over frozen cells (D121), now with this socket and the plain summaries as its inputs. Less pressing:
+   one swimmer with the right socket already matches the best cell.
+3. A look at flicker, the one world where the written cell and every evolved cell fall short.
+4. Merging `stage14` into `main`.
+
+**Impact:** this entry; `docs/prereg/stage14.md` §7, §8, §8a; `docs/data/stage14/`; `experiments/stage14_looks.py`; the
+tests.
