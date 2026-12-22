@@ -19,9 +19,30 @@ at() { echo "$(date -Is) setup: $*"; }  # each step's time, for the staging log 
 cd /root
 rm -rf protocell
 at "cloning $BRANCH"
-git clone -q -b "$BRANCH" "$BUNDLE" protocell
-cd protocell
-at "cloned"
+if [ -s /root/pc/sparse.txt ] && [[ $BUNDLE == https://* ]]; then
+    # Only the tip commit, and of its files only those the patterns name (cloud/stage_pod.sh's POD_SPARSE): a few MB. The
+    # whole history with every stage's results is some 320 MB, and a pod's download of it was cut off after eight
+    # minutes (D129). The checkout is clean to git and names the same commit.
+    ok=0
+    for i in 1 2 3; do
+        rm -rf protocell
+        if timeout 180 git -c http.version=HTTP/1.1 clone -q --depth 1 --filter=blob:none --no-checkout -b "$BRANCH" "$BUNDLE" protocell \
+            && git -C protocell sparse-checkout init --no-cone && cp /root/pc/sparse.txt protocell/.git/info/sparse-checkout \
+            && timeout 300 git -C protocell -c http.version=HTTP/1.1 checkout -q "$BRANCH"; then
+            ok=1
+            break
+        fi
+        at "the clone failed on try $i"
+        sleep 10
+    done
+    [ "$ok" = 1 ] || exit 1
+    cd protocell
+    at "cloned the files the patterns name: $(du -sh .git | cut -f1) fetched, $(find . -path ./.git -prune -o -type f -print | wc -l) files"
+else
+    git clone -q -b "$BRANCH" "$BUNDLE" protocell
+    cd protocell
+    at "cloned"
+fi
 if ! python3 -m pip --version > /dev/null 2>&1; then
     DEBIAN_FRONTEND=noninteractive apt-get -qq update
     DEBIAN_FRONTEND=noninteractive apt-get -qq install -y python3-pip > /dev/null

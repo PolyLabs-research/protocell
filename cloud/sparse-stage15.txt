@@ -1,0 +1,6 @@
+/*
+!/docs/data/*
+/docs/data/stage15/
+/docs/data/stage8d/extend/fourier1-8219/champion.json
+/docs/data/stage8d/extend/fourier1-8224/champion.json
+/docs/data/stage13/noise.json

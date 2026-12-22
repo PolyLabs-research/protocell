@@ -39,6 +39,14 @@ if [ -z "${BUNDLE:-}" ] && [ -n "$ORIGIN" ] && [ "$(timeout 30 git ls-remote ori
     && timeout 60 "${RP[@]}" ssh "$POD" -- "git ls-remote $ORIGIN refs/heads/$BRANCH 2> /dev/null | grep -q ^$FULL"; then
     SOURCE=$ORIGIN
     step "the code comes from the origin"
+    # POD_SPARSE, a file of sparse-checkout patterns in this checkout: the pod then fetches only the tip commit's files
+    # that the patterns name (cloud/setup_pod.sh). A stage's last pod needs the code and a few results, not every stage's.
+    if [ -n "${POD_SPARSE:-}" ]; then
+        "${RP[@]}" push "$POD" "$POD_SPARSE" /root/pc/sparse.txt
+        step "only the files $POD_SPARSE names are fetched"
+    else
+        "${RP[@]}" ssh "$POD" -- rm -f /root/pc/sparse.txt
+    fi
 else
     step "the origin cannot serve this commit to the pod: making a bundle"
     git bundle create "$STAGE/protocell.bundle" "$BRANCH" 2> /dev/null
