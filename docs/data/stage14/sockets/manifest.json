@@ -1,0 +1,343 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-ch3/experiments/stage14_looks.py --part sockets --workers 2",
+ "created_at": "2026-12-22T04:42:56+00:00",
+ "git": {
+  "branch": "stage14",
+  "dirty": false,
+  "sha": "104302f0b06523ab1278cad042256cce5c389779"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage14/sockets",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage14/sockets",
+ "seeds": [
+  95
+ ],
+ "settings": {
+  "band": 0.02,
+  "candidates": [
+   [
+    0,
+    "untouched",
+    "untouched"
+   ],
+   [
+    1,
+    "senses",
+    "blind, hurt at 0.3"
+   ],
+   [
+    2,
+    "senses",
+    "reversed, hurt at 0.3"
+   ],
+   [
+    3,
+    "wall",
+    "every wall neuron -4, hurt at 0.3"
+   ],
+   [
+    4,
+    "wall",
+    "every wall neuron -2, hurt at 0.3"
+   ],
+   [
+    5,
+    "wall",
+    "every wall neuron +2, hurt at 0.3"
+   ],
+   [
+    6,
+    "wall",
+    "every wall neuron +4, hurt at 0.3"
+   ],
+   [
+    7,
+    "core neuron",
+    "core neuron 1 -6, hurt at 0.3"
+   ],
+   [
+    8,
+    "core neuron",
+    "core neuron 1 +6, hurt at 0.3"
+   ],
+   [
+    9,
+    "core neuron",
+    "core neuron 2 -6, hurt at 0.3"
+   ],
+   [
+    10,
+    "core neuron",
+    "core neuron 2 +6, hurt at 0.3"
+   ],
+   [
+    11,
+    "core neuron",
+    "core neuron 3 -6, hurt at 0.3"
+   ],
+   [
+    12,
+    "core neuron",
+    "core neuron 3 +6, hurt at 0.3"
+   ],
+   [
+    13,
+    "core neuron",
+    "core neuron 4 -6, hurt at 0.3"
+   ],
+   [
+    14,
+    "core neuron",
+    "core neuron 4 +6, hurt at 0.3"
+   ],
+   [
+    15,
+    "core neuron",
+    "core neuron 5 -6, hurt at 0.3"
+   ],
+   [
+    16,
+    "core neuron",
+    "core neuron 5 +6, hurt at 0.3"
+   ],
+   [
+    17,
+    "core neuron",
+    "core neuron 6 -6, hurt at 0.3"
+   ],
+   [
+    18,
+    "core neuron",
+    "core neuron 6 +6, hurt at 0.3"
+   ],
+   [
+    19,
+    "core neuron",
+    "core neuron 7 -6, hurt at 0.3"
+   ],
+   [
+    20,
+    "core neuron",
+    "core neuron 7 +6, hurt at 0.3"
+   ],
+   [
+    21,
+    "core neuron",
+    "core neuron 8 -6, hurt at 0.3"
+   ],
+   [
+    22,
+    "core neuron",
+    "core neuron 8 +6, hurt at 0.3"
+   ],
+   [
+    23,
+    "core wire",
+    "D100's wire x 0.5, hurt at 0.3"
+   ],
+   [
+    24,
+    "core wire",
+    "D100's wire x 1.0, hurt at 0.3"
+   ],
+   [
+    25,
+    "beats",
+    "stop, hurt at 0.3"
+   ],
+   [
+    26,
+    "beats",
+    "half, hurt at 0.3"
+   ],
+   [
+    27,
+    "beats",
+    "reversed, hurt at 0.3"
+   ],
+   [
+    28,
+    "senses",
+    "blind, hurt at 0.7"
+   ],
+   [
+    29,
+    "senses",
+    "reversed, hurt at 0.7"
+   ],
+   [
+    30,
+    "wall",
+    "every wall neuron -4, hurt at 0.7"
+   ],
+   [
+    31,
+    "wall",
+    "every wall neuron -2, hurt at 0.7"
+   ],
+   [
+    32,
+    "wall",
+    "every wall neuron +2, hurt at 0.7"
+   ],
+   [
+    33,
+    "wall",
+    "every wall neuron +4, hurt at 0.7"
+   ],
+   [
+    34,
+    "core neuron",
+    "core neuron 1 -6, hurt at 0.7"
+   ],
+   [
+    35,
+    "core neuron",
+    "core neuron 1 +6, hurt at 0.7"
+   ],
+   [
+    36,
+    "core neuron",
+    "core neuron 2 -6, hurt at 0.7"
+   ],
+   [
+    37,
+    "core neuron",
+    "core neuron 2 +6, hurt at 0.7"
+   ],
+   [
+    38,
+    "core neuron",
+    "core neuron 3 -6, hurt at 0.7"
+   ],
+   [
+    39,
+    "core neuron",
+    "core neuron 3 +6, hurt at 0.7"
+   ],
+   [
+    40,
+    "core neuron",
+    "core neuron 4 -6, hurt at 0.7"
+   ],
+   [
+    41,
+    "core neuron",
+    "core neuron 4 +6, hurt at 0.7"
+   ],
+   [
+    42,
+    "core neuron",
+    "core neuron 5 -6, hurt at 0.7"
+   ],
+   [
+    43,
+    "core neuron",
+    "core neuron 5 +6, hurt at 0.7"
+   ],
+   [
+    44,
+    "core neuron",
+    "core neuron 6 -6, hurt at 0.7"
+   ],
+   [
+    45,
+    "core neuron",
+    "core neuron 6 +6, hurt at 0.7"
+   ],
+   [
+    46,
+    "core neuron",
+    "core neuron 7 -6, hurt at 0.7"
+   ],
+   [
+    47,
+    "core neuron",
+    "core neuron 7 +6, hurt at 0.7"
+   ],
+   [
+    48,
+    "core neuron",
+    "core neuron 8 -6, hurt at 0.7"
+   ],
+   [
+    49,
+    "core neuron",
+    "core neuron 8 +6, hurt at 0.7"
+   ],
+   [
+    50,
+    "core wire",
+    "D100's wire x 0.5, hurt at 0.7"
+   ],
+   [
+    51,
+    "core wire",
+    "D100's wire x 1.0, hurt at 0.7"
+   ],
+   [
+    52,
+    "beats",
+    "stop, hurt at 0.7"
+   ],
+   [
+    53,
+    "beats",
+    "half, hurt at 0.7"
+   ],
+   [
+    54,
+    "beats",
+    "reversed, hurt at 0.7"
+   ]
+  ],
+  "cell": "docs/data/stage8d/extend/fourier1-8219/champion.json",
+  "choose": [
+   1,
+   16
+  ],
+  "engine": "the reference (protocell.sim.simulate)",
+  "full": 0.98,
+  "hurts": [
+   0.3,
+   0.7
+  ],
+  "quick": false,
+  "report": [
+   51,
+   82
+  ],
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 6581.8931267261505,
+  "workers": 2
+ }
+}

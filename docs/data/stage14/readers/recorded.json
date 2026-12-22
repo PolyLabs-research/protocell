@@ -1,0 +1,74 @@
+[
+ {
+  "cell": "generalist 8219",
+  "world": "home",
+  "samples": 29369,
+  "survival": 1.0
+ },
+ {
+  "cell": "generalist 8219",
+  "world": "flicker",
+  "samples": 29369,
+  "survival": 1.0
+ },
+ {
+  "cell": "generalist 8219",
+  "world": "spot",
+  "samples": 29369,
+  "survival": 1.0
+ },
+ {
+  "cell": "generalist 8219",
+  "world": "shaded",
+  "samples": 29369,
+  "survival": 1.0
+ },
+ {
+  "cell": "grown 10135",
+  "world": "home",
+  "samples": 29369,
+  "survival": 1.0
+ },
+ {
+  "cell": "grown 10135",
+  "world": "flicker",
+  "samples": 29369,
+  "survival": 0.96875
+ },
+ {
+  "cell": "grown 10135",
+  "world": "spot",
+  "samples": 29369,
+  "survival": 0.96875
+ },
+ {
+  "cell": "grown 10135",
+  "world": "shaded",
+  "samples": 16622,
+  "survival": 0.5625
+ },
+ {
+  "cell": "master 10151",
+  "world": "home",
+  "samples": 28763,
+  "survival": 0.96875
+ },
+ {
+  "cell": "master 10151",
+  "world": "flicker",
+  "samples": 29369,
+  "survival": 0.9375
+ },
+ {
+  "cell": "master 10151",
+  "world": "spot",
+  "samples": 29369,
+  "survival": 0.9375
+ },
+ {
+  "cell": "master 10151",
+  "world": "shaded",
+  "samples": 29369,
+  "survival": 1.0
+ }
+]

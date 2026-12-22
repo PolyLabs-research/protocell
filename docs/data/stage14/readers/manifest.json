@@ -1,0 +1,81 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-ch3/experiments/stage14_looks.py --part readers --workers 2",
+ "created_at": "2026-12-21T22:09:25+00:00",
+ "git": {
+  "branch": "stage14",
+  "dirty": false,
+  "sha": "104302f0b06523ab1278cad042256cce5c389779"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage14/readers",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage14/readers",
+ "seeds": [
+  95
+ ],
+ "settings": {
+  "cells": [
+   [
+    "generalist 8219",
+    "fourier1",
+    "docs/data/stage8d/extend/fourier1-8219/champion.json",
+    false
+   ],
+   [
+    "grown 10135",
+    "k-grown",
+    "docs/data/stage10b/run/grown-steps-10135/champion.json",
+    true
+   ],
+   [
+    "master 10151",
+    "k-master",
+    "docs/data/stage10b/run/master-steps-10151/champion.json",
+    true
+   ]
+  ],
+  "check": [
+   51,
+   66
+  ],
+  "engine": "the reference (protocell.sim.simulate)",
+  "every": 60,
+  "fit": [
+   1,
+   16
+  ],
+  "memory": 600,
+  "quick": false,
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 23611.121373176575,
+  "workers": 2
+ }
+}
