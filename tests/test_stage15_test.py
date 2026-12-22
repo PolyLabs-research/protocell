@@ -69,3 +69,15 @@ def test_stage_15s_test_runs_end_to_end(tmp_path) -> None:
     assert s["trained"]["V2"]["b"] == stage15_test.WRITTEN and s["trained"]["V1"]["b"] == s["trained"]["chapter2"]["bolted"]
     assert [p["number"] for p in s["predictions"]] == list(range(1, 8)) and set(s["criteria"]) == {"V1", "V2", "T2", "K2"}
     assert len(s["readings"]["valve-bolted"]["told_loss"]) == 5 and len(s["readings"]["valve-grown"]["seeker alone"]) == 5
+
+
+def test_a_cut_run_is_carried_on_before_the_test(tmp_path) -> None:
+    """Amendment A1: the test's module takes a run's spec, names it as stage 15 does, and carries it on from its checkpoint."""
+    assert stage15_test.run_name("run:valve-grown:1") == "run/valve-grown-15021" and stage15_test.run_name("all") == ""
+    stage15.run_phase("valve-grown", 1, tmp_path / "whole", 1, True)
+    stage15.run_phase("valve-grown", 1, tmp_path / "cut", 1, True, stop_after=1)
+    out = tmp_path / "cut" / stage15.run_dir("valve-grown", 1)
+    assert not (out / "champion.json").exists() and (out / "checkpoint.npz").exists()
+    stage15_test.main(["--part", "run", "--wiring", "valve-grown", "--replicate", "1", "--workers", "1", "--quick", "--out", str(tmp_path / "cut")])
+    whole = json.loads((tmp_path / "whole" / stage15.run_dir("valve-grown", 1) / "champion.json").read_text())
+    assert json.loads((out / "champion.json").read_text())["genome"] == whole["genome"]  # carried on: the same run, bit for bit

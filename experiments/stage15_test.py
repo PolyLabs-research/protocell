@@ -12,6 +12,7 @@ Parts:
                 their lifetime means; the valve shut out; and the grown arm's seekers alone without harm.
   ``all``       the three in one pool, split by world and arm (the pod's way).
   ``read``      V1, V2, T2, K2, the predictions and the tables.
+  ``run``       a run carried on from its checkpoint before the test, on the test's pod (the plan's amendment A1).
 
     .venv/bin/python -W error::RuntimeWarning -m experiments.stage15_test --part all --workers 16
 """
@@ -356,13 +357,15 @@ def read(out_root: Path, quick: bool, base_10b: Path = BASE_10B, base_10e: Path 
 
 
 def run_name(spec: str) -> str:
-    """The pod leaves no champion (cloud/launch_stage8b.sh): the test's files are checked when read."""
-    return ""
+    """The pod leaves no champion (cloud/launch_stage8b.sh): the test's files are checked when read. A run carried on
+    before the test on the test's pod (the plan's amendment A1) is named as stage 15 names it."""
+    return stage15.run_name(spec) if spec.startswith("run:") else ""
 
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", "--phase", dest="part", required=True, choices=list(PARTS) + ["all", "read"])
+    parser.add_argument("--part", "--phase", dest="part", required=True, choices=list(PARTS) + ["all", "read", "run"])
+    parser.add_argument("--wiring", choices=list(ARMS), help="with --part run: the arm whose run is carried on (amendment A1)")
     parser.add_argument("--replicate", type=int, nargs="+", default=[1], help="ignored: the pod runner passes it")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--partial", action="store_true", help="run on the champions there are (a check, not the test)")
@@ -371,6 +374,11 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     args = parser.parse_args(argv)
     if args.part == "read":
         return read(args.out, args.quick)
+    if args.part == "run":  # a run cut by its pod's deadline, carried on from its checkpoint before the test (amendment A1)
+        if not args.wiring:
+            raise SystemExit("--wiring is needed")
+        runs = RUNS_ROOT if args.out == DEFAULT_OUT else args.out
+        return [stage15.run_phase(args.wiring, r, runs, args.workers, args.quick) for r in args.replicate]
     return run_parts(PARTS if args.part == "all" else (args.part,), args.out, args.workers, args.quick, args.partial)
 
 
