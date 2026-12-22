@@ -3,7 +3,8 @@
 #
 #   bash setup_pod.sh /root/pc/protocell.bundle BRANCH [TEST_FILE ...]
 #
-# Clones the code from a git bundle pushed from this box (the pod never holds GitHub credentials), installs the
+# Clones the code from a git bundle pushed from this box, or from the public origin's address given in the bundle's
+# place (cloud/stage_pod.sh chooses; the pod never holds GitHub credentials), installs the
 # pinned numerical stack, runs the test suite (the platform-pinned hash test skips here, saying why), and prints the
 # stack and the CPU quota it ended up on. With test files named, only those are run (a stage on the compiled life
 # names its own: the whole suite is a quarter of an hour of a pod).
