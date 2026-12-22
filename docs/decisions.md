@@ -5181,3 +5181,62 @@ These are the searches' own validation starts, not the test; nothing is conclude
 
 **Impact:** this entry; `docs/prereg/stage15.md` §11; `docs/data/stage15/run/`; `cloud/stage_pod.sh`,
 `cloud/setup_pod.sh`; `experiments/stage15.py`, `experiments/stage15_test.py` and their tests.
+
+## D126 — The other eight runs: an overspend, its causes and fixes; the owner's word for the last pod
+
+**Date:** 2026-12-22  
+**Why:** D125 D; `docs/prereg/stage15.md` §9, §12.
+
+### A. What happened
+1. **The terms were four pods, two runs each, 1.5 h deadlines, worst $3.36** (D124). **The launch cost $4.80** (the
+   balance went from $50.96 to $46.16): $1.44 over. The stage so far has cost $5.64, against the $5.32 stated for the
+   whole stage with its test, which has not run.
+2. **Where it went** (minutes from the launch logs; the total is the balance's):
+
+   | pod | what it did | minutes | about |
+   |---|---|---|---|
+   | slot 1, first try | a slow host, held | 44 | $0.41 |
+   | slot 3, second try | a slow host, held | 35 | $0.33 |
+   | slot 2, ninth try | a slow host, held | 2 | $0.02 |
+   | slot 4, first try | its setup never finished | 46 | $0.43 |
+   | slot 3, third try | its setup never finished | 63 | $0.59 |
+   | slot 1 | valve-bolted 15012 and 15013 | 63 | $0.59 |
+   | slot 2 | valve-bolted 15014 and 15015 | 78 | $0.73 |
+   | slot 4 | 49 minutes of setup, valve-grown 15024, then 15025 cut | 90 | $0.84 |
+   | slot 3 | 35 minutes of setup, valve-grown 15022, then 15023 cut | 90 | $0.84 |
+
+3. **Causes.**
+   - **Holds:** the launch loop kept a slow host until every pod had passed the speed gate. Other slots found no
+     machine free for 40 minutes, so the holds lasted that long.
+   - **Setups without a limit:** staging was tried five times with no time limit. Each try hung for 12 to 29 minutes
+     and failed (SSH timeouts; "no public SSH endpoint yet"). Two pods never ran anything; two ran late.
+   - **A setup that said nothing:** my change to `cloud/stage_pod.sh` earlier the same day printed the setup's lines
+     only at its end, so a failed setup did not say how far it got. As far as I can tell this hid the failures and did
+     not cause them.
+   - **The failures' own cause is not known.** This box was on wifi at 47% signal; two pods of the same launch staged
+     in three and five minutes in between.
+   - **The worst cost I gave the owner counted one pod a slot** and left out retries and holds. That was my error.
+4. **After the stated worst was passed I let the three staged pods run to their own deadlines** (about $0.82 more),
+   since stopping them would have thrown away setups already paid for, and told the owner so.
+
+### B. The runs (their data committed before any of it is read)
+- **Finished:** valve-bolted 15011 to 15015; valve-grown 15022 and 15024.
+- **Cut by a deadline, their checkpoints kept:** valve-grown 15021 (generation 265), 15023 (378), 15025 (226).
+
+### C. What was fixed
+1. **A pod's launch is bounded** (`cloud/launch_stage8b.sh`, `cloud/stage_pod.sh`): everything from the launch to the
+   job's start must fit in 20 minutes, staging is tried at most twice, the setup has a time limit and shows its lines as
+   they come. A pod that cannot be staged is terminated. Tried against a stand-in for the pod tool in four cases: a
+   setup that works, one that dies part-way, a wrong commit, one that hangs.
+2. **The last pod's launch is capped as a whole** (its launcher, outside the repository): at most two pods get past the
+   speed gate, a slow host is terminated at once and none is held, and four slow hosts end the loop.
+
+### D. The owner's word
+1. **What was put to him:** the overspend and its causes as above, and the last pod's terms: one cpu5c 16-vCPU pod at
+   $0.56/h with a 3 h deadline, worst $1.68, the whole launch capped at $2.10. It carries the cut runs on and then
+   runs the test. I gave the launch's cost as "about $4.68" while two pods were still running; it came to $4.80.
+2. **His answer:** "Agree, go".
+3. **Amendment A2** (plan §12) records the carry-on of the three cut runs and the new terms.
+
+**Impact:** this entry; `docs/prereg/stage15.md` §12; `docs/data/stage15/run/`; `cloud/launch_stage8b.sh`,
+`cloud/stage_pod.sh`.

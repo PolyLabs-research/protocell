@@ -129,3 +129,20 @@ The arms, the searches, the test, the criteria and the predictions are untouched
 **Note to A1, the same day, before the cut run is read:** point 2 is narrowed. The cut run is carried on only before the
 test, on the test's pod, and not on a pod of the next launch: several pods pulling one data folder back to this box
 could overwrite the carried run's checkpoint with their own untouched copies of it. The test's pod keeps its terms.
+
+## 12. Amendment A2 (2026-12-22, written before any run of the second launch is read)
+
+**What happened.** In the launch of the other eight runs, two pods took 49 and 35 minutes to set up. Each finished one
+run and had its second cut by its deadline: valve-grown 15023 at generation 378 and valve-grown 15025 at generation
+226, of 400. With valve-grown 15021 (cut at 265, A1), three of the grown arm's five runs are unfinished. The bolted
+arm's five runs and valve-grown 15022 and 15024 finished.
+
+**What changes, and only this.**
+1. **The three cut runs are carried on from their checkpoints,** as A1 carries the first: on one pod, before the test,
+   which that pod then runs.
+2. **That pod's terms are new,** by the owner's word (D126): a 3 h deadline in place of 2 h (worst $1.68), and the
+   whole launch capped at $2.10.
+3. **The test reads the three carried runs' champions as that pod leaves them.** Their files come back with the test's
+   and are committed with it before anything is read.
+
+The arms, the searches, the test, the criteria and the predictions are untouched.
