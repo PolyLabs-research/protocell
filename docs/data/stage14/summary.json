@@ -1,0 +1,2742 @@
+{
+ "sockets": {
+  "check": {
+   "untouched_is_plain": true,
+   "untouched_equals_test_records": 128
+  },
+  "bars": {
+   "home": {
+    "rule": "B11",
+    "fitness": 0.5873377777327655
+   },
+   "flicker": {
+    "rule": "B14",
+    "fitness": 0.6014530795149375
+   },
+   "spot": {
+    "rule": "B14",
+    "fitness": 0.5496329124504999
+   },
+   "shaded": {
+    "rule": "B11",
+    "fitness": 0.6028174839362812
+   }
+  },
+  "untouched": {
+   "home": 0.12677828220278126,
+   "flicker": 0.18351951685426562,
+   "spot": 0.1761866028210469,
+   "shaded": 0.2798434943802312,
+   "mean": 0.19158197406458127
+  },
+  "candidates": {
+   "1": {
+    "site": "senses",
+    "name": "blind, hurt at 0.3",
+    "choose_mean": 0.4905732067013976,
+    "report_mean": 0.4784400847810305,
+    "home": {
+     "fitness": 0.44652197829673745,
+     "survival": 0.6875,
+     "burnt": 0.3125,
+     "starved": 0.0,
+     "share": 0.6942505782581126
+    },
+    "flicker": {
+     "fitness": 0.4155307935984844,
+     "survival": 0.53125,
+     "burnt": 0.3125,
+     "starved": 0.15625,
+     "share": 0.5551391356730856
+    },
+    "spot": {
+     "fitness": 0.48179416515365625,
+     "survival": 0.6875,
+     "burnt": 0.0,
+     "starved": 0.3125,
+     "share": 0.818344041572788
+    },
+    "shaded": {
+     "fitness": 0.5699134020752438,
+     "survival": 0.9375,
+     "burnt": 0.0625,
+     "starved": 0.0,
+     "share": 0.8981215734856347
+    }
+   },
+   "2": {
+    "site": "senses",
+    "name": "reversed, hurt at 0.3",
+    "choose_mean": 0.52114559542075,
+    "report_mean": 0.50983321281525,
+    "home": {
+     "fitness": 0.526432586653125,
+     "survival": 0.84375,
+     "burnt": 0.0,
+     "starved": 0.15625,
+     "share": 0.8677582556200377
+    },
+    "flicker": {
+     "fitness": 0.48876610984871877,
+     "survival": 0.65625,
+     "burnt": 0.0,
+     "starved": 0.34375,
+     "share": 0.7303710930779889
+    },
+    "spot": {
+     "fitness": 0.43401272091434373,
+     "survival": 0.0625,
+     "burnt": 0.0,
+     "starved": 0.9375,
+     "share": 0.6903967489975232
+    },
+    "shaded": {
+     "fitness": 0.5901214338448125,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9606901778408835
+    }
+   },
+   "3": {
+    "site": "wall",
+    "name": "every wall neuron -4, hurt at 0.3",
+    "choose_mean": 0.3326792959139353,
+    "report_mean": 0.39599370153814456,
+    "home": {
+     "fitness": 0.44531316840583124,
+     "survival": 0.59375,
+     "burnt": 0.40625,
+     "starved": 0.0,
+     "share": 0.6916259230232549
+    },
+    "flicker": {
+     "fitness": 0.3828486407753313,
+     "survival": 0.5,
+     "burnt": 0.375,
+     "starved": 0.125,
+     "share": 0.47693973810594564
+    },
+    "spot": {
+     "fitness": 0.4763798408459375,
+     "survival": 0.59375,
+     "burnt": 0.0,
+     "starved": 0.40625,
+     "share": 0.8038457745713252
+    },
+    "shaded": {
+     "fitness": 0.27943315612547814,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": -0.00127049938391974
+    }
+   },
+   "4": {
+    "site": "wall",
+    "name": "every wall neuron -2, hurt at 0.3",
+    "choose_mean": 0.25359030209798544,
+    "report_mean": 0.27762344912905157,
+    "home": {
+     "fitness": 0.13299986124330626,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.013508741217821564
+    },
+    "flicker": {
+     "fitness": 0.17856108383719377,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -0.011864165647537861
+    },
+    "spot": {
+     "fitness": 0.5193795556147187,
+     "survival": 0.96875,
+     "burnt": 0.0,
+     "starved": 0.03125,
+     "share": 0.9189887379907443
+    },
+    "shaded": {
+     "fitness": 0.27955329582098754,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": -0.0008985199075707879
+    }
+   },
+   "5": {
+    "site": "wall",
+    "name": "every wall neuron +2, hurt at 0.3",
+    "choose_mean": 0.1868876710369853,
+    "report_mean": 0.20106820649825857,
+    "home": {
+     "fitness": 0.12973407185400937,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.006417823712063016
+    },
+    "flicker": {
+     "fitness": 0.21655732921243437,
+     "survival": 0.125,
+     "burnt": 0.8125,
+     "starved": 0.0625,
+     "share": 0.0790503929568173
+    },
+    "spot": {
+     "fitness": 0.17763865249463123,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.003888242127831212
+    },
+    "shaded": {
+     "fitness": 0.2803427724319594,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0015458769680321974
+    }
+   },
+   "6": {
+    "site": "wall",
+    "name": "every wall neuron +4, hurt at 0.3",
+    "choose_mean": 0.4181319397444141,
+    "report_mean": 0.4310155672391297,
+    "home": {
+     "fitness": 0.4617284576968156,
+     "survival": 0.6875,
+     "burnt": 0.125,
+     "starved": 0.1875,
+     "share": 0.7272679832788894
+    },
+    "flicker": {
+     "fitness": 0.4520862606264031,
+     "survival": 0.59375,
+     "burnt": 0.125,
+     "starved": 0.28125,
+     "share": 0.6426063081949508
+    },
+    "spot": {
+     "fitness": 0.502947274011875,
+     "survival": 0.90625,
+     "burnt": 0.0,
+     "starved": 0.09375,
+     "share": 0.8749870135684347
+    },
+    "shaded": {
+     "fitness": 0.307300276621425,
+     "survival": 0.28125,
+     "burnt": 0.71875,
+     "starved": 0.0,
+     "share": 0.08501236362387893
+    }
+   },
+   "7": {
+    "site": "core neuron",
+    "name": "core neuron 1 -6, hurt at 0.3",
+    "choose_mean": 0.16302122051275156,
+    "report_mean": 0.18922473211397112,
+    "home": {
+     "fitness": 0.12669527847881562,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00018022367310030138
+    },
+    "flicker": {
+     "fitness": 0.17366756678116563,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.023573005265190867
+    },
+    "spot": {
+     "fitness": 0.17663557713486877,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.001202245951412305
+    },
+    "shaded": {
+     "fitness": 0.2799005060610344,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00017652096653836982
+    }
+   },
+   "8": {
+    "site": "core neuron",
+    "name": "core neuron 1 +6, hurt at 0.3",
+    "choose_mean": 0.167920335304493,
+    "report_mean": 0.18890913445011875,
+    "home": {
+     "fitness": 0.12666395056020624,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0002482451098819497
+    },
+    "flicker": {
+     "fitness": 0.1728292717184094,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.025578814651303416
+    },
+    "spot": {
+     "fitness": 0.17625668019774063,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.00018765047313833895
+    },
+    "shaded": {
+     "fitness": 0.2798866353241187,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00013357405017915209
+    }
+   },
+   "9": {
+    "site": "core neuron",
+    "name": "core neuron 2 -6, hurt at 0.3",
+    "choose_mean": 0.1674700841217764,
+    "report_mean": 0.1890033628068664,
+    "home": {
+     "fitness": 0.1267181274846625,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00013061226335056485
+    },
+    "flicker": {
+     "fitness": 0.17334338152058748,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.0243486913778694
+    },
+    "spot": {
+     "fitness": 0.1761447913950344,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00011196101001504761
+    },
+    "shaded": {
+     "fitness": 0.2798071508271812,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": -0.00011252780169680428
+    }
+   },
+   "10": {
+    "site": "core neuron",
+    "name": "core neuron 2 +6, hurt at 0.3",
+    "choose_mean": 0.16259704888075469,
+    "report_mean": 0.18904870743798594,
+    "home": {
+     "fitness": 0.1265873152936625,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0004146411288274794
+    },
+    "flicker": {
+     "fitness": 0.17350664312728126,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.02395805128269635
+    },
+    "spot": {
+     "fitness": 0.17621952405728125,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 8.815520567607795e-05
+    },
+    "shaded": {
+     "fitness": 0.2798813472737187,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00011720105863491514
+    }
+   },
+   "11": {
+    "site": "core neuron",
+    "name": "core neuron 3 -6, hurt at 0.3",
+    "choose_mean": 0.16785849756378735,
+    "report_mean": 0.19170278853563283,
+    "home": {
+     "fitness": 0.1267427267254875,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -7.720061715986907e-05
+    },
+    "flicker": {
+     "fitness": 0.18376674607335938,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.0005915514837330464
+    },
+    "spot": {
+     "fitness": 0.176441994787425,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0006838786722287316
+    },
+    "shaded": {
+     "fitness": 0.27985968655625937,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 5.0134613163183006e-05
+    }
+   },
+   "12": {
+    "site": "core neuron",
+    "name": "core neuron 3 +6, hurt at 0.3",
+    "choose_mean": 0.16279224505125453,
+    "report_mean": 0.18899426865671248,
+    "home": {
+     "fitness": 0.12669728947740624,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00017585724789326174
+    },
+    "flicker": {
+     "fitness": 0.17338430339443126,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.02425077659547371
+    },
+    "spot": {
+     "fitness": 0.17602833942473126,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0004237915658416158
+    },
+    "shaded": {
+     "fitness": 0.2798671423302812,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 7.321936383330553e-05
+    }
+   },
+   "13": {
+    "site": "core neuron",
+    "name": "core neuron 4 -6, hurt at 0.3",
+    "choose_mean": 0.18258061224410455,
+    "report_mean": 0.20814105250880624,
+    "home": {
+     "fitness": 0.12801361687183438,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.002682247746583911
+    },
+    "flicker": {
+     "fitness": 0.24638581601271253,
+     "survival": 0.21875,
+     "burnt": 0.6875,
+     "starved": 0.09375,
+     "share": 0.15042175306099842
+    },
+    "spot": {
+     "fitness": 0.17830175141178123,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.005663862612092916
+    },
+    "shaded": {
+     "fitness": 0.2798630257388969,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 6.0473472469151444e-05
+    }
+   },
+   "14": {
+    "site": "core neuron",
+    "name": "core neuron 4 +6, hurt at 0.3",
+    "choose_mean": 0.25026630953223206,
+    "report_mean": 0.27446769743368904,
+    "home": {
+     "fitness": 0.1348409179758719,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.01750617640357764
+    },
+    "flicker": {
+     "fitness": 0.1952224740733844,
+     "survival": 0.03125,
+     "burnt": 0.84375,
+     "starved": 0.125,
+     "share": 0.028001955967869023
+    },
+    "spot": {
+     "fitness": 0.48778048248203126,
+     "survival": 0.71875,
+     "burnt": 0.0,
+     "starved": 0.28125,
+     "share": 0.8343739692331118
+    },
+    "shaded": {
+     "fitness": 0.2800269152034688,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0005679120584592694
+    }
+   },
+   "15": {
+    "site": "core neuron",
+    "name": "core neuron 5 -6, hurt at 0.3",
+    "choose_mean": 0.16293267228232625,
+    "report_mean": 0.18784935912095704,
+    "home": {
+     "fitness": 0.1260651133133344,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.001548483738515024
+    },
+    "flicker": {
+     "fitness": 0.1670441377294625,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.03942104821617256
+    },
+    "spot": {
+     "fitness": 0.17848776995535937,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.006161975831534584
+    },
+    "shaded": {
+     "fitness": 0.2798004154856719,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": -0.00013338193152490272
+    }
+   },
+   "16": {
+    "site": "core neuron",
+    "name": "core neuron 5 +6, hurt at 0.3",
+    "choose_mean": 0.17462241956341157,
+    "report_mean": 0.1977247938171039,
+    "home": {
+     "fitness": 0.12764772764246876,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0018878026576935503
+    },
+    "flicker": {
+     "fitness": 0.20181785027735938,
+     "survival": 0.0625,
+     "burnt": 0.84375,
+     "starved": 0.09375,
+     "share": 0.04378287617438974
+    },
+    "spot": {
+     "fitness": 0.18129165903568126,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.013670120933045997
+    },
+    "shaded": {
+     "fitness": 0.28014193831290624,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0009240494353284041
+    }
+   },
+   "17": {
+    "site": "core neuron",
+    "name": "core neuron 6 -6, hurt at 0.3",
+    "choose_mean": 0.18037877123300722,
+    "report_mean": 0.21135013928420546,
+    "home": {
+     "fitness": 0.12669083230318123,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0001898775303707303
+    },
+    "flicker": {
+     "fitness": 0.2334226649051281,
+     "survival": 0.15625,
+     "burnt": 0.71875,
+     "starved": 0.125,
+     "share": 0.11940449992378283
+    },
+    "spot": {
+     "fitness": 0.17630143617157187,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.00030749627875268227
+    },
+    "shaded": {
+     "fitness": 0.3089856237569406,
+     "survival": 0.28125,
+     "burnt": 0.71875,
+     "starved": 0.0,
+     "share": 0.09023057682374754
+    }
+   },
+   "18": {
+    "site": "core neuron",
+    "name": "core neuron 6 +6, hurt at 0.3",
+    "choose_mean": 0.2459424660399777,
+    "report_mean": 0.2626362150013164,
+    "home": {
+     "fitness": 0.1259997921932625,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0016903136664741388
+    },
+    "flicker": {
+     "fitness": 0.18106277353984687,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -0.005878310654876569
+    },
+    "spot": {
+     "fitness": 0.49498168223490624,
+     "survival": 0.78125,
+     "burnt": 0.0,
+     "starved": 0.21875,
+     "share": 0.8536570617880235
+    },
+    "shaded": {
+     "fitness": 0.24850061203725,
+     "survival": 0.09375,
+     "burnt": 0.90625,
+     "starved": 0.0,
+     "share": -0.09704460221723789
+    }
+   },
+   "19": {
+    "site": "core neuron",
+    "name": "core neuron 7 -6, hurt at 0.3",
+    "choose_mean": 0.16258807725598423,
+    "report_mean": 0.19147682370251407,
+    "home": {
+     "fitness": 0.12675735475260314,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -4.54391894668003e-05
+    },
+    "flicker": {
+     "fitness": 0.183575619464575,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.00013423810701448602
+    },
+    "spot": {
+     "fitness": 0.17568474107534687,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0013438658590521012
+    },
+    "shaded": {
+     "fitness": 0.27988957951753124,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00014268993414417338
+    }
+   },
+   "20": {
+    "site": "core neuron",
+    "name": "core neuron 7 +6, hurt at 0.3",
+    "choose_mean": 0.16249224256141095,
+    "report_mean": 0.18890311786521718,
+    "home": {
+     "fitness": 0.1265975238650719,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0003924755421693297
+    },
+    "flicker": {
+     "fitness": 0.17326896836820624,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.024526741572994934
+    },
+    "spot": {
+     "fitness": 0.17586299465101252,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0008665453686112851
+    },
+    "shaded": {
+     "fitness": 0.2798829845765781,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0001222705159669238
+    }
+   },
+   "21": {
+    "site": "core neuron",
+    "name": "core neuron 8 -6, hurt at 0.3",
+    "choose_mean": 0.1678224282816764,
+    "report_mean": 0.18877141560774374,
+    "home": {
+     "fitness": 0.12642714427200624,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0007624160052784179
+    },
+    "flicker": {
+     "fitness": 0.17234890240534062,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.02672820621969199
+    },
+    "spot": {
+     "fitness": 0.1764098909380281,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0005979122332277777
+    },
+    "shaded": {
+     "fitness": 0.2798997248156,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0001741020552338584
+    }
+   },
+   "22": {
+    "site": "core neuron",
+    "name": "core neuron 8 +6, hurt at 0.3",
+    "choose_mean": 0.16234850426689856,
+    "report_mean": 0.18805669044132578,
+    "home": {
+     "fitness": 0.12652505500453126,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0005498251598495344
+    },
+    "flicker": {
+     "fitness": 0.169830367196425,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.032754367872950906
+    },
+    "spot": {
+     "fitness": 0.17610087684026562,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00022955369639702933
+    },
+    "shaded": {
+     "fitness": 0.27977046272408124,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": -0.00022612240772192186
+    }
+   },
+   "23": {
+    "site": "core wire",
+    "name": "D100's wire x 0.5, hurt at 0.3",
+    "choose_mean": 0.19352933333130107,
+    "report_mean": 0.2226181424070547,
+    "home": {
+     "fitness": 0.1303144482163125,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.007677978736410658
+    },
+    "flicker": {
+     "fitness": 0.28615650427826567,
+     "survival": 0.28125,
+     "burnt": 0.59375,
+     "starved": 0.125,
+     "share": 0.24558206517463382
+    },
+    "spot": {
+     "fitness": 0.18169317611734376,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.014745287754378092
+    },
+    "shaded": {
+     "fitness": 0.2923084410162969,
+     "survival": 0.21875,
+     "burnt": 0.78125,
+     "starved": 0.0,
+     "share": 0.03859427396366997
+    }
+   },
+   "24": {
+    "site": "core wire",
+    "name": "D100's wire x 1.0, hurt at 0.3",
+    "choose_mean": 0.43130774967371877,
+    "report_mean": 0.4411512088536359,
+    "home": {
+     "fitness": 0.5122771874420624,
+     "survival": 0.90625,
+     "burnt": 0.0625,
+     "starved": 0.03125,
+     "share": 0.8370230317272519
+    },
+    "flicker": {
+     "fitness": 0.46888635182395,
+     "survival": 0.65625,
+     "burnt": 0.09375,
+     "starved": 0.25,
+     "share": 0.6828043030403352
+    },
+    "spot": {
+     "fitness": 0.44832678925996877,
+     "survival": 0.25,
+     "burnt": 0.0,
+     "starved": 0.75,
+     "share": 0.7287264043630509
+    },
+    "shaded": {
+     "fitness": 0.3351145068885625,
+     "survival": 0.375,
+     "burnt": 0.625,
+     "starved": 0.0,
+     "share": 0.17113146660604184
+    }
+   },
+   "25": {
+    "site": "beats",
+    "name": "stop, hurt at 0.3",
+    "choose_mean": 0.38052478232751014,
+    "report_mean": 0.3950683395383359,
+    "home": {
+     "fitness": 0.3246679975807938,
+     "survival": 0.25,
+     "burnt": 0.75,
+     "starved": 0.0,
+     "share": 0.42967242516690035
+    },
+    "flicker": {
+     "fitness": 0.21747911308247503,
+     "survival": 0.125,
+     "burnt": 0.875,
+     "starved": 0.0,
+     "share": 0.08125596808261565
+    },
+    "spot": {
+     "fitness": 0.5135179730011563,
+     "survival": 0.96875,
+     "burnt": 0.0,
+     "starved": 0.03125,
+     "share": 0.9032928200972766
+    },
+    "shaded": {
+     "fitness": 0.5246082744889187,
+     "survival": 0.84375,
+     "burnt": 0.15625,
+     "starved": 0.0,
+     "share": 0.7578467245772129
+    }
+   },
+   "26": {
+    "site": "beats",
+    "name": "half, hurt at 0.3",
+    "choose_mean": 0.2499589543033608,
+    "report_mean": 0.2743365561816664,
+    "home": {
+     "fitness": 0.1286672987333219,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0041015689587875406
+    },
+    "flicker": {
+     "fitness": 0.22027687373340626,
+     "survival": 0.09375,
+     "burnt": 0.8125,
+     "starved": 0.09375,
+     "share": 0.08795023937568906
+    },
+    "spot": {
+     "fitness": 0.499854855062,
+     "survival": 0.875,
+     "burnt": 0.0,
+     "starved": 0.125,
+     "share": 0.8667062544067137
+    },
+    "shaded": {
+     "fitness": 0.2485471971979375,
+     "survival": 0.09375,
+     "burnt": 0.90625,
+     "starved": 0.0,
+     "share": -0.09690036409839883
+    }
+   },
+   "27": {
+    "site": "beats",
+    "name": "reversed, hurt at 0.3",
+    "choose_mean": 0.26062691723124143,
+    "report_mean": 0.26781648851035234,
+    "home": {
+     "fitness": 0.12617803034695,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.001303310129651174
+    },
+    "flicker": {
+     "fitness": 0.17454093707816876,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -0.021483270496240915
+    },
+    "spot": {
+     "fitness": 0.17685138404147813,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0017801252905427075
+    },
+    "shaded": {
+     "fitness": 0.5936956025748126,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9717566068586289
+    }
+   },
+   "28": {
+    "site": "senses",
+    "name": "blind, hurt at 0.7",
+    "choose_mean": 0.3878391104676539,
+    "report_mean": 0.42982935971371483,
+    "home": {
+     "fitness": 0.29944609702561564,
+     "survival": 0.25,
+     "burnt": 0.75,
+     "starved": 0.0,
+     "share": 0.37490881525336617
+    },
+    "flicker": {
+     "fitness": 0.3625237486112094,
+     "survival": 0.4375,
+     "burnt": 0.46875,
+     "starved": 0.09375,
+     "share": 0.42830786457387404
+    },
+    "spot": {
+     "fitness": 0.5386544729695625,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.97060236184465
+    },
+    "shaded": {
+     "fitness": 0.5186931202484719,
+     "survival": 0.8125,
+     "burnt": 0.1875,
+     "starved": 0.0,
+     "share": 0.7395320787180292
+    }
+   },
+   "29": {
+    "site": "senses",
+    "name": "reversed, hurt at 0.7",
+    "choose_mean": 0.5753378093023281,
+    "report_mean": 0.5614549845674609,
+    "home": {
+     "fitness": 0.5739479169381875,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9709269683406054
+    },
+    "flicker": {
+     "fitness": 0.5390749694415,
+     "survival": 0.875,
+     "burnt": 0.0,
+     "starved": 0.125,
+     "share": 0.8507463490696403
+    },
+    "spot": {
+     "fitness": 0.5304603540065,
+     "survival": 0.96875,
+     "burnt": 0.0,
+     "starved": 0.03125,
+     "share": 0.9486604688555536
+    },
+    "shaded": {
+     "fitness": 0.6023366978836562,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9985113784138286
+    }
+   },
+   "30": {
+    "site": "wall",
+    "name": "every wall neuron -4, hurt at 0.7",
+    "choose_mean": 0.3197175638099838,
+    "report_mean": 0.3596206007385617,
+    "home": {
+     "fitness": 0.2914814998829719,
+     "survival": 0.15625,
+     "burnt": 0.84375,
+     "starved": 0.0,
+     "share": 0.3576155073964115
+    },
+    "flicker": {
+     "fitness": 0.3263093024769844,
+     "survival": 0.34375,
+     "burnt": 0.5625,
+     "starved": 0.09375,
+     "share": 0.3416566612015616
+    },
+    "spot": {
+     "fitness": 0.5407311945106563,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9761633259981167
+    },
+    "shaded": {
+     "fitness": 0.27996040608363437,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0003619848878972253
+    }
+   },
+   "31": {
+    "site": "wall",
+    "name": "every wall neuron -2, hurt at 0.7",
+    "choose_mean": 0.266455018074873,
+    "report_mean": 0.2838955187998399,
+    "home": {
+     "fitness": 0.1334032650811094,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.014384640730736645
+    },
+    "flicker": {
+     "fitness": 0.17151465295379376,
+     "survival": 0.0,
+     "burnt": 0.9375,
+     "starved": 0.0625,
+     "share": -0.028724335571533987
+    },
+    "spot": {
+     "fitness": 0.55080293474925,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 1.0031330401950176
+    },
+    "shaded": {
+     "fitness": 0.2798612224152063,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 5.488997736146317e-05
+    }
+   },
+   "32": {
+    "site": "wall",
+    "name": "every wall neuron +2, hurt at 0.7",
+    "choose_mean": 0.18465136401312593,
+    "report_mean": 0.19892135341001485,
+    "home": {
+     "fitness": 0.12867560085209373,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.004119595117953552
+    },
+    "flicker": {
+     "fitness": 0.2096700564853875,
+     "survival": 0.125,
+     "burnt": 0.8125,
+     "starved": 0.0625,
+     "share": 0.0625710447005999
+    },
+    "spot": {
+     "fitness": 0.17746734434645312,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0034295198329232887
+    },
+    "shaded": {
+     "fitness": 0.279872411956125,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 8.953530881401158e-05
+    }
+   },
+   "33": {
+    "site": "wall",
+    "name": "every wall neuron +4, hurt at 0.7",
+    "choose_mean": 0.4009651081782609,
+    "report_mean": 0.40014587350181013,
+    "home": {
+     "fitness": 0.35689477979301254,
+     "survival": 0.4375,
+     "burnt": 0.5625,
+     "starved": 0.0,
+     "share": 0.499645539444208
+    },
+    "flicker": {
+     "fitness": 0.4147908497785875,
+     "survival": 0.53125,
+     "burnt": 0.34375,
+     "starved": 0.125,
+     "share": 0.5533686537448427
+    },
+    "spot": {
+     "fitness": 0.5486675672181875,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9974150360910776
+    },
+    "shaded": {
+     "fitness": 0.28023029721745313,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0011976284460355755
+    }
+   },
+   "34": {
+    "site": "core neuron",
+    "name": "core neuron 1 -6, hurt at 0.7",
+    "choose_mean": 0.16289904408270622,
+    "report_mean": 0.19166739304736796,
+    "home": {
+     "fitness": 0.12672699420524375,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0001113602000073603
+    },
+    "flicker": {
+     "fitness": 0.1835064981893625,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -3.1150082372556846e-05
+    },
+    "spot": {
+     "fitness": 0.17652725166615002,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0009121762253886763
+    },
+    "shaded": {
+     "fitness": 0.27990882812871565,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0002022879569164303
+    }
+   },
+   "35": {
+    "site": "core neuron",
+    "name": "core neuron 1 +6, hurt at 0.7",
+    "choose_mean": 0.16264673011099295,
+    "report_mean": 0.19163631580940155,
+    "home": {
+     "fitness": 0.126739929292125,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -8.32746062745485e-05
+    },
+    "flicker": {
+     "fitness": 0.18361620467895623,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.00023134735596506327
+    },
+    "spot": {
+     "fitness": 0.1763006237819344,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0003053208933852811
+    },
+    "shaded": {
+     "fitness": 0.2798885054845906,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00013936448697080705
+    }
+   },
+   "36": {
+    "site": "core neuron",
+    "name": "core neuron 2 -6, hurt at 0.7",
+    "choose_mean": 0.16281660306772017,
+    "report_mean": 0.19159766995963362,
+    "home": {
+     "fitness": 0.12672971317502188,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0001054565766872011
+    },
+    "flicker": {
+     "fitness": 0.1835829497606375,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.00015177748819223443
+    },
+    "spot": {
+     "fitness": 0.17621432214490626,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 7.422572708475682e-05
+    },
+    "shaded": {
+     "fitness": 0.2798636947579688,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 6.254490575342e-05
+    }
+   },
+   "37": {
+    "site": "core neuron",
+    "name": "core neuron 2 +6, hurt at 0.7",
+    "choose_mean": 0.1625528760762047,
+    "report_mean": 0.19152843208974452,
+    "home": {
+     "fitness": 0.12658924938250313,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00041044169561763397
+    },
+    "flicker": {
+     "fitness": 0.18320888005459063,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -0.0007432683742779657
+    },
+    "spot": {
+     "fitness": 0.17640105467119999,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.000574250821666649
+    },
+    "shaded": {
+     "fitness": 0.27991454425068435,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0002199863541668066
+    }
+   },
+   "38": {
+    "site": "core neuron",
+    "name": "core neuron 3 -6, hurt at 0.7",
+    "choose_mean": 0.1627014328235467,
+    "report_mean": 0.19167777149823986,
+    "home": {
+     "fitness": 0.1266735971103125,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00022729982441960686
+    },
+    "flicker": {
+     "fitness": 0.18390469829405312,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.0009216331833589359
+    },
+    "spot": {
+     "fitness": 0.1762727246763719,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.00023061375384979184
+    },
+    "shaded": {
+     "fitness": 0.2798600659122219,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 5.130918441287861e-05
+    }
+   },
+   "39": {
+    "site": "core neuron",
+    "name": "core neuron 3 +6, hurt at 0.7",
+    "choose_mean": 0.1627452374376264,
+    "report_mean": 0.19170649420946173,
+    "home": {
+     "fitness": 0.12664586664925626,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00028751020185269346
+    },
+    "flicker": {
+     "fitness": 0.18393719644330936,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.0009993923110282875
+    },
+    "spot": {
+     "fitness": 0.17632796016137187,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.00037852118679451176
+    },
+    "shaded": {
+     "fitness": 0.2799149535839094,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00022125374175303394
+    }
+   },
+   "40": {
+    "site": "core neuron",
+    "name": "core neuron 4 -6, hurt at 0.7",
+    "choose_mean": 0.18815602082780924,
+    "report_mean": 0.2055088421646453,
+    "home": {
+     "fitness": 0.127511695638,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0015924401566724186
+    },
+    "flicker": {
+     "fitness": 0.23697856030791564,
+     "survival": 0.1875,
+     "burnt": 0.71875,
+     "starved": 0.09375,
+     "share": 0.12791277903912784
+    },
+    "spot": {
+     "fitness": 0.17766082757753748,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.003947621702175523
+    },
+    "shaded": {
+     "fitness": 0.2798842851351281,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00012629733729626247
+    }
+   },
+   "41": {
+    "site": "core neuron",
+    "name": "core neuron 4 +6, hurt at 0.7",
+    "choose_mean": 0.26585398342421956,
+    "report_mean": 0.28591322951517895,
+    "home": {
+     "fitness": 0.13489020153609999,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.01761318442470504
+    },
+    "flicker": {
+     "fitness": 0.18881708359710936,
+     "survival": 0.03125,
+     "burnt": 0.875,
+     "starved": 0.09375,
+     "share": 0.012675619323602703
+    },
+    "spot": {
+     "fitness": 0.5400926955745938,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9744535783862149
+    },
+    "shaded": {
+     "fitness": 0.2798529373529125,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 2.923756397310827e-05
+    }
+   },
+   "42": {
+    "site": "core neuron",
+    "name": "core neuron 5 -6, hurt at 0.7",
+    "choose_mean": 0.16800734029214498,
+    "report_mean": 0.19173748104536018,
+    "home": {
+     "fitness": 0.12626222721264063,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0011204958211680752
+    },
+    "flicker": {
+     "fitness": 0.18329347334957813,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -0.0005408598994740805
+    },
+    "spot": {
+     "fitness": 0.1775040883155969,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0035279114040710387
+    },
+    "shaded": {
+     "fitness": 0.27989013530362505,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00014441077270017696
+    }
+   },
+   "43": {
+    "site": "core neuron",
+    "name": "core neuron 5 +6, hurt at 0.7",
+    "choose_mean": 0.17405571058640373,
+    "report_mean": 0.19998785240780861,
+    "home": {
+     "fitness": 0.12723673382916875,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0009954232424628166
+    },
+    "flicker": {
+     "fitness": 0.21367774522577188,
+     "survival": 0.125,
+     "burnt": 0.8125,
+     "starved": 0.0625,
+     "share": 0.07216034093914654
+    },
+    "spot": {
+     "fitness": 0.1791171468617125,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.00784729682714875
+    },
+    "shaded": {
+     "fitness": 0.27991978371458126,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00023620891098667034
+    }
+   },
+   "44": {
+    "site": "core neuron",
+    "name": "core neuron 6 -6, hurt at 0.7",
+    "choose_mean": 0.17971698375479314,
+    "report_mean": 0.19828851498286248,
+    "home": {
+     "fitness": 0.1263454228304281,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0009398554943591975
+    },
+    "flicker": {
+     "fitness": 0.20981217159242502,
+     "survival": 0.15625,
+     "burnt": 0.78125,
+     "starved": 0.0625,
+     "share": 0.06291108704161884
+    },
+    "spot": {
+     "fitness": 0.17634327335321248,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.00041952625618670914
+    },
+    "shaded": {
+     "fitness": 0.28065319215538437,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0025070061408540897
+    }
+   },
+   "45": {
+    "site": "core neuron",
+    "name": "core neuron 6 +6, hurt at 0.7",
+    "choose_mean": 0.2622988244227292,
+    "report_mean": 0.28354784740116407,
+    "home": {
+     "fitness": 0.12619267387045938,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.001271515055070131
+    },
+    "flicker": {
+     "fitness": 0.18415683811661876,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.001524934389800583
+    },
+    "spot": {
+     "fitness": 0.5440804419099374,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9851318103904364
+    },
+    "shaded": {
+     "fitness": 0.2797614357076406,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": -0.000254072077765103
+    }
+   },
+   "46": {
+    "site": "core neuron",
+    "name": "core neuron 7 -6, hurt at 0.7",
+    "choose_mean": 0.16275420627688889,
+    "report_mean": 0.1916875074550336,
+    "home": {
+     "fitness": 0.12676469062865622,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -2.951100619343906e-05
+    },
+    "flicker": {
+     "fitness": 0.1836823444264969,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.000389601570150683
+    },
+    "spot": {
+     "fitness": 0.17641898252441252,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0006222573295641778
+    },
+    "shaded": {
+     "fitness": 0.2798840122405688,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0001254523944584244
+    }
+   },
+   "47": {
+    "site": "core neuron",
+    "name": "core neuron 7 +6, hurt at 0.7",
+    "choose_mean": 0.16240029189014688,
+    "report_mean": 0.19154053782901406,
+    "home": {
+     "fitness": 0.1266707448169,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00023349292963228277
+    },
+    "flicker": {
+     "fitness": 0.18372658115872814,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.0004954478964175388
+    },
+    "spot": {
+     "fitness": 0.17587206107784376,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0008422676435475803
+    },
+    "shaded": {
+     "fitness": 0.27989276426258436,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00015255062000775444
+    }
+   },
+   "48": {
+    "site": "core neuron",
+    "name": "core neuron 8 -6, hurt at 0.7",
+    "choose_mean": 0.1629435280908686,
+    "report_mean": 0.19118199917569612,
+    "home": {
+     "fitness": 0.1264439501983125,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0007259257657558926
+    },
+    "flicker": {
+     "fitness": 0.18243196862225625,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -0.0026022036255852906
+    },
+    "spot": {
+     "fitness": 0.17593242678702187,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00068062269587623
+    },
+    "shaded": {
+     "fitness": 0.2799196510951938,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.00023579829158151616
+    }
+   },
+   "49": {
+    "site": "core neuron",
+    "name": "core neuron 8 +6, hurt at 0.7",
+    "choose_mean": 0.16760377669490173,
+    "report_mean": 0.19160766377532967,
+    "home": {
+     "fitness": 0.12655559789140625,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.00048350824059931305
+    },
+    "flicker": {
+     "fitness": 0.1841155185616375,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.0014260680658848477
+    },
+    "spot": {
+     "fitness": 0.17595509297815626,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0006199280510238526
+    },
+    "shaded": {
+     "fitness": 0.27980444567011875,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": -0.00012090357544311834
+    }
+   },
+   "50": {
+    "site": "core wire",
+    "name": "D100's wire x 0.5, hurt at 0.7",
+    "choose_mean": 0.19718829027435264,
+    "report_mean": 0.21325602904123825,
+    "home": {
+     "fitness": 0.12888653204378436,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.004577584137261266
+    },
+    "flicker": {
+     "fitness": 0.26423421392175,
+     "survival": 0.28125,
+     "burnt": 0.625,
+     "starved": 0.09375,
+     "share": 0.1931280573726455
+    },
+    "spot": {
+     "fitness": 0.17951401174276874,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.008910006166678733
+    },
+    "shaded": {
+     "fitness": 0.28038935845665,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0016901177620188394
+    }
+   },
+   "51": {
+    "site": "core wire",
+    "name": "D100's wire x 1.0, hurt at 0.7",
+    "choose_mean": 0.40613378361134844,
+    "report_mean": 0.42996636196907034,
+    "home": {
+     "fitness": 0.4411058805197968,
+     "survival": 0.625,
+     "burnt": 0.375,
+     "starved": 0.0,
+     "share": 0.6824907560646561
+    },
+    "flicker": {
+     "fitness": 0.45779505802492504,
+     "survival": 0.6875,
+     "burnt": 0.1875,
+     "starved": 0.125,
+     "share": 0.6562658893067865
+    },
+    "spot": {
+     "fitness": 0.5399271963294375,
+     "survival": 0.96875,
+     "burnt": 0.0,
+     "starved": 0.03125,
+     "share": 0.9740104109458391
+    },
+    "shaded": {
+     "fitness": 0.28103731300212187,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0036963305420713573
+    }
+   },
+   "52": {
+    "site": "beats",
+    "name": "stop, hurt at 0.7",
+    "choose_mean": 0.33222135070198516,
+    "report_mean": 0.3764882949149633,
+    "home": {
+     "fitness": 0.27070469901496874,
+     "survival": 0.125,
+     "burnt": 0.875,
+     "starved": 0.0,
+     "share": 0.31250341857910363
+    },
+    "flicker": {
+     "fitness": 0.22103136668630938,
+     "survival": 0.0625,
+     "burnt": 0.875,
+     "starved": 0.0625,
+     "share": 0.0897555333752899
+    },
+    "spot": {
+     "fitness": 0.5495690128773125,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.99982889220876
+    },
+    "shaded": {
+     "fitness": 0.4646481010812624,
+     "survival": 0.71875,
+     "burnt": 0.28125,
+     "starved": 0.0,
+     "share": 0.5721965628100822
+    }
+   },
+   "53": {
+    "site": "beats",
+    "name": "half, hurt at 0.7",
+    "choose_mean": 0.2665691705032358,
+    "report_mean": 0.28587395248928593,
+    "home": {
+     "fitness": 0.12871012131736562,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.004194548442349052
+    },
+    "flicker": {
+     "fitness": 0.19213337316695936,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": 0.02061058762032827
+    },
+    "spot": {
+     "fitness": 0.5427093397862187,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9814603264625883
+    },
+    "shaded": {
+     "fitness": 0.2799429756866,
+     "survival": 0.1875,
+     "burnt": 0.8125,
+     "starved": 0.0,
+     "share": 0.0003080164644388855
+    }
+   },
+   "54": {
+    "site": "beats",
+    "name": "reversed, hurt at 0.7",
+    "choose_mean": 0.25876888412936955,
+    "report_mean": 0.2702014301083391,
+    "home": {
+     "fitness": 0.12615843005580313,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": -0.0013458676956922568
+    },
+    "flicker": {
+     "fitness": 0.17515937733205938,
+     "survival": 0.03125,
+     "burnt": 0.90625,
+     "starved": 0.0625,
+     "share": -0.020003513163631685
+    },
+    "spot": {
+     "fitness": 0.17681861260230625,
+     "survival": 0.0,
+     "burnt": 1.0,
+     "starved": 0.0,
+     "share": 0.0016923712056130765
+    },
+    "shaded": {
+     "fitness": 0.6026693004431876,
+     "survival": 1.0,
+     "burnt": 0.0,
+     "starved": 0.0,
+     "share": 0.9995411906287025
+    }
+   }
+  },
+  "sites": {
+   "senses": {
+    "chosen": 29,
+    "name": "reversed, hurt at 0.7",
+    "mean": 0.5614549845674609,
+    "worlds": {
+     "home": {
+      "fitness": 0.5739479169381875,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.9709269683406054
+     },
+     "flicker": {
+      "fitness": 0.5390749694415,
+      "survival": 0.875,
+      "burnt": 0.0,
+      "starved": 0.125,
+      "share": 0.8507463490696403
+     },
+     "spot": {
+      "fitness": 0.5304603540065,
+      "survival": 0.96875,
+      "burnt": 0.0,
+      "starved": 0.03125,
+      "share": 0.9486604688555536
+     },
+     "shaded": {
+      "fitness": 0.6023366978836562,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.9985113784138286
+     }
+    },
+    "acts": {
+     "home": true,
+     "flicker": true,
+     "spot": true,
+     "shaded": true
+    },
+    "chosen_by_world": {
+     "home": {
+      "candidate": 29,
+      "name": "reversed, hurt at 0.7",
+      "fitness": 0.5739479169381875,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.9709269683406054
+     },
+     "flicker": {
+      "candidate": 29,
+      "name": "reversed, hurt at 0.7",
+      "fitness": 0.5390749694415,
+      "survival": 0.875,
+      "burnt": 0.0,
+      "starved": 0.125,
+      "share": 0.8507463490696403
+     },
+     "spot": {
+      "candidate": 28,
+      "name": "blind, hurt at 0.7",
+      "fitness": 0.5386544729695625,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.97060236184465
+     },
+     "shaded": {
+      "candidate": 29,
+      "name": "reversed, hurt at 0.7",
+      "fitness": 0.6023366978836562,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.9985113784138286
+     }
+    }
+   },
+   "wall": {
+    "chosen": 6,
+    "name": "every wall neuron +4, hurt at 0.3",
+    "mean": 0.4310155672391297,
+    "worlds": {
+     "home": {
+      "fitness": 0.4617284576968156,
+      "survival": 0.6875,
+      "burnt": 0.125,
+      "starved": 0.1875,
+      "share": 0.7272679832788894
+     },
+     "flicker": {
+      "fitness": 0.4520862606264031,
+      "survival": 0.59375,
+      "burnt": 0.125,
+      "starved": 0.28125,
+      "share": 0.6426063081949508
+     },
+     "spot": {
+      "fitness": 0.502947274011875,
+      "survival": 0.90625,
+      "burnt": 0.0,
+      "starved": 0.09375,
+      "share": 0.8749870135684347
+     },
+     "shaded": {
+      "fitness": 0.307300276621425,
+      "survival": 0.28125,
+      "burnt": 0.71875,
+      "starved": 0.0,
+      "share": 0.08501236362387893
+     }
+    },
+    "acts": {
+     "home": true,
+     "flicker": true,
+     "spot": true,
+     "shaded": false
+    },
+    "chosen_by_world": {
+     "home": {
+      "candidate": 6,
+      "name": "every wall neuron +4, hurt at 0.3",
+      "fitness": 0.4617284576968156,
+      "survival": 0.6875,
+      "burnt": 0.125,
+      "starved": 0.1875,
+      "share": 0.7272679832788894
+     },
+     "flicker": {
+      "candidate": 6,
+      "name": "every wall neuron +4, hurt at 0.3",
+      "fitness": 0.4520862606264031,
+      "survival": 0.59375,
+      "burnt": 0.125,
+      "starved": 0.28125,
+      "share": 0.6426063081949508
+     },
+     "spot": {
+      "candidate": 31,
+      "name": "every wall neuron -2, hurt at 0.7",
+      "fitness": 0.55080293474925,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 1.0031330401950176
+     },
+     "shaded": {
+      "candidate": 6,
+      "name": "every wall neuron +4, hurt at 0.3",
+      "fitness": 0.307300276621425,
+      "survival": 0.28125,
+      "burnt": 0.71875,
+      "starved": 0.0,
+      "share": 0.08501236362387893
+     }
+    }
+   },
+   "core neuron": {
+    "chosen": 41,
+    "name": "core neuron 4 +6, hurt at 0.7",
+    "mean": 0.28591322951517895,
+    "worlds": {
+     "home": {
+      "fitness": 0.13489020153609999,
+      "survival": 0.0,
+      "burnt": 1.0,
+      "starved": 0.0,
+      "share": 0.01761318442470504
+     },
+     "flicker": {
+      "fitness": 0.18881708359710936,
+      "survival": 0.03125,
+      "burnt": 0.875,
+      "starved": 0.09375,
+      "share": 0.012675619323602703
+     },
+     "spot": {
+      "fitness": 0.5400926955745938,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.9744535783862149
+     },
+     "shaded": {
+      "fitness": 0.2798529373529125,
+      "survival": 0.1875,
+      "burnt": 0.8125,
+      "starved": 0.0,
+      "share": 2.923756397310827e-05
+     }
+    },
+    "acts": {
+     "home": false,
+     "flicker": false,
+     "spot": true,
+     "shaded": false
+    },
+    "chosen_by_world": {
+     "home": {
+      "candidate": 17,
+      "name": "core neuron 6 -6, hurt at 0.3",
+      "fitness": 0.12669083230318123,
+      "survival": 0.0,
+      "burnt": 1.0,
+      "starved": 0.0,
+      "share": -0.0001898775303707303
+     },
+     "flicker": {
+      "candidate": 40,
+      "name": "core neuron 4 -6, hurt at 0.7",
+      "fitness": 0.23697856030791564,
+      "survival": 0.1875,
+      "burnt": 0.71875,
+      "starved": 0.09375,
+      "share": 0.12791277903912784
+     },
+     "spot": {
+      "candidate": 45,
+      "name": "core neuron 6 +6, hurt at 0.7",
+      "fitness": 0.5440804419099374,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.9851318103904364
+     },
+     "shaded": {
+      "candidate": 17,
+      "name": "core neuron 6 -6, hurt at 0.3",
+      "fitness": 0.3089856237569406,
+      "survival": 0.28125,
+      "burnt": 0.71875,
+      "starved": 0.0,
+      "share": 0.09023057682374754
+     }
+    }
+   },
+   "core wire": {
+    "chosen": 24,
+    "name": "D100's wire x 1.0, hurt at 0.3",
+    "mean": 0.4411512088536359,
+    "worlds": {
+     "home": {
+      "fitness": 0.5122771874420624,
+      "survival": 0.90625,
+      "burnt": 0.0625,
+      "starved": 0.03125,
+      "share": 0.8370230317272519
+     },
+     "flicker": {
+      "fitness": 0.46888635182395,
+      "survival": 0.65625,
+      "burnt": 0.09375,
+      "starved": 0.25,
+      "share": 0.6828043030403352
+     },
+     "spot": {
+      "fitness": 0.44832678925996877,
+      "survival": 0.25,
+      "burnt": 0.0,
+      "starved": 0.75,
+      "share": 0.7287264043630509
+     },
+     "shaded": {
+      "fitness": 0.3351145068885625,
+      "survival": 0.375,
+      "burnt": 0.625,
+      "starved": 0.0,
+      "share": 0.17113146660604184
+     }
+    },
+    "acts": {
+     "home": true,
+     "flicker": true,
+     "spot": true,
+     "shaded": false
+    },
+    "chosen_by_world": {
+     "home": {
+      "candidate": 24,
+      "name": "D100's wire x 1.0, hurt at 0.3",
+      "fitness": 0.5122771874420624,
+      "survival": 0.90625,
+      "burnt": 0.0625,
+      "starved": 0.03125,
+      "share": 0.8370230317272519
+     },
+     "flicker": {
+      "candidate": 24,
+      "name": "D100's wire x 1.0, hurt at 0.3",
+      "fitness": 0.46888635182395,
+      "survival": 0.65625,
+      "burnt": 0.09375,
+      "starved": 0.25,
+      "share": 0.6828043030403352
+     },
+     "spot": {
+      "candidate": 51,
+      "name": "D100's wire x 1.0, hurt at 0.7",
+      "fitness": 0.5399271963294375,
+      "survival": 0.96875,
+      "burnt": 0.0,
+      "starved": 0.03125,
+      "share": 0.9740104109458391
+     },
+     "shaded": {
+      "candidate": 24,
+      "name": "D100's wire x 1.0, hurt at 0.3",
+      "fitness": 0.3351145068885625,
+      "survival": 0.375,
+      "burnt": 0.625,
+      "starved": 0.0,
+      "share": 0.17113146660604184
+     }
+    }
+   },
+   "beats": {
+    "chosen": 25,
+    "name": "stop, hurt at 0.3",
+    "mean": 0.3950683395383359,
+    "worlds": {
+     "home": {
+      "fitness": 0.3246679975807938,
+      "survival": 0.25,
+      "burnt": 0.75,
+      "starved": 0.0,
+      "share": 0.42967242516690035
+     },
+     "flicker": {
+      "fitness": 0.21747911308247503,
+      "survival": 0.125,
+      "burnt": 0.875,
+      "starved": 0.0,
+      "share": 0.08125596808261565
+     },
+     "spot": {
+      "fitness": 0.5135179730011563,
+      "survival": 0.96875,
+      "burnt": 0.0,
+      "starved": 0.03125,
+      "share": 0.9032928200972766
+     },
+     "shaded": {
+      "fitness": 0.5246082744889187,
+      "survival": 0.84375,
+      "burnt": 0.15625,
+      "starved": 0.0,
+      "share": 0.7578467245772129
+     }
+    },
+    "acts": {
+     "home": false,
+     "flicker": false,
+     "spot": true,
+     "shaded": true
+    },
+    "chosen_by_world": {
+     "home": {
+      "candidate": 25,
+      "name": "stop, hurt at 0.3",
+      "fitness": 0.3246679975807938,
+      "survival": 0.25,
+      "burnt": 0.75,
+      "starved": 0.0,
+      "share": 0.42967242516690035
+     },
+     "flicker": {
+      "candidate": 25,
+      "name": "stop, hurt at 0.3",
+      "fitness": 0.21747911308247503,
+      "survival": 0.125,
+      "burnt": 0.875,
+      "starved": 0.0,
+      "share": 0.08125596808261565
+     },
+     "spot": {
+      "candidate": 52,
+      "name": "stop, hurt at 0.7",
+      "fitness": 0.5495690128773125,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.99982889220876
+     },
+     "shaded": {
+      "candidate": 54,
+      "name": "reversed, hurt at 0.7",
+      "fitness": 0.6026693004431876,
+      "survival": 1.0,
+      "burnt": 0.0,
+      "starved": 0.0,
+      "share": 0.9995411906287025
+     }
+    }
+   }
+  }
+ },
+ "readers": {
+  "generalist 8219": {
+   "samples": {
+    "fit": 60992,
+    "check": 56484,
+    "by_world_check": [
+     14121,
+     14121,
+     14121,
+     14121
+    ]
+   },
+   "the cell now": {
+    "world": 0.5290878832943842,
+    "confusion": [
+     [
+      0.49776927979604846,
+      0.31421287444231993,
+      0.11925501026839459,
+      0.06876283549323703
+     ],
+     [
+      0.33871538842858157,
+      0.4792861695347355,
+      0.11911337723957227,
+      0.06288506479711069
+     ],
+     [
+      0.45549182069258554,
+      0.3782310034700092,
+      0.1451738545428794,
+      0.021103321294525884
+     ],
+     [
+      0.005877770696126336,
+      0.0,
+      0.0,
+      0.9941222293038736
+     ]
+    ],
+    "shaded": 0.9813752567098648,
+    "light_r2": 0.364281841214502
+   },
+   "the cell with ten minutes": {
+    "world": 0.7809468167976772,
+    "confusion": [
+     [
+      0.9407265774378585,
+      0.03590397280645847,
+      0.017350046030734367,
+      0.006019403724948658
+     ],
+     [
+      0.06203526662417676,
+      0.9144536505913179,
+      0.018341477232490615,
+      0.00516960555201473
+     ],
+     [
+      0.5753841795906806,
+      0.13957934990439771,
+      0.28326605764464274,
+      0.0017704128602790171
+     ],
+     [
+      0.0028326605764464273,
+      0.011047376248141066,
+      0.0007789816585227676,
+      0.9853409815168898
+     ]
+    ],
+    "shaded": 0.9949838302292094,
+    "light_r2": 0.7400584428540278
+   },
+   "summaries now": {
+    "world": 0.5542100417817435,
+    "confusion": [
+     [
+      0.025635578216840166,
+      0.09928475320444728,
+      0.874867219035479,
+      0.00021244954323348204
+     ],
+     [
+      0.04638481693931025,
+      0.3226400396572481,
+      0.6309751434034416,
+      0.0
+     ],
+     [
+      0.05417463352453792,
+      0.05077544083280221,
+      0.8950499256426598,
+      0.0
+     ],
+     [
+      0.0,
+      0.026485376389774096,
+      0.0,
+      0.9735146236102259
+     ]
+    ],
+    "shaded": 0.9852819677548804,
+    "light_r2": 0.18845549335451595
+   },
+   "summaries with ten minutes": {
+    "world": 0.8446816797677219,
+    "confusion": [
+     [
+      0.8286948516394023,
+      0.009772678988740175,
+      0.1586998087954111,
+      0.0028326605764464273
+     ],
+     [
+      0.06005240422066426,
+      0.9318036966220523,
+      0.005452871609659372,
+      0.002691027547624106
+     ],
+     [
+      0.3575525812619503,
+      0.004957156008781248,
+      0.6372069966716238,
+      0.00028326605764464276
+     ],
+     [
+      0.018978825862191063,
+      0.0,
+      0.0,
+      0.981021174137809
+     ]
+    ],
+    "shaded": 0.9922809999291835,
+    "light_r2": 0.7298849528216504
+   }
+  },
+  "grown 10135": {
+   "samples": {
+    "fit": 53678,
+    "check": 51051,
+    "by_world_check": [
+     14121,
+     14121,
+     14121,
+     8688
+    ]
+   },
+   "the cell now": {
+    "world": 0.538740680390203,
+    "confusion": [
+     [
+      0.32086962679696907,
+      0.2125203597478932,
+      0.3804263154167552,
+      0.08618369803838255
+     ],
+     [
+      0.16684370795269457,
+      0.27462644288648114,
+      0.42928971036045604,
+      0.12924013880036825
+     ],
+     [
+      0.12449543233482048,
+      0.2557184335387012,
+      0.5666029318036966,
+      0.053183202322781675
+     ],
+     [
+      0.006560773480662983,
+      0.00011510128913443831,
+      0.00046040515653775324,
+      0.9928637200736649
+     ]
+    ],
+    "shaded": 0.9803240292431775,
+    "light_r2": 0.3436536487291141
+   },
+   "the cell with ten minutes": {
+    "world": 0.8132469968515995,
+    "confusion": [
+     [
+      0.5158274909708944,
+      0.024077614899794632,
+      0.4551377381205297,
+      0.004957156008781248
+     ],
+     [
+      0.05821117484597408,
+      0.9174279441965867,
+      0.01954535797748035,
+      0.0048155229799589265
+     ],
+     [
+      0.149847744494016,
+      0.009985128531973655,
+      0.8386091636569648,
+      0.001557963317045535
+     ],
+     [
+      0.0051795580110497235,
+      0.013121546961325966,
+      0.0005755064456721916,
+      0.9811233885819521
+     ]
+    ],
+    "shaded": 0.9943845226530031,
+    "light_r2": 0.7982346091088421
+   },
+   "summaries now": {
+    "world": 0.5597725004802612,
+    "confusion": [
+     [
+      0.08993697330217407,
+      0.1539551023298633,
+      0.7559662913391403,
+      0.00014163302882232138
+     ],
+     [
+      0.06515119325826783,
+      0.34466397563911905,
+      0.5901848311026131,
+      0.0
+     ],
+     [
+      0.08009347779902273,
+      0.09538984491183344,
+      0.8245166772891438,
+      0.0
+     ],
+     [
+      0.0,
+      0.020027624309392266,
+      0.0,
+      0.9799723756906077
+     ]
+    ],
+    "shaded": 0.9888927255985267,
+    "light_r2": 0.15373775831972825
+   },
+   "summaries with ten minutes": {
+    "world": 0.7538895897180682,
+    "confusion": [
+     [
+      0.197011543091849,
+      0.01997025706394731,
+      0.7823100347000921,
+      0.0007081651441116068
+     ],
+     [
+      0.061043835422420506,
+      0.9323702287373415,
+      0.006090220239359819,
+      0.0004957156008781248
+     ],
+     [
+      0.08469655123574818,
+      0.01232207350754196,
+      0.9029813752567099,
+      0.0
+     ],
+     [
+      0.00011510128913443831,
+      0.016689686924493553,
+      0.0,
+      0.983195211786372
+     ]
+    ],
+    "shaded": 0.9926219103687246,
+    "light_r2": 0.711118752043851
+   }
+  },
+  "master 10151": {
+   "samples": {
+    "fit": 60386,
+    "check": 56484,
+    "by_world_check": [
+     14121,
+     14121,
+     14121,
+     14121
+    ]
+   },
+   "the cell now": {
+    "world": 0.5947347921535302,
+    "confusion": [
+     [
+      0.39798881099072303,
+      0.2965087458395298,
+      0.2654911125274414,
+      0.04001133064230578
+     ],
+     [
+      0.2675447914453651,
+      0.39076552652078467,
+      0.31364634232703065,
+      0.02804333970681963
+     ],
+     [
+      0.13483464343884993,
+      0.25295658947666594,
+      0.6027193541533886,
+      0.009489412931095531
+     ],
+     [
+      0.009914312017562496,
+      0.0026202110332129453,
+      0.0,
+      0.9874654769492246
+     ]
+    ],
+    "shaded": 0.9823548851592191,
+    "light_r2": 0.591477021371265
+   },
+   "the cell with ten minutes": {
+    "world": 0.8217902414843142,
+    "confusion": [
+     [
+      0.6635507400325756,
+      0.05410381701012676,
+      0.27830890163586147,
+      0.004036541321436159
+     ],
+     [
+      0.06408894554210041,
+      0.8551094115147653,
+      0.07527795481906381,
+      0.005523688124070533
+     ],
+     [
+      0.18107782734933786,
+      0.035691523263224986,
+      0.7811769704695135,
+      0.00205367891792366
+     ],
+     [
+      0.008852064301395086,
+      0.002903477090857588,
+      0.0009206146873450889,
+      0.9873238439204023
+     ]
+    ],
+    "shaded": 0.9941222293038736,
+    "light_r2": 0.8501383393500709
+   },
+   "summaries now": {
+    "world": 0.5628142482826995,
+    "confusion": [
+     [
+      0.05516606472629417,
+      0.1315062672615254,
+      0.813115218468947,
+      0.00021244954323348204
+     ],
+     [
+      0.04404787196374194,
+      0.3333333333333333,
+      0.6226187947029247,
+      0.0
+     ],
+     [
+      0.04553501876637632,
+      0.0666383400609022,
+      0.8878266411727215,
+      0.0
+     ],
+     [
+      0.0,
+      0.025069046101550883,
+      0.0,
+      0.9749309538984491
+     ]
+    ],
+    "shaded": 0.9856950640889455,
+    "light_r2": 0.17286742600880756
+   },
+   "summaries with ten minutes": {
+    "world": 0.7547801147227534,
+    "confusion": [
+     [
+      0.17392535939381062,
+      0.015013101055166065,
+      0.8077331633736987,
+      0.0033283761773245523
+     ],
+     [
+      0.05842362438920756,
+      0.9306706323914737,
+      0.007435734013171872,
+      0.0034700092061468735
+     ],
+     [
+      0.06161036753770979,
+      0.004744706465547766,
+      0.933007577367042,
+      0.0006373486297004461
+     ],
+     [
+      7.081651441116069e-05,
+      0.018412293746901776,
+      0.0,
+      0.9815168897386871
+     ]
+    ],
+    "shaded": 0.992233788919576,
+    "light_r2": 0.7066484881123233
+   }
+  }
+ },
+ "predictions": [
+  {
+   "number": 1,
+   "text": "the beats act in all four worlds",
+   "holds": false
+  },
+  {
+   "number": 2,
+   "text": "the core acts at home and under the spot, and not when shaded",
+   "holds": false
+  },
+  {
+   "number": 3,
+   "text": "the senses reversed act in all four worlds, and it is the senses site's chosen write",
+   "holds": true
+  },
+  {
+   "number": 4,
+   "text": "stopping does not act: a share under 0.5 in at least three worlds, at both hurt levels",
+   "holds": false
+  },
+  {
+   "number": 5,
+   "text": "the best site's write scores between 0.40 and 0.53",
+   "holds": false,
+   "site": "senses",
+   "mean": 0.5614549845674609
+  },
+  {
+   "number": 6,
+   "text": "the chosen candidate uses the hurt level 0.3 at three or more of the five sites",
+   "holds": true,
+   "count": 3
+  },
+  {
+   "number": 7,
+   "text": "the world from the generalist's core now: 40% to 65%; with ten minutes: at least 65%",
+   "holds": true
+  },
+  {
+   "number": 8,
+   "text": "shaded or not, with ten minutes: at least 90% in all three cells",
+   "holds": true
+  },
+  {
+   "number": 9,
+   "text": "the light's level from the generalist's core now: variance explained under 0.3",
+   "holds": false
+  },
+  {
+   "number": 10,
+   "text": "the generalist's core reads its world at least 10 points better than the plain summaries, with ten minutes",
+   "holds": false
+  },
+  {
+   "number": 11,
+   "text": "home and the spot are the generalist's most confused pair",
+   "holds": true,
+   "pair": [
+    "home",
+    "spot"
+   ]
+  }
+ ]
+}
