@@ -106,3 +106,22 @@ variant). The compiled life, extended for the valve and held bit for bit to the 
 
 "Continue, train on pod". The arms, the criteria and the predictions above stand as written. The searches run on the
 terms of §9: the pilot first, and the other eight runs only if both pilot runs meet the pilot's rule.
+
+## 11. Amendment A1 (2026-12-22, written before the pilot's second run is read)
+
+**What happened.** The pilot's pod was staged in 38 of its 90 minutes: the code bundle took 31 minutes to upload from
+this box (the link has since measured fast; the cause is not known). Its first run (valve-bolted 15011) finished. Its
+second (valve-grown 15021) started 21 minutes before the pod's deadline and is cut part-way. Staging now takes the code
+straight from the public origin (`cloud/stage_pod.sh`).
+
+**What changes, and only this.**
+1. **The pilot's rule for the cut run** is read on its champion as it stood at the generation it reached, from its
+   checkpoint (the rows its finished files are written from; `experiments/stage15.py`, tested). If it has no champion
+   yet, or that champion fails the rule, the grown arm's other runs do not launch and the owner is told.
+2. **The cut run is carried on from its checkpoint,** which holds the search's whole state (on one machine the same
+   bits as a run straight through; `protocell/cmaes.py`). It goes last on a pod of the next launch, after that pod's two
+   runs, and if that pod's deadline cuts it again, before the test on the test's pod. No pod's terms change.
+3. **When it is finished** the rule is read again on its final champion and reported either way. The run stands as the
+   grown arm's first, as planned.
+
+The arms, the searches, the test, the criteria and the predictions are untouched.
