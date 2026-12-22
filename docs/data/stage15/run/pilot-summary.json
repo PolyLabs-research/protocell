@@ -1,0 +1,133 @@
+{
+ "runs": {
+  "valve-bolted": {
+   "seed": 15011,
+   "complete": true,
+   "generations": 400,
+   "champion_generation": 370,
+   "champion": {
+    "fitness": 0.5717136913553225,
+    "survival": 0.9583333333333334
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.607254265396,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.503686019384,
+     "survival": 0.833333333333
+    },
+    "spot": {
+     "fitness": 0.548513922365,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.627400558277,
+     "survival": 1.0
+    }
+   },
+   "worlds_surviving_half": 4,
+   "works": true,
+   "training": {
+    "1": {
+     "best": 0.638149158063,
+     "median": 0.609614153915
+    },
+    "50": {
+     "best": 0.619604856631,
+     "median": 0.373675654809
+    },
+    "100": {
+     "best": 0.585764855543,
+     "median": 0.240558830342
+    },
+    "150": {
+     "best": 0.568739709445,
+     "median": 0.48783753835
+    },
+    "200": {
+     "best": 0.580114371469,
+     "median": 0.559162737513
+    },
+    "250": {
+     "best": 0.597609255255,
+     "median": 0.565706764446
+    },
+    "300": {
+     "best": 0.566636102292,
+     "median": 0.538984765495
+    },
+    "350": {
+     "best": 0.591291580207,
+     "median": 0.557499655084
+    },
+    "400": {
+     "best": 0.608495641665,
+     "median": 0.584297793677
+    }
+   },
+   "seconds": 1865.1129999999991
+  },
+  "valve-grown": {
+   "seed": 15021,
+   "complete": false,
+   "generations": 265,
+   "champion_generation": 210,
+   "champion": {
+    "fitness": 0.5751735587094196,
+    "survival": 0.9583333333333334
+   },
+   "champion_by_world": {
+    "home": {
+     "fitness": 0.6024381366736637,
+     "survival": 1.0
+    },
+    "flicker": {
+     "fitness": 0.5368469176986342,
+     "survival": 0.8333333333333334
+    },
+    "spot": {
+     "fitness": 0.5332029531647419,
+     "survival": 1.0
+    },
+    "shaded": {
+     "fitness": 0.6282062273006382,
+     "survival": 1.0
+    }
+   },
+   "worlds_surviving_half": 4,
+   "works": true,
+   "training": {
+    "1": {
+     "best": 0.5730684082035078,
+     "median": 0.2867148416086233
+    },
+    "50": {
+     "best": 0.6321101245778078,
+     "median": 0.4701451686718523
+    },
+    "100": {
+     "best": 0.5821130062372818,
+     "median": 0.3991271155074508
+    },
+    "150": {
+     "best": 0.5789514419769206,
+     "median": 0.44205923947238346
+    },
+    "200": {
+     "best": 0.5945394268636164,
+     "median": 0.552606187759592
+    },
+    "250": {
+     "best": 0.6263171229509656,
+     "median": 0.5746686451315125
+    }
+   },
+   "seconds": 1250.4560000000004
+  }
+ },
+ "both_work": true,
+ "both_complete": false,
+ "quick": false
+}

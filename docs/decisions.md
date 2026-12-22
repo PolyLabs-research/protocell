@@ -5140,3 +5140,44 @@ tests.
      is told so in the same message and can stop it.
 
 **Impact:** this entry; `docs/prereg/stage15.md` §10; the build's files and tests.
+
+## D125 — Stage 15's pilot: both arms work; a slow staging, amendment A1, and the other eight runs launched
+
+**Date:** 2026-12-22  
+**Why:** D124; `docs/prereg/stage15.md` §9, §11.
+
+### A. What happened
+1. **No machine was free for 35 minutes** (seven tries, nothing spent). The pod came up at 09:09 UTC.
+2. **Staging took 38 of the pod's 90 minutes.** The code bundle (323 MB) took 31 minutes to upload from this box. The
+   link measured 5.7 MB a second afterwards; the cause is not known. The job started at 09:47.
+3. **valve-bolted 15011 finished** in 31 minutes. **valve-grown 15021** started at 10:18 and was cut by the pod's
+   deadline at 10:39, at generation 265 of 400.
+4. **Cost:** $0.85, the stated worst (the balance went from $51.80 to $50.96).
+
+### B. What was changed
+1. **Staging** now has the pod take the code straight from the public origin when it holds the commit (16 seconds on
+   this pod), with the bundle as the fallback, and refuses a pod whose code is not the commit.
+2. **Amendment A1 and its note** (plan §11), written and committed before the cut run was read: the pilot's rule is
+   read on the cut run's champion as it stood, and the run is carried on from its checkpoint before the test, on the
+   test's pod. No pod's terms change.
+3. **The pilot's reading** takes a cut run from its checkpoint, tested against the finished files; **the test's
+   module** can carry a run on, tested to give the run straight through bit for bit.
+4. **The full local suite,** on the build's commit: 416 passed, 2 skipped. The commits since changed the staging
+   scripts, the pilot's reading and the carry-on; their own tests pass.
+
+### C. The pilot's reading (its data committed first)
+These are the searches' own validation starts, not the test; nothing is concluded from them beyond the rule.
+
+| run | generations | champion from | validation fitness | surviving | home | flicker | spot | shaded | the rule |
+|---|---|---|---|---|---|---|---|---|---|
+| valve-bolted 15011 | 400 | 370 | 0.572 | 96% | 0.607 (100%) | 0.504 (83%) | 0.549 (100%) | 0.627 (100%) | met |
+| valve-grown 15021 | 265, cut | 210 | 0.575 | 96% | 0.602 (100%) | 0.537 (83%) | 0.533 (100%) | 0.628 (100%) | met, as it stood |
+
+### D. What follows
+1. **The other eight runs launch** on the plan's terms: four pods, two runs each, 1.5 h deadlines, worst $3.36. A run
+   took 31 minutes on this host, so two runs and the staging leave about 20 minutes of a pod's deadline.
+2. **Then the test's pod** carries valve-grown 15021 on from generation 265 and runs the test (2 h deadline, worst
+   $1.12). The pilot's rule is read again on that run's final champion and reported either way.
+
+**Impact:** this entry; `docs/prereg/stage15.md` §11; `docs/data/stage15/run/`; `cloud/stage_pod.sh`,
+`cloud/setup_pod.sh`; `experiments/stage15.py`, `experiments/stage15_test.py` and their tests.
