@@ -5094,3 +5094,16 @@ follow-up registered before it ran, at `b7678b6` (the data `095b058`). The table
 
 **Impact:** this entry; `docs/prereg/stage14.md` §7, §8, §8a; `docs/data/stage14/`; `experiments/stage14_looks.py`; the
 tests.
+
+## D123 — The owner's word: stage 14 merged; the second system is given the senses, and chapter 2's question asked again
+
+**Date:** 2026-12-22  
+**Why:** D122 C.
+1. **What was put to him:** (1) a wiring in which the keeper's output multiplies what the swimmer senses, first bolted
+   onto the untouched generalist, then grown together against bolted on, with a plan and predictions first and the pods
+   on his word; (2) whether to merge `stage14`.
+2. **His answer:** "Agree, proceed".
+3. **How I read it:** both. `stage14` fast-forwarded into `main`. Stage 15 is planned and built here, free
+   (`docs/prereg/stage15.md`); nothing launches until he has seen its terms.
+
+**Impact:** this entry; `main`; `docs/prereg/stage15.md`.
