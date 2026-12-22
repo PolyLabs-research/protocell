@@ -27,19 +27,22 @@ FULL=$(git rev-parse "$BRANCH")
 "${RP[@]}" ssh "$POD" -- mkdir -p /root/pc
 SOURCE=/root/pc/protocell.bundle
 # The origin as anyone may read it: only the plain SSH form is turned into a web address (one holding a token is not used).
-ORIGIN=$(git remote get-url origin 2> /dev/null | sed -n -E 's#^git@github\.com:(.*)$#https://github.com/\1#p')
-if [ -z "${BUNDLE:-}" ] && [ -n "$ORIGIN" ] && [ "$(git ls-remote origin "refs/heads/$BRANCH" 2> /dev/null | cut -f1)" = "$FULL" ] \
-    && "${RP[@]}" ssh "$POD" -- "git ls-remote $ORIGIN refs/heads/$BRANCH 2> /dev/null | grep -q ^$FULL"; then
+ORIGIN=$( (git remote get-url origin 2> /dev/null || true) | sed -n -E 's#^git@github\.com:(.*)$#https://github.com/\1#p')
+if [ -z "${BUNDLE:-}" ] && [ -n "$ORIGIN" ] && [ "$(timeout 30 git ls-remote origin "refs/heads/$BRANCH" 2> /dev/null | cut -f1)" = "$FULL" ] \
+    && timeout 60 "${RP[@]}" ssh "$POD" -- "git ls-remote $ORIGIN refs/heads/$BRANCH 2> /dev/null | grep -q ^$FULL"; then
     SOURCE=$ORIGIN
 else
     git bundle create "$STAGE/protocell.bundle" "$BRANCH" 2> /dev/null
     "${RP[@]}" push "$POD" "$STAGE/protocell.bundle" /root/pc/protocell.bundle
 fi
 for f in setup_pod.sh pod_job.sh; do "${RP[@]}" push "$POD" "cloud/$f" "/root/pc/$f"; done
+# The setup is given SETUP_LIMIT seconds (it takes three to seven minutes): a pod whose setup hangs is paid for while it
+# hangs (D126: two pods spent 46 and 63 minutes in setups that never finished). Its lines are shown as they come, so a
+# setup that fails says how far it got.
 # shellcheck disable=SC2086  # POD_TESTS is a list of files
-report=$("${RP[@]}" ssh "$POD" -- bash /root/pc/setup_pod.sh "$SOURCE" "$BRANCH" ${POD_TESTS:-} 2>&1 | grep -E '^(code|stack|cpu|tests|cost):')
-echo "$report"
-if ! echo "$report" | grep -q "^code:  $COMMIT 0 dirty"; then
+timeout "${SETUP_LIMIT:-900}" "${RP[@]}" ssh "$POD" -- bash /root/pc/setup_pod.sh "$SOURCE" "$BRANCH" ${POD_TESTS:-} 2>&1 \
+    | grep -E --line-buffered '^(code|stack|cpu|tests|cost):' | tee "$STAGE/report.txt"
+if ! grep -q "^code:  $COMMIT 0 dirty" "$STAGE/report.txt"; then
     echo "refusing: the pod's code is not $COMMIT" >&2
     exit 1
 fi

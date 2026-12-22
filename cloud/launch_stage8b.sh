@@ -58,7 +58,12 @@ fail() {
     notify-send -u critical "protocell $TAG" "launch failed: $*" 2> /dev/null || true
     exit 1
 }
-try "${RP[@]}" wait-ssh "$POD" --timeout 900 || fail "no SSH"
+# From here the pod is paid for. Everything up to the job's start must fit in STAGE_BUDGET seconds (default 1200; it
+# takes five to eight minutes): a pod that cannot be reached or staged in that time is terminated, not waited for
+# (D126: untimed waits and five staging tries once kept two pods for 46 and 63 minutes that never ran anything).
+T0=$(date +%s)
+left() { echo $(( ${STAGE_BUDGET:-1200} - ($(date +%s) - T0) )); }
+"${RP[@]}" wait-ssh "$POD" --timeout 420 || "${RP[@]}" wait-ssh "$POD" --timeout 240 || fail "no SSH"
 try "${RP[@]}" ssh "$POD" -- mkdir -p /root/pc || fail "no folder for the scripts"
 try "${RP[@]}" push "$POD" cloud/speed_gate.py /root/pc/speed_gate.py || fail "pushing the speed gate"
 speed=$("${RP[@]}" ssh "$POD" -- python3 /root/pc/speed_gate.py 2> /dev/null | tail -1)
@@ -73,13 +78,21 @@ if ! awk -v t="${speed:-99}" -v most="$SLOWEST" 'BEGIN { exit !(t + 0 > 0 && t +
     fi
     fail "a slow host (${speed:-no answer} s)"
 fi
-stage() {
-    staged=$(POD_TESTS="$POD_TESTS" bash cloud/stage_pod.sh "$POD" 2>&1)
+stage() {  # $1: the seconds it may take
+    staged=$(POD_TESTS="$POD_TESTS" SETUP_LIMIT="$1" timeout "$1" bash cloud/stage_pod.sh "$POD" 2>&1)
     local status=$?
     echo "$staged"
     return $status
 }
-try stage || fail "staging"
+# Staging is tried at most STAGE_TRIES times (default 2), each within what is left of the budget.
+ok=0
+for i in $(seq 1 "${STAGE_TRIES:-2}"); do
+    [ "$(left)" -lt 180 ] && break
+    if stage "$(left)"; then ok=1; break; fi
+    say "staging try $i failed with $(left) s of the budget left"
+    sleep 20
+done
+[ "$ok" = 1 ] || fail "staging"
 # Staging prints the pod's tests' last line and does not fail on it: read it here, and run nothing on a pod whose tests did not pass.
 echo "$staged" | grep -E '^tests: ' | grep -q ' passed' || fail "the pod's tests did not pass"
 if echo "$staged" | grep -E '^tests: ' | grep -q -E 'failed|error'; then fail "the pod's tests failed"; fi
