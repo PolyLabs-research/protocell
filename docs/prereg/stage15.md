@@ -125,3 +125,7 @@ straight from the public origin (`cloud/stage_pod.sh`).
    grown arm's first, as planned.
 
 The arms, the searches, the test, the criteria and the predictions are untouched.
+
+**Note to A1, the same day, before the cut run is read:** point 2 is narrowed. The cut run is carried on only before the
+test, on the test's pod, and not on a pod of the next launch: several pods pulling one data folder back to this box
+could overwrite the carried run's checkpoint with their own untouched copies of it. The test's pod keeps its terms.
