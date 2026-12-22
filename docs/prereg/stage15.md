@@ -1,0 +1,103 @@
+# Plan: stage 15 — the second system given the senses, and chapter 2's question asked again
+
+**Written:** 2026-12-22, on the owner's word (D123: "Agree, proceed"), before anything is built or run. **A draft until
+the owner has seen it:** the arms and the terms (§9) are his to agree; the build is free and local, and nothing launches
+without his word.
+
+## 1. The question
+
+Stage 14 found that a "go dim" signal acts in every world at one place, the sign of what the swimmer senses, and that
+no wiring of chapter 2 could reach it (D122). An exact rule writing one number there makes an untouched swimmer as good
+as the best evolved cell. Two questions follow.
+
+- **Does a search find and use that place when it is offered?** The rule in stage 14 was written by hand.
+- **Chapter 2's question again:** with the second system able to reach the senses, does growing the two systems
+  together beat bolting the second onto a finished first?
+
+## 2. The cell: a keeper with a valve on the senses
+
+- **The seeker and the keeper are chapter 2's** (`protocell/keeper.py`): the swimmer of stages 5 to 9, and 4 keeper
+  neurons that sense the reserve and the damage, each through a weight of its own, with their own links, biases and time
+  constants (32 numbers).
+- **One new thing, the valve.** What the wall takes in is multiplied by a number between +1 and −1 set by the keeper's
+  first neuron: with that neuron's output m, the valve is 3 − 4m kept within −1 and +1. So an output of a half or less
+  leaves the senses as they are, three-quarters blinds the cell, and 1 reverses them. The valve reads the neuron's output
+  from the tick before.
+- **Nothing else crosses.** There are no links between the keeper and the core: the keeper acts only through the valve.
+- **A silent keeper changes nothing:** with its numbers at zero its first neuron's output is exactly a half, the valve is
+  exactly 1, and the cell lives the seeker's life bit for bit (to be tested). Every run starts there, from the reference
+  generalist (8219 at 800), as chapter 2's did.
+
+## 3. The two arms
+
+| arm | wiring | what is searched | numbers |
+|---|---|---|---|
+| **bolted on** | `valve-bolted` | the keeper only; the seeker is the reference generalist, held fixed | 32 |
+| **grown together** | `valve-grown` | the keeper and the seeker | 167 |
+
+Five runs each. The one difference between the arms is whether the seeker may change.
+
+**Beside them, with no new run:** the reference generalist with the exact body rule written at its senses (stage 14: 0.561
+on the test), chapter 2's bolted and grown champions, its best cell (master 10151), and the bars.
+
+## 4. The searches
+
+As stage 10b's thirty runs, so that chapter 2's cells are comparable: CMA-ES, 96 cells a generation on 8 starts (2 in each
+trained world), 400 generations, both harms eased in over the first 100, the champion chosen from generation 101 on stage
+10b's validation starts. First steps 0.02 of range for the seeker's numbers and 0.3 for the keeper's (stage 10b's steps
+variant). The compiled life, extended for the valve and held bit for bit to the reference by tests. New seeds: bolted
+15011 to 15015, grown 15021 to 15025.
+
+## 5. The test (built while the runs run)
+
+- **Stage 10b's test** on every champion: seed 95, starts 51 to 150, the four trained worlds, the same bars; paired by
+  start with chapter 2's records and with stage 14's record of the written generalist.
+- **Stage 10e's five held-back worlds** (seed 97), paired with stage 10e's records; the written generalist is lived
+  there too, since stage 14 did not.
+- **Readings** on starts 51 to 100: how the valve is used (the share of the day it is below 1, and below 0); the keeper
+  told a fixed state (hungry or full, hurt or not); its senses of the body held at their lifetime means; the valve shut
+  out (the keeper's numbers set to zero); and for the grown arm its seeker alone without harm.
+- An arm's median champion is the third of its five by mean fitness over the four trained worlds; differences are of
+  that mean, paired by start, with 95% bootstrap intervals.
+
+## 6. Criteria (fixed now)
+
+- **V1, the search uses the place:** bolted on's median champion beats chapter 2's bolted median (bolted 10123), the
+  interval above 0.
+- **V2, it reaches the hand-written rule:** bolted on's median champion is not below the written generalist (the
+  interval of their difference does not lie wholly below 0).
+- **T2, the thesis's question:** grown together's median champion beats bolted on's, the interval above 0.
+- **K2:** how many champions do the bar's job (0.9 of the gap from sitting still) in all four trained worlds.
+
+## 7. Predictions (mine; written before anything is built or run)
+
+1. **V1 holds:** with the valve, bolted on beats chapter 2's bolted on (0.502).
+2. **V2 holds:** the search finds a keeper as good as the hand-written rule, within 0.02 of it either way.
+3. **T2 fails:** grown together is level with bolted on (the interval spans 0), as in chapter 2. Freeing the swimmer
+   gives the search more to lose than to gain.
+4. **The search is reliable when the place is right:** all five bolted runs give a champion with a mean of at least
+   0.50 on the test.
+5. **K2:** at most two of the ten champions do the bar's job in all four worlds; flickering light is where the others
+   fall short.
+6. **The valve is used as stage 14's rule uses it:** it is reversed for less than a quarter of the day in the median
+   bolted champion, and told any fixed state that champion loses at least 0.1.
+7. **The swimmer stays a swimmer in the grown arm:** its seekers alone, without harm, stay within 0.05 of the reference
+   generalist (0.605), as chapter 2's grown seekers did.
+
+## 8. What it cannot show
+
+- Anything about a valve of another shape, or one driven from elsewhere. The valve's form is supplied; the search finds
+  only when to use it.
+- A master with this socket, or any wiring that also has chapter 2's links.
+- More than five runs an arm and this one search.
+
+## 9. The build, and the terms (the owner's word before any launch)
+
+- **Build, here and free:** the two wirings in `protocell/keeper.py`; the valve in the reference and in the compiled
+  life (`tools/make_fast2.py`), each held bit for bit to the other by tests; a runner and a test as stage 13's.
+- **A pilot:** one run of each arm on one cpu5c 16-vCPU pod at $0.56/h with a 1.5 h deadline: about $0.55 expected, worst
+  $0.84. A run of a cell this size took 26 minutes in stage 10b. The pilot's rule: each champion survives at least half
+  the validation starts in three of the four worlds.
+- **The other eight runs,** the pilot pair standing as each arm's first: four pods, two runs each, 1.5 h deadlines: about
+  $2.10 expected, worst $3.36.
+- **The test:** one pod with a 2 h deadline: about $0.50 expected, worst $1.12.
