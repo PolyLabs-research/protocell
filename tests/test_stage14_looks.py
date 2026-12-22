@@ -85,3 +85,13 @@ def test_the_looks_run_end_to_end(tmp_path) -> None:
     assert {"the cell now", "the cell with ten minutes", "summaries now", "summaries with ten minutes"} <= set(g)
     assert len(g["the cell now"]["confusion"]) == 4 and 0.0 <= g["the cell now"]["world"] <= 1.0
     assert json.loads((tmp_path / "summary.json").read_text())["predictions"][0]["number"] == 1
+
+
+def test_the_follow_up_runs_end_to_end(tmp_path) -> None:
+    looks.run_confirm(tmp_path, 1, True)
+    s = looks.read_confirm(tmp_path, True, bars_root=tmp_path / "no-bars")
+    assert set(s["cells"]) == {"8219 untouched", "8219 written", "8224 untouched", "8224 written"}
+    assert "8224 written vs 8219 written" in s["pairs"] and all(w in s["cells"]["8219 written"] for w in looks.TRAINED)
+    rows = looks._rows(tmp_path / "confirm" / "per_start.csv")
+    assert len(rows) == 4 * 4 * 4  # four worlds, two cells each untouched and written, the smoke test's four reporting starts
+

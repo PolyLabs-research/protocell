@@ -6,6 +6,8 @@ Parts:
   ``readers``  three cells' states recorded once a minute by day, for linear readers of the world, the shading and the
                light's level.
   ``read``     both looks' measures and the eleven predictions.
+  ``confirm``  the follow-up (plan §8): the look's one write, the senses reversed, on every reporting start of stage
+               10b's test, on the reference generalist and the best generalist; ``read-confirm`` reads it.
 
     .venv/bin/python -W error::RuntimeWarning -m experiments.stage14_looks --part sockets --workers 2
 """
@@ -25,8 +27,9 @@ import protocell  # noqa: F401  # pins the BLAS thread counts before numpy loads
 
 import numpy as np
 
-from experiments import stage8, stage10b
+from experiments import stage7, stage8, stage10b
 from experiments import stage10b_test as test
+from experiments.stage1 import bootstrap_ci
 from protocell import cell
 from protocell.cell import Params
 from protocell.config import Config
@@ -290,6 +293,136 @@ def run_readers(out_root: Path, workers: int, quick: bool) -> Path:
     return out
 
 
+# --- the follow-up: the one write on the whole test (plan §8) -------------------------------------------------------------
+
+CONFIRM_CELLS = (("8219", stage10b.REFERENCE), ("8224", Path("docs/data/stage8d/extend/fourier1-8224/champion.json")))
+CONFIRM_HURT = 0.7  # the look's chosen write: the senses reversed, hurt at 0.7
+CONFIRM_SEED, RESAMPLES = 141, 10_000  # the bootstrap's
+AGAINST = ("master 10151", "master 10153", "grown 10135")  # chapter 2's best cell, the master's median, grown's median
+CELLS_10B = Path("docs/data/stage10b/test/cells/per_start.csv")
+
+
+def confirm_job(job: Mapping[str, Any]) -> Dict[str, Any]:
+    """One cell in one world on the test's reporting starts: untouched, and with its senses reversed while the body rule
+    says "go dim"."""
+    name, quick, (label, path) = job["world"], job["quick"], job["cell"]
+    cfg = test.test_world(name, "grown", quick)
+    _, starts, _ = test.starts_for(name, quick)
+    n = len(starts)
+    genome = np.asarray(json.loads(Path(path).read_text())["genome"], dtype=np.float64)
+    m = cfg.n_wall + cfg.n_core
+    t0 = time.time()
+
+    def make(c: Config, population: int) -> Written:
+        params = cell.decode(c, "fourier1", np.repeat(genome[None], population, axis=0))
+        two = lambda a, b: np.repeat(np.array([a, b], dtype=np.float64), n)  # noqa: E731  # the untouched lives, then the written
+        return Written(c, params, np.zeros((2 * n, m)), two(1.0, -1.0), two(1.0, 1.0), two(0.0, 0.0), two(np.inf, CONFIRM_HURT), two(1.0, 0.0))
+
+    r = simulate(cfg, starts.take(list(range(n)) * 2), {"controller": "made", "make": make}, seed=SEED, cell_ids=[NOISE_CELL_ID] * (2 * n))
+    rows = [{"world": name, "cell": f"{label} {'written' if k else 'untouched'}", "start": int(starts.index[i]), "fitness": float(r.fitness[k * n + i]),
+             "survived": int(r.survived[k * n + i]), "cause": int(r.death_cause[k * n + i])} for k in range(2) for i in range(n)]
+    print(f"{time.time() - t0:7.0f}s {label} {name}: done", flush=True)
+    return {"rows": rows}
+
+
+def run_confirm(out_root: Path, workers: int, quick: bool) -> Path:
+    jobs = [{"world": w, "quick": quick, "cell": c} for c in CONFIRM_CELLS for w in TRAINED]
+    manifest = build_manifest(protocol="stage14/confirm", settings={"worlds": list(TRAINED), "report": list(test.REPORT), "write": "the senses reversed",
+                                                                    "hurt": CONFIRM_HURT, "full": FULL, "band": BAND, "cells": [[c[0], str(c[1])] for c in CONFIRM_CELLS],
+                                                                    "engine": "the reference (protocell.sim.simulate)", "quick": quick},
+                              seeds=[SEED, CONFIRM_SEED], extra={"out": str(out_root / "confirm")})
+    t0 = time.time()
+    if workers > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(confirm_job, jobs))
+    else:
+        results = [confirm_job(j) for j in jobs]
+    out = out_root / "confirm"
+    out.mkdir(parents=True, exist_ok=True)
+    rows = sorted((r for res in results for r in res["rows"]), key=lambda r: (TRAINED.index(r["world"]), r["cell"], r["start"]))
+    write_csv(out / "per_start.csv", test.ROW_COLUMNS, rows)
+    finish_manifest(manifest, wall_seconds=time.time() - t0, workers=workers)
+    write_manifest(out / "manifest.json", manifest)
+    return out
+
+
+def read_confirm(out_root: Path, quick: bool, bars_root: Path = BARS, cells_10b: Path = CELLS_10B) -> Dict[str, Any]:
+    ours = test.load_rows(out_root / "confirm" / "per_start.csv")
+    resamples = 200 if quick else RESAMPLES
+    out: Dict[str, Any] = {"check": {}, "cells": {}}
+    look = out_root / "sockets" / "per_start.csv"
+    if look.exists() and not quick:  # 8219's lives on the look's reporting starts are the look's
+        want = {"untouched": "8219 untouched", f"reversed, hurt at {CONFIRM_HURT}": "8219 written"}
+        same = 0
+        for r in _rows(look):
+            if r["site"] in ("untouched", "senses") and r["name"] in want and int(r["start"]) >= REPORT[0]:
+                f, _ = ours[(r["world"], want[r["name"]])][int(r["start"])]
+                if f"{f:.12g}" != f"{float(r['fitness']):.12g}":
+                    raise SystemExit(f"{want[r['name']]} on start {r['start']} in {r['world']} is not the look's life")
+                same += 1
+        out["check"]["equal_to_the_look"] = same
+    have_bars = (bars_root / "summary.json").exists()
+    rows = dict(ours)
+    bar: Dict[str, str] = {}
+    if have_bars:
+        bars = json.loads((bars_root / "summary.json").read_text())
+        rows.update(test.load_rows(bars_root / "per_start.csv"))
+        rows.update({k: v for k, v in test.load_rows(cells_10b).items() if k[1] in AGAINST})
+        bar = {w: bars[w]["body_bar"] for w in TRAINED}
+        for w in TRAINED:  # untouched 8219 is the test's reference generalist
+            if rows[(w, "reference")] != ours[(w, "8219 untouched")]:
+                raise SystemExit(f"the untouched 8219 in {w} is not the test's record of the reference generalist")
+        out["check"]["untouched_8219_is_the_tests_reference"] = True
+    key = 0
+    names = sorted({c for (_, c) in ours})
+    for c in names:
+        entry: Dict[str, Any] = {}
+        for w in TRAINED:
+            f, sv = test.series(rows, w, c)
+            entry[w] = {"fitness": float(f.mean()), "survival": float(sv.mean())}
+            if have_bars:
+                b, _ = test.series(rows, w, bar[w])
+                st, _ = test.series(rows, w, "still")
+                share = stage7.gap_share(f, b, st, resamples, key, CONFIRM_SEED)
+                key += 1
+                entry[w].update({"bar": float(b.mean()), "gap_share": share[0], "low": share[1], "high": share[2], "job": share[0] >= test.JOB})
+        entry["mean"] = float(np.mean([entry[w]["fitness"] for w in TRAINED]))
+        out["cells"][c] = entry
+
+    def mean_over(c: str) -> np.ndarray:
+        return np.mean([test.series(rows, w, c)[0] for w in TRAINED], axis=0)
+
+    def versus(a: str, b: str) -> Dict[str, Any]:
+        nonlocal key
+        d, lo, hi = bootstrap_ci(mean_over(a) - mean_over(b), key, resamples, seed=CONFIRM_SEED)
+        key += 1
+        return {"less": d, "low": lo, "high": hi, "beats": lo > 0.0, "level": lo <= 0.0 <= hi}
+
+    out["pairs"] = {"8224 written vs 8219 written": versus("8224 written", "8219 written")}
+    if have_bars:
+        out["pairs"].update({f"{c} vs {a}": versus(c, a) for c in ("8219 written", "8224 written") for a in AGAINST})
+        w19 = out["cells"]["8219 written"]
+        out["predictions"] = [
+            {"number": 12, "text": "written 8219 does the bar's job at home, under the spot and when shaded, and not under flicker (share 0.80 to 0.90)",
+             "holds": all(w19[w]["job"] for w in ("home", "spot", "shaded")) and 0.80 <= w19["flicker"]["gap_share"] < 0.90},
+            {"number": 13, "text": "written 8219 is level with master 10151 and beats master 10153 and grown 10135",
+             "holds": out["pairs"]["8219 written vs master 10151"]["level"] and out["pairs"]["8219 written vs master 10153"]["beats"]
+             and out["pairs"]["8219 written vs grown 10135"]["beats"]},
+            {"number": 14, "text": "written 8224 scores within 0.03 of written 8219", "holds": abs(out["pairs"]["8224 written vs 8219 written"]["less"]) < 0.03},
+        ]
+    (out_root / "confirm" / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(f"checks: {out['check']}")
+    for c in names:
+        e = out["cells"][c]
+        print(f"{c:15s} mean {e['mean']:.3f}; " + "; ".join(
+            f"{w} {e[w]['fitness']:.3f} ({e[w]['survival']:.0%}" + (f", {e[w]['gap_share']:.2f} [{e[w]['low']:.2f}, {e[w]['high']:.2f}])" if have_bars else ")") for w in TRAINED), flush=True)
+    for k, v in out["pairs"].items():
+        print(f"{k}: {v['less']:+.3f} [{v['low']:+.3f}, {v['high']:+.3f}]", flush=True)
+    for pr in out.get("predictions", []):
+        print(f"prediction {pr['number']}: {'holds' if pr['holds'] else 'FAILS'}: {pr['text']}")
+    return out
+
+
 # --- the reading --------------------------------------------------------------------------------------------------------------
 
 def _rows(path: Path) -> List[Dict[str, str]]:
@@ -475,7 +608,7 @@ def read(out_root: Path, quick: bool, bars_root: Path = BARS) -> Dict[str, Any]:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", "--phase", dest="part", required=True, choices=["sockets", "readers", "read"])
+    parser.add_argument("--part", "--phase", dest="part", required=True, choices=["sockets", "readers", "read", "confirm", "read-confirm"])
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes: not a result")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -484,6 +617,10 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
         return run_sockets(args.out, args.workers, args.quick)
     if args.part == "readers":
         return run_readers(args.out, args.workers, args.quick)
+    if args.part == "confirm":
+        return run_confirm(args.out, args.workers, args.quick)
+    if args.part == "read-confirm":
+        return read_confirm(args.out, args.quick)
     return read(args.out, args.quick)
 
 
