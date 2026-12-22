@@ -51,6 +51,13 @@ and the master, after the second swimmer and before the master (indices 2(N+K) .
   ``master-noise``  the layer's place filled by noise: each of its neurons follows its own random process, matched in
                     mean, spread and lag-one autocorrelation to one neuron of the critical layer (``noise_spec``).
                                                                  seeker | seeker_b | keeper | readout
+
+Stage 15's valve (docs/prereg/stage15.md): the keeper has no link to the core. Its first neuron's output m sets a valve on
+what the wall takes in, ``valve(m)`` = 3 - 4m kept within -1 and +1: as it is for m of a half or less, nothing at
+three-quarters, reversed at 1. A silent keeper's m is exactly a half, so the cell is the seeker bit for bit.
+
+  ``valve-bolted``  the valve, onto a seeker held fixed (``Config.seeker``).     keeper
+  ``valve-grown``   the valve, everything free.                                    seeker | keeper
 """
 
 from __future__ import annotations
@@ -79,8 +86,10 @@ RICHER = ("masterhears", "mastershapes")  # stage 10c's richer masters (docs/pre
 LAYERED = {"master-ordered": 1.0, "master-critical": 2.5, "master-overdriven": 6.0}
 NOISY = "master-noise"  # stage 13: noise in the layer's place
 LAYERS = tuple(LAYERED) + (NOISY,)
+VALVED = ("valve-bolted", "valve-grown")  # stage 15: the keeper's first neuron sets a valve on the senses
+FROZEN = ("bolted", "valve-bolted")  # the wirings that hold their seeker fixed (``Config.seeker``)
 MASTERS = ("master",) + RICHER + LAYERS
-MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS)
+MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS + VALVED)
 LAYER = 32  # the layer's neurons
 LAYER_SEED = 13001  # the layer's fixed weights are drawn once from this seed
 LAYER_IN = 4.0  # the scale of the weights from the swimmers' cores: each is normal with spread LAYER_IN / sqrt(2K)
@@ -89,7 +98,8 @@ NOISE_SPEC = Path(__file__).resolve().parent.parent / "docs" / "data" / "stage13
 BLOCKS = {"apart": ("seeker", "keeper"), "wire": ("seeker", "keeper", "wire"), "bolted": ("keeper", "down", "up"),
           "grown": ("seeker", "keeper", "down", "up"), "one": ("seeker", "keeper", "down", "up", "keeper_in", "keeper_out", "core_body"),
           "master": ("seeker", "seeker_b", "keeper"), "masterhears": ("seeker", "seeker_b", "keeper", "hear"),
-          "mastershapes": ("seeker", "seeker_b", "keeper"), **{w: ("seeker", "seeker_b", "keeper", "readout") for w in LAYERS}}
+          "mastershapes": ("seeker", "seeker_b", "keeper"), **{w: ("seeker", "seeker_b", "keeper", "readout") for w in LAYERS},
+          "valve-bolted": ("keeper",), "valve-grown": ("seeker", "keeper")}
 
 
 @dataclass(frozen=True)
@@ -216,7 +226,12 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
         W[:, at:, :n] = cell._spoke_weights(spokes, genomes[:, b["keeper_in"]], theta)
         W[:, :n, at:] = np.transpose(cell._spoke_weights(spokes, genomes[:, b["keeper_out"]], theta), (0, 2, 1))
         body[:, n:per, :] = genomes[:, b["core_body"]].reshape(p, k, SIGNALS)
-    return cell.Params(W, bias, tau, first.gain, first.alpha, body=body)
+    return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, valve=at if lay.wiring in VALVED else None)
+
+
+def valve(m: np.ndarray) -> np.ndarray:
+    """Stage 15's valve for a keeper neuron's output ``m``: 3 - 4m kept within -1 and +1."""
+    return np.minimum(np.maximum(3.0 - 4.0 * m, -1.0), 1.0)
 
 
 @lru_cache(maxsize=None)

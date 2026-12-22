@@ -592,6 +592,9 @@ class Network(Controller):
 
     def beats(self, sensed: np.ndarray, tick: int) -> np.ndarray:
         drive = self.relative_input(sensed) if self.relative else sensed
+        if self.params.valve is not None:  # stage 15: the keeper's first neuron, as it stood after the tick before
+            m = self.output[:, self.params.valve]
+            drive = drive * np.minimum(np.maximum(3.0 - 4.0 * m, -1.0), 1.0)[:, None]
         self.sensory[:, :self.n_wall] = self.params.gain[:, None] * drive
         second = self.params.wall2
         if second is not None:  # the master's cell: a second swimmer senses the same light

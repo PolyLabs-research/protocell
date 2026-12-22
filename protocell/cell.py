@@ -124,6 +124,9 @@ class Params:
     noise_mean: Optional[np.ndarray] = None
     noise_a: Optional[np.ndarray] = None
     noise_c: Optional[np.ndarray] = None
+    # stage 15's valve (protocell/keeper.py): the neuron whose output, from the tick before, sets the sign and size of what
+    # the wall takes in: 3 - 4 m kept within -1 and +1.
+    valve: Optional[int] = None
 
     def __len__(self) -> int:
         return int(self.gain.shape[0])
@@ -133,7 +136,7 @@ class Params:
         return Params(self.W[idx].copy(), self.bias[idx].copy(), self.tau[idx].copy(), self.gain[idx].copy(), self.alpha[idx].copy(),
                       None if self.extra is None else self.extra[idx].copy(), None if self.body is None else self.body[idx].copy(),
                       self.wall2, None if self.gain2 is None else self.gain2[idx].copy(), self.mixer, self.shaped, self.noise_at,
-                      self.noise_mean, self.noise_a, self.noise_c)
+                      self.noise_mean, self.noise_a, self.noise_c, self.valve)
 
 
 def topology_mask(cfg: Config) -> np.ndarray:

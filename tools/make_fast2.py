@@ -53,8 +53,9 @@ DOC = '''    """``protocell.fast._life`` for stage 10's world and stage 10b's ce
     (``wall2`` its wall's first neuron, ``gain2s`` its sensory gain, ``mixer`` the neuron that mixes) the beats are the
     second's moved toward the first's, by a mix that varies around the wall where ``shaped`` (stage 10c). ``wall2`` and
     ``mixer`` are -1 for a cell with one swimmer. Stage 13's master-noise: from neuron ``nat`` (-1: none) on, its
-    neurons follow random processes (``nmean``, ``na``, ``nc``, the life's key in ``nkey``) in place of the step. The
-    three last arguments are scratch too. Everything else is that function, line for line."""
+    neurons follow random processes (``nmean``, ``na``, ``nc``, the life's key in ``nkey``) in place of the step. Stage
+    15's valve: the output of neuron ``valve`` (-1: none), as the tick before left it, sets the sign and size of what the
+    wall takes in. The three last arguments are scratch too. Everything else is that function, line for line."""
 
 '''
 
@@ -65,19 +66,25 @@ _life2_cpu = njit(nogil=True, cache=True)(_life2)
 
 @njit(nogil=True, cache=True)
 def run_cpu(cells, tracks, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
-            body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey):
+            body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey, valve):
     nx, ny, lt, xs, tmp, dr, bt = np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n), np.empty(n)
     acc, y, o, nz = np.empty(m), np.empty(m), np.empty(m), np.empty(nmean.shape[0])
     for l in range(cells.shape[0]):
         _life2_cpu(l, cells[l], tracks[l], n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot,
-                   out, ys, os_, body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey, nx, ny, lt, xs, tmp, acc, y, o, dr, bt, nz)
+                   out, ys, os_, body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey, valve, nx, ny, lt, xs, tmp, acc, y, o, dr, bt, nz)
 '''
 
 SWAPS = (
     ('''def _life(l, cell, track, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
           nx, ny, lt, xs, tmp, acc, y, o):''',
      '''def _life2(l, cell, track, n, m, t0, t1, consts, Wt, bias, tau, cellf, cta, sta, theta, ct, st, tracki, trackf, sched, sens, mot, out, ys, os_,
-           body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey, nx, ny, lt, xs, tmp, acc, y, o, dr, bt, nz):'''),
+           body, gain2s, wall2, mixer, shaped, nat, nmean, na, nc, nkey, valve, nx, ny, lt, xs, tmp, acc, y, o, dr, bt, nz):'''),
+    ('''        # the senses (sim.Network.relative_input) and the network's step (cell.ctrnn_step)
+''', '''        # the senses (sim.Network.relative_input) and the network's step (cell.ctrnn_step)
+        vg = 1.0
+        if valve >= 0:  # stage 15: the keeper's first neuron, as the tick before left it, sets a valve on the senses
+            vg = min(max(3.0 - 4.0 * o[valve], -1.0), 1.0)
+'''),
     ('''        for i in range(m):
             y[i] = 0.0
             o[i] = 1.0 / (1.0 + math.exp(-min(max(0.0 + bias[cell, i], -500.0), 500.0)))
@@ -97,13 +104,13 @@ SWAPS = (
     ('''            for i in range(n):
                 xs[i] = gain * math.log((xs[i] + sense_floor) / below)
 ''', '''            for i in range(n):
-                dr[i] = math.log((xs[i] + sense_floor) / below)
+                dr[i] = math.log((xs[i] + sense_floor) / below) * vg
                 xs[i] = gain * dr[i]
 '''),
     ('''            for i in range(n):
                 xs[i] = gain * (lt[i] + sens[track, t, i])
 ''', '''            for i in range(n):
-                dr[i] = lt[i] + sens[track, t, i]
+                dr[i] = (lt[i] + sens[track, t, i]) * vg
                 xs[i] = gain * dr[i]
 '''),
     ('''        for i in range(n):

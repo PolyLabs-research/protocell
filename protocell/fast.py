@@ -499,7 +499,7 @@ def run_lives(cfg: Config, params: Params, tracks: Sequence[Track], cells: Seque
                 fast2.run_cpu(cells_, on_, n, m, t0, t0 + step, consts, arrays["Wt"], arrays["bias"], arrays["tau"], arrays["cellf"], arrays["cta"],
                               arrays["sta"], arrays["theta"], arrays["ct"], arrays["st"], stacked["tracki"], stacked["trackf"], stacked["sched"],
                               stacked["sens"], stacked["mot"], out, ys, os_, arrays["body"], arrays["gain2"], wall2, mixer, 1 if params.shaped else 0,
-                              nat, nmean, na, nc, stacked["nkey"])
+                              nat, nmean, na, nc, stacked["nkey"], -1 if params.valve is None else int(params.valve))
                 continue
             _run_cpu(cells_, on_, n, m, t0, t0 + step, consts, arrays["Wt"], arrays["bias"], arrays["tau"], arrays["cellf"], arrays["cta"],
                      arrays["sta"], arrays["theta"], arrays["ct"], arrays["st"], stacked["tracki"], stacked["trackf"], stacked["sched"],

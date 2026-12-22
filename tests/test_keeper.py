@@ -28,7 +28,7 @@ def seeker(which: int = 5) -> np.ndarray:
 
 
 def world_for(mode: str, cfg, genome: np.ndarray):
-    return cfg.but(seeker=tuple(genome.tolist())) if mode == "k-bolted" else cfg
+    return cfg.but(seeker=tuple(genome.tolist())) if mode[2:] in keeper.FROZEN else cfg
 
 
 def life(cfg, mode: str, genome: np.ndarray, starts=None):
@@ -41,14 +41,14 @@ def test_each_wiring_has_the_genes_its_plan_names() -> None:
     layered = {"k-" + w: 301 + 4 * keeper.LAYER for w in keeper.LAYERS}  # stage 13: the master and its readout
     assert {m: keeper.layout(CFG, m).length for m in keeper.MODES} == {"k-apart": 167, "k-wire": 175, "k-bolted": 96, "k-grown": 231,
                                                                          "k-one": 271, "k-master": 301, "k-masterhears": 365, "k-mastershapes": 301,
-                                                                         **layered}
+                                                                         **layered, "k-valve-bolted": 32, "k-valve-grown": 167}
     masters = {"k-" + w: 2 * PER + (keeper.LAYER if w in keeper.LAYERS else 0) + 4 for w in keeper.MASTERS}
     assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, **masters}
     for m in keeper.MODES:
         lay, (lo, hi) = cell.layout(CFG, m), cell.genome_ranges(CFG, m)
         assert lo.shape == hi.shape == (lay.length,) and np.all(lo < hi)
-        assert (lay.alpha.stop - lay.alpha.start) == (0 if m == "k-bolted" else 1)
-        if m != "k-bolted":
+        assert (lay.alpha.stop - lay.alpha.start) == (0 if m[2:] in keeper.FROZEN else 1)
+        if m[2:] not in keeper.FROZEN:
             assert (lo[lay.alpha.start], hi[lay.alpha.start]) == CFG.alpha_range
     with pytest.raises(ValueError):
         keeper.layout(CFG, "k-nothing")
@@ -213,3 +213,29 @@ def test_masterhears_hears_both_swimmers_cores() -> None:
     hear = np.arange(1, 4 * 2 * K + 1, dtype=float).reshape(4, 2 * K) / 100.0
     assert np.array_equal(p.W[0, at:, N:PER], hear[:, :K]) and np.array_equal(p.W[0, at:, PER + N:2 * PER], hear[:, K:])
     assert not np.any(p.W[0, at:, :N]) and not np.any(p.W[0, at:, PER:PER + N]) and not np.any(p.W[0, :at, at:])
+
+
+def test_the_valve_is_the_keepers_only_way_in() -> None:
+    """Stage 15: the keeper's first neuron sets the sign and size of what the wall takes in, and nothing else crosses."""
+    assert np.array_equal(keeper.valve(np.array([0.0, 0.5, 0.625, 0.75, 1.0])), [1.0, 1.0, 0.5, 0.0, -1.0])
+    g = seeker()
+    for mode in ("k-valve-bolted", "k-valve-grown"):
+        cfg = world_for(mode, HARM, g)
+        lay, genome = keeper.layout(cfg, mode), keeper.embed(cfg, mode, g)
+        p = cell.decode(cfg, mode, genome[None])
+        assert p.valve == PER and not np.any(keeper.free_links(cfg, mode)) and not np.any(p.W[0, :PER, PER:]) and not np.any(p.W[0, PER:, :PER])
+        net = Network(cfg, p)
+        sensed = np.random.default_rng(2).uniform(0.5, 3.0, size=(1, N))
+        plain = Network(cfg, cell.decode(cfg, "fourier1", g[None]))
+        net.body(np.array([0.5]), np.array([0.0]))
+        assert np.array_equal(net.beats(sensed, 0), plain.beats(sensed, 0))  # a silent keeper: the valve is exactly 1
+        net.output[0, PER] = 1.0  # the keeper's first neuron full on: the senses reversed on the next tick
+        plain.beats(sensed, 1)
+        net.body(np.array([0.5]), np.array([0.0]))
+        net.beats(sensed, 1)
+        assert np.array_equal(net.sensory[0, :N], -plain.sensory[0, :N])
+        net.output[0, PER] = 0.75  # three-quarters: blind
+        net.body(np.array([0.5]), np.array([0.0]))
+        net.beats(sensed, 2)
+        assert not np.any(net.sensory[0, :N])
+

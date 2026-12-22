@@ -5107,3 +5107,36 @@ tests.
    (`docs/prereg/stage15.md`); nothing launches until he has seen its terms.
 
 **Impact:** this entry; `main`; `docs/prereg/stage15.md`.
+
+## D124 — Stage 15 built; the owner's word for the pods
+
+**Date:** 2026-12-22  
+**Why:** D123; `docs/prereg/stage15.md` §9.
+
+### A. What was built, here and free
+1. **The cell:** the two wirings (`valve-bolted`, `valve-grown`) in `protocell/keeper.py`; the valve in the reference
+   (`protocell/sim.py`) and in the compiled life (`tools/make_fast2.py`, which writes `protocell/fast2.py`).
+2. **The runner** (`experiments/stage15.py`) and **the test** (`experiments/stage15_test.py`), as stage 13's.
+3. **Checks that passed:**
+   - the compiled life equals the reference bit for bit for both wirings, and a silent keeper leaves the seeker's life
+     unchanged (59 passed, 1 skipped on the engine's and the keeper's test files after the change);
+   - each arm's starting cell lives the reference generalist's life under both harms;
+   - the write the test lives in the held-back worlds is the one stage 14's follow-up lived, life for life;
+   - both arms and the whole test run end to end at the smoke test's sizes (5 new tests).
+4. **Not yet in at the launch:** the full suite. It was started under the governor and is slow here, since the governor
+   pauses it whenever the CPU reads 95 °C. Its result is recorded when it is in. A pod runs the engine's, the keeper's,
+   the search's and this stage's tests itself before any run.
+5. **One reading made exact:** the held-back side is read at the median champions the trained worlds name (plan §5);
+   its own ranking is kept beside.
+
+### B. The owner's word
+1. **What I had told him:** the build was done bar the full suite, nothing had launched, and the terms would follow.
+2. **His answer:** "Continue, train on pod".
+3. **How I read it:** the searches go on pods now, on the plan's terms (§9), without waiting for the local suite.
+   - The pilot: one cpu5c 16-vCPU pod at $0.56/h, a 1.5 h deadline, worst $0.84.
+   - The other eight runs, only if both pilot runs meet the pilot's rule: four such pods, two runs each, 1.5 h
+     deadlines, worst $3.36.
+   - The test's pod (a 2 h deadline, worst $1.12) I take as covered too, since the runs cannot be read without it. He
+     is told so in the same message and can stop it.
+
+**Impact:** this entry; `docs/prereg/stage15.md` §10; the build's files and tests.

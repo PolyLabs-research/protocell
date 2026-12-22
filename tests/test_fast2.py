@@ -22,7 +22,7 @@ MODES = ("fourier1",) + keeper.MODES
 
 def world_for(mode: str, name: str, harm: str):
     cfg = stage10a.world(name, harm, quick=True)
-    if mode == "k-bolted":
+    if mode[2:] in keeper.FROZEN:
         cfg = cfg.but(seeker=tuple(cell.random_genomes(cfg, "fourier1", 1, stream(4, "genomes"))[0].tolist()))
     return cfg
 

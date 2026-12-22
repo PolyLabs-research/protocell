@@ -101,3 +101,8 @@ variant). The compiled life, extended for the valve and held bit for bit to the 
 - **The other eight runs,** the pilot pair standing as each arm's first: four pods, two runs each, 1.5 h deadlines: about
   $2.10 expected, worst $3.36.
 - **The test:** one pod with a 2 h deadline: about $0.50 expected, worst $1.12.
+
+## 10. The owner's word (2026-12-22, D124)
+
+"Continue, train on pod". The arms, the criteria and the predictions above stand as written. The searches run on the
+terms of §9: the pilot first, and the other eight runs only if both pilot runs meet the pilot's rule.

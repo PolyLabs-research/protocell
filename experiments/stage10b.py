@@ -86,7 +86,7 @@ def world(name: str, wiring: str, quick: bool = False, share: float = 1.0) -> Co
     cfg = stage8.world(name, quick)
     full = stage10a.harms(cfg)[HARM]
     cfg = cfg.but(damage_threshold=full["damage_threshold"], damage_rate=full["damage_rate"] * share, overflow_harm=full["overflow_harm"] * share)
-    return cfg.but(seeker=tuple(reference_genome().tolist())) if wiring == "bolted" else cfg
+    return cfg.but(seeker=tuple(reference_genome().tolist())) if wiring in keeper.FROZEN else cfg
 
 
 def harm_share(generation: int, ease: int) -> float:
