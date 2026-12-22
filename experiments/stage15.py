@@ -8,7 +8,7 @@ the keeper.
 Parts:
   ``run``         an arm's runs; replicate 1 of each arm is the pilot (plan §9).
   ``pilot-read``  the pilot's rule: each run's champion survives at least half the validation starts in at least three
-                  of the four worlds.
+                  of the four worlds. A run cut before its end is read from its checkpoint, and marked so.
   ``status``      where each run stands.
 
     .venv/bin/python -W error::RuntimeWarning -m experiments.stage15 --part run --wiring valve-bolted --replicate 1 --workers 16
@@ -110,30 +110,49 @@ def _rows(path: Path) -> List[Dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def run_record(out: Path) -> Optional[Dict[str, Any]]:
+    """A run's champion, its validation by world and its training history: from its finished files, or, for a run cut
+    before its end (its pod's deadline), from its checkpoint, as they stood at the generation it reached. The checkpoint
+    holds the same rows the finished files are written from."""
+    if (out / "champion.json").exists():
+        history = _rows(out / "generations.csv")
+        return {"champion": json.loads((out / "champion.json").read_text()), "worlds": _rows(out / "validation_worlds.csv"), "history": history,
+                "reached": len(history), "complete": True}
+    if (out / "checkpoint.npz").exists():
+        with np.load(out / "checkpoint.npz", allow_pickle=False) as z:
+            meta = json.loads(str(z["meta"]))
+        if meta.get("champion_info"):
+            return {"champion": meta["champion_info"], "worlds": meta.get("validation_by_world", []), "history": meta["history"],
+                    "reached": int(meta["next_generation"]), "complete": False}
+    return None
+
+
 def pilot_outcome(out_root: Path, quick: bool) -> Dict[str, Any]:
     runs: Dict[str, Any] = {}
     for wiring in WIRINGS:
-        out = out_root / run_dir(wiring, 1)
-        if not (out / "champion.json").exists():
+        rec = run_record(out_root / run_dir(wiring, 1))
+        if rec is None:
             continue
-        champ = json.loads((out / "champion.json").read_text())
+        champ = rec["champion"]
         by_world = {r["world"]: {"fitness": float(r["validation_fitness"]), "survival": float(r["validation_survival"])}
-                    for r in _rows(out / "validation_worlds.csv") if int(r["generation"]) == champ["generation"] and int(r["rank"]) == champ["rank"]}
+                    for r in rec["worlds"] if int(r["generation"]) == int(champ["generation"]) and int(r["rank"]) == int(champ["rank"])}
         held = sum(by_world[w]["survival"] >= WORKS_SURVIVAL for w in TRAINED if w in by_world)
-        history = {int(r["generation"]): r for r in _rows(out / "generations.csv")}
-        runs[wiring] = {"seed": seed_for(wiring, 1), "champion_generation": champ["generation"],
-                        "champion": {"fitness": champ["validation_fitness"], "survival": champ["validation_survival"]}, "champion_by_world": by_world,
-                        "worlds_surviving_half": held, "works": held >= WORKS_WORLDS,
+        history = {int(r["generation"]): r for r in rec["history"]}
+        runs[wiring] = {"seed": seed_for(wiring, 1), "complete": rec["complete"], "generations": rec["reached"], "champion_generation": int(champ["generation"]),
+                        "champion": {"fitness": float(champ["validation_fitness"]), "survival": float(champ["validation_survival"])},
+                        "champion_by_world": by_world, "worlds_surviving_half": held, "works": held >= WORKS_WORLDS,
                         "training": {str(g): {"best": float(history[g]["best_fitness"]), "median": float(history[g]["median_fitness"])}
                                      for g in sorted(history) if g == 1 or g % 50 == 0},
                         "seconds": float(sum(float(r["seconds"]) for r in history.values()))}
-    summary = {"runs": runs, "both_work": len(runs) == len(WIRINGS) and all(r["works"] for r in runs.values()), "quick": quick}
+    summary = {"runs": runs, "both_work": len(runs) == len(WIRINGS) and all(r["works"] for r in runs.values()),
+               "both_complete": len(runs) == len(WIRINGS) and all(r["complete"] for r in runs.values()), "quick": quick}
     (out_root / "run").mkdir(parents=True, exist_ok=True)
     (out_root / "run" / "pilot-summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     for k, r in runs.items():
         print(f"{k}: champion (gen {r['champion_generation']}) {r['champion']['fitness']:.3f}, {r['champion']['survival']:.0%} surviving; "
               + "; ".join(f"{w} {v['fitness']:.3f} ({v['survival']:.0%})" for w, v in r["champion_by_world"].items())
-              + f"; {'works' if r['works'] else 'DOES NOT WORK'}; {r['seconds'] / 60:.0f} min", flush=True)
+              + f"; {'works' if r['works'] else 'DOES NOT WORK'}; {r['seconds'] / 60:.0f} min"
+              + ("" if r["complete"] else f"; CUT at generation {r['generations']}: its champion as it then stood"), flush=True)
     return summary
 
 

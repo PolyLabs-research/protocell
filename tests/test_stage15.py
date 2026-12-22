@@ -56,3 +56,23 @@ def test_the_pilot_runs_end_to_end(tmp_path) -> None:
         assert len(champ["genome"]) == m["settings"]["genome_length"]
     rows = stage15.status(tmp_path)
     assert [r["done"] for r in rows] == [True, False, False, False, False, True, False, False, False, False]
+
+
+def test_a_cut_run_is_read_from_its_checkpoint(tmp_path) -> None:
+    """A run with only its checkpoint (its pod's deadline cut it) gives the record its finished files would."""
+    stage15.run_phase("valve-bolted", 1, tmp_path, 1, True)
+    out = tmp_path / stage15.run_dir("valve-bolted", 1)
+    whole = stage15.pilot_outcome(tmp_path, True)["runs"]["valve-bolted"]
+    assert whole["complete"] and whole["champion_by_world"] and set(whole["champion_by_world"]) == set(stage15.TRAINED)
+    for name in ("champion.json", "champion.npy", "generations.csv", "validation.csv", "validation_worlds.csv", "manifest.json"):
+        (out / name).unlink()
+    s = stage15.pilot_outcome(tmp_path, True)
+    cut = s["runs"]["valve-bolted"]
+    assert not cut["complete"] and not s["both_complete"] and cut["generations"] == whole["generations"]
+    assert cut["champion_generation"] == whole["champion_generation"] and cut["works"] == whole["works"]
+    for w in stage15.TRAINED:
+        assert abs(cut["champion_by_world"][w]["fitness"] - whole["champion_by_world"][w]["fitness"]) < 1e-11
+        assert cut["champion_by_world"][w]["survival"] == whole["champion_by_world"][w]["survival"]
+    assert abs(cut["champion"]["fitness"] - whole["champion"]["fitness"]) < 1e-11 and abs(cut["seconds"] - whole["seconds"]) < 0.01
+    (out / "checkpoint.npz").unlink()
+    assert stage15.pilot_outcome(tmp_path, True)["runs"] == {}  # nothing there: no record
