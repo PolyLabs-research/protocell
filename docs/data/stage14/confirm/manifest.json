@@ -1,0 +1,70 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-ch3/experiments/stage14_looks.py --part confirm --workers 2",
+ "created_at": "2026-12-22T06:36:32+00:00",
+ "git": {
+  "branch": "stage14",
+  "dirty": false,
+  "sha": "b7678b6beef6a505658e2c89f1b3142df300777b"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage14/confirm",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage14/confirm",
+ "seeds": [
+  95,
+  141
+ ],
+ "settings": {
+  "band": 0.02,
+  "cells": [
+   [
+    "8219",
+    "docs/data/stage8d/extend/fourier1-8219/champion.json"
+   ],
+   [
+    "8224",
+    "docs/data/stage8d/extend/fourier1-8224/champion.json"
+   ]
+  ],
+  "engine": "the reference (protocell.sim.simulate)",
+  "full": 0.98,
+  "hurt": 0.7,
+  "quick": false,
+  "report": [
+   51,
+   150
+  ],
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ],
+  "write": "the senses reversed"
+ },
+ "timing": {
+  "wall_seconds": 1235.3531923294067,
+  "workers": 2
+ }
+}
