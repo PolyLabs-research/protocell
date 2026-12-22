@@ -5280,3 +5280,33 @@ These are the searches' own validation starts, not the test; nothing is conclude
    happened.
 
 **Impact:** this entry.
+
+## D129 — The further pod failed too; the cause found and removed
+
+**Date:** 2026-12-22  
+**Why:** D128.
+
+1. **What happened.** No machine was free at 15:18 UTC. One came up at 15:23 and passed the speed gate. Its setup failed
+   twice inside the 20 minutes and the launcher terminated it at 15:43. One pod was the cap, so the loop stopped.
+   **Cost:** $0.17 (the balance went from $45.77 to $45.60). Nothing ran. The stage so far: $6.20; the last pod's
+   launch so far: $0.56 of the $2.10 agreed.
+2. **The cause, from the new log** (`~/protocell-runs/setup-xo0ohvb239umsa.log`): the pod's clone of the repository
+   from the origin. It ran for eight minutes and was cut off ("RPC failed; curl 92 HTTP/2 stream 5 was not closed
+   cleanly"; "early EOF"); the second try was still cloning when the time ran out. The repository is some 320 MB, nearly
+   all of it earlier stages' results, with or without its history.
+3. **What I had wrong.** I had put the day's failed setups down first to this box's link and then to the pods' network
+   in general. The log shows one step: a large download on the pod. Why a pod's link to the origin is that slow today
+   is still not known; the same clone took 16 seconds on the pilot's pod in the morning.
+4. **What was changed.** A pod can now be given only the tip commit's files that a patterns file names
+   (`cloud/sparse-stage15.txt`: the code, stage 15's runs, the reference generalist and two other files): 4.4 MB and
+   287 files in place of some 320 MB, fetched over HTTP/1.1 with three tries. The checkout is clean to git and names
+   the same commit, so a run's manifest still names a commit that holds its code.
+5. **How it was checked, here and free.**
+   - The pod's six test files pass in such a checkout (71 passed, 1 skipped).
+   - The carry-on and the whole test run in it at the smoke test's sizes and leave it clean.
+   - The setup's own block, run here against the origin: 2 seconds, the right commit, clean; with a branch that is not
+     there it fails after its three tries.
+   - The staging script's path against the stand-in for the pod tool.
+6. **Put to the owner:** another pod. I had said I would stop if the setup failed again.
+
+**Impact:** this entry; `cloud/setup_pod.sh`, `cloud/stage_pod.sh`, `cloud/sparse-stage15.txt`.
