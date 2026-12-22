@@ -5240,3 +5240,30 @@ These are the searches' own validation starts, not the test; nothing is conclude
 
 **Impact:** this entry; `docs/prereg/stage15.md` §12; `docs/data/stage15/run/`; `cloud/launch_stage8b.sh`,
 `cloud/stage_pod.sh`.
+
+## D127 — The last pod's launch failed at its setup, inside its cap
+
+**Date:** 2026-12-22  
+**Why:** D126 D.
+
+1. **What happened.**
+   - 13:37 UTC: a slow host (13.8 s on the speed gate, against 0.6 s allowed), terminated at once.
+   - 13:44 and 14:05: two pods passed the speed gate and could not be set up within 20 minutes, in two tries each. The
+     launcher terminated both.
+   - Two pods started was the launch's cap, so the loop stopped at 14:27. No run was carried on and the test did not
+     run.
+2. **Cost:** $0.39 (the balance went from $46.16 to $45.77). The stage so far: $6.03.
+3. **What is known of the cause.**
+   - The setups printed none of their summary lines, so each failed before it reported its code: in the clone, in the
+     install, or because the pod stopped answering. One try was pushing a bundle when its time ran out, so for that pod
+     the check that the origin can serve the commit had failed.
+   - This box's link measured clean straight afterwards: four reads of the origin in 1.5 s each, no packet lost.
+   - The pilot's pod showed the same pattern in the morning: slow in both directions for half an hour (the upload at
+     0.17 MB a second, the install five minutes), then fast (a clone at 20 MB a second).
+   - So the pods' own network looks the likelier cause. It is not confirmed: the setup's own words were not kept.
+4. **What was changed:** staging now keeps a full, timed log of every step and of everything the setup says
+   (`~/protocell-runs/setup-<pod>.log`), tried against the stand-in.
+5. **Put to the owner:** whether to start another pod. I had told him the launch would start at most two; a third is
+   outside that, though inside the $2.10 he agreed.
+
+**Impact:** this entry; `cloud/stage_pod.sh`, `cloud/setup_pod.sh`.
