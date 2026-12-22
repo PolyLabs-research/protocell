@@ -5310,3 +5310,14 @@ These are the searches' own validation starts, not the test; nothing is conclude
 6. **Put to the owner:** another pod. I had said I would stop if the setup failed again.
 
 **Impact:** this entry; `cloud/setup_pod.sh`, `cloud/stage_pod.sh`, `cloud/sparse-stage15.txt`.
+
+## D130 — The owner's word: one more pod with a 2.5 h deadline, inside the $2.10 agreed
+
+**Date:** 2026-12-22  
+**Why:** D129.
+1. **What was put to him:** the cause and the fix (D129), and one more pod with a 2.5 h deadline in place of 3 h (worst
+   $1.40), so that the last pod's launch stays inside the $2.10 agreed ($0.56 used, $1.96 in all). The launcher starts
+   one pod only; if its setup fails I stop again.
+2. **His answer:** "OK go".
+
+**Impact:** this entry.
