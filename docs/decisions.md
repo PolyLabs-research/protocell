@@ -5267,3 +5267,16 @@ These are the searches' own validation starts, not the test; nothing is conclude
    outside that, though inside the $2.10 he agreed.
 
 **Impact:** this entry; `cloud/stage_pod.sh`, `cloud/setup_pod.sh`.
+
+## D128 — The owner's word: one more pod, inside the $2.10 agreed
+
+**Date:** 2026-12-22  
+**Why:** D127.
+1. **What was put to him:** (1, recommended) one more pod now, inside the $2.10 agreed ($0.39 used; one full pod at
+   worst $1.68), the launcher set to start one pod only and to stop if its setup fails; (2) wait and try later on the
+   same terms; (3) run it on this box, free, in about a day and a half.
+2. **His answer:** "Agree, proceed".
+3. **How I read it:** the first. One pod past the speed gate and at most two slow hosts; then the loop stops whatever
+   happened.
+
+**Impact:** this entry.
