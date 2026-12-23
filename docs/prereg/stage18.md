@@ -1,0 +1,136 @@
+# Plan: stage 18 — each lifeform evolved against the other's finished part
+
+**Written:** 2026-12-23, after stage 17's look was read (D138) and before any search is run. **A draft until the owner has
+seen it:** nothing launches without the owner's word on the terms in §10. Part I, the light-eaters, is fixed here. Part II,
+the hunters, is outlined; its opponents and its predictions come by an amendment, written when Part I has been read and
+before any of its runs.
+
+## 1. The questions
+
+Stage 17 found both sides something to gain. A hunter that smells the light-eaters lives on them; light-eaters that turn
+from its scent early, and stop attending to the light meanwhile, get away and starve it. That turn was written by hand.
+
+- **Does a search find a way out** when a finished light-eater is offered the second sense, and is it better than the
+  hand-written one?
+- **The thesis, with something at stake for it.** In stage 15 growing the two systems together was level with bolting one
+  on, and four of five grown runs left the swimmer as it was: it had no reason to change. Here it has one. Hunter and prey
+  swim with the same finished swimmer, at about 3.9 R a tick when they cross the pool, and their bodies allow 10. A keeper
+  bolted onto a frozen swimmer can only decide when to turn. A cell grown together can also become faster than its hunter.
+  If growing together is ever to win, it should be here.
+- **Then the hunter:** can one be evolved that lives on light-eaters that get away?
+
+## 2. The cell: the forager
+
+One body plan for both lifeforms (`protocell/keeper.py`; built and tested before this plan, used by nothing yet).
+
+- **The swimmer** of stages 5 to 17, 24 neurons.
+- **Two senses,** each read against its own recent level: its *food* (for a light-eater the light, for a hunter the
+  light-eaters' scent) and *the other* (for a light-eater the hunter's scent, for a hunter the light).
+- **A valve on each,** between +1 and −1, set by the keeper. The food's is stage 15's, 3 − 4m, open at rest. The other's is
+  4m − 2, shut at rest. What the wall takes in is the sum of the two.
+- **A keeper of five neurons** told the reserve, the damage and how near the other is (x / (1 + x), x the wall's mean of
+  what it senses of it: 0.78 for one hunter at 400 R, 0.45 at 1,000 R, 0.04 at 5,000 R).
+- **With its new parts silent it is the cell it was made from,** bit for bit.
+
+To flee as stage 17's best alarm does, a cell must shut its food's valve and reverse the other's at once.
+
+## 3. The pool
+
+Stage 17's rules, unchanged: ten light-eaters and one hunter, the hunter the same cell, a catch a touch, a tenth of the
+reserve passed on, the dead replaced. The four trained worlds under both harms in full.
+
+## 4. Part I: the light-eaters
+
+| arm | what is searched | numbers |
+|---|---|---|
+| **bolted on** (`eaters-bolted`) | the keeper and its two valves; the swimmer is held fixed | 50 |
+| **grown together** (`eaters-grown`) | the keeper, the valves and the swimmer | 185 |
+
+- **Both start as the same finished cell:** stage 15's best bolted-on champion (valve-bolted 15012), its new parts silent. It
+  cannot smell the hunter yet. The one difference between the arms is whether the swimmer may change.
+- **What they meet:** stage 17's hunter that smells, frozen.
+- **The search** is stage 15's: CMA-ES, 96 cells a generation, each in a pool of its own (all ten light-eaters are that cell)
+  on 8 starts, two a world; 400 generations. The score is the mean of the ten first cells' scores. The harm is there from
+  the start: the cell already lives with it. First steps are 0.02 of range for finished parts (the swimmer, stage 15's
+  keeper) and 0.3 for new ones.
+- **The champion** is the best on the validation pools (seed 91, 12 a world), asked every 10 generations.
+- **Five runs an arm:** seeds 18011 to 18015 and 18021 to 18025.
+- **The engine** is the compiled pool. A pool stops once all its first light-eaters are dead, when its score is settled.
+
+**What was measured before this plan,** on the validation pools: the start cell 0.068, with stage 17's alarm (flee, from
+400 R) 0.319, with no hunter in the pool 0.581. And in a first generation of each arm, drawn as the search will draw it, no
+sample gets away: the best scores 0.17 and 0.13 where the start cell scores 0.095 on the same pools.
+
+**The pilot** is run 1 of each arm. A run *works* if its champion validates at 0.194 or more, half of the way from the start
+cell to the alarm.
+- Neither works: stop, and say so.
+- One or both work: the other eight runs are proposed to the owner, with terms set by the pilot's times.
+- **The length of the other eight** is the least of 200, 250, 300, 350 and 400 generations at which both pilot runs' champions
+  were already within 0.005 of their final validation. Every run's champion, the pilot's too, is then taken at that
+  generation.
+
+## 5. The test (built while the runs run)
+
+- **On the reference.** The four trained worlds, 100 pools each, numbered by stage 10b's starts 51 to 150 (seed 95); the five
+  held-back worlds, 50 pools each (stage 10e's starts, seed 97). The hunter is the one they were evolved against.
+- **Beside the ten champions, on the same pools:** the start cell, which cannot smell the hunter, and the start cell with the
+  exact alarm. Each champion also lives in pools without a hunter.
+- **An arm's median champion** is the third of its five by mean score over the four trained worlds. Differences are of that
+  mean, paired by pool, with 95% bootstrap intervals.
+- **Readings** on pools 51 to 100: both valves and the speed, by how near the hunter is; the keeper told that no hunter is
+  near; the other's valve held shut; the food's valve held as it would be without the hunter; the grown arm's swimmers
+  alone.
+
+## 6. Criteria (fixed now)
+
+- **E1, a way out is found:** bolted on's median champion beats the start cell, the interval above 0.
+- **E2, it reaches the hand-written alarm:** bolted on's median champion is not below the start cell with the alarm (the
+  interval of their difference does not lie wholly below 0).
+- **T3, the thesis's question:** grown together's median champion beats bolted on's, the interval above 0.
+- **K3, nothing lost:** how many champions, with no hunter in the pool, are within 0.02 of the start cell in all four trained
+  worlds.
+
+## 7. Predictions for Part I (mine; written before any search is run)
+
+1. **Both pilot runs work.**
+2. **E1 and E2 hold,** and all five bolted champions score at least 0.30 over the four trained worlds.
+3. **The search beats the hand:** bolted on's median champion is above the alarm by at least 0.03.
+4. **T3 holds, for the first time in this project:** grown together's median champion beats bolted on's by at least 0.02.
+5. **Because it is faster:** with the hunter within 1,000 R, the grown median champion covers at least 1.2 times the ground a
+   tick that the bolted one does.
+6. **The way out is to drop the light:** in at least eight of the ten champions, with the hunter within 200 R, the food's
+   valve averages under 0.5 and the other's under −0.5.
+7. **They turn early:** in both median champions the other's valve is already under −0.5 on average with the hunter at 400
+   to 600 R.
+8. **The hunter starves** in at least nine-tenths of its lives against either median champion.
+9. **Getting away still costs:** no champion reaches 0.50 over the four worlds (0.59 with no hunter).
+10. **K3:** at least eight of the ten.
+
+## 8. Part II: the hunters (an outline)
+
+- **Two arms again,** `hunters-bolted` (50 numbers) and `hunters-grown` (185), five runs each, seeds 18031 to 18035 and 18041
+  to 18045. Both start as the finished swimmer on the light-eaters' scent, with a silent keeper; its other sense is the light,
+  which might tell it where its prey will be.
+- **What they meet:** the best light-eater of each of Part I's arms, by validation, a pool's by its number.
+- **What is asked:** whether a hunter can live on light-eaters that get away, and T3 again. Then every hunter against every
+  kind of light-eater, on the test's pools.
+- The pilot's rule, the predictions and the terms: by amendment, after Part I is read.
+
+## 9. What it cannot show
+
+- An arms race. Each side is evolved once against a frozen other. Growing the two against each other is stage 19.
+- Anything about numbers that rise and fall.
+- Whether another hunter would find the evolved light-eaters easy. They will have met only one.
+- More than five runs an arm and this one search.
+
+## 10. The build, and the terms (the owner's word before any launch)
+
+- **Built already, here and free:** the forager, the compiled pool, the search in shared pools, the runner
+  (`experiments/stage18.py`), each with its tests. To build while the pilot runs: the test (`experiments/stage18_test.py`).
+- **The pilot:** two pods, one run each, on whichever cpu5c size is free first: 16 vCPU at $0.56/h with a 3.5 h deadline, or 8
+  vCPU at $0.28/h with a 7 h deadline. Each costs at most $1.96. The whole launch at most $4.40, by a ledger that charges
+  every failed start and shortens what comes after it. Expected: about 1.5 to 3 hours a run on the larger size, $2 to $3 in
+  all. A run cut by its deadline is read from its checkpoint, or carried on from it if the owner agrees.
+- **The other eight runs and the test:** put to the owner with the pilot's times. My guess is $6 to $12 for the eight and
+  about $1 for the test.
+- **Part II:** its own terms, later.

@@ -57,6 +57,23 @@ def test_a_bolted_champion_is_the_same_network_as_a_grown_genome() -> None:
     assert (a.valve, a.valve2) == (b.valve, b.valve2)
 
 
+def test_the_yardsticks_and_the_pilot_s_rules(tmp_path, monkeypatch) -> None:
+    rows = stage18.yardsticks(tmp_path, 1, True)
+    assert [(r["what"], r["world"]) for r in rows] == [(x, w) for x in stage18.YARDSTICKS for w in stage18.TRAINED] and (tmp_path / "yardsticks" / "manifest.json").exists()
+    monkeypatch.setattr(stage18, "KEEP_AT", (1, 2))
+    monkeypatch.setattr(stage18, "GENERATIONS", 3)
+    for arm in ("eaters-bolted", "eaters-grown"):
+        stage18.run_phase(arm, 1, tmp_path, 1, True)
+    s = stage18.pilot_outcome(tmp_path)
+    assert set(s["runs"]) == {"eaters-bolted", "eaters-grown"} and all(set(r["champion_at"]) == {1, 2} and set(r["by_world"]) == set(stage18.TRAINED) for r in s["runs"].values())
+    near = {g: all(r["champion_at"][g] >= r["validation"] - stage18.SETTLED for r in s["runs"].values()) for g in (1, 2)}
+    assert s["length"] == next((g for g in (1, 2) if near[g]), 3) and all(r["works"] == (r["validation"] >= stage18.WORKS) for r in s["runs"].values())
+    for name in ("champion.json", "champion.npy", "generations.csv", "validation.csv", "validation_worlds.csv", "manifest.json"):  # a run its pod's deadline cut
+        (tmp_path / stage18.run_dir("eaters-grown", 1) / name).rename(tmp_path / f"kept-{name}")
+    cut = stage18.pilot_outcome(tmp_path)
+    assert cut["length"] is None and not cut["runs"]["eaters-grown"]["complete"] and cut["runs"]["eaters-grown"]["validation"] == s["runs"]["eaters-grown"]["validation"]
+
+
 def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     """The light-eaters' runs, the prey chosen from them, and a hunters' run that meets it, at the smoke test's sizes."""
     with pytest.raises(SystemExit):  # no prey yet
