@@ -1,0 +1,79 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-ch4/experiments/stage16_jump.py --part choose report champions --workers 2",
+ "created_at": "2026-12-23T18:19:59+00:00",
+ "git": {
+  "branch": "stage17",
+  "dirty": false,
+  "sha": "89237160353ecac45df025737634a0591d33900b"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage16/jump/choose",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage16/jump/choose",
+ "seeds": [
+  95,
+  97
+ ],
+ "settings": {
+  "champions": [
+   "valve-bolted 15011",
+   "valve-bolted 15012",
+   "valve-bolted 15013",
+   "valve-bolted 15014",
+   "valve-bolted 15015",
+   "valve-grown 15021",
+   "valve-grown 15022",
+   "valve-grown 15023",
+   "valve-grown 15025"
+  ],
+  "chosen": null,
+  "engine": "the reference (protocell.sim.simulate)",
+  "families": {
+   "ignore by day": [
+    0.1,
+    0.2,
+    0.4
+   ],
+   "jump": [
+    0.1,
+    0.3,
+    0.6
+   ],
+   "limit by day": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ]
+  },
+  "lit": 0.05,
+  "part": "choose",
+  "quick": false,
+  "written": "8219 written"
+ },
+ "timing": {
+  "wall_seconds": 4790.4726998806,
+  "workers": 2
+ }
+}
