@@ -5413,3 +5413,27 @@ $0.48; the last pod's three launches $1.06, not $1.04; the stage $6.71, not $6.6
      those that start later.
 
 **Impact:** this entry; `main`; `docs/prereg/stage16.md`.
+
+## D134 — The owner's word: a second lifeform, that lives by catching the first
+
+**Date:** 2026-12-23  
+**Why:** the owner's idea, given while stage 16's look at flicker was running.
+1. **His words:** "I'd like to introduce a second lifeform, the current model gets its energy from light, I want the
+   second one to get its energy from catching the first lifeform".
+2. **How I read it:** chapter 4. Until now every cell has lived alone in its pool. Now cells share one: light-eaters,
+   and a hunter whose only food is them.
+3. **The proposal: the same cell, fed by the other.** The hunter has the first lifeform's body and its finished
+   swimmer. Its wall reads the light-eaters' scent as the first's reads the light. The two differ in what feeds them.
+4. **A sketch was made before the plan,** outside the repository, on the demo's copy of the compiled life (D133): stage
+   15's champion 15012 as the light-eater, the generalist 8219 as the hunter, at home, a few pools of two days each. It
+   is no result, and the plan says what it showed. In short:
+   - told the scent, the hunter catches 97 a day from ten light-eaters on touch alone; told nothing, none;
+   - a tenth of what the eaten one held is enough for it to live;
+   - if the light-eaters can smell it and flee, early enough, it starves.
+5. **The order I propose:** a free look here first (stage 17: is hunting a living, and can the light-eaters get away);
+   then searches on his word and exact terms: each side evolved against the other's finished part, then the two grown
+   together against meeting as finished parts, which is the thesis one level up. After that a pool in which both divide
+   and die and the numbers set themselves.
+6. **Stage 16's look goes on.** Its outcome will be D135.
+
+**Impact:** this entry; `docs/prereg/stage17.md`.
