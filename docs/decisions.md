@@ -5388,4 +5388,7 @@ These are the searches' own validation starts, not the test; nothing is conclude
    given this socket; (c) why valve-grown 15024 went the other way; (d) bringing the site's pages up to date (they stop
    at stage 11).
 
+**Correction, the same day:** the balance settled at $44.36 after this entry was written. The last pod cost $0.50, not
+$0.48; the last pod's three launches $1.06, not $1.04; the stage $6.71, not $6.68.
+
 **Impact:** this entry; `docs/prereg/stage15.md` §13; `docs/data/stage15/`; `docs/chapter3.md`; the README's status.

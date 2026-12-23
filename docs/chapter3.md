@@ -149,5 +149,5 @@ first neuron; nothing else crosses between the keeper and the swimmer. Two arms,
 
 Stage 11: the first pilot $0.58; the amended pilot $2.31; the other thirteen runs about $11.40; the test $0.60. Stage
 12 ran here. Stage 13: the pilot about $1.50, the other eighteen runs about $14, the test about $1.10. Stage 14 ran
-here. Stage 15: $6.68 (the pilot $0.85, the other eight runs $4.80, the last pod's three launches $1.04), against $5.32
+here. Stage 15: $6.71 (the pilot $0.85, the other eight runs $4.80, the last pod's three launches $1.06), against $5.32
 first stated: the second launch overspent its stated worst by $1.44 (D126). Every launch agreed first.

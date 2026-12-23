@@ -228,4 +228,5 @@ Five hold, two fail.
 - Five runs an arm, one search, one form of valve. T2 is a comparison of two median champions.
 - The grown arm's one failed run in five against none in the bolted arm is one run; it does not measure how often.
 - Three grown runs were finished on another machine than they began on (A1, A2).
-- The cost came to $6.68 against the $5.32 first stated for the stage (D126 to D131).
+- The cost came to $6.71 against the $5.32 first stated for the stage (D126 to D131). (First written as $6.68, before
+  the balance had settled; corrected the same day, D132.)
