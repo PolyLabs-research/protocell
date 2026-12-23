@@ -1,8 +1,9 @@
-# Chapter 3, so far: both systems grown from nothing, criticality, and where a signal can act (stages 11 to 14)
+# Chapter 3, so far: both systems grown from nothing, criticality, where a signal can act, and the second system given the senses (stages 11 to 15)
 
 **Written:** 2026-12-05, from the decisions log (D107, D110 to D113) and the data under `docs/data/stage11/`; stages 12
 and 13 added 2026-12-21 (D115 to D120, `docs/data/stage12/`, `docs/data/stage13/`); stage 14 added 2026-12-22 (D121,
-D122, `docs/data/stage14/`). It adds no result; each number is from the entry named beside it.
+D122, `docs/data/stage14/`); stage 15 added 2026-12-23 (D123 to D132, `docs/data/stage15/`). It adds no result; each
+number is from the entry named beside it.
 
 ## The question
 
@@ -26,6 +27,8 @@ grown together, one network, and a master over two swimmers.
 | does noise do the layer's job | No across the arm (0.490). In the one cell that relies on its critical layer, matched noise gives back about two-thirds of it | D120 |
 | where can a second system's signal act | In every world only at the senses: reversing the sign of what the swimmer senses. No wiring of chapter 2 could reach it | D122 |
 | how good is an untouched swimmer with the exact body rule written there | 0.561 to 0.568 on the test, level with the best evolved cell (0.567) and above the typical ones | D122 |
+| does a search find and use that place when it is offered | Yes. A keeper of 32 numbers with a valve on the senses, bolted onto the untouched generalist, gives 0.575 to 0.593 in all five runs, against 0.502 for chapter 2's bolted on and 0.561 for the rule written by hand | D132 |
+| with that place, does grown together beat bolted on | No: level (+0.001). Four of five grown runs left the swimmer as it was; the fifth never used the valve and scores 0.359 | D132 |
 
 ## 1. The first pilot: the harm from the start (D110)
 
@@ -97,6 +100,34 @@ write a signal known to be right at each place it could enter, and fit linear re
 - **What it means for chapter 2:** its wirings all lacked the one place where the signal works everywhere. The keeper
   could add to the core or the wall, or mix in another swimmer's beats; it could not change what the swimmer senses.
 
+## 7. The second system given the senses (stage 15; D123 to D132)
+
+One new thing: a valve. What the wall takes in is multiplied by a number from +1 through 0 to −1, set by the keeper's
+first neuron; nothing else crosses between the keeper and the swimmer. Two arms, five runs each, searched as chapter
+2's were: bolted on (only the keeper's 32 numbers, the swimmer the untouched generalist) and grown together (all 167).
+
+| | mean on the test | where |
+|---|---|---|
+| bolted on with the valve, five champions | 0.575 to 0.593 (median 0.589) | D132 |
+| grown together with the valve, five champions | 0.589 to 0.594 in four, 0.359 in one (median 0.589) | D132 |
+| the generalist with the rule written by hand | 0.561 | D122 |
+| chapter 2: bolted median, grown median, best cell | 0.502, 0.507, 0.567 | D102, D108 |
+| the body rule's bars, their mean | 0.591 | D122 |
+
+- **The search finds and uses the place:** bolted on with the valve beats chapter 2's bolted on by 0.086 [+0.067,
+  +0.107] and the hand-written rule by 0.027 [+0.020, +0.034].
+- **Grown together is level with bolted on:** +0.001 [−0.006, +0.008]; in the held-back worlds +0.008 [−0.000, +0.017].
+- **Two champions, one in each arm, do the bar's job in all four trained worlds,** the first cells to. The others are
+  above the bar at home, under the spot and when shaded, and short of it under flicker.
+- **In the five held-back worlds** the valve's cells score 0.511 to 0.555 (the failed run 0.339), against 0.508 for the
+  hand-written rule and for chapter 2's best cell, and 0.577 for the bars. None does the bar's job in all five.
+- **The valve is used in grades:** below 1 for about a third of the day, reversed for 8% to 10%. Shut out, or with
+  the keeper told a fixed state, each cell falls back to the untouched generalist's 0.18.
+- **Left free, the search mostly rebuilt bolted on:** in four grown runs the swimmer alone is still the reference
+  generalist (0.601 to 0.607 against 0.605). In the fifth the valve is never used and the swimmer changed instead.
+- **Of seven predictions five hold.** The two that fail: the search beat the hand-written rule by more than I allowed,
+  and one grown run's swimmer did not stay a swimmer.
+
 ## What this does and does not show
 
 - **Shown:** in this cell, world and search, building both systems together from the start gives worse cells than
@@ -105,13 +136,18 @@ write a signal known to be right at each place it could enter, and fit linear re
   the master does not help; nor does matched noise in its place.
 - **Shown:** the place a second system needs is the swimmer's senses, and an exact rule writing one number there makes
   a chapter 1 swimmer as good as the best cell evolved since.
-- **Not shown:** whether evolution finds and uses that place when it is offered, and whether grown together then beats
-  bolted on; why the grown runs fail more often; whether another search (per-part steps, a larger population, more
-  generations) would change the order; anything beyond five runs a wiring; criticality anywhere else in the cell, or
-  as power laws (the networks are too small); noise put into the cell's beating directly.
+- **Shown:** offered that place, a search finds and uses it, better than the rule written by hand; the cells it gives
+  are the best of the project and sit at the mean of the body rule's bars. Grown together is then level with bolted
+  on, and less sure.
+- **Not shown:** why the grown runs fail more often, here or from nothing; how to close the gap under flicker; a
+  master or chapter 2's other wirings with this place; a valve of another form; whether another search (per-part
+  steps, a larger population, more generations) would change the order; anything beyond five runs a wiring;
+  criticality anywhere else in the cell, or as power laws (the networks are too small); noise put into the cell's
+  beating directly.
 
 ## Cost
 
 Stage 11: the first pilot $0.58; the amended pilot $2.31; the other thirteen runs about $11.40; the test $0.60. Stage
-12 ran here. Stage 13: the pilot about $1.50, the other eighteen runs about $14, the test about $1.10. Every launch
-agreed first.
+12 ran here. Stage 13: the pilot about $1.50, the other eighteen runs about $14, the test about $1.10. Stage 14 ran
+here. Stage 15: $6.68 (the pilot $0.85, the other eight runs $4.80, the last pod's three launches $1.04), against $5.32
+first stated: the second launch overspent its stated worst by $1.44 (D126). Every launch agreed first.

@@ -146,3 +146,86 @@ arm's five runs and valve-grown 15022 and 15024 finished.
    and are committed with it before anything is read.
 
 The arms, the searches, the test, the criteria and the predictions are untouched.
+
+## 13. Outcome (2026-12-23; D132)
+
+Ten runs and the test as planned, with amendments A1 and A2: three of the grown arm's runs were cut by pods' deadlines
+and carried on from their checkpoints. All data was committed before it was read.
+
+**Checks.** Sitting still in every world equals stage 10b's and stage 10e's on every start, and the readings' whole
+lives equal the test's on the same starts (the read refuses otherwise). The pilot's rule, read again on valve-grown
+15021's final champion: met (validation 0.579, 98% surviving, at least half in all four worlds).
+
+### The ten champions on the test (starts 51 to 150, the four trained worlds)
+
+Fitness, with the share of the gap from sitting still to the body rule's bar in brackets. The bars: home 0.598,
+flicker 0.609, spot 0.552, shaded 0.605 (mean 0.591).
+
+| champion | mean | home | flicker | spot | shaded |
+|---|---|---|---|---|---|
+| valve-bolted 15011 (median) | 0.589 | 0.604 (1.01) | 0.545 (0.86) | 0.571 (1.05) | 0.635 (1.06) |
+| valve-bolted 15012 | 0.593 | 0.615 (1.04) | 0.556 (0.88) | 0.564 (1.03) | 0.636 (1.07) |
+| valve-bolted 15013 | 0.583 | 0.578 (0.96) | 0.545 (0.86) | 0.573 (1.05) | 0.636 (1.07) |
+| valve-bolted 15014 | 0.575 | 0.576 (0.95) | 0.515 (0.80) | 0.572 (1.05) | 0.636 (1.07) |
+| valve-bolted 15015 | 0.589 | 0.581 (0.96) | 0.564 (0.90) | 0.574 (1.06) | 0.636 (1.07) |
+| valve-grown 15021 (median) | 0.589 | 0.613 (1.03) | 0.550 (0.87) | 0.559 (1.02) | 0.636 (1.07) |
+| valve-grown 15022 | 0.594 | 0.622 (1.05) | 0.550 (0.87) | 0.568 (1.04) | 0.635 (1.06) |
+| valve-grown 15023 | 0.591 | 0.617 (1.04) | 0.554 (0.88) | 0.556 (1.01) | 0.635 (1.07) |
+| valve-grown 15024 | 0.359 | 0.382 (0.51) | 0.372 (0.48) | 0.316 (0.42) | 0.366 (0.48) |
+| valve-grown 15025 | 0.589 | 0.587 (0.97) | 0.574 (0.92) | 0.560 (1.02) | 0.635 (1.07) |
+
+Beside them, on the same starts: the generalist with the rule written by hand 0.561; chapter 2's bolted median 0.502,
+grown median 0.507, master median 0.526 and best cell (master 10151) 0.567.
+
+### The criteria
+
+| criterion | trained worlds | held-back worlds | verdict |
+|---|---|---|---|
+| V1: bolted with the valve beats chapter 2's bolted | +0.086 [+0.067, +0.107] | +0.055 [+0.039, +0.071] | **holds** |
+| V2: it is not below the hand-written rule | +0.027 [+0.020, +0.034] | +0.027 [+0.017, +0.035] | **holds**, and it is above |
+| T2: grown together beats bolted on | +0.001 [−0.006, +0.008] | +0.008 [−0.000, +0.017] | **fails**: level |
+| K2: champions doing the bar's job in every world | 2 of 10 (valve-bolted 15015, valve-grown 15025) | 0 of 10 | chapter 2 had none |
+
+Also, both medians beat chapter 2's best cell: bolted +0.022 [+0.015, +0.028], grown +0.022 [+0.016, +0.029]; in the
+held-back worlds +0.026 and +0.034.
+
+### The held-back worlds (seed 97)
+
+Means over the five: valve-bolted 0.511 to 0.543 (median champion 0.535), valve-grown 0.538 to 0.555 in four and 0.339
+in valve-grown 15024 (median champion 0.543); the hand-written generalist 0.508; chapter 2's bolted 0.480, grown 0.513,
+best cell 0.508; the bars 0.577. No champion does the bar's job in all five. None does it under the sweep with flicker
+(0.78 to 0.88 of the gap), and most fall short under slow clouds and the tighter economy.
+
+### The readings (starts 51 to 100)
+
+- **The valve is used in grades.** In the nine cells that use it, it is below 1 for 29% to 44% of the day and reversed
+  for 8% to 10%; its mean by day is 0.66 to 0.76.
+- **Everything the keeper adds comes through it.** With the valve shut out the cells score 0.18 to 0.19, the untouched
+  generalist's score under the harm.
+- **It needs the body's state from moment to moment.** Told any fixed state, or with its senses of the body held at
+  their lifetime means, each of the nine falls to 0.18 to 0.19 (a loss of 0.39 to 0.42).
+- **Four of the five grown runs left the swimmer as it was:** their seekers alone, without harm, score 0.601 to 0.607
+  against the reference generalist's 0.605.
+- **valve-grown 15024 never uses its valve** (it stays at 1). Its swimmer changed instead (0.481 alone) and the cell
+  scores 0.359.
+
+### The predictions
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | V1 holds | **holds** |
+| 2 | V2 holds, within 0.02 of the hand-written rule either way | **fails**: it beats the rule by 0.027 |
+| 3 | T2 fails: grown together is level with bolted on | **holds** |
+| 4 | all five bolted champions score at least 0.50 | **holds**: 0.575 to 0.593 |
+| 5 | at most two of the ten do the bar's job in all four worlds; flicker is where the others fall short | **holds**: two; flicker for seven, and valve-grown 15024 everywhere |
+| 6 | the median bolted champion's valve is reversed for under a quarter of the day, and told any fixed state it loses at least 0.1 | **holds**: 8%; a loss of 0.40 |
+| 7 | the grown arm's seekers alone stay within 0.05 of the reference generalist | **fails**: four within 0.004; valve-grown 15024's is 0.124 below |
+
+Five hold, two fail.
+
+### Limits
+
+- Five runs an arm, one search, one form of valve. T2 is a comparison of two median champions.
+- The grown arm's one failed run in five against none in the bolted arm is one run; it does not measure how often.
+- Three grown runs were finished on another machine than they began on (A1, A2).
+- The cost came to $6.68 against the $5.32 first stated for the stage (D126 to D131).

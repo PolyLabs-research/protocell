@@ -1,0 +1,1152 @@
+{
+ "trained": {
+  "worlds": [
+   "home",
+   "flicker",
+   "spot",
+   "shaded"
+  ],
+  "bars": {
+   "home": "B11",
+   "flicker": "B14",
+   "spot": "B14",
+   "shaded": "B11"
+  },
+  "cells": {
+   "8219 written": {
+    "home": {
+     "fitness": 0.57799849598664,
+     "survival": 1.0,
+     "gap_share": 0.9543630716926331,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.5328004053328641,
+     "survival": 0.87,
+     "gap_share": 0.8337219050875858,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.52877846574825,
+     "survival": 0.99,
+     "gap_share": 0.943415667412961,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.6058166860708301,
+     "survival": 1.0,
+     "gap_share": 1.0015811415273006,
+     "job": true
+    },
+    "mean": 0.5613485132846461,
+    "job_everywhere": false
+   },
+   "valve-bolted 15011": {
+    "home": {
+     "fitness": 0.6038905691249671,
+     "survival": 0.98,
+     "gap_share": 1.012790786400793,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.544710048766415,
+     "survival": 0.85,
+     "gap_share": 0.8597527084866368,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.57053569817263,
+     "survival": 1.0,
+     "gap_share": 1.0470333412794448,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.6350172628486801,
+     "survival": 1.0,
+     "gap_share": 1.0648631450392123,
+     "job": true
+    },
+    "mean": 0.588538394728173,
+    "job_everywhere": false
+   },
+   "valve-bolted 15012": {
+    "home": {
+     "fitness": 0.61494733901242,
+     "survival": 1.0,
+     "gap_share": 1.037741349189896,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.5559360758154761,
+     "survival": 0.87,
+     "gap_share": 0.8842893375382932,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.5636907888838,
+     "survival": 1.0,
+     "gap_share": 1.0300481739884835,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.63575209162937,
+     "survival": 1.0,
+     "gap_share": 1.0664556285656182,
+     "job": true
+    },
+    "mean": 0.5925815738352666,
+    "job_everywhere": false
+   },
+   "valve-bolted 15013": {
+    "home": {
+     "fitness": 0.578439548537967,
+     "survival": 0.91,
+     "gap_share": 0.955358345130282,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.544542082725667,
+     "survival": 0.86,
+     "gap_share": 0.8593855865817009,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.57257735814438,
+     "survival": 1.0,
+     "gap_share": 1.0520995787864964,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.6356988755266499,
+     "survival": 1.0,
+     "gap_share": 1.0663403013368158,
+     "job": true
+    },
+    "mean": 0.5828144662336661,
+    "job_everywhere": false
+   },
+   "valve-bolted 15014": {
+    "home": {
+     "fitness": 0.576329236639758,
+     "survival": 0.91,
+     "gap_share": 0.9505962428113575,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.515129879653776,
+     "survival": 0.8,
+     "gap_share": 0.7950995917936035,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.5718325633005901,
+     "survival": 1.0,
+     "gap_share": 1.0502514220782895,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.63575008287764,
+     "survival": 1.0,
+     "gap_share": 1.0664512753011262,
+     "job": true
+    },
+    "mean": 0.574760440617941,
+    "job_everywhere": false
+   },
+   "valve-bolted 15015": {
+    "home": {
+     "fitness": 0.58082265336233,
+     "survival": 0.9,
+     "gap_share": 0.9607360284101661,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.564378771390584,
+     "survival": 0.89,
+     "gap_share": 0.9027424633518295,
+     "job": true
+    },
+    "spot": {
+     "fitness": 0.57402578174123,
+     "survival": 1.0,
+     "gap_share": 1.0556937414061265,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.63564403417314,
+     "survival": 1.0,
+     "gap_share": 1.0662214519472364,
+     "job": true
+    },
+    "mean": 0.5887178101668209,
+    "job_everywhere": true
+   },
+   "valve-grown 15021": {
+    "home": {
+     "fitness": 0.61289752813926,
+     "survival": 0.99,
+     "gap_share": 1.03311577269539,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.550242970074418,
+     "survival": 0.86,
+     "gap_share": 0.8718459661559054,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.5585682464563501,
+     "survival": 1.0,
+     "gap_share": 1.017336940513517,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.6360270174734599,
+     "survival": 1.0,
+     "gap_share": 1.067051433859588,
+     "job": true
+    },
+    "mean": 0.5894339405358721,
+    "job_everywhere": false
+   },
+   "valve-grown 15022": {
+    "home": {
+     "fitness": 0.6218809026283599,
+     "survival": 1.0,
+     "gap_share": 1.0533875384578901,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.5503677137334541,
+     "survival": 0.86,
+     "gap_share": 0.8721186172794896,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.56758884690424,
+     "survival": 1.0,
+     "gap_share": 1.039720934399654,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.6350144292157001,
+     "survival": 1.0,
+     "gap_share": 1.0648570041340666,
+     "job": true
+    },
+    "mean": 0.5937129731204385,
+    "job_everywhere": false
+   },
+   "valve-grown 15023": {
+    "home": {
+     "fitness": 0.6169648887886799,
+     "survival": 1.0,
+     "gap_share": 1.0422941257137013,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.5539357353500161,
+     "survival": 0.87,
+     "gap_share": 0.8799172108933537,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.55630232509512,
+     "survival": 1.0,
+     "gap_share": 1.0117142139345892,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.63537945137024,
+     "survival": 1.0,
+     "gap_share": 1.0656480615656116,
+     "job": true
+    },
+    "mean": 0.590645600151014,
+    "job_everywhere": false
+   },
+   "valve-grown 15024": {
+    "home": {
+     "fitness": 0.381796765999007,
+     "survival": 0.59,
+     "gap_share": 0.5116168055392414,
+     "job": false
+    },
+    "flicker": {
+     "fitness": 0.372344662343881,
+     "survival": 0.37,
+     "gap_share": 0.48301519222090816,
+     "job": false
+    },
+    "spot": {
+     "fitness": 0.31622094438224996,
+     "survival": 0.0,
+     "gap_share": 0.41596893188861905,
+     "job": false
+    },
+    "shaded": {
+     "fitness": 0.36646649313582796,
+     "survival": 0.56,
+     "gap_share": 0.482873587730661,
+     "job": false
+    },
+    "mean": 0.35920721646524145,
+    "job_everywhere": false
+   },
+   "valve-grown 15025": {
+    "home": {
+     "fitness": 0.586526141921922,
+     "survival": 0.91,
+     "gap_share": 0.9736064463415836,
+     "job": true
+    },
+    "flicker": {
+     "fitness": 0.5738799123064121,
+     "survival": 0.93,
+     "gap_share": 0.9235090238812457,
+     "job": true
+    },
+    "spot": {
+     "fitness": 0.55965834453133,
+     "survival": 1.0,
+     "gap_share": 1.0200419432222168,
+     "job": true
+    },
+    "shaded": {
+     "fitness": 0.63529427661475,
+     "survival": 1.0,
+     "gap_share": 1.0654634751714098,
+     "job": true
+    },
+    "mean": 0.5888396688436035,
+    "job_everywhere": true
+   }
+  },
+  "medians": {
+   "valve-bolted": "valve-bolted 15011",
+   "valve-grown": "valve-grown 15021"
+  },
+  "own_medians": {
+   "valve-bolted": "valve-bolted 15011",
+   "valve-grown": "valve-grown 15021",
+   "bolted": "bolted 10123",
+   "grown": "grown 10135",
+   "master": "master 10153"
+  },
+  "chapter2": {
+   "bolted": "bolted 10123",
+   "grown": "grown 10135",
+   "master": "master 10153"
+  },
+  "V1": {
+   "a": "valve-bolted 15011",
+   "b": "bolted 10123",
+   "less": 0.08624723062821149,
+   "low": 0.06695548797497568,
+   "high": 0.10716523875326268,
+   "beats": true,
+   "level": false
+  },
+  "V2": {
+   "a": "valve-bolted 15011",
+   "b": "8219 written",
+   "less": 0.027189881443526995,
+   "low": 0.020022474237315194,
+   "high": 0.033544948532895566,
+   "beats": true,
+   "level": false
+  },
+  "T2": {
+   "a": "valve-grown 15021",
+   "b": "valve-bolted 15011",
+   "less": 0.0008955458076990036,
+   "low": -0.006402616756039163,
+   "high": 0.008342405454069054,
+   "beats": false,
+   "level": true
+  },
+  "pairs": {
+   "valve-bolted vs its chapter 2 twin": {
+    "a": "valve-bolted 15011",
+    "b": "bolted 10123",
+    "less": 0.08624723062821149,
+    "low": 0.06611473294590092,
+    "high": 0.10695379820070153,
+    "beats": true,
+    "level": false
+   },
+   "valve-grown vs its chapter 2 twin": {
+    "a": "valve-grown 15021",
+    "b": "grown 10135",
+    "less": 0.08199424043707426,
+    "low": 0.0653090410771964,
+    "high": 0.09896180048164512,
+    "beats": true,
+    "level": false
+   },
+   "valve-bolted vs the written generalist": {
+    "a": "valve-bolted 15011",
+    "b": "8219 written",
+    "less": 0.027189881443526995,
+    "low": 0.020073750832437315,
+    "high": 0.033684997072086116,
+    "beats": true,
+    "level": false
+   },
+   "valve-grown vs the written generalist": {
+    "a": "valve-grown 15021",
+    "b": "8219 written",
+    "less": 0.028085427251225994,
+    "low": 0.0209528066094548,
+    "high": 0.03479042115910989,
+    "beats": true,
+    "level": false
+   },
+   "valve-bolted vs master 10151": {
+    "a": "valve-bolted 15011",
+    "b": "master 10151",
+    "less": 0.02159672919954376,
+    "low": 0.014983386399716836,
+    "high": 0.027567935573967136,
+    "beats": true,
+    "level": false
+   },
+   "valve-grown vs master 10151": {
+    "a": "valve-grown 15021",
+    "b": "master 10151",
+    "less": 0.022492275007242758,
+    "low": 0.015691348482955322,
+    "high": 0.028643918517347586,
+    "beats": true,
+    "level": false
+   }
+  },
+  "K2": {
+   "valve-bolted": 1,
+   "valve-grown": 1
+  }
+ },
+ "held": {
+  "worlds": [
+   "fixed mouth",
+   "tighter",
+   "sweep and flicker",
+   "slow clouds",
+   "slow spot"
+  ],
+  "bars": {
+   "fixed mouth": "B11",
+   "tighter": "B14",
+   "sweep and flicker": "B14",
+   "slow clouds": "B14",
+   "slow spot": "B14"
+  },
+  "cells": {
+   "8219 written": {
+    "fixed mouth": {
+     "fitness": 0.60076543534246,
+     "survival": 0.99,
+     "gap_share": 0.918160962002891,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.44202360196859003,
+     "survival": 0.36,
+     "gap_share": 0.8146887017501017,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.46417030889487004,
+     "survival": 0.58,
+     "gap_share": 0.7324300723699235,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.50402231526728,
+     "survival": 0.8,
+     "gap_share": 0.7819379625617275,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.52926336825156,
+     "survival": 0.94,
+     "gap_share": 0.9768032167481521,
+     "job": true
+    },
+    "mean": 0.5080490059449521,
+    "job_everywhere": false
+   },
+   "valve-bolted 15011": {
+    "fixed mouth": {
+     "fitness": 0.61633972989884,
+     "survival": 0.95,
+     "gap_share": 0.9499037580395163,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.47008959843083004,
+     "survival": 0.51,
+     "gap_share": 0.8862313953659253,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.487528626652626,
+     "survival": 0.74,
+     "gap_share": 0.7847947439361341,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.529895606547943,
+     "survival": 0.88,
+     "gap_share": 0.8371268558289776,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5691419430109701,
+     "survival": 1.0,
+     "gap_share": 1.0751207345641205,
+     "job": true
+    },
+    "mean": 0.5345991009082418,
+    "job_everywhere": false
+   },
+   "valve-bolted 15012": {
+    "fixed mouth": {
+     "fitness": 0.64121031995712,
+     "survival": 1.0,
+     "gap_share": 1.0005938271577415,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.46916937260816,
+     "survival": 0.48,
+     "gap_share": 0.8838856588025638,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.4994675517008061,
+     "survival": 0.75,
+     "gap_share": 0.8115594234599401,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.5399453879584969,
+     "survival": 0.91,
+     "gap_share": 0.8585634913002744,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.56334991547647,
+     "survival": 1.0,
+     "gap_share": 1.0608409421254645,
+     "job": true
+    },
+    "mean": 0.5426285095402106,
+    "job_everywhere": false
+   },
+   "valve-bolted 15013": {
+    "fixed mouth": {
+     "fitness": 0.577140860937449,
+     "survival": 0.84,
+     "gap_share": 0.8700104634955194,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.4464157609760359,
+     "survival": 0.53,
+     "gap_share": 0.8258847013863321,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.49352537566544596,
+     "survival": 0.78,
+     "gap_share": 0.798238254542417,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.54690360010804,
+     "survival": 0.92,
+     "gap_share": 0.8734056705764386,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5758792229651899,
+     "survival": 1.0,
+     "gap_share": 1.0917309731678426,
+     "job": true
+    },
+    "mean": 0.5279729641304322,
+    "job_everywhere": false
+   },
+   "valve-bolted 15014": {
+    "fixed mouth": {
+     "fitness": 0.526630748023443,
+     "survival": 0.72,
+     "gap_share": 0.7670631225285154,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.46026191733213295,
+     "survival": 0.52,
+     "gap_share": 0.8611797718205416,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.484279837773474,
+     "survival": 0.74,
+     "gap_share": 0.7775116097477459,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.5082961977132101,
+     "survival": 0.85,
+     "gap_share": 0.7910543459234954,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.57351092107985,
+     "survival": 1.0,
+     "gap_share": 1.0858921094619487,
+     "job": true
+    },
+    "mean": 0.510595924384422,
+    "job_everywhere": false
+   },
+   "valve-bolted 15015": {
+    "fixed mouth": {
+     "fitness": 0.63486192790805,
+     "survival": 0.96,
+     "gap_share": 0.9876548325057102,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.4775175659597,
+     "survival": 0.54,
+     "gap_share": 0.9051659379474153,
+     "job": true
+    },
+    "sweep and flicker": {
+     "fitness": 0.48776651062591797,
+     "survival": 0.74,
+     "gap_share": 0.7853280321746747,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.532985361203778,
+     "survival": 0.9,
+     "gap_share": 0.8437174413897065,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5772411436168299,
+     "survival": 1.0,
+     "gap_share": 1.0950886823823613,
+     "job": true
+    },
+    "mean": 0.5420745018628552,
+    "job_everywhere": false
+   },
+   "valve-grown 15021": {
+    "fixed mouth": {
+     "fitness": 0.63518538899262,
+     "survival": 0.98,
+     "gap_share": 0.988314095703547,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.4751431948764,
+     "survival": 0.55,
+     "gap_share": 0.8991134572107579,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.495983519943038,
+     "survival": 0.76,
+     "gap_share": 0.8037489218384696,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.550359728920363,
+     "survival": 0.94,
+     "gap_share": 0.8807777486809245,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5564936781439599,
+     "survival": 1.0,
+     "gap_share": 1.0439374233774557,
+     "job": true
+    },
+    "mean": 0.5426331021752762,
+    "job_everywhere": false
+   },
+   "valve-grown 15022": {
+    "fixed mouth": {
+     "fitness": 0.63878586250393,
+     "survival": 0.97,
+     "gap_share": 0.9956524117917044,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.48738814802251,
+     "survival": 0.69,
+     "gap_share": 0.9303269198238129,
+     "job": true
+    },
+    "sweep and flicker": {
+     "fitness": 0.520845939659847,
+     "survival": 0.86,
+     "gap_share": 0.8594854888427308,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.5537145172541521,
+     "survival": 0.93,
+     "gap_share": 0.8879336629895953,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5727968662282099,
+     "survival": 1.0,
+     "gap_share": 1.0841316628807645,
+     "job": true
+    },
+    "mean": 0.5547062667337298,
+    "job_everywhere": false
+   },
+   "valve-grown 15023": {
+    "fixed mouth": {
+     "fitness": 0.63818292622036,
+     "survival": 1.0,
+     "gap_share": 0.9944235353631021,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.47439708902221,
+     "survival": 0.57,
+     "gap_share": 0.897211567762325,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.511478265702484,
+     "survival": 0.84,
+     "gap_share": 0.8384850394437674,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.5433752373317802,
+     "survival": 0.92,
+     "gap_share": 0.8658795141800673,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.5525057206641502,
+     "survival": 0.99,
+     "gap_share": 1.034105425044115,
+     "job": true
+    },
+    "mean": 0.5439878477881969,
+    "job_everywhere": false
+   },
+   "valve-grown 15024": {
+    "fixed mouth": {
+     "fitness": 0.380424345907009,
+     "survival": 0.59,
+     "gap_share": 0.46907209732798066,
+     "job": false
+    },
+    "tighter": {
+     "fitness": 0.32806931754180996,
+     "survival": 0.02,
+     "gap_share": 0.5242092075363812,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.314319379135564,
+     "survival": 0.14,
+     "gap_share": 0.39649429128689184,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.35124946053327294,
+     "survival": 0.24,
+     "gap_share": 0.4560665965036489,
+     "job": false
+    },
+    "slow spot": {
+     "fitness": 0.32001506509545,
+     "survival": 0.0,
+     "gap_share": 0.4609178347446882,
+     "job": false
+    },
+    "mean": 0.33881551364262125,
+    "job_everywhere": false
+   },
+   "valve-grown 15025": {
+    "fixed mouth": {
+     "fitness": 0.623287296594399,
+     "survival": 0.93,
+     "gap_share": 0.9640639623280397,
+     "job": true
+    },
+    "tighter": {
+     "fitness": 0.4086938442537681,
+     "survival": 0.54,
+     "gap_share": 0.7297282177106611,
+     "job": false
+    },
+    "sweep and flicker": {
+     "fitness": 0.5305063514453101,
+     "survival": 0.85,
+     "gap_share": 0.8811421978397714,
+     "job": false
+    },
+    "slow clouds": {
+     "fitness": 0.5616386752060101,
+     "survival": 0.95,
+     "gap_share": 0.9048362480799107,
+     "job": true
+    },
+    "slow spot": {
+     "fitness": 0.5677917703155899,
+     "survival": 1.0,
+     "gap_share": 1.07179198902009,
+     "job": true
+    },
+    "mean": 0.5383835875630154,
+    "job_everywhere": false
+   }
+  },
+  "medians": {
+   "valve-bolted": "valve-bolted 15011",
+   "valve-grown": "valve-grown 15021"
+  },
+  "own_medians": {
+   "valve-bolted": "valve-bolted 15011",
+   "valve-grown": "valve-grown 15021",
+   "bolted": "bolted 10121",
+   "grown": "grown 10131",
+   "master": "master 10155"
+  },
+  "chapter2": {
+   "bolted": "bolted 10123",
+   "grown": "grown 10135",
+   "master": "master 10153"
+  },
+  "V1": {
+   "a": "valve-bolted 15011",
+   "b": "bolted 10123",
+   "less": 0.054612698577784474,
+   "low": 0.038947178431308925,
+   "high": 0.0712494345352974,
+   "beats": true,
+   "level": false
+  },
+  "V2": {
+   "a": "valve-bolted 15011",
+   "b": "8219 written",
+   "less": 0.026550094963289802,
+   "low": 0.017158194936238477,
+   "high": 0.03535743868227668,
+   "beats": true,
+   "level": false
+  },
+  "T2": {
+   "a": "valve-grown 15021",
+   "b": "valve-bolted 15011",
+   "less": 0.008034001267034397,
+   "low": -0.00036937980758087026,
+   "high": 0.016753420833809412,
+   "beats": false,
+   "level": true
+  },
+  "pairs": {
+   "valve-bolted vs its chapter 2 twin": {
+    "a": "valve-bolted 15011",
+    "b": "bolted 10123",
+    "less": 0.054612698577784474,
+    "low": 0.038564311818218074,
+    "high": 0.07139023679496426,
+    "beats": true,
+    "level": false
+   },
+   "valve-grown vs its chapter 2 twin": {
+    "a": "valve-grown 15021",
+    "b": "grown 10135",
+    "less": 0.029458360298582606,
+    "low": 0.02110040430844178,
+    "high": 0.03772819832582219,
+    "beats": true,
+    "level": false
+   },
+   "valve-bolted vs the written generalist": {
+    "a": "valve-bolted 15011",
+    "b": "8219 written",
+    "less": 0.026550094963289802,
+    "low": 0.017340052340191203,
+    "high": 0.03537395166583628,
+    "beats": true,
+    "level": false
+   },
+   "valve-grown vs the written generalist": {
+    "a": "valve-grown 15021",
+    "b": "8219 written",
+    "less": 0.034584096230324206,
+    "low": 0.02697897697468426,
+    "high": 0.042394248993780526,
+    "beats": true,
+    "level": false
+   },
+   "valve-bolted vs master 10151": {
+    "a": "valve-bolted 15011",
+    "b": "master 10151",
+    "less": 0.026193914594235812,
+    "low": 0.016814556344196114,
+    "high": 0.035534204081074064,
+    "beats": true,
+    "level": false
+   },
+   "valve-grown vs master 10151": {
+    "a": "valve-grown 15021",
+    "b": "master 10151",
+    "less": 0.034227915861270206,
+    "low": 0.026537201587602845,
+    "high": 0.04216461032977214,
+    "beats": true,
+    "level": false
+   }
+  },
+  "K2": {
+   "valve-bolted": 0,
+   "valve-grown": 0
+  }
+ },
+ "readings": {
+  "valve-bolted": {
+   "cells": [
+    "valve-bolted 15011",
+    "valve-bolted 15012",
+    "valve-bolted 15013",
+    "valve-bolted 15014",
+    "valve-bolted 15015"
+   ],
+   "whole": [
+    0.5853304112165939,
+    0.5928929731368185,
+    0.5857871983261346,
+    0.5716712784631639,
+    0.5864775355154538
+   ],
+   "valve below 1": [
+    0.3863703163183234,
+    0.44160726743616374,
+    0.346431161378139,
+    0.36714815235810705,
+    0.32770198452723953
+   ],
+   "valve below 0": [
+    0.07542302330114989,
+    0.09116535407613664,
+    0.0852683561612773,
+    0.07821000781222204,
+    0.07941217020999475
+   ],
+   "valve mean": [
+    0.7090476868653479,
+    0.6571199371103409,
+    0.7161987794265421,
+    0.7126254755701756,
+    0.7368411389521589
+   ],
+   "senses held": [
+    0.1857053415798084,
+    0.17774148776781906,
+    0.1814766599164741,
+    0.1814766599164741,
+    0.18380368665796487
+   ],
+   "valve shut": [
+    0.1814766599164741,
+    0.1814766599164741,
+    0.1814766599164741,
+    0.1814766599164741,
+    0.1814766599164741
+   ],
+   "told hungry": [
+    0.18627377459947392,
+    0.17774148776781906,
+    0.1814766599164741,
+    0.1814766599164741,
+    0.1814766599164741
+   ],
+   "told full": [
+    0.18130340485473845,
+    0.17774148776781906,
+    0.1814766599164741,
+    0.1814766599164741,
+    0.17833074281597103
+   ],
+   "told hungry, hurt": [
+    0.18840470151981448,
+    0.17774148776781906,
+    0.1814766599164741,
+    0.1814766599164741,
+    0.18095884497572917
+   ],
+   "told full, hurt": [
+    0.1870331502712962,
+    0.17774148776781906,
+    0.1814766599164741,
+    0.1814766599164741,
+    0.1832882064918877
+   ],
+   "told_loss": [
+    0.3969257096967794,
+    0.4151514853689995,
+    0.40431053840966047,
+    0.3901946185466898,
+    0.4031893290235661
+   ]
+  },
+  "valve-grown": {
+   "cells": [
+    "valve-grown 15021",
+    "valve-grown 15022",
+    "valve-grown 15023",
+    "valve-grown 15024",
+    "valve-grown 15025"
+   ],
+   "whole": [
+    0.5883953020403876,
+    0.5931435150220826,
+    0.5922471469648612,
+    0.3582225047532702,
+    0.5881828842684205
+   ],
+   "valve below 1": [
+    0.28991973596045567,
+    0.39547683860403615,
+    0.4251945139299522,
+    0.0,
+    0.3480087779140611
+   ],
+   "valve below 0": [
+    0.08686093929930565,
+    0.08557813898500367,
+    0.08178215923819983,
+    0.0,
+    0.10312905872309239
+   ],
+   "valve mean": [
+    0.755871791583401,
+    0.6935084860016983,
+    0.6705858806441793,
+    1.0,
+    0.7267736190278171
+   ],
+   "senses held": [
+    0.18417337441105425,
+    0.1871423285101137,
+    0.19119459634186436,
+    0.3582225047532702,
+    0.19304819620252248
+   ],
+   "valve shut": [
+    0.18417337441105425,
+    0.1871423285101137,
+    0.18925607571419717,
+    0.3582225047532702,
+    0.19304819620252248
+   ],
+   "told hungry": [
+    0.18417337441105425,
+    0.1871423285101137,
+    0.19069952794155834,
+    0.3582225047532702,
+    0.19304819620252248
+   ],
+   "told full": [
+    0.18417337441105425,
+    0.1871423285101137,
+    0.1866916138731909,
+    0.3582225047532702,
+    0.19304819620252248
+   ],
+   "told hungry, hurt": [
+    0.18417337441105425,
+    0.1871423285101137,
+    0.18586290142796702,
+    0.3582225047532702,
+    0.19304819620252248
+   ],
+   "told full, hurt": [
+    0.18417337441105425,
+    0.1871423285101137,
+    0.1944201140527357,
+    0.3582225047532702,
+    0.19304819620252248
+   ],
+   "told_loss": [
+    0.40422192762933334,
+    0.4060011865119689,
+    0.3978270329121255,
+    0.0,
+    0.395134688065898
+   ],
+   "seeker alone": [
+    0.6006229524867484,
+    0.6072564417792928,
+    0.6045881747464721,
+    0.48092989764677346,
+    0.6007638509306866
+   ],
+   "reference alone": 0.60496759785291
+  }
+ },
+ "criteria": {
+  "V1": true,
+  "V2": true,
+  "T2": false,
+  "K2": {
+   "valve-bolted": 1,
+   "valve-grown": 1
+  }
+ },
+ "predictions": [
+  {
+   "number": 1,
+   "text": "V1 holds: bolted on with the valve beats chapter 2's bolted on",
+   "holds": true
+  },
+  {
+   "number": 2,
+   "text": "V2 holds, within 0.02 of the hand-written rule either way",
+   "holds": false
+  },
+  {
+   "number": 3,
+   "text": "T2 fails: grown together is level with bolted on",
+   "holds": true
+  },
+  {
+   "number": 4,
+   "text": "all five bolted champions score at least 0.50",
+   "holds": true
+  },
+  {
+   "number": 5,
+   "text": "at most two of the ten champions do the bar's job in all four worlds",
+   "holds": true
+  },
+  {
+   "number": 6,
+   "text": "the median bolted champion's valve is reversed for under a quarter of the day, and told any fixed state it loses at least 0.1",
+   "holds": true
+  },
+  {
+   "number": 7,
+   "text": "the grown arm's seekers alone stay within 0.05 of the reference generalist",
+   "holds": false
+  }
+ ]
+}

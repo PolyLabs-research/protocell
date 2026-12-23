@@ -5337,3 +5337,55 @@ These are the searches' own validation starts, not the test; nothing is conclude
    searches and the test are the same jobs with the same seeds.
 
 **Impact:** this entry.
+
+## D132 — Stage 15's result: the second system given the senses
+
+**Date:** 2026-12-23  
+**Why:** D123; `docs/prereg/stage15.md` §13.
+
+### A. What happened
+1. **The last pod ran** (D131): a 16-vCPU machine came free at 12:09 UTC. Its setup took four and a half minutes with
+   the small checkout (D129). It carried valve-grown 15021, 15023 and 15025 on to generation 400 and ran the test in 18
+   minutes. Cost $0.48.
+2. **The stage's cost: $6.68,** against the $5.32 first stated (the pilot $0.85, the other eight runs $4.80, the last
+   pod's three launches $1.04 of the $2.10 agreed).
+3. **The data was committed before it was read.** The pilot's rule, read again on valve-grown 15021's final champion,
+   is met.
+
+### B. What the test says (plan §13 has the tables)
+1. **The search finds and uses the place.** Bolted onto the untouched generalist, a keeper of 32 numbers with a valve on
+   the senses gives 0.575 to 0.593 on the test in all five runs, against 0.502 for chapter 2's bolted median: +0.086
+   [+0.067, +0.107] at the medians (V1 holds).
+2. **It does better than the rule I wrote by hand** (0.561): +0.027 [+0.020, +0.034] (V2 holds; my prediction that it
+   would land within 0.02 fails).
+3. **Both arms' medians beat chapter 2's best cell** (0.567) by 0.022, and sit at the mean of the body rule's bars
+   (0.589 against 0.591): above the bar at home, under the spot and when shaded, and short of it under flicker.
+4. **Two of the ten champions do the bar's job in all four trained worlds,** one in each arm. No cell of chapter 2
+   did.
+5. **Grown together is level with bolted on** (T2 fails): +0.001 [−0.006, +0.008], and +0.008 [−0.000, +0.017] in the
+   held-back worlds.
+6. **Four of the five grown runs left the swimmer as it was** and built the keeper; the fifth never used the valve,
+   changed its swimmer instead and scores 0.359. No bolted run failed.
+7. **The held-back worlds agree:** the valve's cells are above chapter 2's and above the hand-written rule there too,
+   and none does the bar's job in all five.
+8. **How the valve is used:** in grades. It is below 1 for about a third of the day and reversed for 8% to 10%. Shut
+   out, or with the keeper told a fixed state, each cell falls back to the untouched generalist's 0.18.
+9. **Predictions:** five hold (1, 3, 4, 5, 6) and two fail (2, 7).
+
+### C. Reading (mine)
+1. **Chapter 2's missing piece was the place, not the manner of growing.** With one multiplier on the senses, the
+   smallest and most separate arrangement (a finished swimmer, a 32-number keeper, nothing else crossing) gives the
+   best cells of the project.
+2. **The thesis's question has the same answer as before.** Grown together does not beat bolted on. Here it is less
+   sure as well: left free, the search mostly rebuilt "bolted on" by itself, and once went wrong.
+3. **The search used the valve more finely than I did.** My rule only reverses the senses; the evolved keepers mostly
+   dim them and seldom reverse them.
+4. **Flicker is still the one trained world short of the bar,** for the hand-written cell and for every evolved one.
+
+### D. Put to the owner
+1. Merging `stage15` into `main`.
+2. What next: (a) a look at flicker, the world every cell falls short in; (b) a master, or chapter 2's other wirings,
+   given this socket; (c) why valve-grown 15024 went the other way; (d) bringing the site's pages up to date (they stop
+   at stage 11).
+
+**Impact:** this entry; `docs/prereg/stage15.md` §13; `docs/data/stage15/`; `docs/chapter3.md`; the README's status.
