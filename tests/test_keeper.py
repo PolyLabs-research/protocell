@@ -41,9 +41,9 @@ def test_each_wiring_has_the_genes_its_plan_names() -> None:
     layered = {"k-" + w: 301 + 4 * keeper.LAYER for w in keeper.LAYERS}  # stage 13: the master and its readout
     assert {m: keeper.layout(CFG, m).length for m in keeper.MODES} == {"k-apart": 167, "k-wire": 175, "k-bolted": 96, "k-grown": 231,
                                                                          "k-one": 271, "k-master": 301, "k-masterhears": 365, "k-mastershapes": 301,
-                                                                         **layered, "k-valve-bolted": 32, "k-valve-grown": 167}
+                                                                         **layered, "k-valve-bolted": 32, "k-valve-grown": 167, "k-forage-bolted": 50, "k-forage-grown": 185}
     masters = {"k-" + w: 2 * PER + (keeper.LAYER if w in keeper.LAYERS else 0) + 4 for w in keeper.MASTERS}
-    assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, **masters}
+    assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, **masters, "k-forage-bolted": PER + 5, "k-forage-grown": PER + 5}
     for m in keeper.MODES:
         lay, (lo, hi) = cell.layout(CFG, m), cell.genome_ranges(CFG, m)
         assert lo.shape == hi.shape == (lay.length,) and np.all(lo < hi)
@@ -71,8 +71,8 @@ def test_the_reference_generalist_set_in_the_master_lives_its_own_life() -> None
 def talking(mode: str, g: np.ndarray, cfg) -> np.ndarray:
     """The seeker with a keeper that senses the body, and every link the wiring has set to 1."""
     lay, genome = keeper.layout(cfg, mode), keeper.embed(cfg, mode, g)
-    q = keeper.KEEPER * keeper.KEEPER
-    genome[lay.blocks["keeper"]][q + 2 * keeper.KEEPER:] = 3.0  # its weights from the reserve and the damage
+    size = keeper.FORAGER if lay.wiring in keeper.FORAGERS else keeper.KEEPER
+    genome[lay.blocks["forager" if lay.wiring in keeper.FORAGERS else "keeper"]][size * size + 2 * size:] = 3.0  # its weights from the reserve and the damage (and the other sense)
     for name in ("wire", "down", "up", "keeper_in", "keeper_out", "core_body"):
         if name in lay.blocks:
             genome[lay.blocks[name]] = 1.0
@@ -100,14 +100,16 @@ def test_the_only_weights_between_the_systems_are_the_wirings_own() -> None:
         wiring = keeper.wiring_of(mode)
         for a in range(0, PER * (2 if wiring in keeper.MASTERS else 1), PER):  # each seeker's own weights, as one system's cell has them
             own[a:a + PER, a:a + PER] = cell.topology_mask(cfg)
-        own[m - keeper.KEEPER:, m - keeper.KEEPER:] = True
+        size = keeper.FORAGER if wiring in keeper.FORAGERS else keeper.KEEPER
+        own[m - size:, m - size:] = True
         if wiring in keeper.LAYERED:  # stage 13's fixed layer: from both swimmers' cores, and its own links
             rows = slice(2 * PER, 2 * PER + keeper.LAYER)
             own[rows, N:PER] = own[rows, PER + N:2 * PER] = own[rows, rows] = True
         allowed = own | keeper.free_links(cfg, mode)
         assert not np.any(p.W[:, ~allowed]) and np.all(p.W[:, keeper.free_links(cfg, mode)] != 0.0)
         senses = np.zeros(m, dtype=bool)
-        senses[m - keeper.KEEPER:] = True
+        senses[m - size:] = True
+        assert (p.nose is None) == (wiring not in keeper.FORAGERS) and (p.nose is None or (not np.any(p.nose[:, ~senses]) and np.all(p.nose[:, senses] != 0.0)))
         if mode == "k-one":
             senses[N:PER] = True
         assert not np.any(p.body[:, ~senses]) and np.all(p.body[:, senses] != 0.0)
@@ -145,6 +147,22 @@ def test_the_master_mixes_its_two_seekers_beats() -> None:
         x, y = one.beats(sensed, t), two.beats(sensed, t)
         assert np.allclose(both.beats(sensed, t), y + mix * (x - y), rtol=0, atol=1e-15)
     assert both.reads_body and not one.reads_body
+
+
+def test_a_forager_with_a_silent_fifth_neuron_is_stage_15s_cell() -> None:
+    """Stage 18: a keeper of five, the fifth and the third signal silent, lives the valve's life; and its valves are what they say."""
+    assert np.array_equal(keeper.valve_other(np.array([0.0, 0.25, 0.5, 0.625, 0.75, 1.0])), [-1.0, -1.0, 0.0, 0.5, 1.0, 1.0])
+    g, rng = seeker(), np.random.default_rng(8)
+    for old, new in (("k-valve-bolted", "k-forage-bolted"), ("k-valve-grown", "k-forage-grown")):
+        cfg = world_for(old, HARM, g)
+        lo, hi = keeper._keeper_ranges(cfg)
+        block = 0.3 * rng.uniform(lo, hi)
+        block[keeper.KEEPER ** 2] = 2.0  # the first neuron's bias: a keeper that does turn its valve
+        lay = keeper.layout(cfg, old)
+        genome = keeper.embed(cfg, old, g)
+        genome[lay.blocks["keeper"]] = block
+        assert life(cfg, new, keeper.forager(cfg, new, g, block)).run_hash() == life(cfg, old, genome).run_hash() != life(cfg, "fourier1", g).run_hash()
+        assert np.array_equal(keeper.forager(cfg, new, g), keeper.embed(cfg, new, g))
 
 
 def test_the_searches_take_a_wirings_genome() -> None:

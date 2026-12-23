@@ -58,6 +58,16 @@ three-quarters, reversed at 1. A silent keeper's m is exactly a half, so the cel
 
   ``valve-bolted``  the valve, onto a seeker held fixed (``Config.seeker``).     keeper
   ``valve-grown``   the valve, everything free.                                    seeker | keeper
+
+Stage 18's forager (docs/prereg/stage18.md): one body plan for both lifeforms of the shared pool (``protocell.pool``). It has
+two senses, its food and the other, and stage 15's keeper with a fifth neuron. The first neuron sets the valve on the food's
+reading, open at rest, as in stage 15; the fifth sets one on the other's, ``valve_other(m)`` = 4m - 2 kept within -1 and +1,
+shut at rest. The keeper reads the reserve, the damage and how near the other is. With the fifth neuron's numbers at zero the
+cell is stage 15's, bit for bit; with all of them at zero it is the seeker. Its block: the 25 links among the five, their
+biases, their log time constants, and each one's weights from the three signals.
+
+  ``forage-bolted``  onto a seeker held fixed (``Config.seeker``).               forager
+  ``forage-grown``   everything free.                                              seeker | forager
 """
 
 from __future__ import annotations
@@ -87,9 +97,11 @@ LAYERED = {"master-ordered": 1.0, "master-critical": 2.5, "master-overdriven": 6
 NOISY = "master-noise"  # stage 13: noise in the layer's place
 LAYERS = tuple(LAYERED) + (NOISY,)
 VALVED = ("valve-bolted", "valve-grown")  # stage 15: the keeper's first neuron sets a valve on the senses
-FROZEN = ("bolted", "valve-bolted")  # the wirings that hold their seeker fixed (``Config.seeker``)
+FORAGERS = ("forage-bolted", "forage-grown")  # stage 18: two senses, a valve on each
+FROZEN = ("bolted", "valve-bolted", "forage-bolted")  # the wirings that hold their seeker fixed (``Config.seeker``)
 MASTERS = ("master",) + RICHER + LAYERS
-MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS + VALVED)
+MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS + VALVED + FORAGERS)
+FORAGER, FORAGER_SIGNALS = 5, 3  # a forager's keeper: its neurons, and what they are told (the reserve, the damage, how near the other is)
 LAYER = 32  # the layer's neurons
 LAYER_SEED = 13001  # the layer's fixed weights are drawn once from this seed
 LAYER_IN = 4.0  # the scale of the weights from the swimmers' cores: each is normal with spread LAYER_IN / sqrt(2K)
@@ -99,7 +111,7 @@ BLOCKS = {"apart": ("seeker", "keeper"), "wire": ("seeker", "keeper", "wire"), "
           "grown": ("seeker", "keeper", "down", "up"), "one": ("seeker", "keeper", "down", "up", "keeper_in", "keeper_out", "core_body"),
           "master": ("seeker", "seeker_b", "keeper"), "masterhears": ("seeker", "seeker_b", "keeper", "hear"),
           "mastershapes": ("seeker", "seeker_b", "keeper"), **{w: ("seeker", "seeker_b", "keeper", "readout") for w in LAYERS},
-          "valve-bolted": ("keeper",), "valve-grown": ("seeker", "keeper")}
+          "valve-bolted": ("keeper",), "valve-grown": ("seeker", "keeper"), "forage-bolted": ("forager",), "forage-grown": ("seeker", "forager")}
 
 
 @dataclass(frozen=True)
@@ -127,7 +139,7 @@ def _sizes(cfg: Config) -> Dict[str, int]:
     k, seeker = cfg.n_core, cell.layout(cfg, SPOKES).length
     return {"seeker": seeker, "seeker_b": seeker - 1, "keeper": KEEPER * KEEPER + 2 * KEEPER + KEEPER * SIGNALS, "wire": k, "down": k * KEEPER,
             "up": KEEPER * k, "keeper_in": 3 * KEEPER, "keeper_out": 3 * KEEPER, "core_body": k * SIGNALS,
-            "hear": KEEPER * 2 * k, "readout": KEEPER * LAYER}
+            "hear": KEEPER * 2 * k, "readout": KEEPER * LAYER, "forager": FORAGER * (FORAGER + 2 + FORAGER_SIGNALS)}
 
 
 def layout(cfg: Config, mode: str) -> Layout:
@@ -139,7 +151,7 @@ def layout(cfg: Config, mode: str) -> Layout:
     a = cell.layout(cfg, SPOKES).alpha.start
     alpha = slice(blocks["seeker"].start + a, blocks["seeker"].start + a + 1) if "seeker" in blocks else slice(0, 0)
     per = cfg.n_wall + cfg.n_core
-    neurons = 2 * per + (LAYER if wiring in LAYERS else 0) + KEEPER if wiring in MASTERS else per + KEEPER
+    neurons = 2 * per + (LAYER if wiring in LAYERS else 0) + KEEPER if wiring in MASTERS else per + (FORAGER if wiring in FORAGERS else KEEPER)
     return Layout(mode, wiring, cfg.n_wall, cfg.n_core, blocks, alpha, at, neurons)
 
 
@@ -165,6 +177,9 @@ def genome_ranges(cfg: Config, mode: str) -> Tuple[np.ndarray, np.ndarray]:
             lo[sl], hi[sl] = np.delete(s_lo, a), np.delete(s_hi, a)
         elif name == "keeper":
             lo[sl], hi[sl] = _keeper_ranges(cfg)
+        elif name == "forager":
+            taus = slice(sl.start + FORAGER * FORAGER + FORAGER, sl.start + FORAGER * FORAGER + 2 * FORAGER)
+            lo[taus], hi[taus] = cfg.log_tau_range
     return lo, hi
 
 
@@ -192,6 +207,12 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
         first = cell.decode(cfg, SPOKES, np.repeat(np.asarray(cfg.seeker, dtype=np.float64)[None], p, axis=0))
     W, bias, tau, body = np.zeros((p, m, m)), np.zeros((p, m)), np.ones((p, m)), np.zeros((p, m, SIGNALS))
     W[:, :per, :per], bias[:, :per], tau[:, :per] = first.W, first.bias, first.tau
+    if lay.wiring in FORAGERS:
+        block, q, nose = genomes[:, b["forager"]], FORAGER * FORAGER, np.zeros((p, m))
+        W[:, per:, per:], bias[:, per:], tau[:, per:] = block[:, :q].reshape(p, FORAGER, FORAGER), block[:, q:q + FORAGER], np.exp(block[:, q + FORAGER:q + 2 * FORAGER])
+        signals = block[:, q + 2 * FORAGER:].reshape(p, FORAGER, FORAGER_SIGNALS)
+        body[:, per:, :], nose[:, per:] = signals[:, :, :SIGNALS], signals[:, :, SIGNALS]
+        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, valve=per, nose=nose, valve2=m - 1)
     kw, kb, kt, kbody = _keeper_parts(genomes[:, b["keeper"]])
     at = m - KEEPER  # the keeper's (or the master's) neurons come last
     W[:, at:, at:], bias[:, at:], tau[:, at:], body[:, at:, :] = kw, kb, kt, kbody
@@ -227,6 +248,33 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
         W[:, :n, at:] = np.transpose(cell._spoke_weights(spokes, genomes[:, b["keeper_out"]], theta), (0, 2, 1))
         body[:, n:per, :] = genomes[:, b["core_body"]].reshape(p, k, SIGNALS)
     return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, valve=at if lay.wiring in VALVED else None)
+
+
+def valve_other(m: np.ndarray) -> np.ndarray:
+    """Stage 18's valve on the other sense, for a neuron's output ``m``: 4m - 2 kept within -1 and +1, shut at a half."""
+    return np.minimum(np.maximum(4.0 * m - 2.0, -1.0), 1.0)
+
+
+def forager(cfg: Config, mode: str, seeker: np.ndarray, keeper_block: Optional[np.ndarray] = None) -> np.ndarray:
+    """A forager's genome that is stage 15's cell and nothing more: ``seeker``, with ``keeper_block`` (stage 15's 32 numbers;
+    none: a silent keeper) as its first four neurons, and the fifth silent."""
+    lay = layout(cfg, mode)
+    if lay.wiring not in FORAGERS:
+        raise ValueError(f"{lay.wiring} is not a forager")
+    g = np.zeros(lay.length)
+    if "seeker" in lay.blocks:
+        g[lay.blocks["seeker"]] = seeker
+    elif cfg.seeker is None or not np.array_equal(np.asarray(cfg.seeker), np.asarray(seeker)):
+        raise ValueError(f"the {lay.wiring} wiring's seeker is Config.seeker")
+    if keeper_block is not None:
+        w, b, t, s = _keeper_parts(np.asarray(keeper_block, dtype=np.float64)[None])
+        block, q = np.zeros(FORAGER * (FORAGER + 2 + FORAGER_SIGNALS)), FORAGER * FORAGER
+        links, signals = np.zeros((FORAGER, FORAGER)), np.zeros((FORAGER, FORAGER_SIGNALS))
+        links[:KEEPER, :KEEPER], signals[:KEEPER, :SIGNALS] = w[0], s[0]
+        block[:q], block[q:q + KEEPER], block[q + 2 * FORAGER:] = links.ravel(), b[0], signals.ravel()
+        block[q + FORAGER:q + FORAGER + KEEPER] = np.asarray(keeper_block)[KEEPER * KEEPER + KEEPER:KEEPER * KEEPER + 2 * KEEPER]  # the genes themselves, not their exponentials' logarithms
+        g[lay.blocks["forager"]] = block
+    return g
 
 
 def valve(m: np.ndarray) -> np.ndarray:

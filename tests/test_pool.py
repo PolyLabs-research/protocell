@@ -10,7 +10,7 @@ import pytest
 
 from experiments import stage10b, stage15
 from experiments import stage10b_test as test
-from protocell import cell, pool
+from protocell import cell, keeper, pool
 from protocell.energy import start_reserve
 from protocell.evolve import NOISE_CELL_ID
 from protocell.sim import BURNT, simulate
@@ -49,6 +49,29 @@ def test_a_hunter_that_cannot_reach_changes_nothing() -> None:
     batch = pool.simulate_pools(cfg, starts, pool.Rules(eaters=4, hunters=2, reach=40.0), eaters(pool.FLEE, 3.0), hunters(), seed=9)
     for k in ("eater_fitness", "eater_cause", "eater_death", "hunter_fitness", "hunter_death", "catches", "eaten_reserve", "born"):
         assert np.array_equal(getattr(lone, k)[0], getattr(batch, k)[2]), k
+
+
+def forager(seeker_only: bool = False, fifth: float = 0.0):
+    """Stage 18's cell set to be the champion (or the bare swimmer), its fifth neuron's bias ``fifth``."""
+    ref = stage10b.reference_genome()
+
+    def make(c, p):
+        c = c.but(seeker=tuple(ref.tolist()))
+        g = keeper.forager(c, "k-forage-bolted", ref, None if seeker_only else GENOME)
+        g[keeper.FORAGER ** 2 + keeper.FORAGER - 1] = fifth
+        return pool.Forager(c, cell.decode(c, "k-forage-bolted", np.repeat(g[None], p, axis=0)))
+    return make
+
+
+def test_a_forager_at_rest_is_stage_17s_cell_on_either_side() -> None:
+    """Stage 18's body plan with its new parts silent: the champion among the light-eaters, the finished swimmer as the
+    hunter, in the same pools, bit for bit; and with its second valve open, neither."""
+    cfg, starts, rules = world("home"), test.starts_for("home", True)[1], pool.Rules(eaters=4, hunters=2, reach=40.0)
+    run = lambda e, h: pool.simulate_pools(cfg, starts, rules, e, h, seed=9)  # noqa: E731
+    old = run(eaters(), hunters())
+    for e, h, same in ((forager(), forager(True), True), (forager(fifth=-3.0), forager(True), False), (forager(), forager(True, 3.0), False)):
+        r = run(e, h)
+        assert all(np.array_equal(getattr(r, k), getattr(old, k)) for k in ("eater_fitness", "eater_death", "hunter_fitness", "catches", "eaten_reserve", "born")) == same
 
 
 def test_the_scent_is_the_sum_of_every_cells() -> None:

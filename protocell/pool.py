@@ -20,6 +20,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 import numpy as np
 
+from protocell import keeper
 from protocell.cell import Params, sigmoid
 from protocell.config import Config
 from protocell.energy import damage_step, energy_step, overflow, start_reserve
@@ -140,9 +141,43 @@ class Hunter(PoolCell):
     def told(self, drive: np.ndarray) -> np.ndarray:
         return np.where((self.kind == NOTHING)[:, None], 0.0, drive)
 
+    two_senses = False
+
     def hunt(self, scent: np.ndarray, light: np.ndarray, tick: int) -> np.ndarray:
         beats = self.beats(np.where((self.kind == LIGHT)[:, None], light, scent), tick)
         return np.where((self.kind == STILL)[:, None], 0.0, beats)
+
+
+class Forager(PoolCell):
+    """Stage 18's cell (``protocell.keeper``), one body plan for either lifeform: its wall takes in its food's reading through
+    the first valve and the other sense's through the second, and its keeper is told how near the other is: x / (1 + x), x the
+    wall's mean of what it senses of it. A light-eater's food is the light and its other sense the hunters' scent; a hunter's
+    food is the light-eaters' scent and its other sense the light."""
+
+    smells, two_senses = True, True
+
+    def __init__(self, cfg: Config, params: Params) -> None:
+        super().__init__(cfg, params)
+        if params.valve2 is None:
+            raise ValueError("a forager has two valves")
+        self.other = Reading(cfg, len(params))
+        self.other_reading = np.zeros((len(params), cfg.n_wall))
+
+    def begin(self, rows: np.ndarray) -> None:
+        super().begin(rows)
+        self.other.begin(rows)
+
+    def smell(self, true: np.ndarray, sensed: np.ndarray) -> None:
+        mean = np.maximum(sensed, 0.0).mean(axis=1)
+        self.nearness = mean / (1.0 + mean)
+        self.other_reading = self.other(sensed)
+
+    def told(self, drive: np.ndarray) -> np.ndarray:
+        return drive + keeper.valve_other(self.output[:, self.params.valve2])[:, None] * self.other_reading
+
+    def hunt(self, scent: np.ndarray, light: np.ndarray, tick: int) -> np.ndarray:
+        self.smell(light, light)
+        return self.beats(scent, tick)
 
 
 # --- the pool ----------------------------------------------------------------------------------------------------------------
@@ -224,6 +259,7 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
     sensors, motion = noise(STREAM_SENSORS, ekeys, (N,), cfg.sensor_noise_sd), noise(STREAM_MOTION, ekeys, (), cfg.rotation_noise_sd)
     hsensors, hmotion = noise(STREAM_SENSORS, hkeys, (N,), cfg.sensor_noise_sd), noise(STREAM_MOTION, hkeys, (), cfg.rotation_noise_sd)
     nose = noise(STREAM_SCENT, ekeys, (N,), cfg.sensor_noise_sd) if h and eaters.smells else None
+    hnose = noise(STREAM_SCENT, hkeys, (N,), cfg.sensor_noise_sd) if hunters is not None and hunters.two_senses else None  # a second sense has its own noise
     sky = Sky(cfg, seed, starts.index.tolist()) if cfg.cloud_shade != 1.0 else None
 
     first, hfirst = np.ones(W * n, dtype=bool), np.ones(W * h, dtype=bool)  # the cells the pool began with, while they live
@@ -270,7 +306,9 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
         burnt = on & ~starved & (new_damage >= 1.0)
         eaten = np.zeros(W * n, dtype=bool)
         if hunters is not None:
-            hbeats = hunters.hunt(prey_scent + hn, hlight + hn, t)
+            if hunters.reads_body:  # a hunter takes no harm (docs/prereg/stage17.md §2): its damage is always nothing
+                hunters.body(henergy, np.zeros(W * h))
+            hbeats = hunters.hunt(prey_scent + hn, hlight + (hnose.at(t) if hnose is not None else hn), t)
             hv, homega = cilia_motion(cfg, hbeats, hheading, hunters.alpha)
             hnew, hhnew = move(cfg, hpos, hheading, hv, homega, hmotion.at(t) if hmotion is not None else None)
             hpos, hheading = np.where(hon[:, None], hnew, hpos), np.where(hon, hhnew, hheading)

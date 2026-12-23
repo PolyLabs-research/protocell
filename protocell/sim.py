@@ -564,6 +564,7 @@ class Network(Controller):
         self.sensory = np.zeros_like(params.bias)
         self.extra = params.extra  # a constant input, when a pathway is held at its average (stage 1b)
         self.reads_body = params.body is not None  # stage 10b: a cell with a second system senses its reserve and its damage
+        self.nearness = np.zeros(len(params))  # stage 18: what a forager's keeper is told of the other sense
         theta = node_angles(cfg)
         self.cos_t, self.sin_t = np.cos(theta)[None, :], np.sin(theta)[None, :]  # stage 10c's shaped mix
         self.state: Optional[Tuple[np.ndarray, np.ndarray]] = None
@@ -609,6 +610,8 @@ class Network(Controller):
         if self.reads_body:
             energy, damage = self.state
             inputs = inputs + (self.params.body[:, :, 0] * energy[:, None] + self.params.body[:, :, 1] * damage[:, None])
+        if self.params.nose is not None:  # stage 18: how near the other sense's source is (nothing, for a cell alone)
+            inputs = inputs + self.params.nose * self.nearness[:, None]
         rows = self.noise_rows
         before = None if rows is None else self.y[:, rows].copy()
         self.y = ctrnn_step(self.y, self.output, self.Wt, self.params.tau, inputs)
