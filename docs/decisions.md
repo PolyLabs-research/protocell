@@ -5459,3 +5459,27 @@ $0.48; the last pod's three launches $1.06, not $1.04; the stage $6.71, not $6.6
 
 **Impact:** this entry; `docs/prereg/stage16.md` §10, `docs/prereg/stage17.md` §11; `experiments/looks_pod.py`;
 `experiments/stage16_look.py`, `experiments/stage17_look.py` (the cutting); `cloud/sparse-looks.txt`.
+
+## D136 — The owner's word: the looks' pod may be either of two sizes
+
+**Date:** 2026-12-23  
+**Why:** D135's launcher asked for a 16-vCPU machine twelve times in an hour (15:25 to 16:21 UTC) and found none free.
+Nothing was spent.
+1. **His word.** I had offered to let the launcher take an 8-vCPU machine as well, whichever comes free first, still
+   within D135's $1.40. His answer: "Go for the faster option".
+2. **The terms:** a cpu5c pod of 16 vCPU at $0.56/h with a 2 h deadline, or of 8 vCPU at $0.28/h with a 4 h deadline.
+   Either costs at most $1.12. The whole launch stays within $1.40, now by a ledger: every pod that was up is charged from
+   the start of its launch to a minute after its end, and the next one's deadline is cut to what is left. D135's other
+   limits stand.
+3. **Is four hours enough on the smaller one?** The two looks need five to six hours of one core here: the hunter look 3.0
+   to 4.0 (each kind of job timed over 3,000 ticks, no outcome printed or kept), the flicker look about two (from the free
+   run). A healthy pod's core has matched one of ours. At half a core for each vCPU, eight need about an hour and a half.
+   A look cut by a deadline keeps the parts it has finished, and the rest would run here.
+4. **If the free run here finishes the flicker look before a pod's job has started,** that run is the flicker look's
+   record, and a pod is asked for the hunter look alone.
+5. **Scores seen too early.** Checking how far the free run had got, I saw the mean scores its log prints for finished
+   jobs: the four skies, and most of the choosing at home, under flicker and in the spot world. D135 said that nothing
+   had been read, and that no longer holds. The plan, its predictions and the code were committed and pushed before it,
+   and none of them changes now.
+
+**Impact:** this entry. The launcher is outside the repository, as the others that start pods on his word are.
