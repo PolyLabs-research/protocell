@@ -5392,3 +5392,24 @@ These are the searches' own validation starts, not the test; nothing is conclude
 $0.48; the last pod's three launches $1.06, not $1.04; the stage $6.71, not $6.68.
 
 **Impact:** this entry; `docs/prereg/stage15.md` §13; `docs/data/stage15/`; `docs/chapter3.md`; the README's status.
+
+## D133 — The owner's word: stage 15 merged; next, a look at flicker
+
+**Date:** 2026-12-23  
+**Why:** D132 D.
+1. **What was put to him:** (1) merging `stage15` into `main`; (2) what next, with a look at flicker recommended first.
+   Beside it, that a demo page made for him could go on the site, whose Protocell pages stop at stage 11.
+2. **His answer:** "1 then 2".
+3. **How I read it:** `stage15` fast-forwarded into `main` (`89d35a1`), then the look at flicker as stage 16: free, on
+   this machine, no search and no pods. The site waits for his word; nothing is published there.
+4. **The demo.** At his ask ("Can you give me an html that demos this") a page was made that runs the cells live in the
+   browser, on a copy of the compiled life. It is outside the repository. The copy went through stage 15's whole test
+   on its starts and luck (13 cells, 5,200 lives): within 0.011 of the record for every cell, within 0.005 for 11 of 13.
+5. **Two things were seen while making it, and are not on record yet.** Stage 16 puts them there, made with the
+   project's own code (its plan, part D):
+   - where each keeper's valve settles for every state of the body: nine of ten leave it open until the damage is high,
+     then ease it shut, soonest when the reserve is full;
+   - when shaded, chapter 2's bolted 10123 and valve-grown 15024 burn in lives that start in the morning and live in
+     those that start later.
+
+**Impact:** this entry; `main`; `docs/prereg/stage16.md`.
