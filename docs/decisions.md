@@ -5558,3 +5558,40 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
    it would do better still needs pods and the owner's word. Stage 18's cells do not have it.
 
 **Impact:** this entry; `docs/prereg/stage16.md` §13; `docs/data/stage16/jump/`; `docs/chapter3.md` §8; `README.md`.
+
+## D141 — Stage 18's pilot, read: both runs find a way out, and growing together is behind
+
+**Date:** 2026-12-23  
+**Why:** the two runs of D139 are in, each complete, their data committed unread (`fefaa99`, `0a120d8`).
+1. **By the plan's rule both work** (the mark is 0.194 on the validation pools; the start cell 0.068, the hand-written alarm
+   0.319, no hunter 0.581):
+
+   | | champion's validation | as it stood at 200, 250, 300, 350 | on a pod |
+   |---|---|---|---|
+   | bolted on, 18011 | **0.327** | 0.275, 0.289, 0.303, 0.307 | 2.40 h on 16 vCPU |
+   | grown together, 18021 | **0.261** | 0.249, 0.257, 0.257, 0.257 | 3.84 h on 8 vCPU |
+
+2. **The length rule gives 400 generations,** its longest: the bolted run was still gaining 0.020 in its last fifty. Neither
+   search has settled, and the grown one's step is still twice the bolted one's.
+3. **A free look at the two champions, not in the plan,** on pools 1 to 25, which the test does not use
+   (`docs/data/stage18/pilot-look/`):
+
+   | | score | caught, a day | eaten | starved | way a tick, the hunter within 100 R |
+   |---|---|---|---|---|---|
+   | the start cell | 0.080 | 93 | 99% | 1% | 2.2 R |
+   | with the alarm | 0.350 | 5.2 | 48% | 19% | 6.1 R |
+   | bolted on | 0.343 | 2.1 | 24% | 55% | 6.4 R |
+   | grown together | 0.276 | 1.8 | 17% | 67% | 7.1 R |
+
+   Both get away better than the alarm and pay for it by starving. **The grown cell did become faster than the bolted one,**
+   as predicted, by about a tenth; and it gave up some of its swimming for it: alone, without harm or hunter, its swimmer
+   scores 0.466 where the finished one scores 0.613.
+4. **What this leaves open:** whether growing together loses here, or is only slower to learn (185 numbers against 50). One run
+   an arm says neither. More runs at 400 generations would tell how sure the order is at this budget, not whether it would
+   turn with more time.
+5. **Put to the owner:** (1, recommended) carry both pilot runs on from their checkpoints to 800 generations first, on the
+   pilot's own terms (at most $1.96 a pod, $4.40 for the launch; about $2.70 expected), and set the length of the rest by the
+   plan's rule read at 800; or (2) the other eight runs at 400 as planned, about $10, at most $13.50.
+6. **The pilot's cost:** about $2.47 (18:45 to 21:12 UTC at $0.56/h; 18:49 to 22:43 at $0.28/h), of the $4.40 agreed.
+
+**Impact:** this entry; `docs/data/stage18/run/`, `docs/data/stage18/pilot-summary.json`, `docs/data/stage18/pilot-look/`.
