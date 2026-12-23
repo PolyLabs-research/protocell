@@ -7,7 +7,7 @@ import protocell  # noqa: F401
 import numpy as np
 import pytest
 
-from experiments import stage10b, stage10e, stage14_looks, stage15_test
+from experiments import looks_pod, stage10b, stage10e, stage14_looks, stage15_test, stage17_look
 from experiments import stage10b_test as test
 from experiments import stage16_look as look
 from protocell import cell, fast
@@ -99,16 +99,23 @@ def test_the_journey_is_timed_from_the_first_daylight() -> None:
     assert j.since[2]  # it had arrived on the day it died
 
 
-def test_the_look_runs_end_to_end(tmp_path) -> None:
-    fake_runs(tmp_path)
-    base_10b, base_10e, base_14, s15, out = tmp_path / "test", tmp_path / "test10e", tmp_path / "s14", tmp_path / "s15", tmp_path / "s16"
+@pytest.fixture(scope="module")
+def records(tmp_path_factory):
+    """Every record the look reads, made up at the smoke test's sizes."""
+    root = tmp_path_factory.mktemp("records")
+    fake_runs(root)
+    base_10b, base_10e, base_14, s15 = root / "test", root / "test10e", root / "s14", root / "s15"
     test.run_parts(("bars", "cells"), base_10b, 1, True, CH2, False, split=True)
-    stage10e.run_parts(("bars", "cells"), base_10e, 1, True, CH2, runs_root=tmp_path)
+    stage10e.run_parts(("bars", "cells"), base_10e, 1, True, CH2, runs_root=root)
     stage14_looks.run_confirm(base_14, 1, True)
     fake_stage15(s15)
     stage15_test.run_parts(("cells", "held"), s15 / "test", 1, True, runs_root=s15)
-    records = {"runs": s15, "champions": s15 / "test", "written": base_14 / "confirm" / "per_start.csv", "bars": base_10b / "bars", "cells": base_10b / "cells" / "per_start.csv",
-               "held_bars": base_10e / "bars"}
+    return {"runs": s15, "champions": s15 / "test", "written": base_14 / "confirm" / "per_start.csv", "bars": base_10b / "bars", "cells": base_10b / "cells" / "per_start.csv",
+            "held_bars": base_10e / "bars"}
+
+
+def test_the_look_runs_end_to_end(tmp_path, records) -> None:
+    out = tmp_path / "s16"
     for part in ("skies", "choose", "report", "champions"):
         look.run_part(part, out, 1, True, records)
     rec = look.record_part(out, True, records)
@@ -118,3 +125,16 @@ def test_the_look_runs_end_to_end(tmp_path) -> None:
     assert set(s["skies"]) == set(look.CHAMPIONS) | {look.WRITTEN, "B14", "B11"} and set(s["families"]) == set(look.FAMILIES)
     assert s["chosen"]["family"] in look.FAMILIES and s["chosen"]["level"] in look.FAMILIES[s["chosen"]["family"]]
     assert [p["number"] for p in s["predictions"]] == list(range(1, 9)) and set(s["change"]) == set(test.TRAINED + stage10e.HELD)
+
+
+def test_both_looks_side_by_side_are_the_looks_alone(tmp_path, records) -> None:
+    """The pod's way (D135): one pool of processes for both, and every row the one each look makes by itself."""
+    assert looks_pod.run_name("looks") == "" and looks_pod.looks(3, True, tmp_path / "a16", tmp_path / "a17", records, records["runs"])
+    rows = lambda p: sorted(p.read_text().splitlines())  # noqa: E731
+    for part in ("skies", "choose", "report", "champions"):
+        look.run_part(part, tmp_path / "b16", 1, True, records)
+        assert rows(tmp_path / "a16" / part / "per_start.csv") == rows(tmp_path / "b16" / part / "per_start.csv"), part
+    assert (tmp_path / "a16" / "record" / "summary.json").exists()
+    for part in ("living", "choose", "alarms"):
+        stage17_look.run_part(part, tmp_path / "b17", 1, True, records["runs"])
+        assert rows(tmp_path / "a17" / part / "per_pool.csv") == rows(tmp_path / "b17" / part / "per_pool.csv"), part

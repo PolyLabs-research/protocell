@@ -102,18 +102,20 @@ def _say(t0: float, world: str, rows: Sequence[Mapping[str, Any]], settings: Seq
 
 
 def living_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    """The four hunters in one world, or no hunter there, or one variant of the pool at home."""
-    world, quick, what, t0 = job["world"], job["quick"], job["what"], time.time()
+    """One of the four hunters in one world, or no hunter there, or one variant of the pool at home; ``share`` (i, of), every
+    of-th pool from the i-th."""
+    world, quick, what, (i, of), t0 = job["world"], job["quick"], job["what"], job.get("share", (0, 1)), time.time()
     cfg, starts, genome = test.test_world(world, "grown", quick), pools_of(world, quick, REPORTING), champion(job["runs"])
+    starts = starts.take(range(i, len(starts), of))
     n = len(starts)
-    settings = list(HUNTERS) if what == "hunters" else [what]
     rules = Rules(**VARIANTS.get(what, {"hunters": 0} if what == NOT_ANY else {}))
-    kinds = np.repeat([HUNTERS[s] for s in settings] if what == "hunters" else [pool.SMELL], n * rules.hunters)
-    cells = len(settings) * n * rules.eaters
-    r = simulate_pools(cfg, starts.take(list(range(n)) * len(settings)), rules, light_eaters(genome, np.full(cells, NONE), np.zeros(cells)), hunters(kinds) if rules.hunters else None,
-                       seed=test.TEST_SEED)
-    rows = rows_of(world, settings, starts, cfg, r)
-    _say(t0, world, rows, settings)
+    cells = n * rules.eaters
+    if not n:
+        return []
+    r = simulate_pools(cfg, starts, rules, light_eaters(genome, np.full(cells, NONE), np.zeros(cells)),
+                       hunters(np.full(n * rules.hunters, HUNTERS.get(what, pool.SMELL))) if rules.hunters else None, seed=test.TEST_SEED)
+    rows = rows_of(world, [what], starts, cfg, r)
+    _say(t0, world, rows, [what])
     return rows
 
 
@@ -161,21 +163,26 @@ def chosen(out_root: Path) -> Dict[str, Any]:
 
 def jobs_for(part: str, out_root: Path, quick: bool, runs: Path) -> List[Dict[str, Any]]:
     if part == "living":
-        return [{"world": w, "what": what, "quick": quick, "runs": runs} for w in TRAINED for what in ("hunters", NOT_ANY)] + \
-               [{"world": "home", "what": v, "quick": quick, "runs": runs} for v in VARIANTS]
+        many = "30 light-eaters"  # the largest pools, in five shares; a pool is the same bits alone or in any batch
+        return [{"world": "home", "what": many, "share": (i, 5), "quick": quick, "runs": runs} for i in range(5)] + \
+               [{"world": w, "what": what, "quick": quick, "runs": runs} for w in TRAINED for what in tuple(HUNTERS) + (NOT_ANY,)] + \
+               [{"world": "home", "what": v, "quick": quick, "runs": runs} for v in VARIANTS if v != many]
     if part == "choose":
-        return [{"world": w, "alarms": [(a, d) for a in WRITES for d in AWAY], "which": CHOOSING, "quick": quick, "runs": runs} for w in TRAINED]
+        return [{"world": w, "alarms": [(a, d)], "which": CHOOSING, "quick": quick, "runs": runs} for w in TRAINED for a in WRITES for d in AWAY]
     pick = chosen(out_root)["away"]
-    return [{"world": w, "alarms": [(a, pick[a]) for a in WRITES], "which": REPORTING, "quick": quick, "runs": runs} for w in TRAINED]
+    return [{"world": w, "alarms": [(a, pick[a])], "which": REPORTING, "quick": quick, "runs": runs} for w in TRAINED for a in WRITES]
 
 
-def run_part(part: str, out_root: Path, workers: int, quick: bool, runs: Path = stage15.DEFAULT_OUT) -> Path:
+def run_part(part: str, out_root: Path, workers: int, quick: bool, runs: Path = stage15.DEFAULT_OUT, mapper: Any = None) -> Path:
+    """One part, over ``workers`` processes of its own, or through ``mapper`` (a pool shared with other work)."""
     jobs, out, t0 = jobs_for(part, out_root, quick, runs), out_root / part, time.time()
     fn = living_job if part == "living" else alarm_job
     manifest = build_manifest(protocol=f"stage17/{part}", settings={"part": part, "light_eater": " ".join(map(str, CHAMPION)), "hunter": "the generalist 8219", "rules": RULES.__dict__, "variants": VARIANTS,
                                                                     "choosing": list(CHOOSING), "reporting": list(REPORTING), "alarm_distances": list(AWAY), "engine": "protocell.pool on the reference's parts",
                                                                     "chosen": chosen(out_root) if part == "alarms" else None, "quick": quick}, seeds=[test.TEST_SEED], extra={"out": str(out)})
-    if workers > 1:
+    if mapper is not None:
+        results = list(mapper(fn, jobs))
+    elif workers > 1:
         with ProcessPoolExecutor(max_workers=workers) as pool_:
             results = list(pool_.map(fn, jobs))
     else:
