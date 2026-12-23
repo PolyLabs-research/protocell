@@ -1,0 +1,74 @@
+"""Stage 18's searches (experiments/stage18.py; docs/prereg/stage18.md)."""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+
+import protocell  # noqa: F401
+import numpy as np
+import pytest
+
+from experiments import stage10b, stage15, stage17_look, stage18
+from protocell import cell, keeper, pool
+from protocell.world import sample_starts
+
+FIELDS = [f.name for f in dataclasses.fields(pool.PoolResult)]
+
+
+def test_the_arms_their_seeds_and_their_steps() -> None:
+    assert stage18.SEEDS == {"eaters-bolted": (18011, 18012, 18013, 18014, 18015), "eaters-grown": (18021, 18022, 18023, 18024, 18025),
+                             "hunters-bolted": (18031, 18032, 18033, 18034, 18035), "hunters-grown": (18041, 18042, 18043, 18044, 18045)}
+    assert stage18.run_name("run:hunters-grown:3") == "run/hunters-grown-18043"
+    cfg = stage18.world("home", True)
+    steps = {arm: stage18.scales(cfg, arm, 0.02) * 0.02 for arm in stage18.ARMS}
+    assert [len(steps[a]) for a in stage18.ARMS] == [50, 185, 50, 185]
+    # a light-eater's keeper is stage 15's (32 numbers, finished) and 18 new ones; a hunter's is new whole
+    small = {a: int(np.isclose(steps[a], 0.02).sum()) for a in stage18.ARMS}
+    assert small == {"eaters-bolted": 32, "eaters-grown": 135 + 32, "hunters-bolted": 0, "hunters-grown": 135}
+    assert all(np.isclose(steps[a], 0.3).sum() + small[a] == len(steps[a]) for a in stage18.ARMS)
+    # the finished genes are the ones the start cell fills: everything the start leaves at nothing among the others is new
+    g, new = stage18.start_genome(cfg, "eaters-bolted"), np.isclose(steps["eaters-bolted"], 0.3)
+    assert np.all(g[new] == 0.0) and np.count_nonzero(g[~new]) == 32
+    with pytest.raises(SystemExit):
+        stage18.seed_for("eaters-bolted", 6)
+
+
+def test_every_search_starts_from_the_look_s_cells() -> None:
+    """Both arms' light-eaters start as stage 15's champion that cannot smell the hunter, and both arms' hunters as stage 17's
+    that smells: the same pools as the look's, bit for bit, on the reference."""
+    quick = stage18.world("home", True)
+    starts, rules = sample_starts(quick, "cave", 2, 5), dataclasses.replace(stage18.RULES, eaters=3, reach=60.0)
+    n = 2 * rules.eaters
+    champion = stage17_look.champion(stage15.DEFAULT_OUT)
+    look = pool.simulate_pools(quick, starts, rules, stage17_look.light_eaters(champion, np.full(n, pool.NONE), np.zeros(n)), stage17_look.hunters(np.full(2, pool.SMELL)), seed=6, ticks=400)
+    for wiring in ("bolted", "grown"):
+        make = lambda side: (lambda c, p: pool.Forager(c, cell.decode(c, "k-forage-" + wiring, np.repeat(stage18.start_genome(c, f"{side}-{wiring}")[None], p, axis=0))))  # noqa: E731, B023
+        mine = pool.simulate_pools(quick, starts, rules, make("eaters"), make("hunters"), seed=6, ticks=400)
+        assert all(np.array_equal(getattr(mine, f), getattr(look, f)) for f in FIELDS), wiring
+
+
+def test_a_bolted_champion_is_the_same_network_as_a_grown_genome() -> None:
+    cfg = stage18.world("spot", True)
+    lo, hi = cell.genome_ranges(cfg, "k-forage-bolted")
+    g = np.random.default_rng(1).uniform(lo, hi)
+    a, b = cell.decode(cfg, "k-forage-bolted", g[None]), cell.decode(cfg, "k-forage-grown", stage18.as_grown(cfg, "eaters-bolted", g)[None])
+    assert all(np.array_equal(getattr(a, k), getattr(b, k)) for k in ("W", "bias", "tau", "gain", "alpha", "body", "nose"))
+    assert (a.valve, a.valve2) == (b.valve, b.valve2)
+
+
+def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
+    """The light-eaters' runs, the prey chosen from them, and a hunters' run that meets it, at the smoke test's sizes."""
+    with pytest.raises(SystemExit):  # no prey yet
+        stage18.run_phase("hunters-bolted", 1, tmp_path, 1, True)
+    for arm in ("eaters-bolted", "eaters-grown"):
+        stage18.run_phase(arm, 1, tmp_path, 1, True)
+    picked = stage18.choose_prey(tmp_path)["cells"]
+    assert [c["arm"] for c in picked] == ["eaters-bolted", "eaters-grown"] and [len(c["genome"]) for c in picked] == [50, 185]
+    assert len(stage18.opponents(stage18.world("home", True), "hunters-grown", tmp_path)) == 2
+    stage18.run_phase("hunters-bolted", 1, tmp_path, 1, True)
+    m = json.loads((tmp_path / "run" / "hunters-bolted-18031" / "manifest.json").read_text())["settings"]
+    assert m["met"] == [["eaters-bolted", 18011], ["eaters-grown", 18021]] and m["searched"] == "hunters" and m["genome_length"] == 50 and m["rules"]["eaters"] == 10
+    done = {(r["arm"], r["seed"]) for r in stage18.status(tmp_path) if r["done"]}
+    assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031)}
+    assert stage10b.TRAINED == stage18.TRAINED
