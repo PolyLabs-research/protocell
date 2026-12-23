@@ -2,7 +2,7 @@
 
 **Written:** 2026-12-05, from the decisions log (D107, D110 to D113) and the data under `docs/data/stage11/`; stages 12
 and 13 added 2026-12-21 (D115 to D120, `docs/data/stage12/`, `docs/data/stage13/`); stage 14 added 2026-12-22 (D121,
-D122, `docs/data/stage14/`); stages 15 and 16 added 2026-12-23 (D123 to D133, D137, `docs/data/stage15/`,
+D122, `docs/data/stage14/`); stages 15 and 16 added 2026-12-23 (D123 to D133, D137, D140, `docs/data/stage15/`,
 `docs/data/stage16/`). It adds no result; each number is from the entry named beside it.
 
 ## The question
@@ -29,7 +29,7 @@ grown together, one network, and a master over two swimmers.
 | how good is an untouched swimmer with the exact body rule written there | 0.561 to 0.568 on the test, level with the best evolved cell (0.567) and above the typical ones | D122 |
 | does a search find and use that place when it is offered | Yes. A keeper of 32 numbers with a valve on the senses, bolted onto the untouched generalist, gives 0.575 to 0.593 in all five runs, against 0.502 for chapter 2's bolted on and 0.561 for the rule written by hand | D132 |
 | with that place, does grown together beat bolted on | No: level (+0.001). Four of five grown runs left the swimmer as it was; the fifth never used the valve and scores 0.359 | D132 |
-| why does every cell fall short under flicker | The clouds spoil the sense, not the meal: on the senses alone they cost 0.135, on the body alone 0.005, and the journey to the light takes 1.74 times as long. What would mend it is open | D137 |
+| why does every cell fall short under flicker | The clouds spoil the sense, not the meal: on the senses alone they cost 0.135, on the body alone 0.005, and the journey to the light takes 1.74 times as long. Taking a cloud's sudden jump out of the sense gives back 0.023 of the 0.060 that is lost through it, and eight of nine champions then do the bar's job in all four worlds; most of the rest is dim light lost in the sensors' noise | D137, D140 |
 
 ## 1. The first pilot: the harm from the start (D110)
 
@@ -142,8 +142,13 @@ under four skies (clouds on the senses and the body, on one of them only, and no
   half reach it, feed too little, and die at the end of the night after.
 - **The mends tried fail, and half of the test was not fair.** Four ways to change the sense were tried on the hand-written
   generalist, and none helps. But two of them also took away the steady reading by which a cell knows the dark and rests.
-  Taking out a cloud's sudden jump and nothing else is still to be tried.
-- **Of eight predictions four hold,** one of them by its letter only.
+- **A fairer test found a mend, in part** (D140). When the wall's light jumps from one tick to the next, let the level it is read
+  against jump with it. The hand-written generalist gains nothing by it, but the nine champions rise by 0.023 [+0.015,
+  +0.032] under flicker, all of them, and nothing changes in worlds without clouds. **Eight of the nine then do the bar's job
+  in all four trained worlds.** They no longer burn there.
+- **Most of what is left is dimness:** a cloud cuts the light to 0.3 and the sensors' noise stays. With the noise off, 0.009 of
+  the 0.037 is left. No rule for the level gives that back.
+- **Of eight predictions four hold,** one of them by its letter only; of the fairer test's six, two.
 
 ## What this does and does not show
 
@@ -157,7 +162,8 @@ under four skies (clouds on the senses and the body, on one of them only, and no
   are the best of the project and sit at the mean of the body rule's bars. Grown together is then level with bolted
   on, and less sure.
 - **Shown:** under flicker the clouds cost what they cost through the senses; the food they take away costs next to nothing.
-- **Not shown:** why the grown runs fail more often, here or from nothing; how to close the gap under flicker; a
+- **Not shown:** why the grown runs fail more often, here or from nothing; how to close the rest of the gap under flicker, or what a search
+  given the mend would do; a
   master or chapter 2's other wirings with this place; a valve of another form; whether another search (per-part
   steps, a larger population, more generations) would change the order; anything beyond five runs a wiring;
   criticality anywhere else in the cell, or as power laws (the networks are too small); noise put into the cell's

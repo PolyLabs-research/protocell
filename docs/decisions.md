@@ -5540,3 +5540,21 @@ Nothing was spent.
    test's are put to the owner. The test is built meanwhile, before any run is read.
 
 **Impact:** this entry. The launcher is outside the repository, as the others that start pods on the owner's word are.
+
+## D140 — Stage 16's amendment A1, read: taking out a cloud's sudden jump mends the evolved cells, in part
+
+**Date:** 2026-12-23  
+**Why:** D137, item 5: the first test of the mends also took away the night. The amendment (`docs/prereg/stage16.md` §12) ran here,
+free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
+1. **One change to the sense mends the nine champions under flicker:** when the wall's mean light jumps from one tick to the
+   next, the level it is read against jumps with it. They rise by 0.023 [+0.015, +0.032], all nine of them, and by 0.022 in the
+   held-back sweep with flicker. In worlds without clouds nothing changes at all.
+2. **Eight of the nine then do the bar's job in all four trained worlds.** Two did before.
+3. **The rest is mostly dim light lost in the sensors' noise:** with the noise off, 0.009 is left of the 0.037. That no rule
+   for the level gives back.
+4. **On the written generalist, which the level was chosen on, it gains only 0.006.** By the plan's rule no family works there.
+5. **Predictions:** two of six hold.
+6. **What it is not:** a cell that evolved it. The change is written by hand, one number, at the sense. Whether a search given
+   it would do better still needs pods and the owner's word. Stage 18's cells do not have it.
+
+**Impact:** this entry; `docs/prereg/stage16.md` §13; `docs/data/stage16/jump/`; `docs/chapter3.md` §8; `README.md`.

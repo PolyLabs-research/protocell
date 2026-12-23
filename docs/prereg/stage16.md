@@ -245,3 +245,60 @@ written generalist in the nine worlds.
 
 **The build:** `experiments/stage16_jump.py` (parts choose, report, champions, read) and its test. The data under
 `docs/data/stage16/jump/`, committed before it is read.
+
+## 13. Outcome of A1 (read 2026-12-23, D140)
+
+Run on this machine (code `8923716`, a clean tree; committed unread as `e948cdd`). What is marked *after the reading* was not
+planned.
+
+### On the written generalist: next to nothing
+
+| family | level chosen | flicker | share of the gap closed | elsewhere |
+|---|---|---|---|---|
+| jump | 0.6 | +0.006 [−0.001, +0.014] | 0.08 | 0.000: it never acts where there are no clouds |
+| limit by day | 0.4 | −0.005 [−0.014, +0.002] | −0.07 | 0.000 |
+| ignore by day | 0.2 | +0.000 [−0.004, +0.005] | 0.01 | −0.001 or less |
+
+By §5's rule none works.
+
+### On the nine champions: a real mend, and not the whole of it
+
+*The mend* (jump, 0.6), untouched, on cells it was not chosen on:
+
+| | change of the nine | |
+|---|---|---|
+| flicker | **+0.023 [+0.015, +0.032]** | 0.550 to 0.573; all nine rise |
+| sweep and flicker (held back) | +0.022 [+0.014, +0.030] | |
+| slow clouds (held back) | +0.008 [+0.003, +0.013] | |
+| the six worlds without clouds | 0.000 | the same lives bit for bit |
+
+**With it eight of the nine do the bar's job in all four trained worlds,** where two did (the ninth, valve-bolted 15014, stops
+at 0.89 of the gap under flicker).
+
+### What is left *(after the reading)*
+
+The nine, on the same starts:
+
+| | with the sensors' noise | without it |
+|---|---|---|
+| flicker as it is | 0.550 | 0.579 |
+| the jump taken out | 0.573 | 0.606 |
+| the clouds on the body only | 0.610 | 0.615 |
+
+- **The jump is what burns them:** without it 0.3% of the lives burn, where 3.1% did.
+- **Most of the rest is dimness lost in noise.** With the jump out, 0.037 is left to the clouds' hold on the senses; with the
+  noise off as well, 0.009. A cloud cuts the light to 0.3 and the noise stays as it was. The cells still take 1.32 hours to the
+  light, against 0.83, and 8.8% still starve. No rule for the level can give that back.
+
+### The predictions
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | the jump works and is the best family, its levels within 0.01 of one another | **fails**: the best family, and within 0.002, but it closes 0.08 of the written generalist's gap |
+| 2 | the limit by day closes less than half | **holds**: −0.07 |
+| 3 | ignoring by day closes some, between the two | **holds**, barely: 0.01 |
+| 4 | the nine rise by 0.04, eight of them do, five do the bar's job everywhere | **fails** by its first clause: 0.023; nine rise, eight do the job |
+| 5 | mended, they come within 0.015 of their score with the clouds on the body only | **fails**: 0.037 short |
+| 6 | the nine rise by 0.02 in both held-back worlds with clouds and stay within 0.01 elsewhere | **fails**: 0.022 and 0.008; 0.000 elsewhere |
+
+Two of six hold. I took the clouds for a jump and nothing else.
