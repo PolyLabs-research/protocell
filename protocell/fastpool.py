@@ -42,6 +42,7 @@ BIRTHS = 512  # newborns' places drawn at first; more are drawn if a pool needs 
 Q_X, Q_Y, Q_HEADING, Q_ENERGY, Q_DAMAGE, Q_LEVEL, Q_LEVEL2, Q_NEW, Q_FIRST, Q_FITNESS, Q_CAUSE, Q_DEATH, Q_EFFORT, N_STATE = range(14)
 # a pool's counts, in ``count``
 N_CATCHES, N_BY_DAY, N_RESERVE, N_BURNT, N_STARVED, N_HUNTERS, N_BORN, N_COUNT = range(8)
+WATCH_EATERS, WATCH_HUNTERS = 1, 2  # whose first cells a pool may be stopped for
 # the rules a pool reads, in ``rule``
 R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA, R_HALF_NIGHT, R_AT_SUNRISE, R_RISE, N_RULE = range(11)
 
@@ -89,11 +90,12 @@ def _read(sensed, k, level, new, floor, level_floor, tau, out, x):
 
 
 @njit(nogil=True, cache=True)
-def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno, Wt, bias, tau, body, nose, gain, alpha, sin_alpha, theta, sched, noise1, noise2, turn, births,
+def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule, geno, Wt, bias, tau, body, nose, gain, alpha, sin_alpha, theta, sched, noise1, noise2, turn, births,
           state, y, o, count):
     """Ticks ``t0`` to ``t1`` of one pool, its luck's stretch beginning at tick ``at``. Cells 0 to n - 1 are the
     light-eaters, the rest the hunters. Returns the tick it stopped at: ``t1``, or an earlier one when the newborns' places ran
-    out (the tick is then done, and the caller draws more)."""
+    out (the tick is then done, and the caller draws more); or -1 when none is left of the first cells of the side it watches
+    (``WATCH_EATERS``, ``WATCH_HUNTERS``; 0 watches none)."""
     c = n + h
     v_max, omega_max, clamp_radius, falloff, c0, c1 = consts[C_VMAX], consts[C_OMEGA], consts[C_CLAMP], consts[C_FALLOFF], consts[C_C0], consts[C_C1]
     damage_at, damage_rate, repair, overflow_harm = consts[C_DAMAGE_AT], consts[C_DAMAGE_RATE], consts[C_REPAIR], consts[C_OVERFLOW]
@@ -234,6 +236,12 @@ def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno,
                     state[a, Q_EFFORT] = state[a, Q_EFFORT] + beaten[a]
             if dead[a]:
                 count[N_HUNTERS] += 1.0
+        if watch != 0:
+            left = 0.0
+            for a in range(0 if watch == WATCH_EATERS else n, n if watch == WATCH_EATERS else c):
+                left += state[a, Q_FIRST]
+            if left == 0.0:
+                return -1
         # every dead cell's place is a newborn's
         for a in range(c):
             if dead[a]:
@@ -323,7 +331,7 @@ def _log(x):
 
 
 @njit(nogil=True, cache=True, error_model="numpy", fastmath=LOOSE)
-def _swift(t0, t1, at, n, h, N, day, phase, consts, rule, geno, Ws, Wk, bias, rate, on_energy, on_damage, on_near, gain, sin_alpha, cta, sta, ct, st, sched, noise1, noise2, turn, births,
+def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, bias, rate, on_energy, on_damage, on_near, gain, sin_alpha, cta, sta, ct, st, sched, noise1, noise2, turn, births,
            state, y, o, count):
     """``_pool`` for the searches, tick for tick. ``Ws`` ``(G, 24, 24)`` and ``Wk`` ``(G, 5, 8)`` are the weights among the
     swimmer's neurons and among the keeper's, from row to column; the keeper's weights from what it is told are rows of 8, and
@@ -502,6 +510,12 @@ def _swift(t0, t1, at, n, h, N, day, phase, consts, rule, geno, Ws, Wk, bias, ra
                     state[a, Q_EFFORT] += beaten[a]
             if dead[a]:
                 count[N_HUNTERS] += 1.0
+        if watch != 0:
+            left = 0.0
+            for a in range(0 if watch == WATCH_EATERS else n, n if watch == WATCH_EATERS else c):
+                left += state[a, Q_FIRST]
+            if left == 0.0:
+                return -1
         # every dead cell's place is a newborn's
         for a in range(c):
             if dead[a]:
@@ -558,9 +572,10 @@ def _arrays(cfg: Config, eaters: Params, hunters: Optional[Params], strict: bool
 
 
 def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Params, hunters: Optional[Params], teams: Sequence[Team], *, seed: int, ticks: Optional[int] = None,
-              strict: bool = False, stretch: int = STRETCH) -> Tuple[PoolResult, np.ndarray]:
+              strict: bool = False, stretch: int = STRETCH, watch: int = 0) -> Tuple[PoolResult, np.ndarray]:
     """Every team's pool on start ``row``, all with the same luck. Returns ``protocell.pool.PoolResult``, a row a team, and the
-    first cells' mean beat ``(teams, cells)``."""
+    first cells' mean beat ``(teams, cells)``. With ``watch`` a pool stops when the last first cell of that side has died: its
+    scores and ends are then settled, and only they are right; the other side's and the whole pool's counts stop there too."""
     if starts.kind != "cave" or cfg.sense_contrast != 1.0 or cfg.sensing != "relative" or cfg.cloud_on != "both":
         raise ValueError("the shared pool is the cave's, its light and clouds as they are, its cells sensing relative light")
     n, h, N, one = rules.eaters, rules.hunters, cfg.n_wall, starts.take([row])
@@ -592,21 +607,24 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
     state[:, :n, Q_ENERGY], state[:, n:, Q_ENERGY], state[:, :, Q_NEW], state[:, :, Q_FIRST], state[:, :, Q_DEATH] = start_reserve(cfg, one.phase)[0], rules.hunter_start, 1.0, 1.0, -1.0
     o = np.full(y.shape, 0.5)
     o[:, :, :m] = 1.0 / (1.0 + np.exp(-np.clip(bias[geno], -500.0, 500.0)))
-    valve, valve2 = int(eaters.valve), int(eaters.valve2)
+    valve, valve2, going = int(eaters.valve), int(eaters.valve2), np.ones(k, dtype=bool)
     for t0 in range(0, T, stretch):
+        if not going.any():
+            break
         t1 = min(t0 + stretch, T)
         draw = lambda name, per, sd: (np.stack([g.standard_normal((t1 - t0, *per)) for g in streams[name]], axis=1) * sd if sd > 0 else np.zeros((t1 - t0, c, *per)))  # noqa: E731
         noise1, noise2, turn = draw(STREAM_SENSORS, (N,), cfg.sensor_noise_sd), draw(STREAM_SCENT, (N,), cfg.sensor_noise_sd), draw(STREAM_MOTION, (), cfg.rotation_noise_sd)
-        for w in range(k):
+        for w in np.flatnonzero(going):
             t = t0
-            while t < t1:
+            while 0 <= t < t1:
                 if births.shape[0] - int(count[w, N_BORN]) < c:
                     births = np.concatenate([births, np.array([_place(places, cfg) for _ in range(BIRTHS)])])
                 rest = (sched, noise1, noise2, turn, births, state[w], y[w], o[w], count[w])
                 if strict:
-                    t = _pool(t, t1, t0, n, h, N, m, valve, valve2, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
+                    t = _pool(t, t1, t0, n, h, N, m, watch, valve, valve2, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
                 else:
-                    t = _swift(t, t1, t0, n, h, N, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
+                    t = _swift(t, t1, t0, n, h, N, watch, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
+            going[w] = t >= 0
     e, u = state[:, :n], state[:, n:]
     ints = lambda j: count[:, j].astype(np.int64)  # noqa: E731
     result = PoolResult(e[:, :, Q_FITNESS] / T, e[:, :, Q_FIRST] != 0.0, e[:, :, Q_CAUSE].astype(np.int64), e[:, :, Q_DEATH].astype(np.int64), u[:, :, Q_FITNESS] / T, u[:, :, Q_FIRST] != 0.0,

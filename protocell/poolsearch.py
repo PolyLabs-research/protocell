@@ -46,7 +46,8 @@ def score(cfg: Config, mode: str, genomes: np.ndarray, starts: Starts, row: int,
     k, n = len(genomes), against.rules.eaters
     foe = 0 if theirs is None else (int(starts.index[row]) - 1) % len(theirs)
     teams = [fastpool.Team(i, foe) if eaters else fastpool.Team(foe, i) for i in range(k)]
-    r, beat = fastpool.run_pools(cfg, starts, row, against.rules, mine if eaters else theirs, theirs if eaters else mine, teams, seed=seed)
+    r, beat = fastpool.run_pools(cfg, starts, row, against.rules, mine if eaters else theirs, theirs if eaters else mine, teams, seed=seed,
+                                 watch=fastpool.WATCH_EATERS if eaters else fastpool.WATCH_HUNTERS)  # once its last first cell is dead a pool's score is settled
     fitness, lasted = (r.eater_fitness, r.eater_survived) if eaters else (r.hunter_fitness, r.hunter_survived)
     return {"fitness": fitness.mean(axis=1), "survived": lasted.mean(axis=1), "mean_beat": (beat[:, :n] if eaters else beat[:, n:]).mean(axis=1),
             "light_soaked": np.full(k, np.nan)}  # not kept in a pool; the searches do not read it

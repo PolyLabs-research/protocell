@@ -129,6 +129,21 @@ def test_the_searches_kernel_keeps_to_the_exact_one(compiled, name) -> None:
     assert happened.min() > 5
 
 
+@pytest.mark.parametrize("strict", (True, False))
+def test_a_pool_stopped_when_its_score_is_settled_has_the_same_score(compiled, strict) -> None:
+    cfg, starts = test.test_world("home", "grown", True), test.starts_for("home", True)[1]
+    p = cell.decode(cfg, MODE, genomes(cfg, 4, 3))
+    teams, k = [fastpool.Team(i, 3 - i) for i in range(4)], dict(seed=7, ticks=900, strict=strict, stretch=170)
+    rules = pool.Rules(eaters=3, hunters=1, reach=900.0, hunter_start=0.004, passed=0.002)
+    whole, beat = fastpool.run_pools(cfg, starts, 0, rules, p, p, teams, **k)
+    settled = 0
+    for watch, mine, cols in ((fastpool.WATCH_EATERS, ("eater_fitness", "eater_survived", "eater_cause", "eater_death"), slice(0, 3)), (fastpool.WATCH_HUNTERS, ("hunter_fitness", "hunter_survived", "hunter_death"), slice(3, 4))):
+        cut, cut_beat = fastpool.run_pools(cfg, starts, 0, rules, p, p, teams, watch=watch, **k)
+        assert all(np.array_equal(getattr(cut, f), getattr(whole, f)) for f in mine) and np.array_equal(cut_beat[:, cols], beat[:, cols])
+        settled += int((cut.born < whole.born).sum())
+    assert settled > 0  # some pools were stopped
+
+
 def test_compiled_from_nothing_the_pool_first_it_is_the_same(tmp_path) -> None:
     """A fresh machine compiles the pool's kernel first and the exponential on the way: the exponential must not take on the
     kernel's leave to reorder sums (it once did, and was wrong by up to 41%)."""
