@@ -1,0 +1,84 @@
+{
+ "command": "/root/protocell/experiments/looks_pod.py --phase looks --workers 8",
+ "created_at": "2026-12-23T16:39:12+00:00",
+ "git": {
+  "branch": "stage17",
+  "dirty": false,
+  "sha": "045c67fccd62120519ad674c425fb7f81fec3e1c"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage17/living",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.12.3",
+  "release": "6.8.0-147-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage17/living",
+ "seeds": [
+  95
+ ],
+ "settings": {
+  "alarm_distances": [
+   150.0,
+   400.0
+  ],
+  "choosing": [
+   1,
+   25
+  ],
+  "chosen": null,
+  "engine": "protocell.pool on the reference's parts",
+  "hunter": "the generalist 8219",
+  "light_eater": "valve-bolted 15012",
+  "part": "living",
+  "quick": false,
+  "reporting": [
+   51,
+   100
+  ],
+  "rules": {
+   "eaters": 10,
+   "hunter_start": 0.5,
+   "hunters": 1,
+   "passed": 0.1,
+   "reach": 2.0,
+   "scent_peak": 10.0,
+   "scent_range": 300.0
+  },
+  "variants": {
+   "3 light-eaters": {
+    "eaters": 3
+   },
+   "30 light-eaters": {
+    "eaters": 30
+   },
+   "scent 100 R": {
+    "scent_range": 100.0
+   },
+   "scent 600 R": {
+    "scent_range": 600.0
+   }
+  }
+ },
+ "timing": {
+  "wall_seconds": 1491.0139486789703,
+  "workers": 8
+ }
+}

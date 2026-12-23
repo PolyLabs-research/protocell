@@ -5483,3 +5483,44 @@ Nothing was spent.
    and none of them changes now.
 
 **Impact:** this entry. The launcher is outside the repository, as the others that start pods on his word are.
+
+## D137 — Stage 16's look at flicker, read: the clouds act through the senses, and my mends took away the night
+
+**Date:** 2026-12-23  
+**Why:** the look planned in `docs/prereg/stage16.md` ran on the pod of D136 beside stage 17's. Its data was committed unread
+(`68ee022`). The outcome in full: its §11.
+1. **The loss is the senses'.** Against a clear sky the nine champions lose 0.065 to the clouds. With the clouds on the
+   senses only they lose 0.135, on the body only 0.005. The journey to the light takes 1.74 times as long, and all of that is
+   the senses'.
+2. **The clouds also shield.** On the senses alone they burn 28% of the lives; in the world as it is the same clouds shade
+   the body, and 3% burn.
+3. **No mend worked, and half of the test was not fair.** I had taken the wall-wide reading for a change. In the dark it is a
+   steady −0.38, and the cell rests by it, so my limits below that took away the night. With the night left alone the same
+   limits cost nothing at home. What a cloud's sudden jump costs, and whether taking it out mends the sense, is still open.
+4. **Predictions:** four of eight hold, and one of the four is empty (the bar's flicker settings burn it under a clear sky,
+   so its "loss" compares nothing).
+5. **Next for flicker:** a second, free look, here, at mends that leave the dark alone (an amendment, A1, with its own
+   predictions before it is built).
+
+**Impact:** this entry; `docs/prereg/stage16.md` §11; `docs/data/stage16/summary.json`; `docs/chapter3.md` §8.
+
+## D138 — Stage 17's look at a second lifeform, read: hunting is a living, and the light-eaters can get away
+
+**Date:** 2026-12-23  
+**Why:** the look planned in `docs/prereg/stage17.md`, on the same pod. The outcome in full: its §12.
+1. **Hunting is a living, with a nose.** The same cell, smelling the light-eaters instead of sensing the light, lives out
+   88% of its lives at home, 84% under flicker, 92% when shaded and 50% under the circling spot. Told nothing, or lying
+   still, it never does.
+2. **The light-eaters as they are stand no chance:** 97% to 100% of those a pool begins with are eaten.
+3. **They can get away,** in all four worlds, if they turn from the hunter's scent when it is within 400 R and stop attending
+   to the light meanwhile: the catches fall to 5% to 9% and their score rises from 0.092 to 0.362 (0.593 with no hunter).
+   The hunter then starves every time.
+4. **Where the alarm enters decides again, more narrowly than I thought.** The same scent on top of the light works at home
+   only: the light wins. So a light-eater needs both of the forager's valves at once.
+5. **Predictions:** three of eight hold.
+6. **What follows, as agreed in D135:** stage 18, each side evolved against the other's finished part, light-eaters first.
+   Its plan, with predictions and exact terms, goes to the owner before any pod.
+7. **The pod's cost:** up from 16:36 to 17:56 UTC at $0.28/h, about $0.37 of the $1.40 agreed (D135, D136). Nothing was
+   spent on failed starts.
+
+**Impact:** this entry; `docs/prereg/stage17.md` §12; `docs/data/stage17/summary.json`; `docs/chapter4.md`.

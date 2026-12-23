@@ -125,3 +125,72 @@ terms come before any launch.
 The owner's word on §2: "Let's keep it the same cell for now, continue as suggested". The rules stand as proposed. On his
 word too the look runs on a pod beside stage 16's, its work cut into smaller jobs (one hunter, or one alarm, at a time);
 a pool is the same bits in any batch. Everything else stands as written.
+
+## 12. Outcome (read 2026-12-23, D138)
+
+The data is the pod's (code `045c67f`, a clean tree; committed unread as `68ee022`): 2,800 pools. **Checks:** in every pool
+the births equal the deaths. In all 371 pools whose hunter caught nothing, the light-eaters scored are exactly those of the
+pool without a hunter. What is marked *after the reading* was not planned.
+
+### Is it a living?
+
+Fifty pools a world; ten light-eaters that cannot smell the hunter.
+
+| | the hunter that smells: lives that last, score | catches a day | the one that goes for the light | told nothing, or lying still | the light-eaters' score: no hunter, with it |
+|---|---|---|---|---|---|
+| home | 88%, 0.705 | 80 | 66%, 94 a day | 0% | 0.618, 0.080 |
+| flicker | 84%, 0.641 | 52 | 60%, 47 a day | 0% | 0.559, 0.084 |
+| spot | 50%, 0.348 | 25 | 40%, 19 a day | 0% | 0.561, 0.144 |
+| shaded | 92%, 0.764 | 203 | 76%, 240 a day | 0% | 0.636, 0.060 |
+
+At home, the hunter that smells: 3 light-eaters, 78% last, 30 catches a day; 30 light-eaters, 90%, 219; a scent of 100 R,
+98%, 80; of 600 R, 88%, 61.
+
+- **Yes, with a nose, in three of the four worlds.** Under the circling spot it is an even chance.
+- **The light-eaters as they are stand none:** 97% to 100% of those scored are eaten.
+- **How far the scent reaches hardly matters** between 100 and 600 R. Farther is no better.
+- **The hunter's danger is its first night** *(after the reading)*: 43 of the 200 smelling hunters starve, and 28 of those
+  began between sunset and midnight (60 of the 200 did). They start on half a reserve and die 7 to 14 hours later, except
+  under the spot, where some last a day and more.
+
+### Can the light-eaters get away?
+
+Every write did better with the alarm from 400 R than from 150 R. The light-eaters' score, and the share of the catches
+that is left:
+
+| write | home | flicker | spot | shaded | works in |
+|---|---|---|---|---|---|
+| (no alarm) | 0.080 | 0.084 | 0.144 | 0.060 | |
+| leave | 0.236 (0.17) | 0.215 (0.28) | 0.216 (0.52) | 0.092 (0.23) | home, flicker |
+| shut | 0.199 (0.21) | 0.186 (0.34) | 0.192 (0.54) | 0.152 (0.12) | home, flicker, shaded |
+| **flee** | **0.409 (0.06)** | **0.362 (0.09)** | **0.400 (0.07)** | **0.276 (0.05)** | **all four** |
+| both | 0.188 (0.24) | 0.158 (0.42) | 0.240 (0.52) | 0.059 (1.00) | home |
+
+- **Yes, if they turn from the hunter's scent early and stop attending to the light while they do.** Over the four worlds
+  they then score 0.362, against 0.092 unaware and 0.593 with no hunter. The hunter starves in all 200 pools.
+- **Keeping the light spoils it.** *Both* adds the same scent on top of the light, and the light wins. When shaded, where
+  the cell's own shade makes the light's difference across the wall large, it changes nothing at all.
+- So each side has something to gain and neither has it won: §1's condition for a contest worth evolving.
+
+### The predictions
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | the smelling hunter lives out 90% of its lives in every world; told nothing or lying still it starves | **fails**: 88%, 84%, 50%, 92%; the second half holds (0% last) |
+| 2 | the one that goes for the light starves in at least 20%, nine in ten of them in a night | **fails**: 24% to 60% starve, but 80% of them in a night |
+| 3 | at least 90% of the light-eaters are eaten, and they score under 0.10 | **fails**: 97% to 100% are eaten; under the spot they score 0.144 |
+| 4 | with 3 light-eaters it lives out 75%, and a scent of 100 R catches less than 300 | **fails**: 78%, but 80.4 catches a day against 80.3 |
+| 5 | flee and both work everywhere, leave and shut nowhere | **fails**: only flee works everywhere; both at home only; leave in two worlds, shut in three |
+| 6 | 400 R is chosen for flee and both | **holds** |
+| 7 | with its best alarm the light-eater scores 0.30 to 0.50 | **holds**: 0.362 |
+| 8 | against it the hunter starves in at least three-quarters of its lives | **holds**: in all of them |
+
+Three hold, five fail. I was wrong most about the place: I expected the scent to work wherever it reached the wall, and it
+works only in the light's stead.
+
+### What it means for stage 18
+
+- The forager's two valves are both needed: to flee, a cell must shut its food's and reverse the other's at once.
+- 400 R was the farther of the two distances tried, so the best may be farther still.
+- The hunter as it stands loses to a light-eater that flees. Whether a hunter can be evolved that does not is the
+  question of stage 18's second half.

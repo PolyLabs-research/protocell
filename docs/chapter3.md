@@ -1,9 +1,9 @@
-# Chapter 3, so far: both systems grown from nothing, criticality, where a signal can act, and the second system given the senses (stages 11 to 15)
+# Chapter 3, so far: both systems grown from nothing, criticality, where a signal can act, the second system given the senses, and flicker (stages 11 to 16)
 
 **Written:** 2026-12-05, from the decisions log (D107, D110 to D113) and the data under `docs/data/stage11/`; stages 12
 and 13 added 2026-12-21 (D115 to D120, `docs/data/stage12/`, `docs/data/stage13/`); stage 14 added 2026-12-22 (D121,
-D122, `docs/data/stage14/`); stage 15 added 2026-12-23 (D123 to D132, `docs/data/stage15/`). It adds no result; each
-number is from the entry named beside it.
+D122, `docs/data/stage14/`); stages 15 and 16 added 2026-12-23 (D123 to D133, D137, `docs/data/stage15/`,
+`docs/data/stage16/`). It adds no result; each number is from the entry named beside it.
 
 ## The question
 
@@ -29,6 +29,7 @@ grown together, one network, and a master over two swimmers.
 | how good is an untouched swimmer with the exact body rule written there | 0.561 to 0.568 on the test, level with the best evolved cell (0.567) and above the typical ones | D122 |
 | does a search find and use that place when it is offered | Yes. A keeper of 32 numbers with a valve on the senses, bolted onto the untouched generalist, gives 0.575 to 0.593 in all five runs, against 0.502 for chapter 2's bolted on and 0.561 for the rule written by hand | D132 |
 | with that place, does grown together beat bolted on | No: level (+0.001). Four of five grown runs left the swimmer as it was; the fifth never used the valve and scores 0.359 | D132 |
+| why does every cell fall short under flicker | The clouds spoil the sense, not the meal: on the senses alone they cost 0.135, on the body alone 0.005, and the journey to the light takes 1.74 times as long. What would mend it is open | D137 |
 
 ## 1. The first pilot: the harm from the start (D110)
 
@@ -128,6 +129,22 @@ first neuron; nothing else crosses between the keeper and the swimmer. Two arms,
 - **Of seven predictions five hold.** The two that fail: the search beat the hand-written rule by more than I allowed,
   and one grown run's swimmer did not stay a swimmer.
 
+## 8. Where the light is lost under flicker (stage 16; D133, D137)
+
+A free look at cells already made: the nine champions that use their valve, the hand-written generalist and the two rules,
+under four skies (clouds on the senses and the body, on one of them only, and none).
+
+- **The loss is the senses'.** Against a clear sky the nine lose 0.065 [0.048, 0.084]. With the clouds on the senses only
+  they lose 0.135; on the body only, 0.005. They take 1.44 hours to reach the light, against 0.83 under a clear sky.
+- **The clouds also shield.** On the senses only, 28% of the lives burn, in a clear sky's light: a cell whose sense keeps
+  jumping cannot hold its distance. In the world as it is the same clouds shade the body, and 3% burn.
+- **Those that starve** began in 19 of the 100 starts. About half die in the morning before they reach the light; the other
+  half reach it, feed too little, and die at the end of the night after.
+- **The mends tried fail, and half of the test was not fair.** Four ways to change the sense were tried on the hand-written
+  generalist, and none helps. But two of them also took away the steady reading by which a cell knows the dark and rests.
+  Taking out a cloud's sudden jump and nothing else is still to be tried.
+- **Of eight predictions four hold,** one of them by its letter only.
+
 ## What this does and does not show
 
 - **Shown:** in this cell, world and search, building both systems together from the start gives worse cells than
@@ -139,6 +156,7 @@ first neuron; nothing else crosses between the keeper and the swimmer. Two arms,
 - **Shown:** offered that place, a search finds and uses it, better than the rule written by hand; the cells it gives
   are the best of the project and sit at the mean of the body rule's bars. Grown together is then level with bolted
   on, and less sure.
+- **Shown:** under flicker the clouds cost what they cost through the senses; the food they take away costs next to nothing.
 - **Not shown:** why the grown runs fail more often, here or from nothing; how to close the gap under flicker; a
   master or chapter 2's other wirings with this place; a valve of another form; whether another search (per-part
   steps, a larger population, more generations) would change the order; anything beyond five runs a wiring;
@@ -149,5 +167,5 @@ first neuron; nothing else crosses between the keeper and the swimmer. Two arms,
 
 Stage 11: the first pilot $0.58; the amended pilot $2.31; the other thirteen runs about $11.40; the test $0.60. Stage
 12 ran here. Stage 13: the pilot about $1.50, the other eighteen runs about $14, the test about $1.10. Stage 14 ran
-here. Stage 15: $6.71 (the pilot $0.85, the other eight runs $4.80, the last pod's three launches $1.06), against $5.32
+here. Stage 16 ran on one pod beside stage 17's look (chapter 4), about $0.37 for both. Stage 15: $6.71 (the pilot $0.85, the other eight runs $4.80, the last pod's three launches $1.06), against $5.32
 first stated: the second launch overspent its stated worst by $1.44 (D126). Every launch agreed first.

@@ -1,0 +1,105 @@
+{
+ "command": "/root/protocell/experiments/looks_pod.py --phase looks --workers 8",
+ "created_at": "2026-12-23T16:39:12+00:00",
+ "git": {
+  "branch": "stage17",
+  "dirty": false,
+  "sha": "045c67fccd62120519ad674c425fb7f81fec3e1c"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage16/skies",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.12.3",
+  "release": "6.8.0-147-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage16/skies",
+ "seeds": [
+  95,
+  97
+ ],
+ "settings": {
+  "champions": [
+   "valve-bolted 15011",
+   "valve-bolted 15012",
+   "valve-bolted 15013",
+   "valve-bolted 15014",
+   "valve-bolted 15015",
+   "valve-grown 15021",
+   "valve-grown 15022",
+   "valve-grown 15023",
+   "valve-grown 15025"
+  ],
+  "chosen": null,
+  "engine": "the reference (protocell.sim.simulate)",
+  "families": {
+   "gain": [
+    0.25,
+    0.5,
+    2.0,
+    4.0
+   ],
+   "ignore": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "limit": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "memory": [
+    3.0,
+    5.0,
+    20.0,
+    40.0,
+    80.0
+   ]
+  },
+  "near": 600.0,
+  "part": "skies",
+  "quick": false,
+  "rules": [
+   "B14",
+   "B11"
+  ],
+  "skies": {
+   "as it is": {},
+   "body only": {
+    "cloud_on": "body"
+   },
+   "clear": {
+    "cloud_shade": 1.0
+   },
+   "senses only": {
+    "cloud_on": "senses"
+   }
+  },
+  "written": "8219 written"
+ },
+ "timing": {
+  "wall_seconds": 1165.8029010295868,
+  "workers": 8
+ }
+}
