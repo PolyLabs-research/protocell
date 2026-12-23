@@ -590,11 +590,17 @@ class Network(Controller):
         self.level = self.level + (mean - self.level) / self.adapt_tau
         return out
 
+    def told(self, drive: np.ndarray) -> np.ndarray:
+        """What the wall takes in, just before it does: the reading past the valve, unchanged. A cell in a shared pool may be
+        told something else (``protocell.pool``)."""
+        return drive
+
     def beats(self, sensed: np.ndarray, tick: int) -> np.ndarray:
         drive = self.relative_input(sensed) if self.relative else sensed
         if self.params.valve is not None:  # stage 15: the keeper's first neuron, as it stood after the tick before
             m = self.output[:, self.params.valve]
             drive = drive * np.minimum(np.maximum(3.0 - 4.0 * m, -1.0), 1.0)[:, None]
+        drive = self.told(drive)
         self.sensory[:, :self.n_wall] = self.params.gain[:, None] * drive
         second = self.params.wall2
         if second is not None:  # the master's cell: a second swimmer senses the same light

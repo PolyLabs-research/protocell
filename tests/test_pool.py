@@ -1,0 +1,107 @@
+"""The shared pool (protocell/pool.py; docs/prereg/stage17.md §2, §6)."""
+
+from __future__ import annotations
+
+import json
+
+import protocell  # noqa: F401
+import numpy as np
+import pytest
+
+from experiments import stage10b, stage15
+from experiments import stage10b_test as test
+from protocell import cell, pool
+from protocell.energy import start_reserve
+from protocell.evolve import NOISE_CELL_ID
+from protocell.sim import BURNT, simulate
+
+GENOME = np.asarray(json.loads((stage15.DEFAULT_OUT / stage15.run_dir("valve-bolted", 2) / "champion.json").read_text())["genome"], dtype=np.float64)
+
+
+def world(name: str):
+    return test.test_world(name, "valve-bolted", True)
+
+
+def eaters(write: int = pool.NONE, alarm: float = 0.0):
+    return lambda c, p: pool.Eater(c, cell.decode(c, "k-valve-bolted", np.repeat(GENOME[None], p, axis=0)), np.full(p, write), np.full(p, alarm))
+
+
+def hunters(kind: int = pool.SMELL):
+    return lambda c, p: pool.Hunter(c, cell.decode(c, "fourier1", np.repeat(stage10b.reference_genome()[None], p, axis=0)), np.full(p, kind))
+
+
+@pytest.mark.parametrize("name", test.TRAINED)
+def test_a_pool_of_one_is_the_studys_life(name) -> None:
+    cfg, starts = world(name), test.starts_for(name, True)[1]
+    r = simulate(cfg, starts, {"controller": "network", "mode": "k-valve-bolted", "genomes": np.repeat(GENOME[None], len(starts), axis=0)}, seed=test.TEST_SEED,
+                 cell_ids=[NOISE_CELL_ID] * len(starts))
+    p = pool.simulate_pools(cfg, starts, pool.Rules(eaters=1, hunters=0), eaters(), None, seed=test.TEST_SEED)
+    assert np.array_equal(p.eater_fitness[:, 0], r.fitness) and np.array_equal(p.eater_survived[:, 0], r.survived)
+    assert np.array_equal(p.eater_cause[:, 0], r.death_cause) and np.array_equal(p.eater_death[:, 0], r.death_tick)
+
+
+def test_a_hunter_that_cannot_reach_changes_nothing() -> None:
+    cfg, starts = world("home"), test.starts_for("home", True)[1]
+    alone = pool.simulate_pools(cfg, starts, pool.Rules(eaters=4, hunters=0), eaters(), None, seed=9)
+    beside = pool.simulate_pools(cfg, starts, pool.Rules(eaters=4, hunters=2, reach=0.0), eaters(), hunters(), seed=9)
+    assert np.array_equal(alone.eater_fitness, beside.eater_fitness) and np.array_equal(alone.eater_death, beside.eater_death) and not beside.catches.any()
+    lone = pool.simulate_pools(cfg, starts.take([2]), pool.Rules(eaters=4, hunters=2, reach=40.0), eaters(pool.FLEE, 3.0), hunters(), seed=9)  # a pool alone is the pool in its batch
+    batch = pool.simulate_pools(cfg, starts, pool.Rules(eaters=4, hunters=2, reach=40.0), eaters(pool.FLEE, 3.0), hunters(), seed=9)
+    for k in ("eater_fitness", "eater_cause", "eater_death", "hunter_fitness", "hunter_death", "catches", "eaten_reserve", "born"):
+        assert np.array_equal(getattr(lone, k)[0], getattr(batch, k)[2]), k
+
+
+def test_the_scent_is_the_sum_of_every_cells() -> None:
+    rng, rules = np.random.default_rng(1), pool.Rules()
+    x, y, sources = rng.uniform(-900, 900, (2, 3, 16)), rng.uniform(-900, 900, (2, 3, 16)), rng.uniform(-900, 900, (2, 4, 2))
+    got = pool.scent_at(rules, x, y, sources)
+    want = sum(10.0 / (1.0 + ((x[1, 2, 5] - s[0]) ** 2 + (y[1, 2, 5] - s[1]) ** 2) / 300.0 ** 2) for s in sources[1])
+    assert abs(got[1, 2, 5] - want) < 1e-12 and np.all(got > 0) and np.all(got <= 40.0)
+
+
+def test_catches_meals_and_births_add_up() -> None:
+    """Every tick: whoever is within reach is eaten by the nearest hunter, which gains a tenth and pays its way; the dead are
+    replaced by newborns with a new cell's state and that hour's reserve; and the totals agree."""
+    cfg, starts = world("home"), test.starts_for("home", True)[1]
+    rules, W = pool.Rules(eaters=6, hunters=2, reach=120.0), len(starts)
+    seen = {"eaten": 0, "energy": None, "born": 0}
+
+    def look(t, s) -> None:
+        going = s["going"]
+        was, hpos = s["was"].reshape(W, 6, 2), s["hunter_pos"].reshape(W, 2, 2)
+        eaten, dead = s["eaten"].reshape(W, 6), s["dead"].reshape(W, 6)
+        if not (s["hunter_energy"] == rules.hunter_start).any():  # no hunter was replaced this tick, so its place is where it hunted
+            d = np.sqrt(((was[:, :, None] - hpos[:, None]) ** 2).sum(-1))
+            near = d.min(axis=2) <= rules.reach
+            assert np.array_equal(eaten[going], (near & ~(dead & ~eaten))[going])
+        rows = np.flatnonzero(s["dead"])
+        if len(rows):
+            assert not s["eaters"].y[rows].any() and s["eaters"].fresh[rows].all() and not s["damage"][rows].any()
+            assert np.array_equal(s["energy"][rows], start_reserve(cfg, (np.repeat(s["time"], 6)[rows] + 1) % cfg.day_ticks))
+        seen["eaten"] += int(eaten.sum())
+
+    r = pool.simulate_pools(cfg, starts, rules, eaters(), hunters(), seed=4, observe=look)
+    assert seen["eaten"] == r.catches.sum() > 0
+    assert np.array_equal(r.born, r.catches + r.burnt + r.starved + r.hunters_starved)
+    assert ((r.eater_cause == pool.EATEN) <= (r.eater_death > 0)).all() and np.array_equal(r.eater_survived, r.eater_cause == 0) and (r.by_day <= r.catches).all()
+
+
+def test_a_meal_is_a_tenth_of_what_was_eaten() -> None:
+    cfg, starts = world("home").but(sensor_noise_sd=0.0, rotation_noise_sd=0.0), test.starts_for("home", True)[1].take([0])
+    log = []
+    r = pool.simulate_pools(cfg, starts, pool.Rules(eaters=3, hunters=1, reach=1e6, hunter_start=0.2), eaters(), hunters(pool.STILL), seed=4, ticks=1,
+                            observe=lambda t, s: log.append(s["hunter_energy"].copy()))
+    assert r.catches[0] == 3 and abs(log[0][0] - (0.2 - cfg.c0 + 0.1 * r.eaten_reserve[0])) < 1e-15  # everything in the pool is within reach
+
+
+def test_the_alarm_writes_what_the_plan_says() -> None:
+    cfg = world("home")
+    drive, nose = np.random.default_rng(2).normal(size=(2, 5, 16))
+    e = pool.Eater(cfg, cell.decode(cfg, "k-valve-bolted", np.repeat(GENOME[None], 5, axis=0)), np.array([pool.NONE, pool.LEAVE, pool.SHUT, pool.FLEE, pool.BOTH]), np.full(5, 3.0))
+    e.smell(np.full((5, 16), 3.1), np.full((5, 16), 3.1))
+    e.nose = nose
+    out = e.told(drive)
+    assert np.array_equal(out[0], drive[0]) and np.array_equal(out[1], -drive[1]) and not out[2].any() and np.array_equal(out[3], -nose[3]) and np.array_equal(out[4], drive[4] - nose[4])
+    e.smell(np.full((5, 16), 2.9), np.full((5, 16), 2.9))  # too faint: the alarm is off
+    assert np.array_equal(e.told(drive), drive)
+    assert BURNT != pool.EATEN
