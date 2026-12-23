@@ -1,0 +1,13 @@
+world,what,score,lived,hunter_lived
+home,cannot smell it,0.0470027304968,0,0.916666666667
+flicker,cannot smell it,0.0516922368381,0,0.916666666667
+spot,cannot smell it,0.133096091368,0,0.666666666667
+shaded,cannot smell it,0.0388471768039,0,1
+home,"flee, from 400 R",0.375934151818,0.425,0
+flicker,"flee, from 400 R",0.316957782913,0.325,0
+spot,"flee, from 400 R",0.367815211036,0.216666666667,0
+shaded,"flee, from 400 R",0.21577182679,0.108333333333,0
+home,no hunter,0.606619854554,0.991666666667,nan
+flicker,no hunter,0.54533167301,0.9,nan
+spot,no hunter,0.540567330553,1,nan
+shaded,no hunter,0.629667798386,1,nan
