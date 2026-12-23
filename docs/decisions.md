@@ -5437,3 +5437,49 @@ $0.48; the last pod's three launches $1.06, not $1.04; the stage $6.71, not $6.6
 6. **Stage 16's look goes on.** Its outcome will be D135.
 
 **Impact:** this entry; `docs/prereg/stage17.md`.
+
+## D135 — The owner's word: the hunter stays the same cell; both looks moved onto a pod
+
+**Date:** 2026-12-23  
+**Why:** D134; the two looks were running here one after the other, at half speed beside another session's work.
+1. **On the hunter** (I had asked whether it should be the same cell as its prey or something else, and recommended the
+   same): "Let's keep it the same cell for now, continue as suggested".
+2. **On the looks** I had offered one pod that would finish both in about two hours, for at most $1.40, and recommended
+   letting them run here for nothing. His answer: "Move it onto a pod".
+3. **How the $1.40 is kept, for the whole launch:** one cpu5c 16-vCPU pod at $0.56/h with a 2 h deadline ($1.12). At most
+   two pods get past the speed gate, and the first of them only by failing its setup, which is bounded to 20 minutes
+   (about $0.23 with its ending). Three slow hosts end the loop; each is terminated at once.
+4. **One run is the record: the pod's.** Stage 16's look goes on here as a fallback and is stopped when the pod's job has
+   started. Nothing of either has been read; the local run has written nothing.
+5. **What changed for it:** both looks' work is cut into smaller jobs, so that sixteen workers have something to do, and
+   `experiments/looks_pod.py` runs the two side by side through one pool of processes. A life, and a shared pool, is the
+   same bits alone or in any batch, and a test holds the rows to those each look makes by itself. The plans, the lives,
+   the readings and the predictions are untouched.
+6. **A correction to D134:** it said stage 16's outcome would be D135. This entry took the number.
+
+**Impact:** this entry; `docs/prereg/stage16.md` §10, `docs/prereg/stage17.md` §11; `experiments/looks_pod.py`;
+`experiments/stage16_look.py`, `experiments/stage17_look.py` (the cutting); `cloud/sparse-looks.txt`.
+
+## D136 — The owner's word: the looks' pod may be either of two sizes
+
+**Date:** 2026-12-23  
+**Why:** D135's launcher asked for a 16-vCPU machine twelve times in an hour (15:25 to 16:21 UTC) and found none free.
+Nothing was spent.
+1. **His word.** I had offered to let the launcher take an 8-vCPU machine as well, whichever comes free first, still
+   within D135's $1.40. His answer: "Go for the faster option".
+2. **The terms:** a cpu5c pod of 16 vCPU at $0.56/h with a 2 h deadline, or of 8 vCPU at $0.28/h with a 4 h deadline.
+   Either costs at most $1.12. The whole launch stays within $1.40, now by a ledger: every pod that was up is charged from
+   the start of its launch to a minute after its end, and the next one's deadline is cut to what is left. D135's other
+   limits stand.
+3. **Is four hours enough on the smaller one?** The two looks need five to six hours of one core here: the hunter look 3.0
+   to 4.0 (each kind of job timed over 3,000 ticks, no outcome printed or kept), the flicker look about two (from the free
+   run). A healthy pod's core has matched one of ours. At half a core for each vCPU, eight need about an hour and a half.
+   A look cut by a deadline keeps the parts it has finished, and the rest would run here.
+4. **If the free run here finishes the flicker look before a pod's job has started,** that run is the flicker look's
+   record, and a pod is asked for the hunter look alone.
+5. **Scores seen too early.** Checking how far the free run had got, I saw the mean scores its log prints for finished
+   jobs: the four skies, and most of the choosing at home, under flicker and in the spot world. D135 said that nothing
+   had been read, and that no longer holds. The plan, its predictions and the code were committed and pushed before it,
+   and none of them changes now.
+
+**Impact:** this entry. The launcher is outside the repository, as the others that start pods on his word are.

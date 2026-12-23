@@ -1,0 +1,10 @@
+/*
+!/docs/data/*
+/docs/data/stage15/run/*/champion.json
+/docs/data/stage15/test/cells/per_start.csv
+/docs/data/stage14/confirm/per_start.csv
+/docs/data/stage10b/test/bars/
+/docs/data/stage10b/test/cells/per_start.csv
+/docs/data/stage8d/extend/fourier1-8219/champion.json
+/docs/data/stage8d/extend/fourier1-8224/champion.json
+/docs/data/stage13/noise.json

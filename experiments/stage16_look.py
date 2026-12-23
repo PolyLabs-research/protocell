@@ -152,7 +152,7 @@ def skies_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
     cfg = test.test_world("flicker", "grown", quick).but(**SKIES[sky])
     starts, seed = starts_of("flicker", quick)
     n, t0 = len(starts), time.time()
-    names = CHAMPIONS if kind == "champions" else (kind,)
+    names = tuple(job.get("names", CHAMPIONS)) if kind == "champions" else (kind,)
     batch = starts.take(list(range(n)) * len(names))
     journey = Journey(cfg, batch)
     if kind in RULES:
@@ -176,8 +176,8 @@ def candidates() -> List[Tuple[str, float]]:
 
 
 def choose_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    """The written generalist under every candidate in one trained world, on the choosing starts."""
-    world, quick, cands, t0 = job["world"], job["quick"], candidates(), time.time()
+    """The written generalist under the job's candidates in one trained world, on the choosing starts."""
+    world, quick, cands, t0 = job["world"], job["quick"], [(f, float(v)) for f, v in job["cands"]], time.time()
     cfg = test.test_world(world, "grown", quick)
     starts, seed = starts_of(world, quick, "choose")
     n = len(starts)
@@ -193,31 +193,31 @@ def mended(name: str, family: str, level: float) -> str:
 
 
 def report_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    """The written generalist as it was and under each family's choice, in one trained world, on the reporting starts."""
-    world, quick, choice, t0 = job["world"], job["quick"], job["choice"], time.time()
+    """The written generalist as it was (a family of None) or under the families' choices, in one trained world, on the reporting starts."""
+    world, quick, choice, families, t0 = job["world"], job["quick"], job["choice"], job["families"], time.time()
     cfg = test.test_world(world, "grown", quick)
     starts, seed = starts_of(world, quick)
     n = len(starts)
-    names = [WRITTEN] + [mended(WRITTEN, f, choice[f]) for f in FAMILIES]
-    mends = [{}] + [{f: choice[f]} for f in FAMILIES]
+    names = [WRITTEN if f is None else mended(WRITTEN, f, choice[f]) for f in families]
+    mends = [{} if f is None else {f: choice[f]} for f in families]
     o = live(cfg, starts.take(list(range(n)) * len(names)), lambda c, p: written_controller(c, p).mend(**levels(mends, n)), seed)
     print(f"{time.time() - t0:7.0f}s report {world}: " + ", ".join(f"{name} {o['fitness'][c * n:(c + 1) * n].mean():.3f}" for c, name in enumerate(names)), flush=True)
     return [r for c, name in enumerate(names) for r in test.per_start(world, name, starts, {k: v[c * n:(c + 1) * n] for k, v in o.items()})]
 
 
 def champions_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    """The mend on the nine frozen champions, and on the written generalist, in one world."""
-    world, quick, family, level, t0 = job["world"], job["quick"], job["family"], job["level"], time.time()
+    """The mend on some of the nine frozen champions, or on the written generalist, in one world."""
+    world, quick, family, level, names, t0 = job["world"], job["quick"], job["family"], job["level"], tuple(job["names"]), time.time()
     cfg = test.test_world(world, "grown", quick)
     starts, seed = starts_of(world, quick)
     n = len(starts)
-    params = champion_params(cfg, CHAMPIONS, n, job["records"]["runs"])
-    o = live(cfg, starts.take(list(range(n)) * len(CHAMPIONS)), lambda c, p: Mend(c, params).mend(**levels([{family: level}], p)), seed)
-    w = live(cfg, starts, lambda c, p: written_controller(c, p).mend(**levels([{family: level}], p)), seed)
-    print(f"{time.time() - t0:7.0f}s champions {world}: " + ", ".join(f"{o['fitness'][c * n:(c + 1) * n].mean():.3f}" for c in range(len(CHAMPIONS)))
-          + f"; written {w['fitness'].mean():.3f}", flush=True)
-    rows = [r for c, name in enumerate(CHAMPIONS) for r in test.per_start(world, mended(name, family, level), starts, {k: v[c * n:(c + 1) * n] for k, v in o.items()})]
-    return rows + test.per_start(world, mended(WRITTEN, family, level), starts, w)
+    if names == (WRITTEN,):
+        o = live(cfg, starts, lambda c, p: written_controller(c, p).mend(**levels([{family: level}], p)), seed)
+    else:
+        params = champion_params(cfg, names, n, job["records"]["runs"])
+        o = live(cfg, starts.take(list(range(n)) * len(names)), lambda c, p: Mend(c, params).mend(**levels([{family: level}], p)), seed)
+    print(f"{time.time() - t0:7.0f}s champions {world}: " + ", ".join(f"{name} {o['fitness'][c * n:(c + 1) * n].mean():.3f}" for c, name in enumerate(names)), flush=True)
+    return [r for c, name in enumerate(names) for r in test.per_start(world, mended(name, family, level), starts, {k: v[c * n:(c + 1) * n] for k, v in o.items()})]
 
 
 # --- two things to put on record (plan §6) ----------------------------------------------------------------------------------
@@ -299,25 +299,33 @@ def chosen(out_root: Path) -> Dict[str, Any]:
 JOBS = {"skies": (skies_job, SKY_COLUMNS), "choose": (choose_job, CHOOSE_COLUMNS), "report": (report_job, MEND_COLUMNS), "champions": (champions_job, MEND_COLUMNS)}
 
 
+THREES = tuple(CHAMPIONS[i:i + 3] for i in range(0, 9, 3))  # the champions three at a time: a life is the same bits alone or in any batch
+
+
 def jobs_for(part: str, out_root: Path, quick: bool, records: Mapping[str, Path]) -> List[Dict[str, Any]]:
     if part == "skies":
-        return [{"sky": s, "kind": k, "quick": quick, "records": records} for s in SKIES for k in ("champions", WRITTEN) + RULES]
+        return [{"sky": s, "kind": "champions", "names": three, "quick": quick, "records": records} for s in SKIES for three in THREES] + \
+               [{"sky": s, "kind": k, "quick": quick, "records": records} for s in SKIES for k in (WRITTEN,) + RULES]
     if part == "choose":
-        return [{"world": w, "quick": quick} for w in TRAINED]
+        cands = candidates()
+        return [{"world": w, "quick": quick, "cands": cands[i:i + 5]} for w in TRAINED for i in range(0, len(cands), 5)]
     pick = chosen(out_root)
     if part == "report":
-        return [{"world": w, "quick": quick, "choice": pick["choice"]} for w in TRAINED]
-    return [{"world": w, "quick": quick, "family": pick["family"], "level": pick["level"], "records": records} for w in TRAINED + HELD]
+        return [{"world": w, "quick": quick, "choice": pick["choice"], "families": [f]} for w in TRAINED for f in (None,) + tuple(FAMILIES)]
+    return [{"world": w, "quick": quick, "family": pick["family"], "level": pick["level"], "names": names, "records": records} for w in TRAINED + HELD for names in THREES + ((WRITTEN,),)]
 
 
-def run_part(part: str, out_root: Path, workers: int, quick: bool, records: Mapping[str, Path] = RECORDS) -> Path:
+def run_part(part: str, out_root: Path, workers: int, quick: bool, records: Mapping[str, Path] = RECORDS, mapper: Any = None) -> Path:
+    """One part, over ``workers`` processes of its own, or through ``mapper`` (a pool shared with other work)."""
     fn, columns = JOBS[part]
     jobs, out, t0 = jobs_for(part, out_root, quick, records), out_root / part, time.time()
     manifest = build_manifest(protocol=f"stage16/{part}", settings={"part": part, "champions": list(CHAMPIONS), "written": WRITTEN, "rules": list(RULES), "skies": SKIES, "near": NEAR,
                                                                     "families": {k: list(v) for k, v in FAMILIES.items()}, "engine": "the reference (protocell.sim.simulate)",
                                                                     "chosen": {k: v for k, v in chosen(out_root).items() if k != "table"} if part in ("report", "champions") else None,
                                                                     "quick": quick}, seeds=[test.TEST_SEED, stage10e.SEED], extra={"out": str(out)})
-    if workers > 1:
+    if mapper is not None:
+        results = list(mapper(fn, jobs))
+    elif workers > 1:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(fn, jobs))
     else:

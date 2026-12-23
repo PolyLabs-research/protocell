@@ -119,3 +119,9 @@ least what one hunter gives at 150 R, or at 400 R. While it is on, one thing is 
 
 A shared pool costs about ten times what a cell alone does to simulate, so searches will cost more than stage 15's. Exact
 terms come before any launch.
+
+## 11. A note before anything was run (2026-12-23, D135)
+
+The owner's word on §2: "Let's keep it the same cell for now, continue as suggested". The rules stand as proposed. On his
+word too the look runs on a pod beside stage 16's, its work cut into smaller jobs (one hunter, or one alarm, at a time);
+a pool is the same bits in any batch. Everything else stands as written.

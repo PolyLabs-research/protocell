@@ -103,3 +103,9 @@ wall of the relative reading; what differs from node to node (the cell's own sha
 - `Config.cloud_on` ("both" by default) in the reference; the compiled life refuses any other value.
 - `experiments/stage16_look.py`: parts skies (A and B), choose, report, champions, record (D), read; its test. The
   data under `docs/data/stage16/`, committed before it is read.
+
+## 10. A note before anything was read (2026-12-23, D135)
+
+On the owner's word the look runs on a pod, beside stage 17's, and not here. Its work is cut into smaller jobs (the
+champions three at a time, the candidates five at a time); a life is the same bits in any batch. The run begun here is a
+fallback: it is stopped when the pod's job starts, unread. Everything else stands as written.

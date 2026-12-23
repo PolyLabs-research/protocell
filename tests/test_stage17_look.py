@@ -14,6 +14,8 @@ def test_the_alarm_distances_and_the_pools_are_the_plans() -> None:
     assert abs(look.level_at(150.0) - 8.0) < 1e-12 and abs(look.level_at(400.0) - 3.6) < 1e-12
     assert (look.RULES.eaters, look.RULES.hunters, look.RULES.reach, look.RULES.passed, look.RULES.scent_range) == (10, 1, 2.0, 0.1, 300.0)
     s = look.pools_of("home", False, look.REPORTING)
+    many = [j["share"] for j in look.jobs_for("living", None, False, None) if j["what"] == "30 light-eaters"]
+    assert many == [(i, 5) for i in range(5)]  # every pool once, in five shares
     assert list(s.index) == list(range(51, 101)) and np.array_equal(s.pos, test.starts_for("home", False)[1].pos[:50])
 
 
