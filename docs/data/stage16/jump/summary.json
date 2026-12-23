@@ -1,0 +1,949 @@
+{
+ "chosen": {
+  "choice": {
+   "jump": 0.6,
+   "limit by day": 0.4,
+   "ignore by day": 0.2
+  },
+  "family": "jump",
+  "level": 0.6,
+  "table": {
+   "nothing 0": {
+    "mean": 0.5607677206698856,
+    "home": 0.58231656620932,
+    "flicker": 0.541080600522882,
+    "spot": 0.51674159962382,
+    "shaded": 0.6029321163235201
+   },
+   "jump 0.1": {
+    "mean": 0.563785599643775,
+    "home": 0.5784213169827199,
+    "flicker": 0.55866638078534,
+    "spot": 0.51469822427006,
+    "shaded": 0.60335647653698
+   },
+   "jump 0.3": {
+    "mean": 0.5640735809723001,
+    "home": 0.58231656620932,
+    "flicker": 0.55430404173254,
+    "spot": 0.51674159962382,
+    "shaded": 0.6029321163235201
+   },
+   "jump 0.6": {
+    "mean": 0.56590752113272,
+    "home": 0.58231656620932,
+    "flicker": 0.5616398023742201,
+    "spot": 0.51674159962382,
+    "shaded": 0.6029321163235201
+   },
+   "limit by day 0.05": {
+    "mean": 0.5390047313487716,
+    "home": 0.55897504954374,
+    "flicker": 0.4813152118352261,
+    "spot": 0.51318986351122,
+    "shaded": 0.6025388005049
+   },
+   "limit by day 0.1": {
+    "mean": 0.560697355754082,
+    "home": 0.58076093199536,
+    "flicker": 0.5424140046911881,
+    "spot": 0.51687165738388,
+    "shaded": 0.6027428289459
+   },
+   "limit by day 0.2": {
+    "mean": 0.5610210567037784,
+    "home": 0.58219934909288,
+    "flicker": 0.542827702628974,
+    "spot": 0.51645560628066,
+    "shaded": 0.6026015688126
+   },
+   "limit by day 0.4": {
+    "mean": 0.5611604476160386,
+    "home": 0.58231656620932,
+    "flicker": 0.542651508307494,
+    "spot": 0.51674159962382,
+    "shaded": 0.6029321163235201
+   },
+   "ignore by day 0.1": {
+    "mean": 0.5578995076715465,
+    "home": 0.57793355240636,
+    "flicker": 0.537614053689686,
+    "spot": 0.51404135656518,
+    "shaded": 0.6020090680249601
+   },
+   "ignore by day 0.2": {
+    "mean": 0.5603359148707294,
+    "home": 0.58197950489664,
+    "flicker": 0.5396189831751179,
+    "spot": 0.5165002245427001,
+    "shaded": 0.60324494686846
+   },
+   "ignore by day 0.4": {
+    "mean": 0.5597670700587926,
+    "home": 0.58231656620932,
+    "flicker": 0.53707799807851,
+    "spot": 0.51674159962382,
+    "shaded": 0.6029321163235201
+   }
+  }
+ },
+ "families": {
+  "jump": {
+   "level": 0.6,
+   "score": {
+    "home": 0.57799849598664,
+    "flicker": 0.5392663892855131,
+    "spot": 0.52877846574825,
+    "shaded": 0.6058166860708301
+   },
+   "change": {
+    "home": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "flicker": {
+     "mean": 0.006465983952648997,
+     "low": -0.001154839434319974,
+     "high": 0.01438154399096562
+    },
+    "spot": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "shaded": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "share_of_the_gap_under_flicker": 0.08499402480734682,
+   "works": false
+  },
+  "limit by day": {
+   "level": 0.4,
+   "score": {
+    "home": 0.57799849598664,
+    "flicker": 0.5276597028124589,
+    "spot": 0.52877846574825,
+    "shaded": 0.6058166860708301
+   },
+   "change": {
+    "home": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "flicker": {
+     "mean": -0.005140702520405005,
+     "low": -0.01438056818782323,
+     "high": 0.001556485476100787
+    },
+    "spot": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "shaded": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "share_of_the_gap_under_flicker": -0.0675734738511826,
+   "works": false
+  },
+  "ignore by day": {
+   "level": 0.2,
+   "score": {
+    "home": 0.57777945838889,
+    "flicker": 0.533286900273843,
+    "spot": 0.5282268642059901,
+    "shaded": 0.60566308765496
+   },
+   "change": {
+    "home": {
+     "mean": -0.00021903759774999753,
+     "low": -0.0008743833493479996,
+     "high": 0.00025241688856900043
+    },
+    "flicker": {
+     "mean": 0.00048649494097899564,
+     "low": -0.00417795650383528,
+     "high": 0.005091051352783322
+    },
+    "spot": {
+     "mean": -0.0005516015422600007,
+     "low": -0.0011996375913024976,
+     "high": 2.6882056468998285e-05
+    },
+    "shaded": {
+     "mean": -0.000153598415870001,
+     "low": -0.000609214011337503,
+     "high": 0.00028106065830949467
+    }
+   },
+   "share_of_the_gap_under_flicker": 0.006394875611356486,
+   "works": false
+  }
+ },
+ "cells": {
+  "valve-bolted 15011": {
+   "home": {
+    "before": 0.6038905691249671,
+    "after": 0.6038905691249671,
+    "lived": 0.98,
+    "share_before": 1.012790786400793,
+    "share_after": 1.012790786400793
+   },
+   "flicker": {
+    "before": 0.544710048766415,
+    "after": 0.572448049510442,
+    "lived": 0.9,
+    "share_before": 0.8597527084866368,
+    "share_after": 0.9203794139022172
+   },
+   "spot": {
+    "before": 0.57053569817263,
+    "after": 0.57053569817263,
+    "lived": 1.0,
+    "share_before": 1.0470333412794448,
+    "share_after": 1.0470333412794448
+   },
+   "shaded": {
+    "before": 0.6350172628486801,
+    "after": 0.6350172628486801,
+    "lived": 1.0,
+    "share_before": 1.0648631450392123,
+    "share_after": 1.0648631450392123
+   },
+   "fixed mouth": {
+    "before": 0.61633972989884,
+    "after": 0.61633972989884,
+    "lived": 0.95,
+    "share_before": 0.9499037580395163,
+    "share_after": 0.9499037580395163
+   },
+   "tighter": {
+    "before": 0.47008959843083004,
+    "after": 0.47008959843083004,
+    "lived": 0.51,
+    "share_before": 0.8862313953659253,
+    "share_after": 0.8862313953659253
+   },
+   "sweep and flicker": {
+    "before": 0.487528626652626,
+    "after": 0.5187570736610699,
+    "lived": 0.88,
+    "share_before": 0.7847947439361341,
+    "share_after": 0.8548026695101841
+   },
+   "slow clouds": {
+    "before": 0.529895606547943,
+    "after": 0.54616511798875,
+    "lived": 0.93,
+    "share_before": 0.8371268558289776,
+    "share_after": 0.8718304550223306
+   },
+   "slow spot": {
+    "before": 0.5691419430109701,
+    "after": 0.5691419430109701,
+    "lived": 1.0,
+    "share_before": 1.0751207345641205,
+    "share_after": 1.0751207345641205
+   }
+  },
+  "valve-bolted 15012": {
+   "home": {
+    "before": 0.61494733901242,
+    "after": 0.61494733901242,
+    "lived": 1.0,
+    "share_before": 1.037741349189896,
+    "share_after": 1.037741349189896
+   },
+   "flicker": {
+    "before": 0.5559360758154761,
+    "after": 0.571627718234992,
+    "lived": 0.92,
+    "share_before": 0.8842893375382932,
+    "share_after": 0.9185864230144148
+   },
+   "spot": {
+    "before": 0.5636907888838,
+    "after": 0.5636907888838,
+    "lived": 1.0,
+    "share_before": 1.0300481739884835,
+    "share_after": 1.0300481739884835
+   },
+   "shaded": {
+    "before": 0.63575209162937,
+    "after": 0.63575209162937,
+    "lived": 1.0,
+    "share_before": 1.0664556285656182,
+    "share_after": 1.0664556285656182
+   },
+   "fixed mouth": {
+    "before": 0.64121031995712,
+    "after": 0.64121031995712,
+    "lived": 1.0,
+    "share_before": 1.0005938271577415,
+    "share_after": 1.0005938271577415
+   },
+   "tighter": {
+    "before": 0.46916937260816,
+    "after": 0.46916937260816,
+    "lived": 0.48,
+    "share_before": 0.8838856588025638,
+    "share_after": 0.8838856588025638
+   },
+   "sweep and flicker": {
+    "before": 0.4994675517008061,
+    "after": 0.5129516859434101,
+    "lived": 0.85,
+    "share_before": 0.8115594234599401,
+    "share_after": 0.8417881526129289
+   },
+   "slow clouds": {
+    "before": 0.5399453879584969,
+    "after": 0.5458623918578299,
+    "lived": 0.92,
+    "share_before": 0.8585634913002744,
+    "share_after": 0.8711847265779931
+   },
+   "slow spot": {
+    "before": 0.56334991547647,
+    "after": 0.56334991547647,
+    "lived": 1.0,
+    "share_before": 1.0608409421254645,
+    "share_after": 1.0608409421254645
+   }
+  },
+  "valve-bolted 15013": {
+   "home": {
+    "before": 0.578439548537967,
+    "after": 0.578439548537967,
+    "lived": 0.91,
+    "share_before": 0.955358345130282,
+    "share_after": 0.955358345130282
+   },
+   "flicker": {
+    "before": 0.544542082725667,
+    "after": 0.5758910154466731,
+    "lived": 0.92,
+    "share_before": 0.8593855865817009,
+    "share_after": 0.9279046744102841
+   },
+   "spot": {
+    "before": 0.57257735814438,
+    "after": 0.57257735814438,
+    "lived": 1.0,
+    "share_before": 1.0520995787864964,
+    "share_after": 1.0520995787864964
+   },
+   "shaded": {
+    "before": 0.6356988755266499,
+    "after": 0.6356988755266499,
+    "lived": 1.0,
+    "share_before": 1.0663403013368158,
+    "share_after": 1.0663403013368158
+   },
+   "fixed mouth": {
+    "before": 0.577140860937449,
+    "after": 0.577140860937449,
+    "lived": 0.84,
+    "share_before": 0.8700104634955194,
+    "share_after": 0.8700104634955194
+   },
+   "tighter": {
+    "before": 0.4464157609760359,
+    "after": 0.4464157609760359,
+    "lived": 0.53,
+    "share_before": 0.8258847013863321,
+    "share_after": 0.8258847013863321
+   },
+   "sweep and flicker": {
+    "before": 0.49352537566544596,
+    "after": 0.51997896569254,
+    "lived": 0.85,
+    "share_before": 0.798238254542417,
+    "share_after": 0.8575419067952003
+   },
+   "slow clouds": {
+    "before": 0.54690360010804,
+    "after": 0.54986793407178,
+    "lived": 0.94,
+    "share_before": 0.8734056705764386,
+    "share_after": 0.879728728163457
+   },
+   "slow spot": {
+    "before": 0.5758792229651899,
+    "after": 0.5758792229651899,
+    "lived": 1.0,
+    "share_before": 1.0917309731678426,
+    "share_after": 1.0917309731678426
+   }
+  },
+  "valve-bolted 15014": {
+   "home": {
+    "before": 0.576329236639758,
+    "after": 0.576329236639758,
+    "lived": 0.91,
+    "share_before": 0.9505962428113575,
+    "share_after": 0.9505962428113575
+   },
+   "flicker": {
+    "before": 0.515129879653776,
+    "after": 0.5567316961627469,
+    "lived": 0.89,
+    "share_before": 0.7950995917936035,
+    "share_after": 0.8860283179666867
+   },
+   "spot": {
+    "before": 0.5718325633005901,
+    "after": 0.5718325633005901,
+    "lived": 1.0,
+    "share_before": 1.0502514220782895,
+    "share_after": 1.0502514220782895
+   },
+   "shaded": {
+    "before": 0.63575008287764,
+    "after": 0.63575008287764,
+    "lived": 1.0,
+    "share_before": 1.0664512753011262,
+    "share_after": 1.0664512753011262
+   },
+   "fixed mouth": {
+    "before": 0.526630748023443,
+    "after": 0.526630748023443,
+    "lived": 0.72,
+    "share_before": 0.7670631225285154,
+    "share_after": 0.7670631225285154
+   },
+   "tighter": {
+    "before": 0.46026191733213295,
+    "after": 0.46026191733213295,
+    "lived": 0.52,
+    "share_before": 0.8611797718205416,
+    "share_after": 0.8611797718205416
+   },
+   "sweep and flicker": {
+    "before": 0.484279837773474,
+    "after": 0.5167570564942701,
+    "lived": 0.84,
+    "share_before": 0.7775116097477459,
+    "share_after": 0.8503190314694488
+   },
+   "slow clouds": {
+    "before": 0.5082961977132101,
+    "after": 0.5086890086154419,
+    "lived": 0.86,
+    "share_before": 0.7910543459234954,
+    "share_after": 0.791892229234216
+   },
+   "slow spot": {
+    "before": 0.57351092107985,
+    "after": 0.57351092107985,
+    "lived": 1.0,
+    "share_before": 1.0858921094619487,
+    "share_after": 1.0858921094619487
+   }
+  },
+  "valve-bolted 15015": {
+   "home": {
+    "before": 0.58082265336233,
+    "after": 0.58082265336233,
+    "lived": 0.9,
+    "share_before": 0.9607360284101661,
+    "share_after": 0.9607360284101661
+   },
+   "flicker": {
+    "before": 0.564378771390584,
+    "after": 0.571368836668933,
+    "lived": 0.91,
+    "share_before": 0.9027424633518295,
+    "share_after": 0.9180205878416559
+   },
+   "spot": {
+    "before": 0.57402578174123,
+    "after": 0.57402578174123,
+    "lived": 1.0,
+    "share_before": 1.0556937414061265,
+    "share_after": 1.0556937414061265
+   },
+   "shaded": {
+    "before": 0.63564403417314,
+    "after": 0.63564403417314,
+    "lived": 1.0,
+    "share_before": 1.0662214519472364,
+    "share_after": 1.0662214519472364
+   },
+   "fixed mouth": {
+    "before": 0.63486192790805,
+    "after": 0.63486192790805,
+    "lived": 0.96,
+    "share_before": 0.9876548325057102,
+    "share_after": 0.9876548325057102
+   },
+   "tighter": {
+    "before": 0.4775175659597,
+    "after": 0.4775175659597,
+    "lived": 0.54,
+    "share_before": 0.9051659379474153,
+    "share_after": 0.9051659379474153
+   },
+   "sweep and flicker": {
+    "before": 0.48776651062591797,
+    "after": 0.5205161366334,
+    "lived": 0.83,
+    "share_before": 0.7853280321746747,
+    "share_after": 0.858746136491224
+   },
+   "slow clouds": {
+    "before": 0.532985361203778,
+    "after": 0.545994586589277,
+    "lived": 0.93,
+    "share_before": 0.8437174413897065,
+    "share_after": 0.8714667038821243
+   },
+   "slow spot": {
+    "before": 0.5772411436168299,
+    "after": 0.5772411436168299,
+    "lived": 1.0,
+    "share_before": 1.0950886823823613,
+    "share_after": 1.0950886823823613
+   }
+  },
+  "valve-grown 15021": {
+   "home": {
+    "before": 0.61289752813926,
+    "after": 0.61289752813926,
+    "lived": 0.99,
+    "share_before": 1.03311577269539,
+    "share_after": 1.03311577269539
+   },
+   "flicker": {
+    "before": 0.550242970074418,
+    "after": 0.57296985485425,
+    "lived": 0.91,
+    "share_before": 0.8718459661559054,
+    "share_after": 0.9215199192744413
+   },
+   "spot": {
+    "before": 0.5585682464563501,
+    "after": 0.5585682464563501,
+    "lived": 1.0,
+    "share_before": 1.017336940513517,
+    "share_after": 1.017336940513517
+   },
+   "shaded": {
+    "before": 0.6360270174734599,
+    "after": 0.6360270174734599,
+    "lived": 1.0,
+    "share_before": 1.067051433859588,
+    "share_after": 1.067051433859588
+   },
+   "fixed mouth": {
+    "before": 0.63518538899262,
+    "after": 0.63518538899262,
+    "lived": 0.98,
+    "share_before": 0.988314095703547,
+    "share_after": 0.988314095703547
+   },
+   "tighter": {
+    "before": 0.4751431948764,
+    "after": 0.4751431948764,
+    "lived": 0.55,
+    "share_before": 0.8991134572107579,
+    "share_after": 0.8991134572107579
+   },
+   "sweep and flicker": {
+    "before": 0.495983519943038,
+    "after": 0.5430073781172201,
+    "lived": 0.91,
+    "share_before": 0.8037489218384696,
+    "share_after": 0.9091669966589265
+   },
+   "slow clouds": {
+    "before": 0.550359728920363,
+    "after": 0.5638970606764601,
+    "lived": 0.95,
+    "share_before": 0.8807777486809245,
+    "share_after": 0.9096534857994166
+   },
+   "slow spot": {
+    "before": 0.5564936781439599,
+    "after": 0.5564936781439599,
+    "lived": 1.0,
+    "share_before": 1.0439374233774557,
+    "share_after": 1.0439374233774557
+   }
+  },
+  "valve-grown 15022": {
+   "home": {
+    "before": 0.6218809026283599,
+    "after": 0.6218809026283599,
+    "lived": 1.0,
+    "share_before": 1.0533875384578901,
+    "share_after": 1.0533875384578901
+   },
+   "flicker": {
+    "before": 0.5503677137334541,
+    "after": 0.5878198559361,
+    "lived": 0.92,
+    "share_before": 0.8721186172794896,
+    "share_after": 0.9539774366463175
+   },
+   "spot": {
+    "before": 0.56758884690424,
+    "after": 0.56758884690424,
+    "lived": 1.0,
+    "share_before": 1.039720934399654,
+    "share_after": 1.039720934399654
+   },
+   "shaded": {
+    "before": 0.6350144292157001,
+    "after": 0.6350144292157001,
+    "lived": 1.0,
+    "share_before": 1.0648570041340666,
+    "share_after": 1.0648570041340666
+   },
+   "fixed mouth": {
+    "before": 0.63878586250393,
+    "after": 0.63878586250393,
+    "lived": 0.97,
+    "share_before": 0.9956524117917044,
+    "share_after": 0.9956524117917044
+   },
+   "tighter": {
+    "before": 0.48738814802251,
+    "after": 0.48738814802251,
+    "lived": 0.69,
+    "share_before": 0.9303269198238129,
+    "share_after": 0.9303269198238129
+   },
+   "sweep and flicker": {
+    "before": 0.520845939659847,
+    "after": 0.523348462476119,
+    "lived": 0.85,
+    "share_before": 0.8594854888427308,
+    "share_after": 0.8650956439369485
+   },
+   "slow clouds": {
+    "before": 0.5537145172541521,
+    "after": 0.5596878952162828,
+    "lived": 0.95,
+    "share_before": 0.8879336629895953,
+    "share_after": 0.9006751466771908
+   },
+   "slow spot": {
+    "before": 0.5727968662282099,
+    "after": 0.5727968662282099,
+    "lived": 1.0,
+    "share_before": 1.0841316628807645,
+    "share_after": 1.0841316628807645
+   }
+  },
+  "valve-grown 15023": {
+   "home": {
+    "before": 0.6169648887886799,
+    "after": 0.6169648887886799,
+    "lived": 1.0,
+    "share_before": 1.0422941257137013,
+    "share_after": 1.0422941257137013
+   },
+   "flicker": {
+    "before": 0.5539357353500161,
+    "after": 0.568682948859579,
+    "lived": 0.88,
+    "share_before": 0.8799172108933537,
+    "share_after": 0.9121500663682557
+   },
+   "spot": {
+    "before": 0.55630232509512,
+    "after": 0.55630232509512,
+    "lived": 1.0,
+    "share_before": 1.0117142139345892,
+    "share_after": 1.0117142139345892
+   },
+   "shaded": {
+    "before": 0.63537945137024,
+    "after": 0.63537945137024,
+    "lived": 1.0,
+    "share_before": 1.0656480615656116,
+    "share_after": 1.0656480615656116
+   },
+   "fixed mouth": {
+    "before": 0.63818292622036,
+    "after": 0.63818292622036,
+    "lived": 1.0,
+    "share_before": 0.9944235353631021,
+    "share_after": 0.9944235353631021
+   },
+   "tighter": {
+    "before": 0.47439708902221,
+    "after": 0.47439708902221,
+    "lived": 0.57,
+    "share_before": 0.897211567762325,
+    "share_after": 0.897211567762325
+   },
+   "sweep and flicker": {
+    "before": 0.511478265702484,
+    "after": 0.5199822727686001,
+    "lived": 0.87,
+    "share_before": 0.8384850394437674,
+    "share_after": 0.8575493205975779
+   },
+   "slow clouds": {
+    "before": 0.5433752373317802,
+    "after": 0.55080184095051,
+    "lived": 0.95,
+    "share_before": 0.8658795141800673,
+    "share_after": 0.8817207935135001
+   },
+   "slow spot": {
+    "before": 0.5525057206641502,
+    "after": 0.5525057206641502,
+    "lived": 0.99,
+    "share_before": 1.034105425044115,
+    "share_after": 1.034105425044115
+   }
+  },
+  "valve-grown 15025": {
+   "home": {
+    "before": 0.586526141921922,
+    "after": 0.586526141921922,
+    "lived": 0.91,
+    "share_before": 0.9736064463415836,
+    "share_after": 0.9736064463415836
+   },
+   "flicker": {
+    "before": 0.5738799123064121,
+    "after": 0.5812895152643099,
+    "lived": 0.93,
+    "share_before": 0.9235090238812457,
+    "share_after": 0.9397041282047474
+   },
+   "spot": {
+    "before": 0.55965834453133,
+    "after": 0.55965834453133,
+    "lived": 1.0,
+    "share_before": 1.0200419432222168,
+    "share_after": 1.0200419432222168
+   },
+   "shaded": {
+    "before": 0.63529427661475,
+    "after": 0.63529427661475,
+    "lived": 1.0,
+    "share_before": 1.0654634751714098,
+    "share_after": 1.0654634751714098
+   },
+   "fixed mouth": {
+    "before": 0.623287296594399,
+    "after": 0.623287296594399,
+    "lived": 0.93,
+    "share_before": 0.9640639623280397,
+    "share_after": 0.9640639623280397
+   },
+   "tighter": {
+    "before": 0.4086938442537681,
+    "after": 0.4086938442537681,
+    "lived": 0.54,
+    "share_before": 0.7297282177106611,
+    "share_after": 0.7297282177106611
+   },
+   "sweep and flicker": {
+    "before": 0.5305063514453101,
+    "after": 0.53503702308373,
+    "lived": 0.91,
+    "share_before": 0.8811421978397714,
+    "share_after": 0.8912990565134414
+   },
+   "slow clouds": {
+    "before": 0.5616386752060101,
+    "after": 0.56600273806945,
+    "lived": 0.96,
+    "share_before": 0.9048362480799107,
+    "share_after": 0.9141449903257014
+   },
+   "slow spot": {
+    "before": 0.5677917703155899,
+    "after": 0.5677917703155899,
+    "lived": 1.0,
+    "share_before": 1.07179198902009,
+    "share_after": 1.07179198902009
+   }
+  },
+  "8219 written": {
+   "home": {
+    "before": 0.57799849598664,
+    "after": 0.57799849598664,
+    "lived": 1.0,
+    "share_before": 0.9543630716926331,
+    "share_after": 0.9543630716926331
+   },
+   "flicker": {
+    "before": 0.5328004053328641,
+    "after": 0.5392663892855131,
+    "lived": 0.89,
+    "share_before": 0.8337219050875858,
+    "share_after": 0.8478545496114899
+   },
+   "spot": {
+    "before": 0.52877846574825,
+    "after": 0.52877846574825,
+    "lived": 0.99,
+    "share_before": 0.943415667412961,
+    "share_after": 0.943415667412961
+   },
+   "shaded": {
+    "before": 0.6058166860708301,
+    "after": 0.6058166860708301,
+    "lived": 1.0,
+    "share_before": 1.0015811415273006,
+    "share_after": 1.0015811415273006
+   },
+   "fixed mouth": {
+    "before": 0.60076543534246,
+    "after": 0.60076543534246,
+    "lived": 0.99,
+    "share_before": 0.918160962002891,
+    "share_after": 0.918160962002891
+   },
+   "tighter": {
+    "before": 0.44202360196859003,
+    "after": 0.44202360196859003,
+    "lived": 0.36,
+    "share_before": 0.8146887017501017,
+    "share_after": 0.8146887017501017
+   },
+   "sweep and flicker": {
+    "before": 0.46417030889487004,
+    "after": 0.48692048650002007,
+    "lived": 0.7,
+    "share_before": 0.7324300723699235,
+    "share_after": 0.7834314154769664
+   },
+   "slow clouds": {
+    "before": 0.50402231526728,
+    "after": 0.5094766081897398,
+    "lived": 0.78,
+    "share_before": 0.7819379625617275,
+    "share_after": 0.793572214527612
+   },
+   "slow spot": {
+    "before": 0.52926336825156,
+    "after": 0.52926336825156,
+    "lived": 0.94,
+    "share_before": 0.9768032167481521,
+    "share_after": 0.9768032167481521
+   }
+  }
+ },
+ "nine": {
+  "home": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "flicker": {
+   "mean": 0.022856255680200884,
+   "low": 0.014583018624739562,
+   "high": 0.031605994182505086
+  },
+  "spot": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "shaded": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "fixed mouth": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tighter": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "sweep and flicker": {
+   "mean": 0.02210600841126778,
+   "low": 0.014129043068227879,
+   "high": 0.030403547924700295
+  },
+  "slow clouds": {
+   "mean": 0.007761584643556498,
+   "low": 0.0029070275417190233,
+   "high": 0.013069581529353324
+  },
+  "slow spot": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  }
+ },
+ "job_before": [
+  "valve-bolted 15015",
+  "valve-grown 15025"
+ ],
+ "job_after": [
+  "valve-bolted 15011",
+  "valve-bolted 15012",
+  "valve-bolted 15013",
+  "valve-bolted 15015",
+  "valve-grown 15021",
+  "valve-grown 15022",
+  "valve-grown 15023",
+  "valve-grown 15025"
+ ],
+ "better_under_flicker": [
+  "valve-bolted 15011",
+  "valve-bolted 15012",
+  "valve-bolted 15013",
+  "valve-bolted 15014",
+  "valve-bolted 15015",
+  "valve-grown 15021",
+  "valve-grown 15022",
+  "valve-grown 15023",
+  "valve-grown 15025"
+ ],
+ "nine_under_flicker": 0.5732032767708918,
+ "nine_body_only": 0.6100311910189696,
+ "predictions": [
+  {
+   "number": 1,
+   "text": "the jump works and is the best family, its three levels within 0.01 of one another",
+   "holds": false
+  },
+  {
+   "number": 2,
+   "text": "the limit by day closes less than half of the gap",
+   "holds": true
+  },
+  {
+   "number": 3,
+   "text": "ignoring by day closes some of the gap, more than the limit and less than the jump",
+   "holds": true
+  },
+  {
+   "number": 4,
+   "text": "the nine rise by at least 0.04 under flicker, at least eight of them do, and at least five do the bar's job in all four trained worlds",
+   "holds": false
+  },
+  {
+   "number": 5,
+   "text": "mended, the nine come within 0.015 of their score with the clouds on the body only",
+   "holds": false
+  },
+  {
+   "number": 6,
+   "text": "the nine rise by at least 0.02 in each held-back world with clouds and move by under 0.01 in each without",
+   "holds": false
+  }
+ ]
+}
