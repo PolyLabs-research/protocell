@@ -5524,3 +5524,19 @@ Nothing was spent.
    spent on failed starts.
 
 **Impact:** this entry; `docs/prereg/stage17.md` §12; `docs/data/stage17/summary.json`; `docs/chapter4.md`.
+
+## D139 — The owner's word: stage 18's pilot
+
+**Date:** 2026-12-23  
+**Why:** `docs/prereg/stage18.md` was put to the owner as a draft: what it asks, its main predictions, and the pilot's terms.
+1. **The word:** "Yes, start". The plan's Part I stands as written: the arms, the criteria and the ten predictions.
+2. **The terms:** run 1 of each light-eaters' arm (`eaters-bolted` 18011, `eaters-grown` 18021), a pod each, on whichever
+   cpu5c size is free first: 16 vCPU at $0.56/h with a 3.5 h deadline, or 8 vCPU at $0.28/h with a 7 h deadline. At most
+   $1.96 a pod. **The whole launch at most $4.40,** by one ledger for both: a pod that is up is charged to its deadline, a
+   failed start to a minute after its end, and the first run leaves $1.96 for the second.
+3. **What was rehearsed first:** the pod's own download, tests and both runs at toy size, in a fresh sparse copy with nothing
+   compiled beforehand; and the launcher's logic against a stand-in, in eight cases.
+4. **After the pilot:** its rule and the length of the other eight runs are read as the plan's §4 says, and their terms and the
+   test's are put to the owner. The test is built meanwhile, before any run is read.
+
+**Impact:** this entry. The launcher is outside the repository, as the others that start pods on the owner's word are.
