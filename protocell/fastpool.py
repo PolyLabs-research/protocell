@@ -2,28 +2,35 @@
 searches. Every cell in it is a forager (``protocell.keeper``: 29 neurons); stage 15's cells and the finished swimmer are
 foragers whose new parts are silent, bit for bit (tests/test_pool.py), so nothing else is needed.
 
-As with ``protocell.fast``, the reference stays the reference: every reported number is made there. The arithmetic here is
-the reference's, operation for operation and in its order; the luck is the reference's own streams, drawn a stretch of ticks
-at a time and shared by every pool on the same start. Under the C library's maths a pool here is the reference's bit for
-bit with ``strict`` (tests/test_fastpool.py); without it, each node's direction comes from the heading's sine and cosine by
-the angle-sum rule, and the two agree in distribution.
+As with ``protocell.fast``, the reference stays the reference: every reported number is made there. The luck is its own
+streams, drawn a stretch of ticks at a time and shared by every pool on the same start. There are two kernels for a tick:
+
+- The exact one (``strict``): the reference's arithmetic, operation for operation and in its order. Under the C library's
+  maths a pool is the reference's bit for bit (tests/test_fastpool.py).
+- The searches' (``_swift``), about three times as fast as the first version of this file: the same tick, laid out so that the
+  processor works on eight numbers at a time. A cell's 29 neurons sit in rows of 32, its two networks are apart, the light is
+  left out at night, and the exponential and the logarithm are its own, good to the last digit or two. It adds up in another
+  order, so a pool parts from the exact one's in the last digits and, as any two such lives do, drifts from there: the two
+  agree tick by tick at first (tested) and in distribution after.
 """
 
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
-from numba import njit
+from llvmlite import ir
+from numba import njit, types
+from numba.extending import intrinsic
 
 from protocell.cell import Params
 from protocell.config import Config
 from protocell.energy import start_reserve
 from protocell.evolve import NOISE_CELL_ID
 from protocell.fast import (C_ADAPT, C_C0, C_C1, C_CLAMP, C_DAMAGE_AT, C_DAMAGE_RATE, C_FALLOFF, C_LEVEL_FLOOR, C_OMEGA, C_OVERFLOW, C_REPAIR,
-                            C_SENSE_FLOOR, C_STRICT, C_VMAX, N_SCHED, S_COVER, S_SCALE, S_X, S_Y, constants, sky_cover)
+                            C_SENSE_FLOOR, C_VMAX, N_SCHED, S_COVER, S_SCALE, S_X, S_Y, constants, sky_cover)
 from protocell.pool import EATEN, HUNTER_ID, STREAM_POOL, STREAM_SCENT, PoolResult, Rules, _place
 from protocell.rng import stream
 from protocell.sim import BURNT, STARVED, STREAM_MOTION, STREAM_SENSORS
@@ -82,15 +89,15 @@ def _read(sensed, k, level, new, floor, level_floor, tau, out, x):
 
 
 @njit(nogil=True, cache=True)
-def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno, Wt, bias, tau, body, nose, gain, alpha, sin_alpha, cta, sta, theta, ct, st, sched, noise1, noise2,
-          turn, births, state, y, o, count):
+def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno, Wt, bias, tau, body, nose, gain, alpha, sin_alpha, theta, sched, noise1, noise2, turn, births,
+          state, y, o, count):
     """Ticks ``t0`` to ``t1`` of one pool, its luck's stretch beginning at tick ``at``. Cells 0 to n - 1 are the
     light-eaters, the rest the hunters. Returns the tick it stopped at: ``t1``, or an earlier one when the newborns' places ran
     out (the tick is then done, and the caller draws more)."""
     c = n + h
     v_max, omega_max, clamp_radius, falloff, c0, c1 = consts[C_VMAX], consts[C_OMEGA], consts[C_CLAMP], consts[C_FALLOFF], consts[C_C0], consts[C_C1]
     damage_at, damage_rate, repair, overflow_harm = consts[C_DAMAGE_AT], consts[C_DAMAGE_RATE], consts[C_REPAIR], consts[C_OVERFLOW]
-    adapt, floor, level_floor, strict = consts[C_ADAPT], consts[C_SENSE_FLOOR], consts[C_LEVEL_FLOOR], consts[C_STRICT] != 0.0
+    adapt, floor, level_floor = consts[C_ADAPT], consts[C_SENSE_FLOOR], consts[C_LEVEL_FLOOR]
     peak, reach2, passed, shade, eta = rule[R_PEAK], rule[R_REACH] * rule[R_REACH], rule[R_PASSED], rule[R_SHADE], rule[R_ETA]
     range2 = rule[R_RANGE] * rule[R_RANGE]
     shaded, nf = shade != 1.0, float(N)
@@ -104,16 +111,10 @@ def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno,
         # what every wall meets, at the poses the tick begins with
         for a in range(c):
             heading, px, py = state[a, Q_HEADING], state[a, Q_X], state[a, Q_Y]
-            if strict:
-                for i in range(N):
-                    b = heading + theta[i]
-                    nx[a, i] = math.cos(b)
-                    ny[a, i] = math.sin(b)
-            else:
-                ch, sh = math.cos(heading), math.sin(heading)
-                for i in range(N):
-                    nx[a, i] = ch * ct[i] - sh * st[i]
-                    ny[a, i] = sh * ct[i] + ch * st[i]
+            for i in range(N):
+                b = heading + theta[i]
+                nx[a, i] = math.cos(b)
+                ny[a, i] = math.sin(b)
             tx, ty, tn = 0.0, 0.0, 1.0
             if shaded:
                 tx, ty = source_x - px, source_y - py
@@ -164,21 +165,12 @@ def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno,
             for i in range(m):
                 o[a, i] = 1.0 / (1.0 + math.exp(-min(max(y[a, i] + bias[g, i], -500.0), 500.0)))
             heading, px, py = state[a, Q_HEADING], state[a, Q_X], state[a, Q_Y]
-            if strict:
-                for i in range(N):
-                    tmp[i] = o[a, i] * math.cos(heading + theta[i] + alpha[g])
-                vx = v_max * _add(tmp, N)
-                for i in range(N):
-                    tmp[i] = o[a, i] * math.sin(heading + theta[i] + alpha[g])
-                vy = v_max * _add(tmp, N)
-            else:
-                ch, sh = math.cos(heading), math.sin(heading)
-                for i in range(N):
-                    tmp[i] = o[a, i] * (ch * cta[g, i] - sh * sta[g, i])
-                vx = v_max * _add(tmp, N)
-                for i in range(N):
-                    tmp[i] = o[a, i] * (sh * cta[g, i] + ch * sta[g, i])
-                vy = v_max * _add(tmp, N)
+            for i in range(N):
+                tmp[i] = o[a, i] * math.cos(heading + theta[i] + alpha[g])
+            vx = v_max * _add(tmp, N)
+            for i in range(N):
+                tmp[i] = o[a, i] * math.sin(heading + theta[i] + alpha[g])
+            vy = v_max * _add(tmp, N)
             beats = _add(o[a], N)
             px, py = px + vx, py + vy
             r = math.sqrt(px * px + py * py)
@@ -263,6 +255,272 @@ def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno,
     return t1
 
 
+# --- the searches' kernel ----------------------------------------------------------------------------------------------------
+# The same tick for the same cells, its loops of fixed lengths that fill the processor's registers. Nothing here is held to the
+# last digit, so sums may be added in any order; the exponential and the logarithm may not (they lean on the order).
+
+WALL, SWIM, PAD, KEEP, KEEP_PAD = 16, 24, 32, 5, 8  # the wall; the swimmer, wall and core; a cell's row; its keeper, and its row
+LOOSE = {"contract", "reassoc", "nsz", "arcp"}
+LN2_HIGH, LN2_LOW, PER_LN2 = 6.93147180369123816490e-01, 1.90821492927058770002e-10, 1.44269504088896338700e+00
+ROUND = 6755399441055744.0  # 1.5 x 2^52: added, it leaves the nearest whole number in a double's lowest bits
+ROOT_HALF = 0x3FE6A09E667F3BCD  # the bits of the square root of a half
+
+
+@intrinsic
+def _double(typingctx, bits):
+    """The double these 64 bits are."""
+    return types.float64(types.int64), lambda context, builder, sig, args: builder.bitcast(args[0], ir.DoubleType())
+
+
+@intrinsic
+def _bits(typingctx, x):
+    """The 64 bits a double is."""
+    return types.int64(types.float64), lambda context, builder, sig, args: builder.bitcast(args[0], ir.IntType(64))
+
+
+@njit(nogil=True, cache=True, error_model="numpy")
+def _exp(x):
+    """e^x for |x| below 700: x = k ln 2 + r with |r| at most ln 2 / 2, e^r by its series, 2^k from its bits."""
+    shifted = x * PER_LN2 + ROUND
+    k = shifted - ROUND
+    r = (x - k * LN2_HIGH) - k * LN2_LOW
+    p = 1.0 / 6227020800.0
+    p = p * r + 1.0 / 479001600.0
+    p = p * r + 1.0 / 39916800.0
+    p = p * r + 1.0 / 3628800.0
+    p = p * r + 1.0 / 362880.0
+    p = p * r + 1.0 / 40320.0
+    p = p * r + 1.0 / 5040.0
+    p = p * r + 1.0 / 720.0
+    p = p * r + 1.0 / 120.0
+    p = p * r + 1.0 / 24.0
+    p = p * r + 1.0 / 6.0
+    p = p * r + 0.5
+    p = p * r + 1.0
+    return (p * r + 1.0) * _double((_bits(shifted) + 1023) << 52)
+
+
+@njit(nogil=True, cache=True, error_model="numpy")
+def _log(x):
+    """ln x for an ordinary x above 0: x = 2^k (1 + f) with 1 + f between the square roots of a half and of two, and the C
+    library's own series for ln(1 + f) in s = f / (2 + f)."""
+    b = _bits(x)
+    k = (b - ROOT_HALF) >> 52
+    f = _double(b - (k << 52)) - 1.0
+    whole, half = float(k), 0.5 * f * f
+    s = f / (2.0 + f)
+    z = s * s
+    p = 1.479819860511658591e-01
+    p = p * z + 1.531383769920937332e-01
+    p = p * z + 1.818357216161805012e-01
+    p = p * z + 2.222219843214978396e-01
+    p = p * z + 2.857142874366239149e-01
+    p = p * z + 3.999999999940941908e-01
+    p = p * z + 6.666666666666735130e-01
+    return whole * LN2_HIGH - ((half - (s * (half + z * p) + whole * LN2_LOW)) - f)
+
+
+@njit(nogil=True, cache=True, error_model="numpy", fastmath=LOOSE)
+def _swift(t0, t1, at, n, h, N, day, phase, consts, rule, geno, Ws, Wk, bias, rate, on_energy, on_damage, on_near, gain, sin_alpha, cta, sta, ct, st, sched, noise1, noise2, turn, births,
+           state, y, o, count):
+    """``_pool`` for the searches, tick for tick. ``Ws`` ``(G, 24, 24)`` and ``Wk`` ``(G, 5, 8)`` are the weights among the
+    swimmer's neurons and among the keeper's, from row to column; the keeper's weights from what it is told are rows of 8, and
+    ``bias``, ``rate`` (one over the time constant), ``y`` and ``o`` rows of 32. ``N`` is always 16: were it written here, the
+    compiler would write out the loops over the wall one number at a time."""
+    c = n + h
+    v_max, omega_max, clamp_radius, c0, c1 = consts[C_VMAX], consts[C_OMEGA], consts[C_CLAMP], consts[C_C0], consts[C_C1]
+    damage_at, damage_rate, repair, overflow_harm = consts[C_DAMAGE_AT], consts[C_DAMAGE_RATE], consts[C_REPAIR], consts[C_OVERFLOW]
+    per_adapt, floor, level_floor = 1.0 / consts[C_ADAPT], consts[C_SENSE_FLOOR], consts[C_LEVEL_FLOOR]
+    peak, reach2, passed, shade, eta = rule[R_PEAK], rule[R_REACH] * rule[R_REACH], rule[R_PASSED], rule[R_SHADE], rule[R_ETA]
+    per_range2, per_falloff2 = 1.0 / (rule[R_RANGE] * rule[R_RANGE]), 1.0 / (consts[C_FALLOFF] * consts[C_FALLOFF])
+    shaded = shade != 1.0
+    lt, food, other = np.zeros((c, WALL)), np.empty((c, WALL)), np.empty((c, WALL))
+    nx, ny, smell, x, r1, r2, acc = np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(PAD)
+    cos_h, sin_h, beaten, ate, dead = np.empty(c), np.empty(c), np.empty(c), np.empty(h + 1), np.zeros(c, dtype=np.int64)
+    for t in range(t0, t1):
+        k = t - at
+        source_x, source_y, scale, cover = sched[t, S_X], sched[t, S_Y], sched[t, S_SCALE], sched[t, S_COVER]
+        light = scale > 0.0
+        # what every wall meets, at the poses the tick begins with
+        for a in range(c):
+            heading, px, py = state[a, Q_HEADING], state[a, Q_X], state[a, Q_Y]
+            ch, sh = math.cos(heading), math.sin(heading)
+            cos_h[a], sin_h[a] = ch, sh
+            for i in range(N):
+                nx[i] = ch * ct[i] - sh * st[i]
+                ny[i] = sh * ct[i] + ch * st[i]
+            if light:
+                tx, ty = source_x - px, source_y - py
+                per_tn = 1.0 / max(math.sqrt(tx * tx + ty * ty), 1.0)
+                full, low, rest = scale * cover, shade if shaded else 1.0, (1.0 - shade) if shaded else 0.0
+                for i in range(N):
+                    dx, dy = nx[i] - tx, ny[i] - ty
+                    facing = (nx[i] * tx + ny[i] * ty) * per_tn
+                    lt[a, i] = full / (1.0 + (dx * dx + dy * dy) * per_falloff2) * (low + rest * (facing if facing > 0.0 else 0.0))
+            else:
+                for i in range(N):
+                    lt[a, i] = 0.0
+            for i in range(N):
+                smell[i] = 0.0
+            first, last = (n, c) if a < n else (0, n)  # whose scent it can smell: the other lifeform's
+            for b in range(first, last):
+                bx, by = px - state[b, Q_X], py - state[b, Q_Y]
+                for i in range(N):
+                    dx, dy = bx + nx[i], by + ny[i]
+                    smell[i] += peak / (1.0 + (dx * dx + dy * dy) * per_range2)
+            if a < n:
+                for i in range(N):
+                    food[a, i], other[a, i] = lt[a, i] + noise1[k, a, i], smell[i] + noise2[k, a, i]
+            else:
+                for i in range(N):
+                    food[a, i], other[a, i] = smell[i] + noise1[k, a, i], lt[a, i] + noise2[k, a, i]
+        # every cell's network, its cilia and its move
+        for a in range(c):
+            g = geno[a]
+            new, energy, damage = state[a, Q_NEW] != 0.0, state[a, Q_ENERGY], (state[a, Q_DAMAGE] if a < n else 0.0)
+            state[a, Q_NEW] = 0.0
+            open1 = min(max(3.0 - 4.0 * o[a, SWIM], -1.0), 1.0) * gain[g]
+            open2 = min(max(4.0 * o[a, SWIM + KEEP - 1] - 2.0, -1.0), 1.0) * gain[g] if h > 0 else 0.0
+            near = 0.0
+            if h > 0:
+                total = 0.0
+                for i in range(N):
+                    x[i] = other[a, i] if other[a, i] > 0.0 else 0.0
+                    total += x[i]
+                mean = total / WALL
+                level = mean if new else state[a, Q_LEVEL2]
+                state[a, Q_LEVEL2] = level + (mean - level) * per_adapt
+                near = mean / (1.0 + mean)
+                if open2 != 0.0:
+                    below = 1.0 / (level + level_floor)
+                    for i in range(N):
+                        r2[i] = _log((x[i] + floor) * below)
+            total = 0.0
+            for i in range(N):
+                x[i] = food[a, i] if food[a, i] > 0.0 else 0.0
+                total += x[i]
+            mean = total / WALL
+            level = mean if new else state[a, Q_LEVEL]
+            state[a, Q_LEVEL] = level + (mean - level) * per_adapt
+            below = 1.0 / (level + level_floor)
+            for i in range(N):
+                r1[i] = _log((x[i] + floor) * below)
+            # the swimmer's 24 weights to each neuron, in one sum
+            o00, o01, o02, o03, o04, o05, o06, o07 = o[a, 0], o[a, 1], o[a, 2], o[a, 3], o[a, 4], o[a, 5], o[a, 6], o[a, 7]
+            o08, o09, o10, o11, o12, o13, o14, o15 = o[a, 8], o[a, 9], o[a, 10], o[a, 11], o[a, 12], o[a, 13], o[a, 14], o[a, 15]
+            o16, o17, o18, o19, o20, o21, o22, o23 = o[a, 16], o[a, 17], o[a, 18], o[a, 19], o[a, 20], o[a, 21], o[a, 22], o[a, 23]
+            for i in range(SWIM):
+                acc[i] = (Ws[g, 0, i] * o00 + Ws[g, 1, i] * o01 + Ws[g, 2, i] * o02 + Ws[g, 3, i] * o03
+                          + Ws[g, 4, i] * o04 + Ws[g, 5, i] * o05 + Ws[g, 6, i] * o06 + Ws[g, 7, i] * o07
+                          + Ws[g, 8, i] * o08 + Ws[g, 9, i] * o09 + Ws[g, 10, i] * o10 + Ws[g, 11, i] * o11
+                          + Ws[g, 12, i] * o12 + Ws[g, 13, i] * o13 + Ws[g, 14, i] * o14 + Ws[g, 15, i] * o15
+                          + Ws[g, 16, i] * o16 + Ws[g, 17, i] * o17 + Ws[g, 18, i] * o18 + Ws[g, 19, i] * o19
+                          + Ws[g, 20, i] * o20 + Ws[g, 21, i] * o21 + Ws[g, 22, i] * o22 + Ws[g, 23, i] * o23)
+            for i in range(N):
+                acc[i] += open1 * r1[i]
+            if open2 != 0.0:
+                for i in range(N):
+                    acc[i] += open2 * r2[i]
+            for i in range(KEEP_PAD):
+                acc[SWIM + i] = on_energy[g, i] * energy + on_damage[g, i] * damage + on_near[g, i] * near
+            for j in range(KEEP):
+                oj = o[a, SWIM + j]
+                for i in range(KEEP_PAD):
+                    acc[SWIM + i] += Wk[g, j, i] * oj
+            for i in range(PAD):
+                y[a, i] += (acc[i] - y[a, i]) * rate[g, i]
+            for i in range(PAD):
+                z = y[a, i] + bias[g, i]
+                z = 500.0 if z > 500.0 else z
+                z = -500.0 if z < -500.0 else z
+                o[a, i] = 1.0 / (1.0 + _exp(-z))
+            along, across, beats = 0.0, 0.0, 0.0
+            for i in range(N):
+                along += o[a, i] * cta[g, i]
+                across += o[a, i] * sta[g, i]
+                beats += o[a, i]
+            ch, sh = cos_h[a], sin_h[a]
+            px, py = state[a, Q_X] + v_max * (ch * along - sh * across), state[a, Q_Y] + v_max * (sh * along + ch * across)
+            r = math.sqrt(px * px + py * py)
+            if r > clamp_radius:
+                px, py = px * (clamp_radius / r), py * (clamp_radius / r)
+            state[a, Q_X], state[a, Q_Y] = px, py
+            state[a, Q_HEADING] = state[a, Q_HEADING] + omega_max * beats * sin_alpha[g] + turn[k, a]
+            beaten[a] = beats / WALL
+        # the light feeds and harms the light-eaters; the hunters eat those they touch
+        for j in range(h):
+            ate[j] = 0.0
+        for a in range(n):
+            energy, damage, effort = state[a, Q_ENERGY], state[a, Q_DAMAGE], beaten[a]
+            soaked, hurt = 0.0, 0.0
+            if light:
+                for i in range(N):
+                    over = lt[a, i] - damage_at
+                    soaked += lt[a, i] / (1.0 + lt[a, i])
+                    hurt += over if over > 0.0 else 0.0
+            raw = energy + eta * (soaked / WALL) - (c0 + c1 * effort)
+            new_energy = min(max(raw, 0.0), 1.0)
+            damage = max(0.0, damage + damage_rate * (hurt / WALL) - repair * damage) + overflow_harm * max(0.0, raw - 1.0)
+            end = 0
+            if new_energy <= 0.0:
+                end = STARVED
+                count[N_STARVED] += 1.0
+            elif damage >= 1.0:
+                end = BURNT
+                count[N_BURNT] += 1.0
+            elif h > 0:
+                best, nearest = 1e300, 0
+                for j in range(h):
+                    dx, dy = state[a, Q_X] - state[n + j, Q_X], state[a, Q_Y] - state[n + j, Q_Y]
+                    d2 = dx * dx + dy * dy
+                    if d2 < best:
+                        best, nearest = d2, j
+                if best <= reach2:
+                    end = EATEN
+                    ate[nearest] += passed * new_energy
+                    count[N_CATCHES] += 1.0
+                    count[N_BY_DAY] += 1.0 if light else 0.0
+                    count[N_RESERVE] += new_energy
+            state[a, Q_ENERGY], state[a, Q_DAMAGE], dead[a] = new_energy, damage, end
+            if state[a, Q_FIRST] != 0.0:
+                if end:
+                    state[a, Q_FIRST], state[a, Q_CAUSE], state[a, Q_DEATH] = 0.0, float(end), float(t + 1)
+                else:
+                    state[a, Q_FITNESS] += new_energy
+                    state[a, Q_EFFORT] += effort
+        for a in range(n, c):
+            energy = min(state[a, Q_ENERGY] - (c0 + c1 * beaten[a]) + ate[a - n], 1.0)
+            dead[a] = STARVED if energy <= 0.0 else 0
+            state[a, Q_ENERGY] = 0.0 if dead[a] else energy
+            if state[a, Q_FIRST] != 0.0:
+                if dead[a]:
+                    state[a, Q_FIRST], state[a, Q_CAUSE], state[a, Q_DEATH] = 0.0, float(STARVED), float(t + 1)
+                else:
+                    state[a, Q_FITNESS] += energy
+                    state[a, Q_EFFORT] += beaten[a]
+            if dead[a]:
+                count[N_HUNTERS] += 1.0
+        # every dead cell's place is a newborn's
+        for a in range(c):
+            if dead[a]:
+                b = int(count[N_BORN])
+                count[N_BORN] += 1.0
+                state[a, Q_HEADING], state[a, Q_X], state[a, Q_Y] = births[b, 0], births[b, 1], births[b, 2]
+                state[a, Q_DAMAGE], state[a, Q_NEW] = 0.0, 1.0
+                if a < n:
+                    hour = float((phase + t + 1) % day)
+                    state[a, Q_ENERGY] = min(1.0, rule[R_AT_SUNRISE] + rule[R_RISE] * hour) if hour < rule[R_HALF_NIGHT] else 1.0 - c0 * (hour - rule[R_HALF_NIGHT])
+                else:
+                    state[a, Q_ENERGY] = rule[R_START]
+                g = geno[a]
+                for i in range(PAD):
+                    y[a, i] = 0.0
+                    o[a, i] = 1.0 / (1.0 + math.exp(-bias[g, i]))
+        if births.shape[0] - int(count[N_BORN]) < c and t + 1 < t1:
+            return t + 1
+    return t1
+
+
 @dataclass
 class Team:
     """One pool's cells: which of the light-eaters' genomes and which of the hunters' (rows of the parameters given)."""
@@ -271,16 +529,30 @@ class Team:
     hunter: int = 0
 
 
-def _arrays(cfg: Config, eaters: Params, hunters: Optional[Params]) -> Dict[str, np.ndarray]:
+def _arrays(cfg: Config, eaters: Params, hunters: Optional[Params], strict: bool) -> List[np.ndarray]:
+    """Both sides' networks, the hunters' after the light-eaters', in the order and the shapes the kernel takes them in."""
     both = [eaters] + ([hunters] if hunters is not None else [])
     for p in both:
         if p.nose is None or p.valve2 is None or p.body is None:
             raise ValueError("the compiled pool's cells are foragers")
     join = lambda k: np.ascontiguousarray(np.concatenate([getattr(p, k) for p in both]))  # noqa: E731
-    W, alpha, theta = join("W"), join("alpha"), node_angles(cfg)
+    W, alpha, theta = np.transpose(join("W"), (0, 2, 1)), join("alpha"), node_angles(cfg)
+    if strict:
+        return [np.ascontiguousarray(W), join("bias"), join("tau"), join("body"), join("nose"), join("gain"), alpha, np.sin(alpha), theta]
+    wall, m, body, nose = cfg.n_wall, W.shape[1], join("body"), join("nose")
+    if (wall, m, eaters.valve, eaters.valve2) != (WALL, SWIM + KEEP, SWIM, SWIM + KEEP - 1):
+        raise ValueError("the searches' kernel is laid out for a forager of 29 neurons")
+    if W[:, :SWIM, SWIM:].any() or W[:, SWIM:, :SWIM].any() or body[:, :SWIM].any() or nose[:, :SWIM].any():
+        raise ValueError("a forager's keeper acts through its valves alone, and it alone is told of the body")
+
+    def rows(a: np.ndarray, width: int, fill: float = 0.0) -> np.ndarray:
+        out = np.full(a.shape[:-1] + (width,), fill)
+        out[..., :a.shape[-1]] = a
+        return out
+
     lean = theta[None, :] + alpha[:, None]
-    return {"Wt": np.ascontiguousarray(np.transpose(W, (0, 2, 1))), "bias": join("bias"), "tau": join("tau"), "body": join("body"), "nose": join("nose"), "gain": join("gain"), "alpha": alpha,
-            "sin_alpha": np.sin(alpha), "cta": np.cos(lean), "sta": np.sin(lean), "theta": theta, "ct": np.cos(theta), "st": np.sin(theta)}
+    return [np.ascontiguousarray(W[:, :SWIM, :SWIM]), rows(W[:, SWIM:, SWIM:], KEEP_PAD), rows(join("bias"), PAD), rows(1.0 / join("tau"), PAD), rows(body[:, SWIM:, 0], KEEP_PAD),
+            rows(body[:, SWIM:, 1], KEEP_PAD), rows(nose[:, SWIM:], KEEP_PAD), join("gain"), np.sin(alpha), np.cos(lean), np.sin(lean), np.cos(theta), np.sin(theta)]
 
 
 def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Params, hunters: Optional[Params], teams: Sequence[Team], *, seed: int, ticks: Optional[int] = None,
@@ -302,22 +574,22 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
     births = np.array([_place(places, cfg) for _ in range(BIRTHS)])
     ids = [NOISE_CELL_ID + i for i in range(n)] + [NOISE_CELL_ID + HUNTER_ID + j for j in range(h)]
     streams = {k: [stream(seed, k, (i, number)) for i in ids] for k in (STREAM_SENSORS, STREAM_SCENT, STREAM_MOTION)}
-    a = _arrays(cfg, eaters, hunters)
-    m, consts, half = a["bias"].shape[1], constants(cfg, strict), cfg.day_ticks / 2.0
+    net, bias = _arrays(cfg, eaters, hunters, strict), np.concatenate([p.bias for p in (eaters, hunters) if p is not None])
+    consts, half, m = constants(cfg, strict), cfg.day_ticks / 2.0, bias.shape[1]
     rule = np.zeros(N_RULE)
     rule[[R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA]] = rules.scent_peak, rules.scent_range, rules.reach, rules.passed, rules.hunter_start, cfg.shade_floor, cfg.eta
     rule[R_HALF_NIGHT], rule[R_AT_SUNRISE], rule[R_RISE] = half, 1.0 - cfg.c0 * half, cfg.eta * cfg.fill_light / (1.0 + cfg.fill_light) - cfg.c0  # energy.start_reserve's
     k = len(teams)
-    state, y, count = np.zeros((k, c, N_STATE)), np.zeros((k, c, m)), np.zeros((k, N_COUNT))
+    state, y, count = np.zeros((k, c, N_STATE)), np.zeros((k, c, m if strict else PAD)), np.zeros((k, N_COUNT))
     geno = np.array([[team.eater] * n + [len(eaters) + team.hunter] * h for team in teams], dtype=np.int64)
-    if geno.size and (geno[:, :n].min() < 0 or geno[:, :n].max() >= len(eaters) or (h and (geno[:, n:].min() < len(eaters) or geno.max() >= len(a["gain"])))):
+    if geno.size and (geno[:, :n].min() < 0 or geno[:, :n].max() >= len(eaters) or (h and (geno[:, n:].min() < len(eaters) or geno.max() >= len(bias)))):
         raise ValueError("a team names a light-eater and a hunter there is")
     state[:, 0, Q_X], state[:, 0, Q_Y], state[:, 0, Q_HEADING] = one.pos[0, 0], one.pos[0, 1], one.heading[0]
     if c > 1:
         state[:, 1:, Q_HEADING], state[:, 1:, Q_X], state[:, 1:, Q_Y] = first[:, 0], first[:, 1], first[:, 2]
     state[:, :n, Q_ENERGY], state[:, n:, Q_ENERGY], state[:, :, Q_NEW], state[:, :, Q_FIRST], state[:, :, Q_DEATH] = start_reserve(cfg, one.phase)[0], rules.hunter_start, 1.0, 1.0, -1.0
-    o = 1.0 / (1.0 + np.exp(-np.clip(a["bias"][geno], -500.0, 500.0)))
-    net = [a[key] for key in ("Wt", "bias", "tau", "body", "nose", "gain", "alpha", "sin_alpha", "cta", "sta", "theta", "ct", "st")]
+    o = np.full(y.shape, 0.5)
+    o[:, :, :m] = 1.0 / (1.0 + np.exp(-np.clip(bias[geno], -500.0, 500.0)))
     valve, valve2 = int(eaters.valve), int(eaters.valve2)
     for t0 in range(0, T, stretch):
         t1 = min(t0 + stretch, T)
@@ -328,7 +600,11 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
             while t < t1:
                 if births.shape[0] - int(count[w, N_BORN]) < c:
                     births = np.concatenate([births, np.array([_place(places, cfg) for _ in range(BIRTHS)])])
-                t = _pool(t, t1, t0, n, h, N, m, valve, valve2, cfg.day_ticks, phase, consts, rule, geno[w], *net, sched, noise1, noise2, turn, births, state[w], y[w], o[w], count[w])
+                rest = (sched, noise1, noise2, turn, births, state[w], y[w], o[w], count[w])
+                if strict:
+                    t = _pool(t, t1, t0, n, h, N, m, valve, valve2, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
+                else:
+                    t = _swift(t, t1, t0, n, h, N, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
     e, u = state[:, :n], state[:, n:]
     ints = lambda j: count[:, j].astype(np.int64)  # noqa: E731
     result = PoolResult(e[:, :, Q_FITNESS] / T, e[:, :, Q_FIRST] != 0.0, e[:, :, Q_CAUSE].astype(np.int64), e[:, :, Q_DEATH].astype(np.int64), u[:, :, Q_FITNESS] / T, u[:, :, Q_FIRST] != 0.0,

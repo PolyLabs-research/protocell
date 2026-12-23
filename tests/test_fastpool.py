@@ -1,5 +1,5 @@
-"""The compiled shared pool (protocell/fastpool.py; docs/prereg/stage18.md): under the C library's maths it is the reference
-(protocell/pool.py) bit for bit."""
+"""The compiled shared pool (protocell/fastpool.py; docs/prereg/stage18.md): under the C library's maths the exact kernel is the
+reference (protocell/pool.py) bit for bit, and the searches' kernel keeps to the exact one until lives drift."""
 
 from __future__ import annotations
 
@@ -35,7 +35,8 @@ def compiled():
     """The kernel compiled before any test replaces numpy's functions (Numba reads numpy's while it compiles)."""
     cfg = test.test_world("home", "grown", True)
     p = cell.decode(cfg, MODE, genomes(cfg, 1, 1))
-    fastpool.run_pools(cfg, test.starts_for("home", True)[1], 0, pool.Rules(eaters=2, hunters=1), p, p, [fastpool.Team(0)], seed=1, ticks=2)
+    for strict in (True, False):
+        fastpool.run_pools(cfg, test.starts_for("home", True)[1], 0, pool.Rules(eaters=2, hunters=1), p, p, [fastpool.Team(0)], seed=1, ticks=2, strict=strict)
 
 
 @pytest.fixture
@@ -92,3 +93,42 @@ def test_as_the_searches_run_it_it_follows_the_reference(compiled) -> None:
     with pytest.raises(ValueError):  # stage 15's own parameters are not a forager's
         p = cell.decode(cfg, "k-valve-grown", np.zeros((1, 167)))
         fastpool.run_pools(cfg, starts, 0, rules, p, p, [fastpool.Team(0)], seed=7, ticks=2)
+
+
+def test_the_searches_exponential_and_logarithm() -> None:
+    x = np.concatenate([stream(1, "x").uniform(-690.0, 690.0, 4000), [0.0, -0.0, 0.5 * math.log(2.0), 500.0, -500.0]])
+    assert max(abs(fastpool._exp(float(v)) / math.exp(v) - 1.0) for v in x) < 5e-16
+    y = np.concatenate([np.exp(stream(2, "y").uniform(-12.0, 12.0, 4000)), [1.0, math.sqrt(0.5), math.sqrt(2.0), 0.1, 1.0 - 2.0 ** -53, 1.0 + 2.0 ** -52]])
+    assert max(abs(fastpool._log(float(v)) - math.log(v)) for v in y) < 1e-15 and fastpool._log(1.0) == 0.0
+
+
+@pytest.mark.parametrize("name", test.TRAINED)
+def test_the_searches_kernel_keeps_to_the_exact_one(compiled, name) -> None:
+    """Both sides random, or the finished cell a little changed, by day and in the dark, with catches, newborns and starved
+    hunters: every count the same, every score within a millionth."""
+    cfg, starts = test.test_world(name, "grown", True), test.starts_for(name, True)[1]
+    lo, hi = cell.genome_ranges(cfg, MODE)
+    ref = stage10b.reference_genome()
+    near = np.clip(keeper.forager(cfg, MODE, ref) + 0.03 * (hi - lo) * stream(9, "near").standard_normal((2, len(lo))), lo, hi)
+    e, h = cell.decode(cfg, MODE, np.concatenate([genomes(cfg, 1, 3), near])), cell.decode(cfg, MODE, np.concatenate([genomes(cfg, 1, 4), near, keeper.forager(cfg, MODE, ref)[None]]))
+    teams = [fastpool.Team(0, 0), fastpool.Team(1, 3), fastpool.Team(2, 1), fastpool.Team(0, 2)]
+    dark = dataclasses.replace(starts, phase=np.full(len(starts), cfg.day_ticks - 100))  # a sunrise on the way
+    happened = np.zeros(2, dtype=np.int64)
+    for begin, row, rules in ((starts, 0, pool.Rules(eaters=4, hunters=2, reach=1200.0, hunter_start=0.002, passed=0.001)), (dark, 1, pool.Rules(eaters=3, hunters=1, reach=1500.0)),
+                               (starts, 2, pool.Rules(eaters=3, hunters=0))):
+        a, b = (fastpool.run_pools(cfg, begin, row, rules, e, h if rules.hunters else None, teams, seed=7, ticks=250, strict=strict, stretch=170) for strict in (True, False))
+        for f in FIELDS:
+            x, y = getattr(a[0], f), getattr(b[0], f)
+            assert np.array_equal(x, y) if x.dtype != np.float64 else np.allclose(x, y, rtol=0, atol=1e-6), (name, row, f)
+        assert np.allclose(a[1], b[1], rtol=0, atol=1e-6)
+        happened += np.array([a[0].catches.sum(), a[0].hunters_starved.sum()])
+    assert happened.min() > 5
+
+
+def test_the_searches_kernel_refuses_what_it_is_not_laid_out_for() -> None:
+    cfg, starts = test.test_world("home", "grown", True), test.starts_for("home", True)[1]
+    p = cell.decode(cfg, MODE, genomes(cfg, 1, 3))
+    linked = dataclasses.replace(p, W=p.W.copy())
+    linked.W[0, 26, 3] = 0.5  # a link from the wall to the keeper
+    with pytest.raises(ValueError):
+        fastpool.run_pools(cfg, starts, 0, pool.Rules(eaters=2), linked, p, [fastpool.Team(0)], seed=1, ticks=2)
