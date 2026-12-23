@@ -81,6 +81,9 @@ class Config:
     cloud_shade: float = 1.0
     cloud_sun_mean: float = 600.0
     cloud_shade_mean: float = 300.0
+    # stage 16's look (docs/prereg/stage16.md §4): what the clouds dim. "both" is the world; "senses", only what the wall
+    # senses, the body fed and harmed as under a clear sky; "body", the reverse. The reference only.
+    cloud_on: str = "both"
 
     # stage 5's cell (docs/prereg/stage5.md §2, amendment R1): "absolute", the wall takes in its sensed light (every earlier
     # stage), or "relative", each node takes in log((x_i + sense_floor) / (A + level_floor)), x_i its sensed light floored

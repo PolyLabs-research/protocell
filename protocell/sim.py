@@ -791,6 +791,8 @@ def simulate(cfg: Config, starts: Starts, controller_spec: Mapping[str, Any], *,
     controller = build_controller(cfg, controller_spec, population, seed, keys)
     sensors = CellNoise(seed, STREAM_SENSORS, keys, (cfg.n_wall,), "normal", cfg.sensor_noise_sd) if cfg.sensor_noise_sd > 0 else None
     sky = Sky(cfg, seed, starts.index.tolist()) if cfg.cloud_shade != 1.0 else None  # stage 4's clouds; off by default
+    if cfg.cloud_on not in ("both", "senses", "body"):
+        raise ValueError(f"cloud_on is 'both', 'senses' or 'body', not {cfg.cloud_on!r}")
     motion = CellNoise(seed, STREAM_MOTION, keys, (), "normal", cfg.rotation_noise_sd) if cfg.rotation_noise_sd > 0 else None
 
     kind, source, cave = starts.kind, starts.source, starts.kind == "cave"
@@ -816,9 +818,12 @@ def simulate(cfg: Config, starts: Starts, controller_spec: Mapping[str, Any], *,
         active = alive & (t < ends)
         light = node_light(cfg, kind, source, pos, heading, time)
         cover = sky.at(t) if sky is not None else None
+        shown = light  # the light the wall senses: the light itself, but in stage 16's skies that dim one of the two
         if cover is not None:
-            light = light * cover[:, None]
-        seen = light if cfg.sense_contrast == 1.0 else sense(cfg, light)
+            dimmed = light * cover[:, None]
+            shown = light if cfg.cloud_on == "body" else dimmed
+            light = light if cfg.cloud_on == "senses" else dimmed
+        seen = shown if cfg.sense_contrast == 1.0 else sense(cfg, shown)
         sensed = seen + sensors.at(t) if sensors is not None else seen
         if controller.reads_body:
             controller.body(energy, damage)
@@ -844,7 +849,7 @@ def simulate(cfg: Config, starts: Starts, controller_spec: Mapping[str, Any], *,
         soaked_sum += np.where(counting, soaked, 0.0)
         beat_sum += np.where(counting, effort, 0.0)
         at_centre = centre_light(cfg, kind, source, pos, time)
-        if cover is not None:
+        if cover is not None and cfg.cloud_on != "senses":
             at_centre = at_centre * cover
         reach_tick = np.where(counting & (reach_tick < 0) & (at_centre >= cfg.soak_threshold), t + 1, reach_tick)
         if cave:
