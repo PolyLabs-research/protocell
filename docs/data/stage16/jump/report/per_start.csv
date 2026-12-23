@@ -1,0 +1,1201 @@
+world,cell,start,fitness,survived,cause
+home,8219 written + jump 0.6,51,0.590903207664,1,0
+home,8219 written + jump 0.6,52,0.598641673398,1,0
+home,8219 written + jump 0.6,53,0.58887291398,1,0
+home,8219 written + jump 0.6,54,0.556413949233,1,0
+home,8219 written + jump 0.6,55,0.598739104591,1,0
+home,8219 written + jump 0.6,56,0.482549817364,1,0
+home,8219 written + jump 0.6,57,0.602181297819,1,0
+home,8219 written + jump 0.6,58,0.58546435491,1,0
+home,8219 written + jump 0.6,59,0.577743002416,1,0
+home,8219 written + jump 0.6,60,0.609218510303,1,0
+home,8219 written + jump 0.6,61,0.591302299183,1,0
+home,8219 written + jump 0.6,62,0.539059930574,1,0
+home,8219 written + jump 0.6,63,0.62400190408,1,0
+home,8219 written + jump 0.6,64,0.590070981325,1,0
+home,8219 written + jump 0.6,65,0.607369743044,1,0
+home,8219 written + jump 0.6,66,0.556819794022,1,0
+home,8219 written + jump 0.6,67,0.566880146049,1,0
+home,8219 written + jump 0.6,68,0.557704552224,1,0
+home,8219 written + jump 0.6,69,0.617624206045,1,0
+home,8219 written + jump 0.6,70,0.540923715096,1,0
+home,8219 written + jump 0.6,71,0.569452731967,1,0
+home,8219 written + jump 0.6,72,0.613280281086,1,0
+home,8219 written + jump 0.6,73,0.600831157769,1,0
+home,8219 written + jump 0.6,74,0.475299819609,1,0
+home,8219 written + jump 0.6,75,0.475056890246,1,0
+home,8219 written + jump 0.6,76,0.576129359614,1,0
+home,8219 written + jump 0.6,77,0.602682282959,1,0
+home,8219 written + jump 0.6,78,0.572045929197,1,0
+home,8219 written + jump 0.6,79,0.516828311806,1,0
+home,8219 written + jump 0.6,80,0.616710172233,1,0
+home,8219 written + jump 0.6,81,0.580933978674,1,0
+home,8219 written + jump 0.6,82,0.584597323542,1,0
+home,8219 written + jump 0.6,83,0.495105482905,1,0
+home,8219 written + jump 0.6,84,0.623389985115,1,0
+home,8219 written + jump 0.6,85,0.59306408309,1,0
+home,8219 written + jump 0.6,86,0.614162354412,1,0
+home,8219 written + jump 0.6,87,0.604983775454,1,0
+home,8219 written + jump 0.6,88,0.538542256131,1,0
+home,8219 written + jump 0.6,89,0.511897488443,1,0
+home,8219 written + jump 0.6,90,0.617246700279,1,0
+home,8219 written + jump 0.6,91,0.577194717906,1,0
+home,8219 written + jump 0.6,92,0.576815967669,1,0
+home,8219 written + jump 0.6,93,0.554782607453,1,0
+home,8219 written + jump 0.6,94,0.596710385332,1,0
+home,8219 written + jump 0.6,95,0.596453914105,1,0
+home,8219 written + jump 0.6,96,0.573246077088,1,0
+home,8219 written + jump 0.6,97,0.627107340686,1,0
+home,8219 written + jump 0.6,98,0.592810843449,1,0
+home,8219 written + jump 0.6,99,0.607956147172,1,0
+home,8219 written + jump 0.6,100,0.56535829561,1,0
+home,8219 written + jump 0.6,101,0.63607888993,1,0
+home,8219 written + jump 0.6,102,0.568929846413,1,0
+home,8219 written + jump 0.6,103,0.618685590647,1,0
+home,8219 written + jump 0.6,104,0.454939098136,1,0
+home,8219 written + jump 0.6,105,0.560101177303,1,0
+home,8219 written + jump 0.6,106,0.593815140481,1,0
+home,8219 written + jump 0.6,107,0.572292324695,1,0
+home,8219 written + jump 0.6,108,0.575949464796,1,0
+home,8219 written + jump 0.6,109,0.571535273299,1,0
+home,8219 written + jump 0.6,110,0.582655547017,1,0
+home,8219 written + jump 0.6,111,0.620214846326,1,0
+home,8219 written + jump 0.6,112,0.6439139796,1,0
+home,8219 written + jump 0.6,113,0.513092323463,1,0
+home,8219 written + jump 0.6,114,0.595549373999,1,0
+home,8219 written + jump 0.6,115,0.612594593082,1,0
+home,8219 written + jump 0.6,116,0.628285336966,1,0
+home,8219 written + jump 0.6,117,0.591489784709,1,0
+home,8219 written + jump 0.6,118,0.593616813713,1,0
+home,8219 written + jump 0.6,119,0.515192106009,1,0
+home,8219 written + jump 0.6,120,0.581537554881,1,0
+home,8219 written + jump 0.6,121,0.584685907121,1,0
+home,8219 written + jump 0.6,122,0.459458188476,1,0
+home,8219 written + jump 0.6,123,0.577787163537,1,0
+home,8219 written + jump 0.6,124,0.598778538312,1,0
+home,8219 written + jump 0.6,125,0.576607429114,1,0
+home,8219 written + jump 0.6,126,0.610372332501,1,0
+home,8219 written + jump 0.6,127,0.601075137158,1,0
+home,8219 written + jump 0.6,128,0.599657863662,1,0
+home,8219 written + jump 0.6,129,0.616055533547,1,0
+home,8219 written + jump 0.6,130,0.61850571376,1,0
+home,8219 written + jump 0.6,131,0.620915586147,1,0
+home,8219 written + jump 0.6,132,0.519229733903,1,0
+home,8219 written + jump 0.6,133,0.552246416413,1,0
+home,8219 written + jump 0.6,134,0.573354210929,1,0
+home,8219 written + jump 0.6,135,0.599324293788,1,0
+home,8219 written + jump 0.6,136,0.562243533731,1,0
+home,8219 written + jump 0.6,137,0.57725769153,1,0
+home,8219 written + jump 0.6,138,0.573181471273,1,0
+home,8219 written + jump 0.6,139,0.499981365469,1,0
+home,8219 written + jump 0.6,140,0.611551913542,1,0
+home,8219 written + jump 0.6,141,0.624483437534,1,0
+home,8219 written + jump 0.6,142,0.592424892219,1,0
+home,8219 written + jump 0.6,143,0.572635416748,1,0
+home,8219 written + jump 0.6,144,0.552587370895,1,0
+home,8219 written + jump 0.6,145,0.535987719556,1,0
+home,8219 written + jump 0.6,146,0.601839101061,1,0
+home,8219 written + jump 0.6,147,0.512867964905,1,0
+home,8219 written + jump 0.6,148,0.627463078578,1,0
+home,8219 written + jump 0.6,149,0.600839471814,1,0
+home,8219 written + jump 0.6,150,0.582820291655,1,0
+home,8219 written + limit by day 0.4,51,0.590903207664,1,0
+home,8219 written + limit by day 0.4,52,0.598641673398,1,0
+home,8219 written + limit by day 0.4,53,0.58887291398,1,0
+home,8219 written + limit by day 0.4,54,0.556413949233,1,0
+home,8219 written + limit by day 0.4,55,0.598739104591,1,0
+home,8219 written + limit by day 0.4,56,0.482549817364,1,0
+home,8219 written + limit by day 0.4,57,0.602181297819,1,0
+home,8219 written + limit by day 0.4,58,0.58546435491,1,0
+home,8219 written + limit by day 0.4,59,0.577743002416,1,0
+home,8219 written + limit by day 0.4,60,0.609218510303,1,0
+home,8219 written + limit by day 0.4,61,0.591302299183,1,0
+home,8219 written + limit by day 0.4,62,0.539059930574,1,0
+home,8219 written + limit by day 0.4,63,0.62400190408,1,0
+home,8219 written + limit by day 0.4,64,0.590070981325,1,0
+home,8219 written + limit by day 0.4,65,0.607369743044,1,0
+home,8219 written + limit by day 0.4,66,0.556819794022,1,0
+home,8219 written + limit by day 0.4,67,0.566880146049,1,0
+home,8219 written + limit by day 0.4,68,0.557704552224,1,0
+home,8219 written + limit by day 0.4,69,0.617624206045,1,0
+home,8219 written + limit by day 0.4,70,0.540923715096,1,0
+home,8219 written + limit by day 0.4,71,0.569452731967,1,0
+home,8219 written + limit by day 0.4,72,0.613280281086,1,0
+home,8219 written + limit by day 0.4,73,0.600831157769,1,0
+home,8219 written + limit by day 0.4,74,0.475299819609,1,0
+home,8219 written + limit by day 0.4,75,0.475056890246,1,0
+home,8219 written + limit by day 0.4,76,0.576129359614,1,0
+home,8219 written + limit by day 0.4,77,0.602682282959,1,0
+home,8219 written + limit by day 0.4,78,0.572045929197,1,0
+home,8219 written + limit by day 0.4,79,0.516828311806,1,0
+home,8219 written + limit by day 0.4,80,0.616710172233,1,0
+home,8219 written + limit by day 0.4,81,0.580933978674,1,0
+home,8219 written + limit by day 0.4,82,0.584597323542,1,0
+home,8219 written + limit by day 0.4,83,0.495105482905,1,0
+home,8219 written + limit by day 0.4,84,0.623389985115,1,0
+home,8219 written + limit by day 0.4,85,0.59306408309,1,0
+home,8219 written + limit by day 0.4,86,0.614162354412,1,0
+home,8219 written + limit by day 0.4,87,0.604983775454,1,0
+home,8219 written + limit by day 0.4,88,0.538542256131,1,0
+home,8219 written + limit by day 0.4,89,0.511897488443,1,0
+home,8219 written + limit by day 0.4,90,0.617246700279,1,0
+home,8219 written + limit by day 0.4,91,0.577194717906,1,0
+home,8219 written + limit by day 0.4,92,0.576815967669,1,0
+home,8219 written + limit by day 0.4,93,0.554782607453,1,0
+home,8219 written + limit by day 0.4,94,0.596710385332,1,0
+home,8219 written + limit by day 0.4,95,0.596453914105,1,0
+home,8219 written + limit by day 0.4,96,0.573246077088,1,0
+home,8219 written + limit by day 0.4,97,0.627107340686,1,0
+home,8219 written + limit by day 0.4,98,0.592810843449,1,0
+home,8219 written + limit by day 0.4,99,0.607956147172,1,0
+home,8219 written + limit by day 0.4,100,0.56535829561,1,0
+home,8219 written + limit by day 0.4,101,0.63607888993,1,0
+home,8219 written + limit by day 0.4,102,0.568929846413,1,0
+home,8219 written + limit by day 0.4,103,0.618685590647,1,0
+home,8219 written + limit by day 0.4,104,0.454939098136,1,0
+home,8219 written + limit by day 0.4,105,0.560101177303,1,0
+home,8219 written + limit by day 0.4,106,0.593815140481,1,0
+home,8219 written + limit by day 0.4,107,0.572292324695,1,0
+home,8219 written + limit by day 0.4,108,0.575949464796,1,0
+home,8219 written + limit by day 0.4,109,0.571535273299,1,0
+home,8219 written + limit by day 0.4,110,0.582655547017,1,0
+home,8219 written + limit by day 0.4,111,0.620214846326,1,0
+home,8219 written + limit by day 0.4,112,0.6439139796,1,0
+home,8219 written + limit by day 0.4,113,0.513092323463,1,0
+home,8219 written + limit by day 0.4,114,0.595549373999,1,0
+home,8219 written + limit by day 0.4,115,0.612594593082,1,0
+home,8219 written + limit by day 0.4,116,0.628285336966,1,0
+home,8219 written + limit by day 0.4,117,0.591489784709,1,0
+home,8219 written + limit by day 0.4,118,0.593616813713,1,0
+home,8219 written + limit by day 0.4,119,0.515192106009,1,0
+home,8219 written + limit by day 0.4,120,0.581537554881,1,0
+home,8219 written + limit by day 0.4,121,0.584685907121,1,0
+home,8219 written + limit by day 0.4,122,0.459458188476,1,0
+home,8219 written + limit by day 0.4,123,0.577787163537,1,0
+home,8219 written + limit by day 0.4,124,0.598778538312,1,0
+home,8219 written + limit by day 0.4,125,0.576607429114,1,0
+home,8219 written + limit by day 0.4,126,0.610372332501,1,0
+home,8219 written + limit by day 0.4,127,0.601075137158,1,0
+home,8219 written + limit by day 0.4,128,0.599657863662,1,0
+home,8219 written + limit by day 0.4,129,0.616055533547,1,0
+home,8219 written + limit by day 0.4,130,0.61850571376,1,0
+home,8219 written + limit by day 0.4,131,0.620915586147,1,0
+home,8219 written + limit by day 0.4,132,0.519229733903,1,0
+home,8219 written + limit by day 0.4,133,0.552246416413,1,0
+home,8219 written + limit by day 0.4,134,0.573354210929,1,0
+home,8219 written + limit by day 0.4,135,0.599324293788,1,0
+home,8219 written + limit by day 0.4,136,0.562243533731,1,0
+home,8219 written + limit by day 0.4,137,0.57725769153,1,0
+home,8219 written + limit by day 0.4,138,0.573181471273,1,0
+home,8219 written + limit by day 0.4,139,0.499981365469,1,0
+home,8219 written + limit by day 0.4,140,0.611551913542,1,0
+home,8219 written + limit by day 0.4,141,0.624483437534,1,0
+home,8219 written + limit by day 0.4,142,0.592424892219,1,0
+home,8219 written + limit by day 0.4,143,0.572635416748,1,0
+home,8219 written + limit by day 0.4,144,0.552587370895,1,0
+home,8219 written + limit by day 0.4,145,0.535987719556,1,0
+home,8219 written + limit by day 0.4,146,0.601839101061,1,0
+home,8219 written + limit by day 0.4,147,0.512867964905,1,0
+home,8219 written + limit by day 0.4,148,0.627463078578,1,0
+home,8219 written + limit by day 0.4,149,0.600839471814,1,0
+home,8219 written + limit by day 0.4,150,0.582820291655,1,0
+home,8219 written + ignore by day 0.2,51,0.590903207664,1,0
+home,8219 written + ignore by day 0.2,52,0.598633146069,1,0
+home,8219 written + ignore by day 0.2,53,0.58887291398,1,0
+home,8219 written + ignore by day 0.2,54,0.556413949233,1,0
+home,8219 written + ignore by day 0.2,55,0.598726445856,1,0
+home,8219 written + ignore by day 0.2,56,0.482549817364,1,0
+home,8219 written + ignore by day 0.2,57,0.602181297819,1,0
+home,8219 written + ignore by day 0.2,58,0.585463074894,1,0
+home,8219 written + ignore by day 0.2,59,0.578204304713,1,0
+home,8219 written + ignore by day 0.2,60,0.607608463299,1,0
+home,8219 written + ignore by day 0.2,61,0.591302299183,1,0
+home,8219 written + ignore by day 0.2,62,0.539059930574,1,0
+home,8219 written + ignore by day 0.2,63,0.623996023979,1,0
+home,8219 written + ignore by day 0.2,64,0.590070981325,1,0
+home,8219 written + ignore by day 0.2,65,0.607367260848,1,0
+home,8219 written + ignore by day 0.2,66,0.556817429634,1,0
+home,8219 written + ignore by day 0.2,67,0.566880146049,1,0
+home,8219 written + ignore by day 0.2,68,0.557704552224,1,0
+home,8219 written + ignore by day 0.2,69,0.617624206045,1,0
+home,8219 written + ignore by day 0.2,70,0.540923715096,1,0
+home,8219 written + ignore by day 0.2,71,0.569452731967,1,0
+home,8219 written + ignore by day 0.2,72,0.613280281086,1,0
+home,8219 written + ignore by day 0.2,73,0.600831157769,1,0
+home,8219 written + ignore by day 0.2,74,0.475299819609,1,0
+home,8219 written + ignore by day 0.2,75,0.475056890246,1,0
+home,8219 written + ignore by day 0.2,76,0.576127558017,1,0
+home,8219 written + ignore by day 0.2,77,0.602682282959,1,0
+home,8219 written + ignore by day 0.2,78,0.572045929197,1,0
+home,8219 written + ignore by day 0.2,79,0.51682611778,1,0
+home,8219 written + ignore by day 0.2,80,0.616706187376,1,0
+home,8219 written + ignore by day 0.2,81,0.556776464615,1,0
+home,8219 written + ignore by day 0.2,82,0.584597323542,1,0
+home,8219 written + ignore by day 0.2,83,0.495105482905,1,0
+home,8219 written + ignore by day 0.2,84,0.623388033702,1,0
+home,8219 written + ignore by day 0.2,85,0.593055835627,1,0
+home,8219 written + ignore by day 0.2,86,0.614162354412,1,0
+home,8219 written + ignore by day 0.2,87,0.604983775454,1,0
+home,8219 written + ignore by day 0.2,88,0.538542256131,1,0
+home,8219 written + ignore by day 0.2,89,0.511894696509,1,0
+home,8219 written + ignore by day 0.2,90,0.617246700279,1,0
+home,8219 written + ignore by day 0.2,91,0.577193163483,1,0
+home,8219 written + ignore by day 0.2,92,0.576815967669,1,0
+home,8219 written + ignore by day 0.2,93,0.554782607453,1,0
+home,8219 written + ignore by day 0.2,94,0.596710385332,1,0
+home,8219 written + ignore by day 0.2,95,0.59645378505,1,0
+home,8219 written + ignore by day 0.2,96,0.573246077088,1,0
+home,8219 written + ignore by day 0.2,97,0.627107340686,1,0
+home,8219 written + ignore by day 0.2,98,0.592810843449,1,0
+home,8219 written + ignore by day 0.2,99,0.607956147172,1,0
+home,8219 written + ignore by day 0.2,100,0.56535829561,1,0
+home,8219 written + ignore by day 0.2,101,0.636071687049,1,0
+home,8219 written + ignore by day 0.2,102,0.568929846413,1,0
+home,8219 written + ignore by day 0.2,103,0.618685590647,1,0
+home,8219 written + ignore by day 0.2,104,0.454937769671,1,0
+home,8219 written + ignore by day 0.2,105,0.560101177303,1,0
+home,8219 written + ignore by day 0.2,106,0.593815140481,1,0
+home,8219 written + ignore by day 0.2,107,0.584391003351,1,0
+home,8219 written + ignore by day 0.2,108,0.575949464796,1,0
+home,8219 written + ignore by day 0.2,109,0.571535273299,1,0
+home,8219 written + ignore by day 0.2,110,0.582655547017,1,0
+home,8219 written + ignore by day 0.2,111,0.620213869636,1,0
+home,8219 written + ignore by day 0.2,112,0.6439139796,1,0
+home,8219 written + ignore by day 0.2,113,0.513092323463,1,0
+home,8219 written + ignore by day 0.2,114,0.595549373999,1,0
+home,8219 written + ignore by day 0.2,115,0.612594593082,1,0
+home,8219 written + ignore by day 0.2,116,0.628283870781,1,0
+home,8219 written + ignore by day 0.2,117,0.591489784709,1,0
+home,8219 written + ignore by day 0.2,118,0.593616813713,1,0
+home,8219 written + ignore by day 0.2,119,0.515192106009,1,0
+home,8219 written + ignore by day 0.2,120,0.581537554881,1,0
+home,8219 written + ignore by day 0.2,121,0.584685907121,1,0
+home,8219 written + ignore by day 0.2,122,0.459458188476,1,0
+home,8219 written + ignore by day 0.2,123,0.56848661731,1,0
+home,8219 written + ignore by day 0.2,124,0.598778538312,1,0
+home,8219 written + ignore by day 0.2,125,0.576604676268,1,0
+home,8219 written + ignore by day 0.2,126,0.61036071543,1,0
+home,8219 written + ignore by day 0.2,127,0.601072351138,1,0
+home,8219 written + ignore by day 0.2,128,0.599657863662,1,0
+home,8219 written + ignore by day 0.2,129,0.616055533547,1,0
+home,8219 written + ignore by day 0.2,130,0.61850571376,1,0
+home,8219 written + ignore by day 0.2,131,0.620915586147,1,0
+home,8219 written + ignore by day 0.2,132,0.519225205023,1,0
+home,8219 written + ignore by day 0.2,133,0.552246416413,1,0
+home,8219 written + ignore by day 0.2,134,0.573354210929,1,0
+home,8219 written + ignore by day 0.2,135,0.599324293788,1,0
+home,8219 written + ignore by day 0.2,136,0.562947660992,1,0
+home,8219 written + ignore by day 0.2,137,0.577254559606,1,0
+home,8219 written + ignore by day 0.2,138,0.573181471273,1,0
+home,8219 written + ignore by day 0.2,139,0.499981365469,1,0
+home,8219 written + ignore by day 0.2,140,0.611551913542,1,0
+home,8219 written + ignore by day 0.2,141,0.624483437534,1,0
+home,8219 written + ignore by day 0.2,142,0.592424892219,1,0
+home,8219 written + ignore by day 0.2,143,0.572631677435,1,0
+home,8219 written + ignore by day 0.2,144,0.552587370895,1,0
+home,8219 written + ignore by day 0.2,145,0.535987719556,1,0
+home,8219 written + ignore by day 0.2,146,0.601839101061,1,0
+home,8219 written + ignore by day 0.2,147,0.512863582014,1,0
+home,8219 written + ignore by day 0.2,148,0.627463078578,1,0
+home,8219 written + ignore by day 0.2,149,0.600839471814,1,0
+home,8219 written + ignore by day 0.2,150,0.582820291655,1,0
+flicker,8219 written + jump 0.6,51,0.592919010334,1,0
+flicker,8219 written + jump 0.6,52,0.468693405115,1,0
+flicker,8219 written + jump 0.6,53,0.629636295526,1,0
+flicker,8219 written + jump 0.6,54,0.545896821707,1,0
+flicker,8219 written + jump 0.6,55,0.565322216261,1,0
+flicker,8219 written + jump 0.6,56,0.504979485427,1,0
+flicker,8219 written + jump 0.6,57,0.596054408152,1,0
+flicker,8219 written + jump 0.6,58,0.656956165861,1,0
+flicker,8219 written + jump 0.6,59,0.609901221404,1,0
+flicker,8219 written + jump 0.6,60,0.603614308492,1,0
+flicker,8219 written + jump 0.6,61,0.611119362623,1,0
+flicker,8219 written + jump 0.6,62,0.493011305643,1,0
+flicker,8219 written + jump 0.6,63,0.603287443072,1,0
+flicker,8219 written + jump 0.6,64,0.552919544034,1,0
+flicker,8219 written + jump 0.6,65,0.515766766125,1,0
+flicker,8219 written + jump 0.6,66,0.603071027006,1,0
+flicker,8219 written + jump 0.6,67,0.620321231766,1,0
+flicker,8219 written + jump 0.6,68,0.602463099297,1,0
+flicker,8219 written + jump 0.6,69,0.60975328879,1,0
+flicker,8219 written + jump 0.6,70,0.383403919724,1,0
+flicker,8219 written + jump 0.6,71,0.561021064566,1,0
+flicker,8219 written + jump 0.6,72,0.596076625572,1,0
+flicker,8219 written + jump 0.6,73,0.627842780459,1,0
+flicker,8219 written + jump 0.6,74,0.351195791976,0,1
+flicker,8219 written + jump 0.6,75,0.403003784359,0,1
+flicker,8219 written + jump 0.6,76,0.638978330062,1,0
+flicker,8219 written + jump 0.6,77,0.604605281735,1,0
+flicker,8219 written + jump 0.6,78,0.549958802679,1,0
+flicker,8219 written + jump 0.6,79,0.397467544187,0,1
+flicker,8219 written + jump 0.6,80,0.504304067898,1,0
+flicker,8219 written + jump 0.6,81,0.614838607094,1,0
+flicker,8219 written + jump 0.6,82,0.480944457634,1,0
+flicker,8219 written + jump 0.6,83,0.219559113309,0,1
+flicker,8219 written + jump 0.6,84,0.617468394509,1,0
+flicker,8219 written + jump 0.6,85,0.591911302703,1,0
+flicker,8219 written + jump 0.6,86,0.626308725471,1,0
+flicker,8219 written + jump 0.6,87,0.648034983439,1,0
+flicker,8219 written + jump 0.6,88,0.546976724947,1,0
+flicker,8219 written + jump 0.6,89,0.483906557388,1,0
+flicker,8219 written + jump 0.6,90,0.457319467338,1,0
+flicker,8219 written + jump 0.6,91,0.594473317367,1,0
+flicker,8219 written + jump 0.6,92,0.449265645403,1,0
+flicker,8219 written + jump 0.6,93,0.385549521797,0,1
+flicker,8219 written + jump 0.6,94,0.612415429525,1,0
+flicker,8219 written + jump 0.6,95,0.59950146254,1,0
+flicker,8219 written + jump 0.6,96,0.602674138441,1,0
+flicker,8219 written + jump 0.6,97,0.653762138204,1,0
+flicker,8219 written + jump 0.6,98,0.585470359394,1,0
+flicker,8219 written + jump 0.6,99,0.653589153306,1,0
+flicker,8219 written + jump 0.6,100,0.455497580745,1,0
+flicker,8219 written + jump 0.6,101,0.634107298967,1,0
+flicker,8219 written + jump 0.6,102,0.557793879592,1,0
+flicker,8219 written + jump 0.6,103,0.604639423182,1,0
+flicker,8219 written + jump 0.6,104,0.452084758534,1,0
+flicker,8219 written + jump 0.6,105,0.637761543164,1,0
+flicker,8219 written + jump 0.6,106,0.586498461004,1,0
+flicker,8219 written + jump 0.6,107,0.651125672869,1,0
+flicker,8219 written + jump 0.6,108,0.614858512171,1,0
+flicker,8219 written + jump 0.6,109,0.57692618029,1,0
+flicker,8219 written + jump 0.6,110,0.61209090954,1,0
+flicker,8219 written + jump 0.6,111,0.554209427076,1,0
+flicker,8219 written + jump 0.6,112,0.635172105316,1,0
+flicker,8219 written + jump 0.6,113,0.20746654613,0,1
+flicker,8219 written + jump 0.6,114,0.588917295229,1,0
+flicker,8219 written + jump 0.6,115,0.507185809781,1,0
+flicker,8219 written + jump 0.6,116,0.540348335028,1,0
+flicker,8219 written + jump 0.6,117,0.63254744015,1,0
+flicker,8219 written + jump 0.6,118,0.510867464704,1,0
+flicker,8219 written + jump 0.6,119,0.234375278268,0,1
+flicker,8219 written + jump 0.6,120,0.481582269515,1,0
+flicker,8219 written + jump 0.6,121,0.584872289981,1,0
+flicker,8219 written + jump 0.6,122,0.0669661284171,0,1
+flicker,8219 written + jump 0.6,123,0.4872928464,1,0
+flicker,8219 written + jump 0.6,124,0.60515508561,1,0
+flicker,8219 written + jump 0.6,125,0.588024557047,1,0
+flicker,8219 written + jump 0.6,126,0.575311878273,1,0
+flicker,8219 written + jump 0.6,127,0.633651335927,1,0
+flicker,8219 written + jump 0.6,128,0.2954131042,0,1
+flicker,8219 written + jump 0.6,129,0.595146751618,1,0
+flicker,8219 written + jump 0.6,130,0.607571795902,1,0
+flicker,8219 written + jump 0.6,131,0.637551896477,1,0
+flicker,8219 written + jump 0.6,132,0.0438411645382,0,1
+flicker,8219 written + jump 0.6,133,0.627459889599,1,0
+flicker,8219 written + jump 0.6,134,0.614157186568,1,0
+flicker,8219 written + jump 0.6,135,0.636012298718,1,0
+flicker,8219 written + jump 0.6,136,0.613304479322,1,0
+flicker,8219 written + jump 0.6,137,0.513344655543,1,0
+flicker,8219 written + jump 0.6,138,0.443745044589,1,0
+flicker,8219 written + jump 0.6,139,0.101876584693,0,1
+flicker,8219 written + jump 0.6,140,0.488406516992,1,0
+flicker,8219 written + jump 0.6,141,0.638217709751,1,0
+flicker,8219 written + jump 0.6,142,0.551843753304,1,0
+flicker,8219 written + jump 0.6,143,0.625574899088,1,0
+flicker,8219 written + jump 0.6,144,0.632332154304,1,0
+flicker,8219 written + jump 0.6,145,0.51881731511,1,0
+flicker,8219 written + jump 0.6,146,0.585884579352,1,0
+flicker,8219 written + jump 0.6,147,0.489902583083,1,0
+flicker,8219 written + jump 0.6,148,0.628645732667,1,0
+flicker,8219 written + jump 0.6,149,0.567576531466,1,0
+flicker,8219 written + jump 0.6,150,0.625168089096,1,0
+flicker,8219 written + limit by day 0.4,51,0.597169746221,1,0
+flicker,8219 written + limit by day 0.4,52,0.470305015329,1,0
+flicker,8219 written + limit by day 0.4,53,0.618291413802,1,0
+flicker,8219 written + limit by day 0.4,54,0.475500634033,1,0
+flicker,8219 written + limit by day 0.4,55,0.559634298938,1,0
+flicker,8219 written + limit by day 0.4,56,0.55247229836,1,0
+flicker,8219 written + limit by day 0.4,57,0.570015485497,1,0
+flicker,8219 written + limit by day 0.4,58,0.628542599564,1,0
+flicker,8219 written + limit by day 0.4,59,0.630181009729,1,0
+flicker,8219 written + limit by day 0.4,60,0.620608779083,1,0
+flicker,8219 written + limit by day 0.4,61,0.600870743269,1,0
+flicker,8219 written + limit by day 0.4,62,0.388114268061,0,1
+flicker,8219 written + limit by day 0.4,63,0.620101654847,1,0
+flicker,8219 written + limit by day 0.4,64,0.542433123597,1,0
+flicker,8219 written + limit by day 0.4,65,0.484252235969,1,0
+flicker,8219 written + limit by day 0.4,66,0.591412950097,1,0
+flicker,8219 written + limit by day 0.4,67,0.584020178569,1,0
+flicker,8219 written + limit by day 0.4,68,0.545162495315,1,0
+flicker,8219 written + limit by day 0.4,69,0.612039272412,1,0
+flicker,8219 written + limit by day 0.4,70,0.32913670895,0,1
+flicker,8219 written + limit by day 0.4,71,0.561608797293,1,0
+flicker,8219 written + limit by day 0.4,72,0.591423683396,1,0
+flicker,8219 written + limit by day 0.4,73,0.64037528071,1,0
+flicker,8219 written + limit by day 0.4,74,0.386691547541,1,0
+flicker,8219 written + limit by day 0.4,75,0.385539188562,0,1
+flicker,8219 written + limit by day 0.4,76,0.624853998522,1,0
+flicker,8219 written + limit by day 0.4,77,0.617974638152,1,0
+flicker,8219 written + limit by day 0.4,78,0.561533934289,1,0
+flicker,8219 written + limit by day 0.4,79,0.384750353284,0,1
+flicker,8219 written + limit by day 0.4,80,0.473988328044,1,0
+flicker,8219 written + limit by day 0.4,81,0.62409556616,1,0
+flicker,8219 written + limit by day 0.4,82,0.488767804505,1,0
+flicker,8219 written + limit by day 0.4,83,0.219554301486,0,1
+flicker,8219 written + limit by day 0.4,84,0.613487135181,1,0
+flicker,8219 written + limit by day 0.4,85,0.563671022657,1,0
+flicker,8219 written + limit by day 0.4,86,0.620147751038,1,0
+flicker,8219 written + limit by day 0.4,87,0.618154782265,1,0
+flicker,8219 written + limit by day 0.4,88,0.494528165094,1,0
+flicker,8219 written + limit by day 0.4,89,0.491934190882,1,0
+flicker,8219 written + limit by day 0.4,90,0.586588979823,1,0
+flicker,8219 written + limit by day 0.4,91,0.591593357368,1,0
+flicker,8219 written + limit by day 0.4,92,0.435751774717,1,0
+flicker,8219 written + limit by day 0.4,93,0.431170564997,1,0
+flicker,8219 written + limit by day 0.4,94,0.618577534407,1,0
+flicker,8219 written + limit by day 0.4,95,0.607579732441,1,0
+flicker,8219 written + limit by day 0.4,96,0.594065505295,1,0
+flicker,8219 written + limit by day 0.4,97,0.624639658954,1,0
+flicker,8219 written + limit by day 0.4,98,0.61243937379,1,0
+flicker,8219 written + limit by day 0.4,99,0.627383189735,1,0
+flicker,8219 written + limit by day 0.4,100,0.465643699023,1,0
+flicker,8219 written + limit by day 0.4,101,0.614566912354,1,0
+flicker,8219 written + limit by day 0.4,102,0.547944093442,1,0
+flicker,8219 written + limit by day 0.4,103,0.619672899363,1,0
+flicker,8219 written + limit by day 0.4,104,0.428228721252,1,0
+flicker,8219 written + limit by day 0.4,105,0.620171386877,1,0
+flicker,8219 written + limit by day 0.4,106,0.587224340332,1,0
+flicker,8219 written + limit by day 0.4,107,0.636001342636,1,0
+flicker,8219 written + limit by day 0.4,108,0.616823444589,1,0
+flicker,8219 written + limit by day 0.4,109,0.581973131073,1,0
+flicker,8219 written + limit by day 0.4,110,0.616622135987,1,0
+flicker,8219 written + limit by day 0.4,111,0.569610343568,1,0
+flicker,8219 written + limit by day 0.4,112,0.624053230083,1,0
+flicker,8219 written + limit by day 0.4,113,0.207126072611,0,1
+flicker,8219 written + limit by day 0.4,114,0.585478390022,1,0
+flicker,8219 written + limit by day 0.4,115,0.435824454789,0,1
+flicker,8219 written + limit by day 0.4,116,0.505299233132,1,0
+flicker,8219 written + limit by day 0.4,117,0.626328558154,1,0
+flicker,8219 written + limit by day 0.4,118,0.523071809834,1,0
+flicker,8219 written + limit by day 0.4,119,0.0271268781236,0,1
+flicker,8219 written + limit by day 0.4,120,0.482565964594,1,0
+flicker,8219 written + limit by day 0.4,121,0.57573852191,1,0
+flicker,8219 written + limit by day 0.4,122,0.0668754445156,0,1
+flicker,8219 written + limit by day 0.4,123,0.531740219067,1,0
+flicker,8219 written + limit by day 0.4,124,0.617393884716,1,0
+flicker,8219 written + limit by day 0.4,125,0.205773356194,0,1
+flicker,8219 written + limit by day 0.4,126,0.568499587136,1,0
+flicker,8219 written + limit by day 0.4,127,0.595160461857,1,0
+flicker,8219 written + limit by day 0.4,128,0.343172892816,0,1
+flicker,8219 written + limit by day 0.4,129,0.594545854633,1,0
+flicker,8219 written + limit by day 0.4,130,0.609238847517,1,0
+flicker,8219 written + limit by day 0.4,131,0.656820058611,1,0
+flicker,8219 written + limit by day 0.4,132,0.0437632678377,0,1
+flicker,8219 written + limit by day 0.4,133,0.631273101514,1,0
+flicker,8219 written + limit by day 0.4,134,0.541688975543,1,0
+flicker,8219 written + limit by day 0.4,135,0.618121824385,1,0
+flicker,8219 written + limit by day 0.4,136,0.614913763509,1,0
+flicker,8219 written + limit by day 0.4,137,0.511180305222,1,0
+flicker,8219 written + limit by day 0.4,138,0.446175008943,1,0
+flicker,8219 written + limit by day 0.4,139,0.101839855061,0,1
+flicker,8219 written + limit by day 0.4,140,0.439561801595,0,1
+flicker,8219 written + limit by day 0.4,141,0.628457639273,1,0
+flicker,8219 written + limit by day 0.4,142,0.561901689272,1,0
+flicker,8219 written + limit by day 0.4,143,0.639958391683,1,0
+flicker,8219 written + limit by day 0.4,144,0.58357541875,1,0
+flicker,8219 written + limit by day 0.4,145,0.511391932068,1,0
+flicker,8219 written + limit by day 0.4,146,0.580610337508,1,0
+flicker,8219 written + limit by day 0.4,147,0.489948007496,1,0
+flicker,8219 written + limit by day 0.4,148,0.627300437237,1,0
+flicker,8219 written + limit by day 0.4,149,0.561202520227,1,0
+flicker,8219 written + limit by day 0.4,150,0.633654781081,1,0
+flicker,8219 written + ignore by day 0.2,51,0.586161257986,1,0
+flicker,8219 written + ignore by day 0.2,52,0.448801043037,1,0
+flicker,8219 written + ignore by day 0.2,53,0.603364032091,1,0
+flicker,8219 written + ignore by day 0.2,54,0.495566570597,1,0
+flicker,8219 written + ignore by day 0.2,55,0.563744012901,1,0
+flicker,8219 written + ignore by day 0.2,56,0.551034128814,1,0
+flicker,8219 written + ignore by day 0.2,57,0.578999171952,1,0
+flicker,8219 written + ignore by day 0.2,58,0.628736744748,1,0
+flicker,8219 written + ignore by day 0.2,59,0.597374661255,1,0
+flicker,8219 written + ignore by day 0.2,60,0.605774332224,1,0
+flicker,8219 written + ignore by day 0.2,61,0.59731289617,1,0
+flicker,8219 written + ignore by day 0.2,62,0.393423032543,0,1
+flicker,8219 written + ignore by day 0.2,63,0.618650317327,1,0
+flicker,8219 written + ignore by day 0.2,64,0.541888921917,1,0
+flicker,8219 written + ignore by day 0.2,65,0.474453258989,1,0
+flicker,8219 written + ignore by day 0.2,66,0.588710901675,1,0
+flicker,8219 written + ignore by day 0.2,67,0.613715107959,1,0
+flicker,8219 written + ignore by day 0.2,68,0.600615066301,1,0
+flicker,8219 written + ignore by day 0.2,69,0.601128498278,1,0
+flicker,8219 written + ignore by day 0.2,70,0.357796126023,0,1
+flicker,8219 written + ignore by day 0.2,71,0.559695270532,1,0
+flicker,8219 written + ignore by day 0.2,72,0.590098018648,1,0
+flicker,8219 written + ignore by day 0.2,73,0.626599965338,1,0
+flicker,8219 written + ignore by day 0.2,74,0.358922389517,0,1
+flicker,8219 written + ignore by day 0.2,75,0.423384351305,1,0
+flicker,8219 written + ignore by day 0.2,76,0.623899005566,1,0
+flicker,8219 written + ignore by day 0.2,77,0.580955825163,1,0
+flicker,8219 written + ignore by day 0.2,78,0.562604476376,1,0
+flicker,8219 written + ignore by day 0.2,79,0.371303481567,0,1
+flicker,8219 written + ignore by day 0.2,80,0.496619040051,1,0
+flicker,8219 written + ignore by day 0.2,81,0.609572772815,1,0
+flicker,8219 written + ignore by day 0.2,82,0.468867020273,1,0
+flicker,8219 written + ignore by day 0.2,83,0.219554919602,0,1
+flicker,8219 written + ignore by day 0.2,84,0.608072646483,1,0
+flicker,8219 written + ignore by day 0.2,85,0.573640386811,1,0
+flicker,8219 written + ignore by day 0.2,86,0.647741767837,1,0
+flicker,8219 written + ignore by day 0.2,87,0.623346614154,1,0
+flicker,8219 written + ignore by day 0.2,88,0.480874782278,1,0
+flicker,8219 written + ignore by day 0.2,89,0.480930905934,1,0
+flicker,8219 written + ignore by day 0.2,90,0.587238388353,1,0
+flicker,8219 written + ignore by day 0.2,91,0.603746739665,1,0
+flicker,8219 written + ignore by day 0.2,92,0.459385264023,1,0
+flicker,8219 written + ignore by day 0.2,93,0.412864430434,0,1
+flicker,8219 written + ignore by day 0.2,94,0.618943391896,1,0
+flicker,8219 written + ignore by day 0.2,95,0.621283065955,1,0
+flicker,8219 written + ignore by day 0.2,96,0.635782705446,1,0
+flicker,8219 written + ignore by day 0.2,97,0.633317055456,1,0
+flicker,8219 written + ignore by day 0.2,98,0.511869862802,1,0
+flicker,8219 written + ignore by day 0.2,99,0.659916506865,1,0
+flicker,8219 written + ignore by day 0.2,100,0.465966788473,1,0
+flicker,8219 written + ignore by day 0.2,101,0.625112714028,1,0
+flicker,8219 written + ignore by day 0.2,102,0.562019634231,1,0
+flicker,8219 written + ignore by day 0.2,103,0.608516604913,1,0
+flicker,8219 written + ignore by day 0.2,104,0.447382621308,1,0
+flicker,8219 written + ignore by day 0.2,105,0.63793176708,1,0
+flicker,8219 written + ignore by day 0.2,106,0.594775809635,1,0
+flicker,8219 written + ignore by day 0.2,107,0.625502337548,1,0
+flicker,8219 written + ignore by day 0.2,108,0.613984305646,1,0
+flicker,8219 written + ignore by day 0.2,109,0.583244343305,1,0
+flicker,8219 written + ignore by day 0.2,110,0.607727728489,1,0
+flicker,8219 written + ignore by day 0.2,111,0.561537588412,1,0
+flicker,8219 written + ignore by day 0.2,112,0.645523909162,1,0
+flicker,8219 written + ignore by day 0.2,113,0.207126072611,0,1
+flicker,8219 written + ignore by day 0.2,114,0.577299306304,1,0
+flicker,8219 written + ignore by day 0.2,115,0.446226521419,0,1
+flicker,8219 written + ignore by day 0.2,116,0.512522300771,1,0
+flicker,8219 written + ignore by day 0.2,117,0.603935547596,1,0
+flicker,8219 written + ignore by day 0.2,118,0.518660343606,1,0
+flicker,8219 written + ignore by day 0.2,119,0.0271265763296,0,1
+flicker,8219 written + ignore by day 0.2,120,0.490406603447,1,0
+flicker,8219 written + ignore by day 0.2,121,0.559908230322,1,0
+flicker,8219 written + ignore by day 0.2,122,0.247378667401,0,1
+flicker,8219 written + ignore by day 0.2,123,0.583380601248,1,0
+flicker,8219 written + ignore by day 0.2,124,0.599199857651,1,0
+flicker,8219 written + ignore by day 0.2,125,0.583854841059,1,0
+flicker,8219 written + ignore by day 0.2,126,0.56611074162,1,0
+flicker,8219 written + ignore by day 0.2,127,0.600152821008,1,0
+flicker,8219 written + ignore by day 0.2,128,0.323286372551,0,1
+flicker,8219 written + ignore by day 0.2,129,0.619889473157,1,0
+flicker,8219 written + ignore by day 0.2,130,0.603886268911,1,0
+flicker,8219 written + ignore by day 0.2,131,0.622057196765,1,0
+flicker,8219 written + ignore by day 0.2,132,0.0437640949727,0,1
+flicker,8219 written + ignore by day 0.2,133,0.611062444593,1,0
+flicker,8219 written + ignore by day 0.2,134,0.553752398234,1,0
+flicker,8219 written + ignore by day 0.2,135,0.637443626156,1,0
+flicker,8219 written + ignore by day 0.2,136,0.607656899393,1,0
+flicker,8219 written + ignore by day 0.2,137,0.514259190663,1,0
+flicker,8219 written + ignore by day 0.2,138,0.46013386949,1,0
+flicker,8219 written + ignore by day 0.2,139,0.101838342426,0,1
+flicker,8219 written + ignore by day 0.2,140,0.432989137142,0,1
+flicker,8219 written + ignore by day 0.2,141,0.63576417399,1,0
+flicker,8219 written + ignore by day 0.2,142,0.55622991964,1,0
+flicker,8219 written + ignore by day 0.2,143,0.633858457614,1,0
+flicker,8219 written + ignore by day 0.2,144,0.594603333007,1,0
+flicker,8219 written + ignore by day 0.2,145,0.499170114702,1,0
+flicker,8219 written + ignore by day 0.2,146,0.580707799642,1,0
+flicker,8219 written + ignore by day 0.2,147,0.48093457755,1,0
+flicker,8219 written + ignore by day 0.2,148,0.625496996652,1,0
+flicker,8219 written + ignore by day 0.2,149,0.564049890124,1,0
+flicker,8219 written + ignore by day 0.2,150,0.625059131455,1,0
+spot,8219 written + jump 0.6,51,0.473443619385,1,0
+spot,8219 written + jump 0.6,52,0.556353283333,1,0
+spot,8219 written + jump 0.6,53,0.568856426606,1,0
+spot,8219 written + jump 0.6,54,0.518027139061,1,0
+spot,8219 written + jump 0.6,55,0.524744071513,1,0
+spot,8219 written + jump 0.6,56,0.509340407065,1,0
+spot,8219 written + jump 0.6,57,0.552935323773,1,0
+spot,8219 written + jump 0.6,58,0.527727608198,1,0
+spot,8219 written + jump 0.6,59,0.57590647226,1,0
+spot,8219 written + jump 0.6,60,0.515675839948,1,0
+spot,8219 written + jump 0.6,61,0.497506889883,1,0
+spot,8219 written + jump 0.6,62,0.526443254903,1,0
+spot,8219 written + jump 0.6,63,0.565540925653,1,0
+spot,8219 written + jump 0.6,64,0.527557828521,1,0
+spot,8219 written + jump 0.6,65,0.542980029932,1,0
+spot,8219 written + jump 0.6,66,0.460023807389,0,1
+spot,8219 written + jump 0.6,67,0.506092122709,1,0
+spot,8219 written + jump 0.6,68,0.510951216987,1,0
+spot,8219 written + jump 0.6,69,0.49876539092,1,0
+spot,8219 written + jump 0.6,70,0.526655470625,1,0
+spot,8219 written + jump 0.6,71,0.528608112268,1,0
+spot,8219 written + jump 0.6,72,0.552409134012,1,0
+spot,8219 written + jump 0.6,73,0.532758377301,1,0
+spot,8219 written + jump 0.6,74,0.514855323466,1,0
+spot,8219 written + jump 0.6,75,0.535184990727,1,0
+spot,8219 written + jump 0.6,76,0.540604382514,1,0
+spot,8219 written + jump 0.6,77,0.580321616569,1,0
+spot,8219 written + jump 0.6,78,0.521137576671,1,0
+spot,8219 written + jump 0.6,79,0.534130240843,1,0
+spot,8219 written + jump 0.6,80,0.533938357708,1,0
+spot,8219 written + jump 0.6,81,0.58317966659,1,0
+spot,8219 written + jump 0.6,82,0.532076420875,1,0
+spot,8219 written + jump 0.6,83,0.519286578583,1,0
+spot,8219 written + jump 0.6,84,0.556452868615,1,0
+spot,8219 written + jump 0.6,85,0.467321136877,1,0
+spot,8219 written + jump 0.6,86,0.538059136776,1,0
+spot,8219 written + jump 0.6,87,0.520930153494,1,0
+spot,8219 written + jump 0.6,88,0.498850029066,1,0
+spot,8219 written + jump 0.6,89,0.524682631226,1,0
+spot,8219 written + jump 0.6,90,0.583752406772,1,0
+spot,8219 written + jump 0.6,91,0.521313412526,1,0
+spot,8219 written + jump 0.6,92,0.525872301834,1,0
+spot,8219 written + jump 0.6,93,0.52824090095,1,0
+spot,8219 written + jump 0.6,94,0.48035107466,1,0
+spot,8219 written + jump 0.6,95,0.519378458441,1,0
+spot,8219 written + jump 0.6,96,0.507366641317,1,0
+spot,8219 written + jump 0.6,97,0.53879261697,1,0
+spot,8219 written + jump 0.6,98,0.487116445317,1,0
+spot,8219 written + jump 0.6,99,0.589037914341,1,0
+spot,8219 written + jump 0.6,100,0.53619546935,1,0
+spot,8219 written + jump 0.6,101,0.514169029852,1,0
+spot,8219 written + jump 0.6,102,0.539682120191,1,0
+spot,8219 written + jump 0.6,103,0.525444259618,1,0
+spot,8219 written + jump 0.6,104,0.502922205026,1,0
+spot,8219 written + jump 0.6,105,0.564984825854,1,0
+spot,8219 written + jump 0.6,106,0.461149045417,1,0
+spot,8219 written + jump 0.6,107,0.521902959345,1,0
+spot,8219 written + jump 0.6,108,0.504770493848,1,0
+spot,8219 written + jump 0.6,109,0.533427655541,1,0
+spot,8219 written + jump 0.6,110,0.499435802573,1,0
+spot,8219 written + jump 0.6,111,0.539279006494,1,0
+spot,8219 written + jump 0.6,112,0.526650000915,1,0
+spot,8219 written + jump 0.6,113,0.557787384444,1,0
+spot,8219 written + jump 0.6,114,0.521938828439,1,0
+spot,8219 written + jump 0.6,115,0.562442128166,1,0
+spot,8219 written + jump 0.6,116,0.539839237597,1,0
+spot,8219 written + jump 0.6,117,0.582524764907,1,0
+spot,8219 written + jump 0.6,118,0.538847142956,1,0
+spot,8219 written + jump 0.6,119,0.537464891408,1,0
+spot,8219 written + jump 0.6,120,0.530716129753,1,0
+spot,8219 written + jump 0.6,121,0.497807144474,1,0
+spot,8219 written + jump 0.6,122,0.517275227719,1,0
+spot,8219 written + jump 0.6,123,0.537931453297,1,0
+spot,8219 written + jump 0.6,124,0.497925207217,1,0
+spot,8219 written + jump 0.6,125,0.500835807459,1,0
+spot,8219 written + jump 0.6,126,0.526738546416,1,0
+spot,8219 written + jump 0.6,127,0.568602084842,1,0
+spot,8219 written + jump 0.6,128,0.527699552724,1,0
+spot,8219 written + jump 0.6,129,0.568470598342,1,0
+spot,8219 written + jump 0.6,130,0.55026169281,1,0
+spot,8219 written + jump 0.6,131,0.578380709523,1,0
+spot,8219 written + jump 0.6,132,0.515855566154,1,0
+spot,8219 written + jump 0.6,133,0.576215168149,1,0
+spot,8219 written + jump 0.6,134,0.504192612302,1,0
+spot,8219 written + jump 0.6,135,0.551505256083,1,0
+spot,8219 written + jump 0.6,136,0.573971684167,1,0
+spot,8219 written + jump 0.6,137,0.532010047388,1,0
+spot,8219 written + jump 0.6,138,0.534282181301,1,0
+spot,8219 written + jump 0.6,139,0.519330806566,1,0
+spot,8219 written + jump 0.6,140,0.557885498462,1,0
+spot,8219 written + jump 0.6,141,0.518794533669,1,0
+spot,8219 written + jump 0.6,142,0.528289163321,1,0
+spot,8219 written + jump 0.6,143,0.523513364548,1,0
+spot,8219 written + jump 0.6,144,0.485849387628,1,0
+spot,8219 written + jump 0.6,145,0.489156153602,1,0
+spot,8219 written + jump 0.6,146,0.472791796343,1,0
+spot,8219 written + jump 0.6,147,0.501822888693,1,0
+spot,8219 written + jump 0.6,148,0.576229394004,1,0
+spot,8219 written + jump 0.6,149,0.487081577116,1,0
+spot,8219 written + jump 0.6,150,0.534032052839,1,0
+spot,8219 written + limit by day 0.4,51,0.473443619385,1,0
+spot,8219 written + limit by day 0.4,52,0.556353283333,1,0
+spot,8219 written + limit by day 0.4,53,0.568856426606,1,0
+spot,8219 written + limit by day 0.4,54,0.518027139061,1,0
+spot,8219 written + limit by day 0.4,55,0.524744071513,1,0
+spot,8219 written + limit by day 0.4,56,0.509340407065,1,0
+spot,8219 written + limit by day 0.4,57,0.552935323773,1,0
+spot,8219 written + limit by day 0.4,58,0.527727608198,1,0
+spot,8219 written + limit by day 0.4,59,0.57590647226,1,0
+spot,8219 written + limit by day 0.4,60,0.515675839948,1,0
+spot,8219 written + limit by day 0.4,61,0.497506889883,1,0
+spot,8219 written + limit by day 0.4,62,0.526443254903,1,0
+spot,8219 written + limit by day 0.4,63,0.565540925653,1,0
+spot,8219 written + limit by day 0.4,64,0.527557828521,1,0
+spot,8219 written + limit by day 0.4,65,0.542980029932,1,0
+spot,8219 written + limit by day 0.4,66,0.460023807389,0,1
+spot,8219 written + limit by day 0.4,67,0.506092122709,1,0
+spot,8219 written + limit by day 0.4,68,0.510951216987,1,0
+spot,8219 written + limit by day 0.4,69,0.49876539092,1,0
+spot,8219 written + limit by day 0.4,70,0.526655470625,1,0
+spot,8219 written + limit by day 0.4,71,0.528608112268,1,0
+spot,8219 written + limit by day 0.4,72,0.552409134012,1,0
+spot,8219 written + limit by day 0.4,73,0.532758377301,1,0
+spot,8219 written + limit by day 0.4,74,0.514855323466,1,0
+spot,8219 written + limit by day 0.4,75,0.535184990727,1,0
+spot,8219 written + limit by day 0.4,76,0.540604382514,1,0
+spot,8219 written + limit by day 0.4,77,0.580321616569,1,0
+spot,8219 written + limit by day 0.4,78,0.521137576671,1,0
+spot,8219 written + limit by day 0.4,79,0.534130240843,1,0
+spot,8219 written + limit by day 0.4,80,0.533938357708,1,0
+spot,8219 written + limit by day 0.4,81,0.58317966659,1,0
+spot,8219 written + limit by day 0.4,82,0.532076420875,1,0
+spot,8219 written + limit by day 0.4,83,0.519286578583,1,0
+spot,8219 written + limit by day 0.4,84,0.556452868615,1,0
+spot,8219 written + limit by day 0.4,85,0.467321136877,1,0
+spot,8219 written + limit by day 0.4,86,0.538059136776,1,0
+spot,8219 written + limit by day 0.4,87,0.520930153494,1,0
+spot,8219 written + limit by day 0.4,88,0.498850029066,1,0
+spot,8219 written + limit by day 0.4,89,0.524682631226,1,0
+spot,8219 written + limit by day 0.4,90,0.583752406772,1,0
+spot,8219 written + limit by day 0.4,91,0.521313412526,1,0
+spot,8219 written + limit by day 0.4,92,0.525872301834,1,0
+spot,8219 written + limit by day 0.4,93,0.52824090095,1,0
+spot,8219 written + limit by day 0.4,94,0.48035107466,1,0
+spot,8219 written + limit by day 0.4,95,0.519378458441,1,0
+spot,8219 written + limit by day 0.4,96,0.507366641317,1,0
+spot,8219 written + limit by day 0.4,97,0.53879261697,1,0
+spot,8219 written + limit by day 0.4,98,0.487116445317,1,0
+spot,8219 written + limit by day 0.4,99,0.589037914341,1,0
+spot,8219 written + limit by day 0.4,100,0.53619546935,1,0
+spot,8219 written + limit by day 0.4,101,0.514169029852,1,0
+spot,8219 written + limit by day 0.4,102,0.539682120191,1,0
+spot,8219 written + limit by day 0.4,103,0.525444259618,1,0
+spot,8219 written + limit by day 0.4,104,0.502922205026,1,0
+spot,8219 written + limit by day 0.4,105,0.564984825854,1,0
+spot,8219 written + limit by day 0.4,106,0.461149045417,1,0
+spot,8219 written + limit by day 0.4,107,0.521902959345,1,0
+spot,8219 written + limit by day 0.4,108,0.504770493848,1,0
+spot,8219 written + limit by day 0.4,109,0.533427655541,1,0
+spot,8219 written + limit by day 0.4,110,0.499435802573,1,0
+spot,8219 written + limit by day 0.4,111,0.539279006494,1,0
+spot,8219 written + limit by day 0.4,112,0.526650000915,1,0
+spot,8219 written + limit by day 0.4,113,0.557787384444,1,0
+spot,8219 written + limit by day 0.4,114,0.521938828439,1,0
+spot,8219 written + limit by day 0.4,115,0.562442128166,1,0
+spot,8219 written + limit by day 0.4,116,0.539839237597,1,0
+spot,8219 written + limit by day 0.4,117,0.582524764907,1,0
+spot,8219 written + limit by day 0.4,118,0.538847142956,1,0
+spot,8219 written + limit by day 0.4,119,0.537464891408,1,0
+spot,8219 written + limit by day 0.4,120,0.530716129753,1,0
+spot,8219 written + limit by day 0.4,121,0.497807144474,1,0
+spot,8219 written + limit by day 0.4,122,0.517275227719,1,0
+spot,8219 written + limit by day 0.4,123,0.537931453297,1,0
+spot,8219 written + limit by day 0.4,124,0.497925207217,1,0
+spot,8219 written + limit by day 0.4,125,0.500835807459,1,0
+spot,8219 written + limit by day 0.4,126,0.526738546416,1,0
+spot,8219 written + limit by day 0.4,127,0.568602084842,1,0
+spot,8219 written + limit by day 0.4,128,0.527699552724,1,0
+spot,8219 written + limit by day 0.4,129,0.568470598342,1,0
+spot,8219 written + limit by day 0.4,130,0.55026169281,1,0
+spot,8219 written + limit by day 0.4,131,0.578380709523,1,0
+spot,8219 written + limit by day 0.4,132,0.515855566154,1,0
+spot,8219 written + limit by day 0.4,133,0.576215168149,1,0
+spot,8219 written + limit by day 0.4,134,0.504192612302,1,0
+spot,8219 written + limit by day 0.4,135,0.551505256083,1,0
+spot,8219 written + limit by day 0.4,136,0.573971684167,1,0
+spot,8219 written + limit by day 0.4,137,0.532010047388,1,0
+spot,8219 written + limit by day 0.4,138,0.534282181301,1,0
+spot,8219 written + limit by day 0.4,139,0.519330806566,1,0
+spot,8219 written + limit by day 0.4,140,0.557885498462,1,0
+spot,8219 written + limit by day 0.4,141,0.518794533669,1,0
+spot,8219 written + limit by day 0.4,142,0.528289163321,1,0
+spot,8219 written + limit by day 0.4,143,0.523513364548,1,0
+spot,8219 written + limit by day 0.4,144,0.485849387628,1,0
+spot,8219 written + limit by day 0.4,145,0.489156153602,1,0
+spot,8219 written + limit by day 0.4,146,0.472791796343,1,0
+spot,8219 written + limit by day 0.4,147,0.501822888693,1,0
+spot,8219 written + limit by day 0.4,148,0.576229394004,1,0
+spot,8219 written + limit by day 0.4,149,0.487081577116,1,0
+spot,8219 written + limit by day 0.4,150,0.534032052839,1,0
+spot,8219 written + ignore by day 0.2,51,0.473444623107,1,0
+spot,8219 written + ignore by day 0.2,52,0.556353283333,1,0
+spot,8219 written + ignore by day 0.2,53,0.568460544474,1,0
+spot,8219 written + ignore by day 0.2,54,0.518027139061,1,0
+spot,8219 written + ignore by day 0.2,55,0.524733790733,1,0
+spot,8219 written + ignore by day 0.2,56,0.509337409122,1,0
+spot,8219 written + ignore by day 0.2,57,0.552933728821,1,0
+spot,8219 written + ignore by day 0.2,58,0.527723509771,1,0
+spot,8219 written + ignore by day 0.2,59,0.575897706333,1,0
+spot,8219 written + ignore by day 0.2,60,0.515666205178,1,0
+spot,8219 written + ignore by day 0.2,61,0.497500748586,1,0
+spot,8219 written + ignore by day 0.2,62,0.526443254903,1,0
+spot,8219 written + ignore by day 0.2,63,0.553651906557,1,0
+spot,8219 written + ignore by day 0.2,64,0.527557828521,1,0
+spot,8219 written + ignore by day 0.2,65,0.542980029932,1,0
+spot,8219 written + ignore by day 0.2,66,0.460023807389,0,1
+spot,8219 written + ignore by day 0.2,67,0.497238658445,1,0
+spot,8219 written + ignore by day 0.2,68,0.51094610532,1,0
+spot,8219 written + ignore by day 0.2,69,0.49876539092,1,0
+spot,8219 written + ignore by day 0.2,70,0.526655470625,1,0
+spot,8219 written + ignore by day 0.2,71,0.528598441094,1,0
+spot,8219 written + ignore by day 0.2,72,0.552409134012,1,0
+spot,8219 written + ignore by day 0.2,73,0.532758377301,1,0
+spot,8219 written + ignore by day 0.2,74,0.514848751718,1,0
+spot,8219 written + ignore by day 0.2,75,0.53517996889,1,0
+spot,8219 written + ignore by day 0.2,76,0.54058881516,1,0
+spot,8219 written + ignore by day 0.2,77,0.575574760845,1,0
+spot,8219 written + ignore by day 0.2,78,0.521137576671,1,0
+spot,8219 written + ignore by day 0.2,79,0.534130240843,1,0
+spot,8219 written + ignore by day 0.2,80,0.533924094391,1,0
+spot,8219 written + ignore by day 0.2,81,0.58316735656,1,0
+spot,8219 written + ignore by day 0.2,82,0.532050473452,1,0
+spot,8219 written + ignore by day 0.2,83,0.51928293354,1,0
+spot,8219 written + ignore by day 0.2,84,0.555954372792,1,0
+spot,8219 written + ignore by day 0.2,85,0.467313487748,1,0
+spot,8219 written + ignore by day 0.2,86,0.538059136776,1,0
+spot,8219 written + ignore by day 0.2,87,0.520923263805,1,0
+spot,8219 written + ignore by day 0.2,88,0.49883550896,1,0
+spot,8219 written + ignore by day 0.2,89,0.524664427034,1,0
+spot,8219 written + ignore by day 0.2,90,0.576755374858,1,0
+spot,8219 written + ignore by day 0.2,91,0.521662790502,1,0
+spot,8219 written + ignore by day 0.2,92,0.525836585613,1,0
+spot,8219 written + ignore by day 0.2,93,0.528223565154,1,0
+spot,8219 written + ignore by day 0.2,94,0.480339604265,1,0
+spot,8219 written + ignore by day 0.2,95,0.519367355701,1,0
+spot,8219 written + ignore by day 0.2,96,0.50735488894,1,0
+spot,8219 written + ignore by day 0.2,97,0.538784514821,1,0
+spot,8219 written + ignore by day 0.2,98,0.487116445317,1,0
+spot,8219 written + ignore by day 0.2,99,0.586121223806,1,0
+spot,8219 written + ignore by day 0.2,100,0.536183743069,1,0
+spot,8219 written + ignore by day 0.2,101,0.514169029852,1,0
+spot,8219 written + ignore by day 0.2,102,0.539682120191,1,0
+spot,8219 written + ignore by day 0.2,103,0.525658587636,1,0
+spot,8219 written + ignore by day 0.2,104,0.502906675976,1,0
+spot,8219 written + ignore by day 0.2,105,0.56498082241,1,0
+spot,8219 written + ignore by day 0.2,106,0.461140791355,1,0
+spot,8219 written + ignore by day 0.2,107,0.521888017196,1,0
+spot,8219 written + ignore by day 0.2,108,0.504767818097,1,0
+spot,8219 written + ignore by day 0.2,109,0.533427655541,1,0
+spot,8219 written + ignore by day 0.2,110,0.499435802573,1,0
+spot,8219 written + ignore by day 0.2,111,0.53927535508,1,0
+spot,8219 written + ignore by day 0.2,112,0.526650000915,1,0
+spot,8219 written + ignore by day 0.2,113,0.557787384444,1,0
+spot,8219 written + ignore by day 0.2,114,0.521938828439,1,0
+spot,8219 written + ignore by day 0.2,115,0.562442128166,1,0
+spot,8219 written + ignore by day 0.2,116,0.539816502958,1,0
+spot,8219 written + ignore by day 0.2,117,0.582524764907,1,0
+spot,8219 written + ignore by day 0.2,118,0.538847142956,1,0
+spot,8219 written + ignore by day 0.2,119,0.537447620036,1,0
+spot,8219 written + ignore by day 0.2,120,0.530716129753,1,0
+spot,8219 written + ignore by day 0.2,121,0.497807144474,1,0
+spot,8219 written + ignore by day 0.2,122,0.517269485744,1,0
+spot,8219 written + ignore by day 0.2,123,0.525455927404,1,0
+spot,8219 written + ignore by day 0.2,124,0.497919338447,1,0
+spot,8219 written + ignore by day 0.2,125,0.500835807459,1,0
+spot,8219 written + ignore by day 0.2,126,0.526724314317,1,0
+spot,8219 written + ignore by day 0.2,127,0.562693100205,1,0
+spot,8219 written + ignore by day 0.2,128,0.527674625859,1,0
+spot,8219 written + ignore by day 0.2,129,0.566776846165,1,0
+spot,8219 written + ignore by day 0.2,130,0.550257666774,1,0
+spot,8219 written + ignore by day 0.2,131,0.579574182171,1,0
+spot,8219 written + ignore by day 0.2,132,0.51584167205,1,0
+spot,8219 written + ignore by day 0.2,133,0.582570426714,1,0
+spot,8219 written + ignore by day 0.2,134,0.487790673779,1,0
+spot,8219 written + ignore by day 0.2,135,0.551505256083,1,0
+spot,8219 written + ignore by day 0.2,136,0.571538338812,1,0
+spot,8219 written + ignore by day 0.2,137,0.531997367828,1,0
+spot,8219 written + ignore by day 0.2,138,0.53428073561,1,0
+spot,8219 written + ignore by day 0.2,139,0.519318462139,1,0
+spot,8219 written + ignore by day 0.2,140,0.55788038938,1,0
+spot,8219 written + ignore by day 0.2,141,0.518794533669,1,0
+spot,8219 written + ignore by day 0.2,142,0.528260321238,1,0
+spot,8219 written + ignore by day 0.2,143,0.523513364548,1,0
+spot,8219 written + ignore by day 0.2,144,0.485828241479,1,0
+spot,8219 written + ignore by day 0.2,145,0.489156153602,1,0
+spot,8219 written + ignore by day 0.2,146,0.472787694235,1,0
+spot,8219 written + ignore by day 0.2,147,0.501822888693,1,0
+spot,8219 written + ignore by day 0.2,148,0.588706298516,1,0
+spot,8219 written + ignore by day 0.2,149,0.487081577116,1,0
+spot,8219 written + ignore by day 0.2,150,0.534032052839,1,0
+shaded,8219 written + jump 0.6,51,0.586546035885,1,0
+shaded,8219 written + jump 0.6,52,0.60423346861,1,0
+shaded,8219 written + jump 0.6,53,0.608308926159,1,0
+shaded,8219 written + jump 0.6,54,0.586137471842,1,0
+shaded,8219 written + jump 0.6,55,0.583566979978,1,0
+shaded,8219 written + jump 0.6,56,0.572990447505,1,0
+shaded,8219 written + jump 0.6,57,0.618224336951,1,0
+shaded,8219 written + jump 0.6,58,0.637317307967,1,0
+shaded,8219 written + jump 0.6,59,0.627847745459,1,0
+shaded,8219 written + jump 0.6,60,0.623170078258,1,0
+shaded,8219 written + jump 0.6,61,0.593336804592,1,0
+shaded,8219 written + jump 0.6,62,0.587098355233,1,0
+shaded,8219 written + jump 0.6,63,0.617137677119,1,0
+shaded,8219 written + jump 0.6,64,0.582496000743,1,0
+shaded,8219 written + jump 0.6,65,0.597795059358,1,0
+shaded,8219 written + jump 0.6,66,0.617788784175,1,0
+shaded,8219 written + jump 0.6,67,0.598962341242,1,0
+shaded,8219 written + jump 0.6,68,0.616051667846,1,0
+shaded,8219 written + jump 0.6,69,0.600420770833,1,0
+shaded,8219 written + jump 0.6,70,0.580192054055,1,0
+shaded,8219 written + jump 0.6,71,0.581556740244,1,0
+shaded,8219 written + jump 0.6,72,0.613948405924,1,0
+shaded,8219 written + jump 0.6,73,0.636427967034,1,0
+shaded,8219 written + jump 0.6,74,0.577092820068,1,0
+shaded,8219 written + jump 0.6,75,0.58863551133,1,0
+shaded,8219 written + jump 0.6,76,0.634867995423,1,0
+shaded,8219 written + jump 0.6,77,0.629149992691,1,0
+shaded,8219 written + jump 0.6,78,0.577740552933,1,0
+shaded,8219 written + jump 0.6,79,0.577080757629,1,0
+shaded,8219 written + jump 0.6,80,0.609613616064,1,0
+shaded,8219 written + jump 0.6,81,0.62908080169,1,0
+shaded,8219 written + jump 0.6,82,0.579956857437,1,0
+shaded,8219 written + jump 0.6,83,0.586448582577,1,0
+shaded,8219 written + jump 0.6,84,0.633727082143,1,0
+shaded,8219 written + jump 0.6,85,0.584671382074,1,0
+shaded,8219 written + jump 0.6,86,0.631472439285,1,0
+shaded,8219 written + jump 0.6,87,0.629821367625,1,0
+shaded,8219 written + jump 0.6,88,0.589079130071,1,0
+shaded,8219 written + jump 0.6,89,0.587788373987,1,0
+shaded,8219 written + jump 0.6,90,0.632879695939,1,0
+shaded,8219 written + jump 0.6,91,0.621950560874,1,0
+shaded,8219 written + jump 0.6,92,0.591226289353,1,0
+shaded,8219 written + jump 0.6,93,0.591195760891,1,0
+shaded,8219 written + jump 0.6,94,0.601090148578,1,0
+shaded,8219 written + jump 0.6,95,0.627445372214,1,0
+shaded,8219 written + jump 0.6,96,0.616538778768,1,0
+shaded,8219 written + jump 0.6,97,0.632781129615,1,0
+shaded,8219 written + jump 0.6,98,0.617378490444,1,0
+shaded,8219 written + jump 0.6,99,0.627101882527,1,0
+shaded,8219 written + jump 0.6,100,0.594016870431,1,0
+shaded,8219 written + jump 0.6,101,0.628918147806,1,0
+shaded,8219 written + jump 0.6,102,0.600822348207,1,0
+shaded,8219 written + jump 0.6,103,0.614861143996,1,0
+shaded,8219 written + jump 0.6,104,0.560275451864,1,0
+shaded,8219 written + jump 0.6,105,0.629825315535,1,0
+shaded,8219 written + jump 0.6,106,0.585101819265,1,0
+shaded,8219 written + jump 0.6,107,0.627187734373,1,0
+shaded,8219 written + jump 0.6,108,0.614903260072,1,0
+shaded,8219 written + jump 0.6,109,0.609780813979,1,0
+shaded,8219 written + jump 0.6,110,0.621863231775,1,0
+shaded,8219 written + jump 0.6,111,0.595655326703,1,0
+shaded,8219 written + jump 0.6,112,0.630166806937,1,0
+shaded,8219 written + jump 0.6,113,0.613584684723,1,0
+shaded,8219 written + jump 0.6,114,0.586326588463,1,0
+shaded,8219 written + jump 0.6,115,0.612415309372,1,0
+shaded,8219 written + jump 0.6,116,0.607031917342,1,0
+shaded,8219 written + jump 0.6,117,0.629494348605,1,0
+shaded,8219 written + jump 0.6,118,0.59614565434,1,0
+shaded,8219 written + jump 0.6,119,0.5967712786,1,0
+shaded,8219 written + jump 0.6,120,0.583886454357,1,0
+shaded,8219 written + jump 0.6,121,0.58060957391,1,0
+shaded,8219 written + jump 0.6,122,0.574121380703,1,0
+shaded,8219 written + jump 0.6,123,0.588984696491,1,0
+shaded,8219 written + jump 0.6,124,0.610516768017,1,0
+shaded,8219 written + jump 0.6,125,0.598077569371,1,0
+shaded,8219 written + jump 0.6,126,0.58875706783,1,0
+shaded,8219 written + jump 0.6,127,0.637336666536,1,0
+shaded,8219 written + jump 0.6,128,0.594733505357,1,0
+shaded,8219 written + jump 0.6,129,0.625119521217,1,0
+shaded,8219 written + jump 0.6,130,0.609941745963,1,0
+shaded,8219 written + jump 0.6,131,0.624659090722,1,0
+shaded,8219 written + jump 0.6,132,0.589895195305,1,0
+shaded,8219 written + jump 0.6,133,0.617817489313,1,0
+shaded,8219 written + jump 0.6,134,0.626008183539,1,0
+shaded,8219 written + jump 0.6,135,0.638289524781,1,0
+shaded,8219 written + jump 0.6,136,0.610852646915,1,0
+shaded,8219 written + jump 0.6,137,0.597459069387,1,0
+shaded,8219 written + jump 0.6,138,0.578328370359,1,0
+shaded,8219 written + jump 0.6,139,0.572258325557,1,0
+shaded,8219 written + jump 0.6,140,0.619249105753,1,0
+shaded,8219 written + jump 0.6,141,0.644782972108,1,0
+shaded,8219 written + jump 0.6,142,0.580799977265,1,0
+shaded,8219 written + jump 0.6,143,0.636685224375,1,0
+shaded,8219 written + jump 0.6,144,0.611654605863,1,0
+shaded,8219 written + jump 0.6,145,0.585862630674,1,0
+shaded,8219 written + jump 0.6,146,0.586230537904,1,0
+shaded,8219 written + jump 0.6,147,0.577492177597,1,0
+shaded,8219 written + jump 0.6,148,0.633079663593,1,0
+shaded,8219 written + jump 0.6,149,0.592553500448,1,0
+shaded,8219 written + jump 0.6,150,0.633106514243,1,0
+shaded,8219 written + limit by day 0.4,51,0.586546035885,1,0
+shaded,8219 written + limit by day 0.4,52,0.60423346861,1,0
+shaded,8219 written + limit by day 0.4,53,0.608308926159,1,0
+shaded,8219 written + limit by day 0.4,54,0.586137471842,1,0
+shaded,8219 written + limit by day 0.4,55,0.583566979978,1,0
+shaded,8219 written + limit by day 0.4,56,0.572990447505,1,0
+shaded,8219 written + limit by day 0.4,57,0.618224336951,1,0
+shaded,8219 written + limit by day 0.4,58,0.637317307967,1,0
+shaded,8219 written + limit by day 0.4,59,0.627847745459,1,0
+shaded,8219 written + limit by day 0.4,60,0.623170078258,1,0
+shaded,8219 written + limit by day 0.4,61,0.593336804592,1,0
+shaded,8219 written + limit by day 0.4,62,0.587098355233,1,0
+shaded,8219 written + limit by day 0.4,63,0.617137677119,1,0
+shaded,8219 written + limit by day 0.4,64,0.582496000743,1,0
+shaded,8219 written + limit by day 0.4,65,0.597795059358,1,0
+shaded,8219 written + limit by day 0.4,66,0.617788784175,1,0
+shaded,8219 written + limit by day 0.4,67,0.598962341242,1,0
+shaded,8219 written + limit by day 0.4,68,0.616051667846,1,0
+shaded,8219 written + limit by day 0.4,69,0.600420770833,1,0
+shaded,8219 written + limit by day 0.4,70,0.580192054055,1,0
+shaded,8219 written + limit by day 0.4,71,0.581556740244,1,0
+shaded,8219 written + limit by day 0.4,72,0.613948405924,1,0
+shaded,8219 written + limit by day 0.4,73,0.636427967034,1,0
+shaded,8219 written + limit by day 0.4,74,0.577092820068,1,0
+shaded,8219 written + limit by day 0.4,75,0.58863551133,1,0
+shaded,8219 written + limit by day 0.4,76,0.634867995423,1,0
+shaded,8219 written + limit by day 0.4,77,0.629149992691,1,0
+shaded,8219 written + limit by day 0.4,78,0.577740552933,1,0
+shaded,8219 written + limit by day 0.4,79,0.577080757629,1,0
+shaded,8219 written + limit by day 0.4,80,0.609613616064,1,0
+shaded,8219 written + limit by day 0.4,81,0.62908080169,1,0
+shaded,8219 written + limit by day 0.4,82,0.579956857437,1,0
+shaded,8219 written + limit by day 0.4,83,0.586448582577,1,0
+shaded,8219 written + limit by day 0.4,84,0.633727082143,1,0
+shaded,8219 written + limit by day 0.4,85,0.584671382074,1,0
+shaded,8219 written + limit by day 0.4,86,0.631472439285,1,0
+shaded,8219 written + limit by day 0.4,87,0.629821367625,1,0
+shaded,8219 written + limit by day 0.4,88,0.589079130071,1,0
+shaded,8219 written + limit by day 0.4,89,0.587788373987,1,0
+shaded,8219 written + limit by day 0.4,90,0.632879695939,1,0
+shaded,8219 written + limit by day 0.4,91,0.621950560874,1,0
+shaded,8219 written + limit by day 0.4,92,0.591226289353,1,0
+shaded,8219 written + limit by day 0.4,93,0.591195760891,1,0
+shaded,8219 written + limit by day 0.4,94,0.601090148578,1,0
+shaded,8219 written + limit by day 0.4,95,0.627445372214,1,0
+shaded,8219 written + limit by day 0.4,96,0.616538778768,1,0
+shaded,8219 written + limit by day 0.4,97,0.632781129615,1,0
+shaded,8219 written + limit by day 0.4,98,0.617378490444,1,0
+shaded,8219 written + limit by day 0.4,99,0.627101882527,1,0
+shaded,8219 written + limit by day 0.4,100,0.594016870431,1,0
+shaded,8219 written + limit by day 0.4,101,0.628918147806,1,0
+shaded,8219 written + limit by day 0.4,102,0.600822348207,1,0
+shaded,8219 written + limit by day 0.4,103,0.614861143996,1,0
+shaded,8219 written + limit by day 0.4,104,0.560275451864,1,0
+shaded,8219 written + limit by day 0.4,105,0.629825315535,1,0
+shaded,8219 written + limit by day 0.4,106,0.585101819265,1,0
+shaded,8219 written + limit by day 0.4,107,0.627187734373,1,0
+shaded,8219 written + limit by day 0.4,108,0.614903260072,1,0
+shaded,8219 written + limit by day 0.4,109,0.609780813979,1,0
+shaded,8219 written + limit by day 0.4,110,0.621863231775,1,0
+shaded,8219 written + limit by day 0.4,111,0.595655326703,1,0
+shaded,8219 written + limit by day 0.4,112,0.630166806937,1,0
+shaded,8219 written + limit by day 0.4,113,0.613584684723,1,0
+shaded,8219 written + limit by day 0.4,114,0.586326588463,1,0
+shaded,8219 written + limit by day 0.4,115,0.612415309372,1,0
+shaded,8219 written + limit by day 0.4,116,0.607031917342,1,0
+shaded,8219 written + limit by day 0.4,117,0.629494348605,1,0
+shaded,8219 written + limit by day 0.4,118,0.59614565434,1,0
+shaded,8219 written + limit by day 0.4,119,0.5967712786,1,0
+shaded,8219 written + limit by day 0.4,120,0.583886454357,1,0
+shaded,8219 written + limit by day 0.4,121,0.58060957391,1,0
+shaded,8219 written + limit by day 0.4,122,0.574121380703,1,0
+shaded,8219 written + limit by day 0.4,123,0.588984696491,1,0
+shaded,8219 written + limit by day 0.4,124,0.610516768017,1,0
+shaded,8219 written + limit by day 0.4,125,0.598077569371,1,0
+shaded,8219 written + limit by day 0.4,126,0.58875706783,1,0
+shaded,8219 written + limit by day 0.4,127,0.637336666536,1,0
+shaded,8219 written + limit by day 0.4,128,0.594733505357,1,0
+shaded,8219 written + limit by day 0.4,129,0.625119521217,1,0
+shaded,8219 written + limit by day 0.4,130,0.609941745963,1,0
+shaded,8219 written + limit by day 0.4,131,0.624659090722,1,0
+shaded,8219 written + limit by day 0.4,132,0.589895195305,1,0
+shaded,8219 written + limit by day 0.4,133,0.617817489313,1,0
+shaded,8219 written + limit by day 0.4,134,0.626008183539,1,0
+shaded,8219 written + limit by day 0.4,135,0.638289524781,1,0
+shaded,8219 written + limit by day 0.4,136,0.610852646915,1,0
+shaded,8219 written + limit by day 0.4,137,0.597459069387,1,0
+shaded,8219 written + limit by day 0.4,138,0.578328370359,1,0
+shaded,8219 written + limit by day 0.4,139,0.572258325557,1,0
+shaded,8219 written + limit by day 0.4,140,0.619249105753,1,0
+shaded,8219 written + limit by day 0.4,141,0.644782972108,1,0
+shaded,8219 written + limit by day 0.4,142,0.580799977265,1,0
+shaded,8219 written + limit by day 0.4,143,0.636685224375,1,0
+shaded,8219 written + limit by day 0.4,144,0.611654605863,1,0
+shaded,8219 written + limit by day 0.4,145,0.585862630674,1,0
+shaded,8219 written + limit by day 0.4,146,0.586230537904,1,0
+shaded,8219 written + limit by day 0.4,147,0.577492177597,1,0
+shaded,8219 written + limit by day 0.4,148,0.633079663593,1,0
+shaded,8219 written + limit by day 0.4,149,0.592553500448,1,0
+shaded,8219 written + limit by day 0.4,150,0.633106514243,1,0
+shaded,8219 written + ignore by day 0.2,51,0.586936293584,1,0
+shaded,8219 written + ignore by day 0.2,52,0.605154761863,1,0
+shaded,8219 written + ignore by day 0.2,53,0.606998895038,1,0
+shaded,8219 written + ignore by day 0.2,54,0.586289085229,1,0
+shaded,8219 written + ignore by day 0.2,55,0.584622821667,1,0
+shaded,8219 written + ignore by day 0.2,56,0.572432641938,1,0
+shaded,8219 written + ignore by day 0.2,57,0.608676012428,1,0
+shaded,8219 written + ignore by day 0.2,58,0.634905474305,1,0
+shaded,8219 written + ignore by day 0.2,59,0.627250972204,1,0
+shaded,8219 written + ignore by day 0.2,60,0.62305106316,1,0
+shaded,8219 written + ignore by day 0.2,61,0.593052312698,1,0
+shaded,8219 written + ignore by day 0.2,62,0.587445025394,1,0
+shaded,8219 written + ignore by day 0.2,63,0.619305081601,1,0
+shaded,8219 written + ignore by day 0.2,64,0.581589510476,1,0
+shaded,8219 written + ignore by day 0.2,65,0.597840234499,1,0
+shaded,8219 written + ignore by day 0.2,66,0.620909412722,1,0
+shaded,8219 written + ignore by day 0.2,67,0.599790153479,1,0
+shaded,8219 written + ignore by day 0.2,68,0.619157273115,1,0
+shaded,8219 written + ignore by day 0.2,69,0.60035427631,1,0
+shaded,8219 written + ignore by day 0.2,70,0.58127946983,1,0
+shaded,8219 written + ignore by day 0.2,71,0.582041352826,1,0
+shaded,8219 written + ignore by day 0.2,72,0.614094422791,1,0
+shaded,8219 written + ignore by day 0.2,73,0.636016322066,1,0
+shaded,8219 written + ignore by day 0.2,74,0.575396791703,1,0
+shaded,8219 written + ignore by day 0.2,75,0.587127124142,1,0
+shaded,8219 written + ignore by day 0.2,76,0.635109596985,1,0
+shaded,8219 written + ignore by day 0.2,77,0.634921838187,1,0
+shaded,8219 written + ignore by day 0.2,78,0.577549792993,1,0
+shaded,8219 written + ignore by day 0.2,79,0.57951350495,1,0
+shaded,8219 written + ignore by day 0.2,80,0.609488745987,1,0
+shaded,8219 written + ignore by day 0.2,81,0.62926924783,1,0
+shaded,8219 written + ignore by day 0.2,82,0.580338519303,1,0
+shaded,8219 written + ignore by day 0.2,83,0.586431983373,1,0
+shaded,8219 written + ignore by day 0.2,84,0.630741805355,1,0
+shaded,8219 written + ignore by day 0.2,85,0.585066926167,1,0
+shaded,8219 written + ignore by day 0.2,86,0.630948193349,1,0
+shaded,8219 written + ignore by day 0.2,87,0.622405499321,1,0
+shaded,8219 written + ignore by day 0.2,88,0.589833171947,1,0
+shaded,8219 written + ignore by day 0.2,89,0.58766309663,1,0
+shaded,8219 written + ignore by day 0.2,90,0.630289085198,1,0
+shaded,8219 written + ignore by day 0.2,91,0.622602976495,1,0
+shaded,8219 written + ignore by day 0.2,92,0.590965014651,1,0
+shaded,8219 written + ignore by day 0.2,93,0.592867633191,1,0
+shaded,8219 written + ignore by day 0.2,94,0.601357975852,1,0
+shaded,8219 written + ignore by day 0.2,95,0.628787484748,1,0
+shaded,8219 written + ignore by day 0.2,96,0.616304522354,1,0
+shaded,8219 written + ignore by day 0.2,97,0.640426769699,1,0
+shaded,8219 written + ignore by day 0.2,98,0.615338226296,1,0
+shaded,8219 written + ignore by day 0.2,99,0.627305693292,1,0
+shaded,8219 written + ignore by day 0.2,100,0.59298956272,1,0
+shaded,8219 written + ignore by day 0.2,101,0.626043573529,1,0
+shaded,8219 written + ignore by day 0.2,102,0.60093309916,1,0
+shaded,8219 written + ignore by day 0.2,103,0.618755649363,1,0
+shaded,8219 written + ignore by day 0.2,104,0.559902858891,1,0
+shaded,8219 written + ignore by day 0.2,105,0.629583379462,1,0
+shaded,8219 written + ignore by day 0.2,106,0.58450814902,1,0
+shaded,8219 written + ignore by day 0.2,107,0.627160112177,1,0
+shaded,8219 written + ignore by day 0.2,108,0.616885030711,1,0
+shaded,8219 written + ignore by day 0.2,109,0.608795466148,1,0
+shaded,8219 written + ignore by day 0.2,110,0.620064206061,1,0
+shaded,8219 written + ignore by day 0.2,111,0.594861462536,1,0
+shaded,8219 written + ignore by day 0.2,112,0.629355370033,1,0
+shaded,8219 written + ignore by day 0.2,113,0.612660182496,1,0
+shaded,8219 written + ignore by day 0.2,114,0.586424583827,1,0
+shaded,8219 written + ignore by day 0.2,115,0.612618599623,1,0
+shaded,8219 written + ignore by day 0.2,116,0.606591137712,1,0
+shaded,8219 written + ignore by day 0.2,117,0.634944975533,1,0
+shaded,8219 written + ignore by day 0.2,118,0.594096900644,1,0
+shaded,8219 written + ignore by day 0.2,119,0.597747755552,1,0
+shaded,8219 written + ignore by day 0.2,120,0.583919332207,1,0
+shaded,8219 written + ignore by day 0.2,121,0.580941877415,1,0
+shaded,8219 written + ignore by day 0.2,122,0.572944938439,1,0
+shaded,8219 written + ignore by day 0.2,123,0.588109944956,1,0
+shaded,8219 written + ignore by day 0.2,124,0.608789914707,1,0
+shaded,8219 written + ignore by day 0.2,125,0.599862966571,1,0
+shaded,8219 written + ignore by day 0.2,126,0.589715987502,1,0
+shaded,8219 written + ignore by day 0.2,127,0.630809416543,1,0
+shaded,8219 written + ignore by day 0.2,128,0.593704381411,1,0
+shaded,8219 written + ignore by day 0.2,129,0.619809796836,1,0
+shaded,8219 written + ignore by day 0.2,130,0.609421314193,1,0
+shaded,8219 written + ignore by day 0.2,131,0.628536503085,1,0
+shaded,8219 written + ignore by day 0.2,132,0.589634651593,1,0
+shaded,8219 written + ignore by day 0.2,133,0.616499509438,1,0
+shaded,8219 written + ignore by day 0.2,134,0.626671003408,1,0
+shaded,8219 written + ignore by day 0.2,135,0.640878882602,1,0
+shaded,8219 written + ignore by day 0.2,136,0.608936239325,1,0
+shaded,8219 written + ignore by day 0.2,137,0.597343680369,1,0
+shaded,8219 written + ignore by day 0.2,138,0.578140954009,1,0
+shaded,8219 written + ignore by day 0.2,139,0.574236069967,1,0
+shaded,8219 written + ignore by day 0.2,140,0.618605013135,1,0
+shaded,8219 written + ignore by day 0.2,141,0.64349272818,1,0
+shaded,8219 written + ignore by day 0.2,142,0.5811698097,1,0
+shaded,8219 written + ignore by day 0.2,143,0.637121693378,1,0
+shaded,8219 written + ignore by day 0.2,144,0.607166323971,1,0
+shaded,8219 written + ignore by day 0.2,145,0.586889042731,1,0
+shaded,8219 written + ignore by day 0.2,146,0.586235171035,1,0
+shaded,8219 written + ignore by day 0.2,147,0.577170811809,1,0
+shaded,8219 written + ignore by day 0.2,148,0.63367770546,1,0
+shaded,8219 written + ignore by day 0.2,149,0.591970454683,1,0
+shaded,8219 written + ignore by day 0.2,150,0.631736502419,1,0

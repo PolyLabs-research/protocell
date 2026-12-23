@@ -207,3 +207,41 @@ the day they begin (from sunrise):
 | valve-grown 15024 | 0 of 23 | 6 of 27 | 26 of 26 | 24 of 24 |
 | the untouched swimmer | 0 of 23 | 6 of 27 | 5 of 26 | 8 of 24 |
 | valve-bolted 15011 | 23 of 23 | 27 of 27 | 26 of 26 | 24 of 24 |
+
+## 12. Amendment A1 (2026-12-23, after §11 was read; before anything in it is built or run): mends that leave the dark alone
+
+**Why.** §5's limit and ignore also took away the steady reading by which the cell knows the dark, so they were no test of
+the clouds (§11). This is the test they were meant to be. Free, on this machine; the same frozen cells, lives, starts, luck
+and rules as §2 and §5 unless said here.
+
+**What is known beforehand** (from §11 and the reading's own look at the written generalist): with the clouds on the body
+only, the written generalist scores 0.575 under flicker and the nine 0.610, against 0.533 and 0.550 as it is and a bar of
+0.609. A cloud changes the wall's mean light by a factor of up to 3.3 in one tick (0.7 to 1.2 in the reading); the cell's
+own swimming changes it by under 0.02 a tick; the sensors' noise in the dark by about 0.04. At home, limits of 0.1 and 0.2
+that spare the dark cost 0.002 or less on the choosing starts. Nothing with clouds has been run.
+
+**The families,** each a change to the written generalist's sense:
+
+| family | the change | levels |
+|---|---|---|
+| jump | when the wall's mean light, its floor added, changes from one tick to the next by a factor beyond e^±c, the level it reads against changes by the same factor at once, so the jump is not read | c = 0.1, 0.3, 0.6 |
+| limit by day | §5's limit, only while the wall's mean light is above 0.05 | c = 0.05, 0.1, 0.2, 0.4 |
+| ignore by day | §5's ignore, only while the wall's mean light is above 0.05 | c = 0.1, 0.2, 0.4 |
+
+**Choosing, reporting, "works" and *the mend*:** as §5. The mend then goes, untouched, on the nine champions and the
+written generalist in the nine worlds.
+
+**Predictions** (mine):
+
+1. **The jump works** and is the best family; its three levels score within 0.01 of one another on the choosing starts.
+2. **The limit by day does not work:** it closes less than half of the gap. For ten seconds and more after a cloud its limit
+   still drowns what the cell's own swimming tells it.
+3. **Ignoring by day closes some of the gap,** more than the limit and less than the jump.
+4. **It carries to the frozen champions:** with the mend the nine rise by at least 0.04 under flicker, at least eight of
+   them do, and at least five do the bar's job in all four trained worlds.
+5. **It is about all there is to mend:** mended, the nine come within 0.015 of their 0.610 with the clouds on the body only.
+6. **It carries to skies not trained on:** the nine rise by at least 0.02 in each of the two held-back worlds with clouds,
+   and move by less than 0.01 in each of the three without.
+
+**The build:** `experiments/stage16_jump.py` (parts choose, report, champions, read) and its test. The data under
+`docs/data/stage16/jump/`, committed before it is read.

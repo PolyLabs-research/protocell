@@ -1,0 +1,2201 @@
+world,family,level,start,fitness,survived,cause
+home,nothing,0,1,0.615983180601,1,0
+home,nothing,0,2,0.55373680057,1,0
+home,nothing,0,3,0.602831321229,1,0
+home,nothing,0,4,0.609484334232,1,0
+home,nothing,0,5,0.523792099473,1,0
+home,nothing,0,6,0.631506236509,1,0
+home,nothing,0,7,0.596350074523,1,0
+home,nothing,0,8,0.460313241987,1,0
+home,nothing,0,9,0.590839159829,1,0
+home,nothing,0,10,0.632745575492,1,0
+home,nothing,0,11,0.612250172713,1,0
+home,nothing,0,12,0.567914633093,1,0
+home,nothing,0,13,0.634609285971,1,0
+home,nothing,0,14,0.625159297864,1,0
+home,nothing,0,15,0.621929615189,1,0
+home,nothing,0,16,0.602032993265,1,0
+home,nothing,0,17,0.605796114416,1,0
+home,nothing,0,18,0.610420458658,1,0
+home,nothing,0,19,0.545749881306,1,0
+home,nothing,0,20,0.605817627365,1,0
+home,nothing,0,21,0.586454118481,1,0
+home,nothing,0,22,0.573549879022,1,0
+home,nothing,0,23,0.587539428465,1,0
+home,nothing,0,24,0.59349110663,1,0
+home,nothing,0,25,0.612490292037,1,0
+home,nothing,0,26,0.465581553963,1,0
+home,nothing,0,27,0.627900453977,1,0
+home,nothing,0,28,0.613744168746,1,0
+home,nothing,0,29,0.610284081787,1,0
+home,nothing,0,30,0.579908981805,1,0
+home,nothing,0,31,0.543870865534,1,0
+home,nothing,0,32,0.635058121425,1,0
+home,nothing,0,33,0.620691879257,1,0
+home,nothing,0,34,0.630813110582,1,0
+home,nothing,0,35,0.588395427062,1,0
+home,nothing,0,36,0.4983868791,1,0
+home,nothing,0,37,0.559486000752,1,0
+home,nothing,0,38,0.541203067799,1,0
+home,nothing,0,39,0.487998980111,1,0
+home,nothing,0,40,0.594865816994,1,0
+home,nothing,0,41,0.591297052058,1,0
+home,nothing,0,42,0.5976541494,1,0
+home,nothing,0,43,0.613591054059,1,0
+home,nothing,0,44,0.622887579554,1,0
+home,nothing,0,45,0.617543743679,1,0
+home,nothing,0,46,0.601633714704,1,0
+home,nothing,0,47,0.567442235158,1,0
+home,nothing,0,48,0.644343314719,1,0
+home,nothing,0,49,0.468295150015,1,0
+home,nothing,0,50,0.390163999306,1,0
+home,jump,0.1,1,0.616933644224,1,0
+home,jump,0.1,2,0.57130393078,1,0
+home,jump,0.1,3,0.596606355096,1,0
+home,jump,0.1,4,0.622127169621,1,0
+home,jump,0.1,5,0.540958665986,1,0
+home,jump,0.1,6,0.627237904169,1,0
+home,jump,0.1,7,0.576508061014,1,0
+home,jump,0.1,8,0.506347454712,1,0
+home,jump,0.1,9,0.580315581484,1,0
+home,jump,0.1,10,0.628497840736,1,0
+home,jump,0.1,11,0.610302233318,1,0
+home,jump,0.1,12,0.572615061716,1,0
+home,jump,0.1,13,0.626951853032,1,0
+home,jump,0.1,14,0.63046718053,1,0
+home,jump,0.1,15,0.601122486493,1,0
+home,jump,0.1,16,0.582810076653,1,0
+home,jump,0.1,17,0.599797687176,1,0
+home,jump,0.1,18,0.60454431693,1,0
+home,jump,0.1,19,0.538007191766,1,0
+home,jump,0.1,20,0.619037610031,1,0
+home,jump,0.1,21,0.550956874333,1,0
+home,jump,0.1,22,0.577080530098,1,0
+home,jump,0.1,23,0.596563350426,1,0
+home,jump,0.1,24,0.587962466138,1,0
+home,jump,0.1,25,0.612353612129,1,0
+home,jump,0.1,26,0.36980040641,1,0
+home,jump,0.1,27,0.6303057316,1,0
+home,jump,0.1,28,0.599299886366,1,0
+home,jump,0.1,29,0.584333227684,1,0
+home,jump,0.1,30,0.592558478323,1,0
+home,jump,0.1,31,0.535142598954,1,0
+home,jump,0.1,32,0.62622005665,1,0
+home,jump,0.1,33,0.613960052513,1,0
+home,jump,0.1,34,0.638785783734,1,0
+home,jump,0.1,35,0.601496550755,1,0
+home,jump,0.1,36,0.446508904683,1,0
+home,jump,0.1,37,0.568863700674,1,0
+home,jump,0.1,38,0.570073221088,1,0
+home,jump,0.1,39,0.419520348809,1,0
+home,jump,0.1,40,0.556759573524,1,0
+home,jump,0.1,41,0.599060100183,1,0
+home,jump,0.1,42,0.556924993802,1,0
+home,jump,0.1,43,0.607189062983,1,0
+home,jump,0.1,44,0.624062833071,1,0
+home,jump,0.1,45,0.621821589088,1,0
+home,jump,0.1,46,0.600372740499,1,0
+home,jump,0.1,47,0.567964563959,1,0
+home,jump,0.1,48,0.617538378256,1,0
+home,jump,0.1,49,0.500546514577,1,0
+home,jump,0.1,50,0.49454741236,1,0
+home,jump,0.3,1,0.615983180601,1,0
+home,jump,0.3,2,0.55373680057,1,0
+home,jump,0.3,3,0.602831321229,1,0
+home,jump,0.3,4,0.609484334232,1,0
+home,jump,0.3,5,0.523792099473,1,0
+home,jump,0.3,6,0.631506236509,1,0
+home,jump,0.3,7,0.596350074523,1,0
+home,jump,0.3,8,0.460313241987,1,0
+home,jump,0.3,9,0.590839159829,1,0
+home,jump,0.3,10,0.632745575492,1,0
+home,jump,0.3,11,0.612250172713,1,0
+home,jump,0.3,12,0.567914633093,1,0
+home,jump,0.3,13,0.634609285971,1,0
+home,jump,0.3,14,0.625159297864,1,0
+home,jump,0.3,15,0.621929615189,1,0
+home,jump,0.3,16,0.602032993265,1,0
+home,jump,0.3,17,0.605796114416,1,0
+home,jump,0.3,18,0.610420458658,1,0
+home,jump,0.3,19,0.545749881306,1,0
+home,jump,0.3,20,0.605817627365,1,0
+home,jump,0.3,21,0.586454118481,1,0
+home,jump,0.3,22,0.573549879022,1,0
+home,jump,0.3,23,0.587539428465,1,0
+home,jump,0.3,24,0.59349110663,1,0
+home,jump,0.3,25,0.612490292037,1,0
+home,jump,0.3,26,0.465581553963,1,0
+home,jump,0.3,27,0.627900453977,1,0
+home,jump,0.3,28,0.613744168746,1,0
+home,jump,0.3,29,0.610284081787,1,0
+home,jump,0.3,30,0.579908981805,1,0
+home,jump,0.3,31,0.543870865534,1,0
+home,jump,0.3,32,0.635058121425,1,0
+home,jump,0.3,33,0.620691879257,1,0
+home,jump,0.3,34,0.630813110582,1,0
+home,jump,0.3,35,0.588395427062,1,0
+home,jump,0.3,36,0.4983868791,1,0
+home,jump,0.3,37,0.559486000752,1,0
+home,jump,0.3,38,0.541203067799,1,0
+home,jump,0.3,39,0.487998980111,1,0
+home,jump,0.3,40,0.594865816994,1,0
+home,jump,0.3,41,0.591297052058,1,0
+home,jump,0.3,42,0.5976541494,1,0
+home,jump,0.3,43,0.613591054059,1,0
+home,jump,0.3,44,0.622887579554,1,0
+home,jump,0.3,45,0.617543743679,1,0
+home,jump,0.3,46,0.601633714704,1,0
+home,jump,0.3,47,0.567442235158,1,0
+home,jump,0.3,48,0.644343314719,1,0
+home,jump,0.3,49,0.468295150015,1,0
+home,jump,0.3,50,0.390163999306,1,0
+home,jump,0.6,1,0.615983180601,1,0
+home,jump,0.6,2,0.55373680057,1,0
+home,jump,0.6,3,0.602831321229,1,0
+home,jump,0.6,4,0.609484334232,1,0
+home,jump,0.6,5,0.523792099473,1,0
+home,jump,0.6,6,0.631506236509,1,0
+home,jump,0.6,7,0.596350074523,1,0
+home,jump,0.6,8,0.460313241987,1,0
+home,jump,0.6,9,0.590839159829,1,0
+home,jump,0.6,10,0.632745575492,1,0
+home,jump,0.6,11,0.612250172713,1,0
+home,jump,0.6,12,0.567914633093,1,0
+home,jump,0.6,13,0.634609285971,1,0
+home,jump,0.6,14,0.625159297864,1,0
+home,jump,0.6,15,0.621929615189,1,0
+home,jump,0.6,16,0.602032993265,1,0
+home,jump,0.6,17,0.605796114416,1,0
+home,jump,0.6,18,0.610420458658,1,0
+home,jump,0.6,19,0.545749881306,1,0
+home,jump,0.6,20,0.605817627365,1,0
+home,jump,0.6,21,0.586454118481,1,0
+home,jump,0.6,22,0.573549879022,1,0
+home,jump,0.6,23,0.587539428465,1,0
+home,jump,0.6,24,0.59349110663,1,0
+home,jump,0.6,25,0.612490292037,1,0
+home,jump,0.6,26,0.465581553963,1,0
+home,jump,0.6,27,0.627900453977,1,0
+home,jump,0.6,28,0.613744168746,1,0
+home,jump,0.6,29,0.610284081787,1,0
+home,jump,0.6,30,0.579908981805,1,0
+home,jump,0.6,31,0.543870865534,1,0
+home,jump,0.6,32,0.635058121425,1,0
+home,jump,0.6,33,0.620691879257,1,0
+home,jump,0.6,34,0.630813110582,1,0
+home,jump,0.6,35,0.588395427062,1,0
+home,jump,0.6,36,0.4983868791,1,0
+home,jump,0.6,37,0.559486000752,1,0
+home,jump,0.6,38,0.541203067799,1,0
+home,jump,0.6,39,0.487998980111,1,0
+home,jump,0.6,40,0.594865816994,1,0
+home,jump,0.6,41,0.591297052058,1,0
+home,jump,0.6,42,0.5976541494,1,0
+home,jump,0.6,43,0.613591054059,1,0
+home,jump,0.6,44,0.622887579554,1,0
+home,jump,0.6,45,0.617543743679,1,0
+home,jump,0.6,46,0.601633714704,1,0
+home,jump,0.6,47,0.567442235158,1,0
+home,jump,0.6,48,0.644343314719,1,0
+home,jump,0.6,49,0.468295150015,1,0
+home,jump,0.6,50,0.390163999306,1,0
+home,limit by day,0.05,1,0.518589255664,1,0
+home,limit by day,0.05,2,0.598289770353,1,0
+home,limit by day,0.05,3,0.583491241365,1,0
+home,limit by day,0.05,4,0.56080611367,1,0
+home,limit by day,0.05,5,0.522172115231,1,0
+home,limit by day,0.05,6,0.609774250996,1,0
+home,limit by day,0.05,7,0.580152343093,1,0
+home,limit by day,0.05,8,0.543637466747,1,0
+home,limit by day,0.05,9,0.596131744703,1,0
+home,limit by day,0.05,10,0.552182807629,1,0
+home,limit by day,0.05,11,0.606346546453,1,0
+home,limit by day,0.05,12,0.542265539718,1,0
+home,limit by day,0.05,13,0.506261028056,1,0
+home,limit by day,0.05,14,0.627780914049,1,0
+home,limit by day,0.05,15,0.623803298546,1,0
+home,limit by day,0.05,16,0.555619072694,1,0
+home,limit by day,0.05,17,0.586992411087,1,0
+home,limit by day,0.05,18,0.56010579608,1,0
+home,limit by day,0.05,19,0.54624422509,1,0
+home,limit by day,0.05,20,0.608045440221,1,0
+home,limit by day,0.05,21,0.555914727466,1,0
+home,limit by day,0.05,22,0.625672753287,1,0
+home,limit by day,0.05,23,0.581181107952,1,0
+home,limit by day,0.05,24,0.575964394634,1,0
+home,limit by day,0.05,25,0.589674175645,1,0
+home,limit by day,0.05,26,0.439521084315,1,0
+home,limit by day,0.05,27,0.621284660904,1,0
+home,limit by day,0.05,28,0.618375748761,1,0
+home,limit by day,0.05,29,0.598804574791,1,0
+home,limit by day,0.05,30,0.565968800171,1,0
+home,limit by day,0.05,31,0.474968180361,1,0
+home,limit by day,0.05,32,0.613680501657,1,0
+home,limit by day,0.05,33,0.58271712091,1,0
+home,limit by day,0.05,34,0.550799311757,1,0
+home,limit by day,0.05,35,0.565859929229,1,0
+home,limit by day,0.05,36,0.496193016178,1,0
+home,limit by day,0.05,37,0.587709256542,1,0
+home,limit by day,0.05,38,0.544732784279,1,0
+home,limit by day,0.05,39,0.438580554759,1,0
+home,limit by day,0.05,40,0.550474988363,1,0
+home,limit by day,0.05,41,0.502568493168,1,0
+home,limit by day,0.05,42,0.590759291091,1,0
+home,limit by day,0.05,43,0.594347101866,1,0
+home,limit by day,0.05,44,0.553196002461,1,0
+home,limit by day,0.05,45,0.549110315321,1,0
+home,limit by day,0.05,46,0.602545415207,1,0
+home,limit by day,0.05,47,0.555005871425,1,0
+home,limit by day,0.05,48,0.596289255609,1,0
+home,limit by day,0.05,49,0.465718056574,1,0
+home,limit by day,0.05,50,0.332443621059,0,1
+home,limit by day,0.1,1,0.601374784441,1,0
+home,limit by day,0.1,2,0.610298400069,1,0
+home,limit by day,0.1,3,0.623426635794,1,0
+home,limit by day,0.1,4,0.62471364293,1,0
+home,limit by day,0.1,5,0.52330151315,1,0
+home,limit by day,0.1,6,0.640674087945,1,0
+home,limit by day,0.1,7,0.61451658275,1,0
+home,limit by day,0.1,8,0.572871261057,1,0
+home,limit by day,0.1,9,0.598377552095,1,0
+home,limit by day,0.1,10,0.614417927526,1,0
+home,limit by day,0.1,11,0.611397415433,1,0
+home,limit by day,0.1,12,0.570098634795,1,0
+home,limit by day,0.1,13,0.558959953995,1,0
+home,limit by day,0.1,14,0.625467205066,1,0
+home,limit by day,0.1,15,0.619119643416,1,0
+home,limit by day,0.1,16,0.605125973091,1,0
+home,limit by day,0.1,17,0.606770889788,1,0
+home,limit by day,0.1,18,0.577042002617,1,0
+home,limit by day,0.1,19,0.54019272665,1,0
+home,limit by day,0.1,20,0.617760542013,1,0
+home,limit by day,0.1,21,0.578343591265,1,0
+home,limit by day,0.1,22,0.6057793363,1,0
+home,limit by day,0.1,23,0.590001970885,1,0
+home,limit by day,0.1,24,0.584346896978,1,0
+home,limit by day,0.1,25,0.629424656453,1,0
+home,limit by day,0.1,26,0.467531233125,1,0
+home,limit by day,0.1,27,0.631267999013,1,0
+home,limit by day,0.1,28,0.602866184489,1,0
+home,limit by day,0.1,29,0.609834772365,1,0
+home,limit by day,0.1,30,0.579740008296,1,0
+home,limit by day,0.1,31,0.541201851389,1,0
+home,limit by day,0.1,32,0.624894372625,1,0
+home,limit by day,0.1,33,0.569029888883,1,0
+home,limit by day,0.1,34,0.580380607846,1,0
+home,limit by day,0.1,35,0.574733016724,1,0
+home,limit by day,0.1,36,0.501048176513,1,0
+home,limit by day,0.1,37,0.562746862683,1,0
+home,limit by day,0.1,38,0.543454640277,1,0
+home,limit by day,0.1,39,0.489232201711,1,0
+home,limit by day,0.1,40,0.612295531574,1,0
+home,limit by day,0.1,41,0.571989123258,1,0
+home,limit by day,0.1,42,0.590248631689,1,0
+home,limit by day,0.1,43,0.611139386324,1,0
+home,limit by day,0.1,44,0.600406603647,1,0
+home,limit by day,0.1,45,0.621647239977,1,0
+home,limit by day,0.1,46,0.599694002345,1,0
+home,limit by day,0.1,47,0.556870347496,1,0
+home,limit by day,0.1,48,0.593589353378,1,0
+home,limit by day,0.1,49,0.464542480637,1,0
+home,limit by day,0.1,50,0.393858257002,1,0
+home,limit by day,0.2,1,0.615983180601,1,0
+home,limit by day,0.2,2,0.55373680057,1,0
+home,limit by day,0.2,3,0.58462516788,1,0
+home,limit by day,0.2,4,0.610905821299,1,0
+home,limit by day,0.2,5,0.523791873665,1,0
+home,limit by day,0.2,6,0.631506236509,1,0
+home,limit by day,0.2,7,0.596350074523,1,0
+home,limit by day,0.2,8,0.460313241987,1,0
+home,limit by day,0.2,9,0.590839170011,1,0
+home,limit by day,0.2,10,0.632745575492,1,0
+home,limit by day,0.2,11,0.612250172713,1,0
+home,limit by day,0.2,12,0.567914633093,1,0
+home,limit by day,0.2,13,0.634609285971,1,0
+home,limit by day,0.2,14,0.62515929582,1,0
+home,limit by day,0.2,15,0.621929615189,1,0
+home,limit by day,0.2,16,0.602032993265,1,0
+home,limit by day,0.2,17,0.605794900043,1,0
+home,limit by day,0.2,18,0.610420458658,1,0
+home,limit by day,0.2,19,0.545749881306,1,0
+home,limit by day,0.2,20,0.605817627365,1,0
+home,limit by day,0.2,21,0.586454180354,1,0
+home,limit by day,0.2,22,0.573549879022,1,0
+home,limit by day,0.2,23,0.587539428465,1,0
+home,limit by day,0.2,24,0.59349110663,1,0
+home,limit by day,0.2,25,0.612490303697,1,0
+home,limit by day,0.2,26,0.465581526463,1,0
+home,limit by day,0.2,27,0.627900453977,1,0
+home,limit by day,0.2,28,0.613744168746,1,0
+home,limit by day,0.2,29,0.610284081787,1,0
+home,limit by day,0.2,30,0.579908981805,1,0
+home,limit by day,0.2,31,0.543870865534,1,0
+home,limit by day,0.2,32,0.635058121425,1,0
+home,limit by day,0.2,33,0.620691879257,1,0
+home,limit by day,0.2,34,0.630813110582,1,0
+home,limit by day,0.2,35,0.588395427062,1,0
+home,limit by day,0.2,36,0.498386874868,1,0
+home,limit by day,0.2,37,0.57041123314,1,0
+home,limit by day,0.2,38,0.541203067799,1,0
+home,limit by day,0.2,39,0.487998980111,1,0
+home,limit by day,0.2,40,0.594865816994,1,0
+home,limit by day,0.2,41,0.591297052058,1,0
+home,limit by day,0.2,42,0.5976541494,1,0
+home,limit by day,0.2,43,0.613591054059,1,0
+home,limit by day,0.2,44,0.622887579554,1,0
+home,limit by day,0.2,45,0.617543743679,1,0
+home,limit by day,0.2,46,0.601633714704,1,0
+home,limit by day,0.2,47,0.567442235158,1,0
+home,limit by day,0.2,48,0.644343283033,1,0
+home,limit by day,0.2,49,0.468295150015,1,0
+home,limit by day,0.2,50,0.390163999306,1,0
+home,limit by day,0.4,1,0.615983180601,1,0
+home,limit by day,0.4,2,0.55373680057,1,0
+home,limit by day,0.4,3,0.602831321229,1,0
+home,limit by day,0.4,4,0.609484334232,1,0
+home,limit by day,0.4,5,0.523792099473,1,0
+home,limit by day,0.4,6,0.631506236509,1,0
+home,limit by day,0.4,7,0.596350074523,1,0
+home,limit by day,0.4,8,0.460313241987,1,0
+home,limit by day,0.4,9,0.590839159829,1,0
+home,limit by day,0.4,10,0.632745575492,1,0
+home,limit by day,0.4,11,0.612250172713,1,0
+home,limit by day,0.4,12,0.567914633093,1,0
+home,limit by day,0.4,13,0.634609285971,1,0
+home,limit by day,0.4,14,0.625159297864,1,0
+home,limit by day,0.4,15,0.621929615189,1,0
+home,limit by day,0.4,16,0.602032993265,1,0
+home,limit by day,0.4,17,0.605796114416,1,0
+home,limit by day,0.4,18,0.610420458658,1,0
+home,limit by day,0.4,19,0.545749881306,1,0
+home,limit by day,0.4,20,0.605817627365,1,0
+home,limit by day,0.4,21,0.586454118481,1,0
+home,limit by day,0.4,22,0.573549879022,1,0
+home,limit by day,0.4,23,0.587539428465,1,0
+home,limit by day,0.4,24,0.59349110663,1,0
+home,limit by day,0.4,25,0.612490292037,1,0
+home,limit by day,0.4,26,0.465581553963,1,0
+home,limit by day,0.4,27,0.627900453977,1,0
+home,limit by day,0.4,28,0.613744168746,1,0
+home,limit by day,0.4,29,0.610284081787,1,0
+home,limit by day,0.4,30,0.579908981805,1,0
+home,limit by day,0.4,31,0.543870865534,1,0
+home,limit by day,0.4,32,0.635058121425,1,0
+home,limit by day,0.4,33,0.620691879257,1,0
+home,limit by day,0.4,34,0.630813110582,1,0
+home,limit by day,0.4,35,0.588395427062,1,0
+home,limit by day,0.4,36,0.4983868791,1,0
+home,limit by day,0.4,37,0.559486000752,1,0
+home,limit by day,0.4,38,0.541203067799,1,0
+home,limit by day,0.4,39,0.487998980111,1,0
+home,limit by day,0.4,40,0.594865816994,1,0
+home,limit by day,0.4,41,0.591297052058,1,0
+home,limit by day,0.4,42,0.5976541494,1,0
+home,limit by day,0.4,43,0.613591054059,1,0
+home,limit by day,0.4,44,0.622887579554,1,0
+home,limit by day,0.4,45,0.617543743679,1,0
+home,limit by day,0.4,46,0.601633714704,1,0
+home,limit by day,0.4,47,0.567442235158,1,0
+home,limit by day,0.4,48,0.644343314719,1,0
+home,limit by day,0.4,49,0.468295150015,1,0
+home,limit by day,0.4,50,0.390163999306,1,0
+home,ignore by day,0.1,1,0.61608470548,1,0
+home,ignore by day,0.1,2,0.572287454786,1,0
+home,ignore by day,0.1,3,0.591382274471,1,0
+home,ignore by day,0.1,4,0.628642193977,1,0
+home,ignore by day,0.1,5,0.524266014349,1,0
+home,ignore by day,0.1,6,0.610830913199,1,0
+home,ignore by day,0.1,7,0.615120459969,1,0
+home,ignore by day,0.1,8,0.497526828266,1,0
+home,ignore by day,0.1,9,0.589966386431,1,0
+home,ignore by day,0.1,10,0.617773614419,1,0
+home,ignore by day,0.1,11,0.607593046431,1,0
+home,ignore by day,0.1,12,0.565479892132,1,0
+home,ignore by day,0.1,13,0.600439239933,1,0
+home,ignore by day,0.1,14,0.60987181926,1,0
+home,ignore by day,0.1,15,0.615037081469,1,0
+home,ignore by day,0.1,16,0.603606602906,1,0
+home,ignore by day,0.1,17,0.593013087633,1,0
+home,ignore by day,0.1,18,0.575202150332,1,0
+home,ignore by day,0.1,19,0.540765655315,1,0
+home,ignore by day,0.1,20,0.604527366025,1,0
+home,ignore by day,0.1,21,0.557642331795,1,0
+home,ignore by day,0.1,22,0.620437597589,1,0
+home,ignore by day,0.1,23,0.584753748795,1,0
+home,ignore by day,0.1,24,0.585112723623,1,0
+home,ignore by day,0.1,25,0.617550852094,1,0
+home,ignore by day,0.1,26,0.467203586397,1,0
+home,ignore by day,0.1,27,0.627883678433,1,0
+home,ignore by day,0.1,28,0.600346904979,1,0
+home,ignore by day,0.1,29,0.614834236998,1,0
+home,ignore by day,0.1,30,0.581235929142,1,0
+home,ignore by day,0.1,31,0.540185703274,1,0
+home,ignore by day,0.1,32,0.626693340098,1,0
+home,ignore by day,0.1,33,0.62422498052,1,0
+home,ignore by day,0.1,34,0.568801129585,1,0
+home,ignore by day,0.1,35,0.572740624369,1,0
+home,ignore by day,0.1,36,0.502724500159,1,0
+home,ignore by day,0.1,37,0.566532077554,1,0
+home,ignore by day,0.1,38,0.532721933044,1,0
+home,ignore by day,0.1,39,0.486458310339,1,0
+home,ignore by day,0.1,40,0.620450650104,1,0
+home,ignore by day,0.1,41,0.588973998175,1,0
+home,ignore by day,0.1,42,0.598372567764,1,0
+home,ignore by day,0.1,43,0.618132644909,1,0
+home,ignore by day,0.1,44,0.617453476387,1,0
+home,ignore by day,0.1,45,0.581564993475,1,0
+home,ignore by day,0.1,46,0.602946015215,1,0
+home,ignore by day,0.1,47,0.568926112292,1,0
+home,ignore by day,0.1,48,0.583698144434,1,0
+home,ignore by day,0.1,49,0.467271630335,1,0
+home,ignore by day,0.1,50,0.391386411658,1,0
+home,ignore by day,0.2,1,0.615983180601,1,0
+home,ignore by day,0.2,2,0.55373680057,1,0
+home,ignore by day,0.2,3,0.594736249345,1,0
+home,ignore by day,0.2,4,0.596824044723,1,0
+home,ignore by day,0.2,5,0.523786864598,1,0
+home,ignore by day,0.2,6,0.631506236509,1,0
+home,ignore by day,0.2,7,0.596350074523,1,0
+home,ignore by day,0.2,8,0.460313241987,1,0
+home,ignore by day,0.2,9,0.590839270346,1,0
+home,ignore by day,0.2,10,0.632745575492,1,0
+home,ignore by day,0.2,11,0.612250172713,1,0
+home,ignore by day,0.2,12,0.567914633093,1,0
+home,ignore by day,0.2,13,0.634609285971,1,0
+home,ignore by day,0.2,14,0.62515743669,1,0
+home,ignore by day,0.2,15,0.621929615189,1,0
+home,ignore by day,0.2,16,0.602032993265,1,0
+home,ignore by day,0.2,17,0.605784559014,1,0
+home,ignore by day,0.2,18,0.610420458658,1,0
+home,ignore by day,0.2,19,0.545749881306,1,0
+home,ignore by day,0.2,20,0.605817627365,1,0
+home,ignore by day,0.2,21,0.586447861102,1,0
+home,ignore by day,0.2,22,0.573549879022,1,0
+home,ignore by day,0.2,23,0.587539428465,1,0
+home,ignore by day,0.2,24,0.59349110663,1,0
+home,ignore by day,0.2,25,0.612481290339,1,0
+home,ignore by day,0.2,26,0.465579242839,1,0
+home,ignore by day,0.2,27,0.627900453977,1,0
+home,ignore by day,0.2,28,0.613744168746,1,0
+home,ignore by day,0.2,29,0.610284081787,1,0
+home,ignore by day,0.2,30,0.579908981805,1,0
+home,ignore by day,0.2,31,0.543870865534,1,0
+home,ignore by day,0.2,32,0.635058121425,1,0
+home,ignore by day,0.2,33,0.620691879257,1,0
+home,ignore by day,0.2,34,0.630813110582,1,0
+home,ignore by day,0.2,35,0.588395427062,1,0
+home,ignore by day,0.2,36,0.498386534805,1,0
+home,ignore by day,0.2,37,0.563428584226,1,0
+home,ignore by day,0.2,38,0.541203067799,1,0
+home,ignore by day,0.2,39,0.487998980111,1,0
+home,ignore by day,0.2,40,0.594865816994,1,0
+home,ignore by day,0.2,41,0.591297052058,1,0
+home,ignore by day,0.2,42,0.5976541494,1,0
+home,ignore by day,0.2,43,0.613591054059,1,0
+home,ignore by day,0.2,44,0.622887579554,1,0
+home,ignore by day,0.2,45,0.617543743679,1,0
+home,ignore by day,0.2,46,0.601633714704,1,0
+home,ignore by day,0.2,47,0.567442235158,1,0
+home,ignore by day,0.2,48,0.644339482434,1,0
+home,ignore by day,0.2,49,0.468295150015,1,0
+home,ignore by day,0.2,50,0.390163999306,1,0
+home,ignore by day,0.4,1,0.615983180601,1,0
+home,ignore by day,0.4,2,0.55373680057,1,0
+home,ignore by day,0.4,3,0.602831321229,1,0
+home,ignore by day,0.4,4,0.609484334232,1,0
+home,ignore by day,0.4,5,0.523792099473,1,0
+home,ignore by day,0.4,6,0.631506236509,1,0
+home,ignore by day,0.4,7,0.596350074523,1,0
+home,ignore by day,0.4,8,0.460313241987,1,0
+home,ignore by day,0.4,9,0.590839159829,1,0
+home,ignore by day,0.4,10,0.632745575492,1,0
+home,ignore by day,0.4,11,0.612250172713,1,0
+home,ignore by day,0.4,12,0.567914633093,1,0
+home,ignore by day,0.4,13,0.634609285971,1,0
+home,ignore by day,0.4,14,0.625159297864,1,0
+home,ignore by day,0.4,15,0.621929615189,1,0
+home,ignore by day,0.4,16,0.602032993265,1,0
+home,ignore by day,0.4,17,0.605796114416,1,0
+home,ignore by day,0.4,18,0.610420458658,1,0
+home,ignore by day,0.4,19,0.545749881306,1,0
+home,ignore by day,0.4,20,0.605817627365,1,0
+home,ignore by day,0.4,21,0.586454118481,1,0
+home,ignore by day,0.4,22,0.573549879022,1,0
+home,ignore by day,0.4,23,0.587539428465,1,0
+home,ignore by day,0.4,24,0.59349110663,1,0
+home,ignore by day,0.4,25,0.612490292037,1,0
+home,ignore by day,0.4,26,0.465581553963,1,0
+home,ignore by day,0.4,27,0.627900453977,1,0
+home,ignore by day,0.4,28,0.613744168746,1,0
+home,ignore by day,0.4,29,0.610284081787,1,0
+home,ignore by day,0.4,30,0.579908981805,1,0
+home,ignore by day,0.4,31,0.543870865534,1,0
+home,ignore by day,0.4,32,0.635058121425,1,0
+home,ignore by day,0.4,33,0.620691879257,1,0
+home,ignore by day,0.4,34,0.630813110582,1,0
+home,ignore by day,0.4,35,0.588395427062,1,0
+home,ignore by day,0.4,36,0.4983868791,1,0
+home,ignore by day,0.4,37,0.559486000752,1,0
+home,ignore by day,0.4,38,0.541203067799,1,0
+home,ignore by day,0.4,39,0.487998980111,1,0
+home,ignore by day,0.4,40,0.594865816994,1,0
+home,ignore by day,0.4,41,0.591297052058,1,0
+home,ignore by day,0.4,42,0.5976541494,1,0
+home,ignore by day,0.4,43,0.613591054059,1,0
+home,ignore by day,0.4,44,0.622887579554,1,0
+home,ignore by day,0.4,45,0.617543743679,1,0
+home,ignore by day,0.4,46,0.601633714704,1,0
+home,ignore by day,0.4,47,0.567442235158,1,0
+home,ignore by day,0.4,48,0.644343314719,1,0
+home,ignore by day,0.4,49,0.468295150015,1,0
+home,ignore by day,0.4,50,0.390163999306,1,0
+flicker,nothing,0,1,0.595623622288,1,0
+flicker,nothing,0,2,0.611879738323,1,0
+flicker,nothing,0,3,0.637134070312,1,0
+flicker,nothing,0,4,0.626259496826,1,0
+flicker,nothing,0,5,0.455417665365,1,0
+flicker,nothing,0,6,0.61435012531,1,0
+flicker,nothing,0,7,0.612005834577,1,0
+flicker,nothing,0,8,0.58017017583,1,0
+flicker,nothing,0,9,0.482129843047,1,0
+flicker,nothing,0,10,0.605376934956,1,0
+flicker,nothing,0,11,0.589024984073,1,0
+flicker,nothing,0,12,0.565569772593,1,0
+flicker,nothing,0,13,0.622694869742,1,0
+flicker,nothing,0,14,0.628752955811,1,0
+flicker,nothing,0,15,0.578989727209,1,0
+flicker,nothing,0,16,0.397389395694,1,0
+flicker,nothing,0,17,0.585481667414,1,0
+flicker,nothing,0,18,0.629839298234,1,0
+flicker,nothing,0,19,0.412647476267,1,0
+flicker,nothing,0,20,0.525147704354,1,0
+flicker,nothing,0,21,0.594909594334,1,0
+flicker,nothing,0,22,0.625571707974,1,0
+flicker,nothing,0,23,0.590333911648,1,0
+flicker,nothing,0,24,0.418943983759,1,0
+flicker,nothing,0,25,0.634287393526,1,0
+flicker,nothing,0,26,0.0331366107771,0,1
+flicker,nothing,0,27,0.568820705659,1,0
+flicker,nothing,0,28,0.496747218484,1,0
+flicker,nothing,0,29,0.549678725627,1,0
+flicker,nothing,0,30,0.382109487254,0,1
+flicker,nothing,0,31,0.444554884437,1,0
+flicker,nothing,0,32,0.62708691732,1,0
+flicker,nothing,0,33,0.609280353877,1,0
+flicker,nothing,0,34,0.625450633369,1,0
+flicker,nothing,0,35,0.590058011325,1,0
+flicker,nothing,0,36,0.263431290348,0,1
+flicker,nothing,0,37,0.634834832646,1,0
+flicker,nothing,0,38,0.465299520148,1,0
+flicker,nothing,0,39,0.490957422815,1,0
+flicker,nothing,0,40,0.600081377134,1,0
+flicker,nothing,0,41,0.53867551971,1,0
+flicker,nothing,0,42,0.59677270429,1,0
+flicker,nothing,0,43,0.549155226328,1,0
+flicker,nothing,0,44,0.602062350894,1,0
+flicker,nothing,0,45,0.631923780066,1,0
+flicker,nothing,0,46,0.586237911304,1,0
+flicker,nothing,0,47,0.426853867078,1,0
+flicker,nothing,0,48,0.621634727987,1,0
+flicker,nothing,0,49,0.492055411841,1,0
+flicker,nothing,0,50,0.40719858596,1,0
+flicker,jump,0.1,1,0.58611412448,1,0
+flicker,jump,0.1,2,0.6402135814,1,0
+flicker,jump,0.1,3,0.658750130868,1,0
+flicker,jump,0.1,4,0.642965924895,1,0
+flicker,jump,0.1,5,0.502902886938,1,0
+flicker,jump,0.1,6,0.632116857638,1,0
+flicker,jump,0.1,7,0.631031022898,1,0
+flicker,jump,0.1,8,0.582026360565,1,0
+flicker,jump,0.1,9,0.484088243847,1,0
+flicker,jump,0.1,10,0.604240290908,1,0
+flicker,jump,0.1,11,0.607351025969,1,0
+flicker,jump,0.1,12,0.563623783823,1,0
+flicker,jump,0.1,13,0.614231223985,1,0
+flicker,jump,0.1,14,0.625640835436,1,0
+flicker,jump,0.1,15,0.576982051959,1,0
+flicker,jump,0.1,16,0.416016919929,1,0
+flicker,jump,0.1,17,0.583601032885,1,0
+flicker,jump,0.1,18,0.623067909731,1,0
+flicker,jump,0.1,19,0.410739315518,1,0
+flicker,jump,0.1,20,0.55844827704,1,0
+flicker,jump,0.1,21,0.576622516773,1,0
+flicker,jump,0.1,22,0.640501988434,1,0
+flicker,jump,0.1,23,0.597578954363,1,0
+flicker,jump,0.1,24,0.560739907899,1,0
+flicker,jump,0.1,25,0.629828258522,1,0
+flicker,jump,0.1,26,0.34874633789,0,1
+flicker,jump,0.1,27,0.54573509216,1,0
+flicker,jump,0.1,28,0.561008691974,1,0
+flicker,jump,0.1,29,0.571432190126,1,0
+flicker,jump,0.1,30,0.400794443512,1,0
+flicker,jump,0.1,31,0.53782355565,1,0
+flicker,jump,0.1,32,0.633158911026,1,0
+flicker,jump,0.1,33,0.628080876647,1,0
+flicker,jump,0.1,34,0.59463920042,1,0
+flicker,jump,0.1,35,0.587806516995,1,0
+flicker,jump,0.1,36,0.362437235253,0,1
+flicker,jump,0.1,37,0.63898101668,1,0
+flicker,jump,0.1,38,0.471741982907,1,0
+flicker,jump,0.1,39,0.496976484446,1,0
+flicker,jump,0.1,40,0.62148284121,1,0
+flicker,jump,0.1,41,0.58537104706,1,0
+flicker,jump,0.1,42,0.598949635722,1,0
+flicker,jump,0.1,43,0.558216929203,1,0
+flicker,jump,0.1,44,0.624030591171,1,0
+flicker,jump,0.1,45,0.654896747255,1,0
+flicker,jump,0.1,46,0.594281224544,1,0
+flicker,jump,0.1,47,0.414990648418,1,0
+flicker,jump,0.1,48,0.620781962212,1,0
+flicker,jump,0.1,49,0.405101569414,1,0
+flicker,jump,0.1,50,0.326429880669,0,1
+flicker,jump,0.3,1,0.486601876559,1,0
+flicker,jump,0.3,2,0.640685164517,1,0
+flicker,jump,0.3,3,0.643083530863,1,0
+flicker,jump,0.3,4,0.627306957356,1,0
+flicker,jump,0.3,5,0.504350452119,1,0
+flicker,jump,0.3,6,0.636171679549,1,0
+flicker,jump,0.3,7,0.629471696676,1,0
+flicker,jump,0.3,8,0.584201660072,1,0
+flicker,jump,0.3,9,0.494121610252,1,0
+flicker,jump,0.3,10,0.623500882231,1,0
+flicker,jump,0.3,11,0.604049786967,1,0
+flicker,jump,0.3,12,0.580180023274,1,0
+flicker,jump,0.3,13,0.637942697043,1,0
+flicker,jump,0.3,14,0.627238029406,1,0
+flicker,jump,0.3,15,0.564261209414,1,0
+flicker,jump,0.3,16,0.346627683042,0,1
+flicker,jump,0.3,17,0.58555716481,1,0
+flicker,jump,0.3,18,0.651986074253,1,0
+flicker,jump,0.3,19,0.447022198259,1,0
+flicker,jump,0.3,20,0.559000114513,1,0
+flicker,jump,0.3,21,0.574066884118,1,0
+flicker,jump,0.3,22,0.648377502503,1,0
+flicker,jump,0.3,23,0.604075132478,1,0
+flicker,jump,0.3,24,0.379549841341,0,1
+flicker,jump,0.3,25,0.628438648417,1,0
+flicker,jump,0.3,26,0.325437202506,0,1
+flicker,jump,0.3,27,0.558709850569,1,0
+flicker,jump,0.3,28,0.52574348521,1,0
+flicker,jump,0.3,29,0.552401330452,1,0
+flicker,jump,0.3,30,0.399439640018,0,1
+flicker,jump,0.3,31,0.501797833428,1,0
+flicker,jump,0.3,32,0.627452186849,1,0
+flicker,jump,0.3,33,0.626001854045,1,0
+flicker,jump,0.3,34,0.587382033066,1,0
+flicker,jump,0.3,35,0.57676980824,1,0
+flicker,jump,0.3,36,0.286631033337,0,1
+flicker,jump,0.3,37,0.641034043412,1,0
+flicker,jump,0.3,38,0.430442269155,1,0
+flicker,jump,0.3,39,0.492302275219,1,0
+flicker,jump,0.3,40,0.631670935881,1,0
+flicker,jump,0.3,41,0.602897675206,1,0
+flicker,jump,0.3,42,0.596710626953,1,0
+flicker,jump,0.3,43,0.571112172285,1,0
+flicker,jump,0.3,44,0.617686830078,1,0
+flicker,jump,0.3,45,0.657124909854,1,0
+flicker,jump,0.3,46,0.594292047188,1,0
+flicker,jump,0.3,47,0.543965948803,1,0
+flicker,jump,0.3,48,0.618973876985,1,0
+flicker,jump,0.3,49,0.51661242252,1,0
+flicker,jump,0.3,50,0.324741295336,0,1
+flicker,jump,0.6,1,0.581765703853,1,0
+flicker,jump,0.6,2,0.634586611601,1,0
+flicker,jump,0.6,3,0.653321984743,1,0
+flicker,jump,0.6,4,0.627307046772,1,0
+flicker,jump,0.6,5,0.439791633863,1,0
+flicker,jump,0.6,6,0.636171679549,1,0
+flicker,jump,0.6,7,0.627785937602,1,0
+flicker,jump,0.6,8,0.56839024924,1,0
+flicker,jump,0.6,9,0.478968030855,1,0
+flicker,jump,0.6,10,0.619124851986,1,0
+flicker,jump,0.6,11,0.589156568474,1,0
+flicker,jump,0.6,12,0.569276347723,1,0
+flicker,jump,0.6,13,0.637943163988,1,0
+flicker,jump,0.6,14,0.627238029406,1,0
+flicker,jump,0.6,15,0.586452644861,1,0
+flicker,jump,0.6,16,0.480497257695,1,0
+flicker,jump,0.6,17,0.585734140657,1,0
+flicker,jump,0.6,18,0.647186234761,1,0
+flicker,jump,0.6,19,0.402009392339,1,0
+flicker,jump,0.6,20,0.565540284348,1,0
+flicker,jump,0.6,21,0.59568385711,1,0
+flicker,jump,0.6,22,0.636544150691,1,0
+flicker,jump,0.6,23,0.61258656264,1,0
+flicker,jump,0.6,24,0.526988721172,1,0
+flicker,jump,0.6,25,0.628399555284,1,0
+flicker,jump,0.6,26,0.364583312438,1,0
+flicker,jump,0.6,27,0.562252629158,1,0
+flicker,jump,0.6,28,0.53179024997,1,0
+flicker,jump,0.6,29,0.553638260596,1,0
+flicker,jump,0.6,30,0.429433783777,1,0
+flicker,jump,0.6,31,0.47520949413,1,0
+flicker,jump,0.6,32,0.632923189461,1,0
+flicker,jump,0.6,33,0.621543391221,1,0
+flicker,jump,0.6,34,0.590640489191,1,0
+flicker,jump,0.6,35,0.583267977717,1,0
+flicker,jump,0.6,36,0.271981533165,0,1
+flicker,jump,0.6,37,0.641034043412,1,0
+flicker,jump,0.6,38,0.463817117853,1,0
+flicker,jump,0.6,39,0.487342289965,1,0
+flicker,jump,0.6,40,0.631670935881,1,0
+flicker,jump,0.6,41,0.603127237209,1,0
+flicker,jump,0.6,42,0.596710626953,1,0
+flicker,jump,0.6,43,0.549487930178,1,0
+flicker,jump,0.6,44,0.619525458212,1,0
+flicker,jump,0.6,45,0.655491792867,1,0
+flicker,jump,0.6,46,0.604427254608,1,0
+flicker,jump,0.6,47,0.419610122611,1,0
+flicker,jump,0.6,48,0.61889408219,1,0
+flicker,jump,0.6,49,0.526220916959,1,0
+flicker,jump,0.6,50,0.488915357776,1,0
+flicker,limit by day,0.05,1,0.427760236283,1,0
+flicker,limit by day,0.05,2,0.607541886416,1,0
+flicker,limit by day,0.05,3,0.634400146163,1,0
+flicker,limit by day,0.05,4,0.635764096911,1,0
+flicker,limit by day,0.05,5,0.378741746813,1,0
+flicker,limit by day,0.05,6,0.200401239336,0,1
+flicker,limit by day,0.05,7,0.612006147863,1,0
+flicker,limit by day,0.05,8,0.579112558703,1,0
+flicker,limit by day,0.05,9,0.439708318869,1,0
+flicker,limit by day,0.05,10,0.118058037622,0,1
+flicker,limit by day,0.05,11,0.596317906495,1,0
+flicker,limit by day,0.05,12,0.56924512988,1,0
+flicker,limit by day,0.05,13,0.618755461394,1,0
+flicker,limit by day,0.05,14,0.626156339643,1,0
+flicker,limit by day,0.05,15,0.572063720818,1,0
+flicker,limit by day,0.05,16,0.376617254227,1,0
+flicker,limit by day,0.05,17,0.579542774031,1,0
+flicker,limit by day,0.05,18,0.639338356272,1,0
+flicker,limit by day,0.05,19,0.289415023862,0,1
+flicker,limit by day,0.05,20,0.485309503172,1,0
+flicker,limit by day,0.05,21,0.591662732148,1,0
+flicker,limit by day,0.05,22,0.638004188014,1,0
+flicker,limit by day,0.05,23,0.603897097455,1,0
+flicker,limit by day,0.05,24,0.395303366947,1,0
+flicker,limit by day,0.05,25,0.636431665695,1,0
+flicker,limit by day,0.05,26,0.0331360353087,0,1
+flicker,limit by day,0.05,27,0.573834840444,1,0
+flicker,limit by day,0.05,28,0.374990021993,1,0
+flicker,limit by day,0.05,29,0.347961458748,0,1
+flicker,limit by day,0.05,30,0.31341056341,0,1
+flicker,limit by day,0.05,31,0.218619645464,0,1
+flicker,limit by day,0.05,32,0.625503711597,1,0
+flicker,limit by day,0.05,33,0.610502170798,1,0
+flicker,limit by day,0.05,34,0.59636926155,1,0
+flicker,limit by day,0.05,35,0.588588046524,1,0
+flicker,limit by day,0.05,36,0.0650030651452,0,1
+flicker,limit by day,0.05,37,0.633942009934,1,0
+flicker,limit by day,0.05,38,0.475441792739,1,0
+flicker,limit by day,0.05,39,0.457247445729,1,0
+flicker,limit by day,0.05,40,0.0957717764454,0,1
+flicker,limit by day,0.05,41,0.523900997683,1,0
+flicker,limit by day,0.05,42,0.554689147319,1,0
+flicker,limit by day,0.05,43,0.511120260317,1,0
+flicker,limit by day,0.05,44,0.622777934372,1,0
+flicker,limit by day,0.05,45,0.664507375753,1,0
+flicker,limit by day,0.05,46,0.570843971874,1,0
+flicker,limit by day,0.05,47,0.3041059995,0,1
+flicker,limit by day,0.05,48,0.625959934048,1,0
+flicker,limit by day,0.05,49,0.476707981288,1,0
+flicker,limit by day,0.05,50,0.349270208746,0,1
+flicker,limit by day,0.1,1,0.591885410764,1,0
+flicker,limit by day,0.1,2,0.635869730779,1,0
+flicker,limit by day,0.1,3,0.618950136987,1,0
+flicker,limit by day,0.1,4,0.630291408487,1,0
+flicker,limit by day,0.1,5,0.4433303544,1,0
+flicker,limit by day,0.1,6,0.616399120994,1,0
+flicker,limit by day,0.1,7,0.646940590635,1,0
+flicker,limit by day,0.1,8,0.54713286917,1,0
+flicker,limit by day,0.1,9,0.478373384167,1,0
+flicker,limit by day,0.1,10,0.630037854865,1,0
+flicker,limit by day,0.1,11,0.588402101171,1,0
+flicker,limit by day,0.1,12,0.571732805704,1,0
+flicker,limit by day,0.1,13,0.621479920867,1,0
+flicker,limit by day,0.1,14,0.630998872722,1,0
+flicker,limit by day,0.1,15,0.573235823329,1,0
+flicker,limit by day,0.1,16,0.36574566995,0,1
+flicker,limit by day,0.1,17,0.579691156032,1,0
+flicker,limit by day,0.1,18,0.637828187471,1,0
+flicker,limit by day,0.1,19,0.415781307817,1,0
+flicker,limit by day,0.1,20,0.543617325303,1,0
+flicker,limit by day,0.1,21,0.588407659048,1,0
+flicker,limit by day,0.1,22,0.622448371261,1,0
+flicker,limit by day,0.1,23,0.60109872194,1,0
+flicker,limit by day,0.1,24,0.419127316492,1,0
+flicker,limit by day,0.1,25,0.628615906296,1,0
+flicker,limit by day,0.1,26,0.0331379051324,0,1
+flicker,limit by day,0.1,27,0.565102249761,1,0
+flicker,limit by day,0.1,28,0.505022666201,1,0
+flicker,limit by day,0.1,29,0.567287794235,1,0
+flicker,limit by day,0.1,30,0.358007474802,0,1
+flicker,limit by day,0.1,31,0.453494400826,1,0
+flicker,limit by day,0.1,32,0.621971890718,1,0
+flicker,limit by day,0.1,33,0.614887156078,1,0
+flicker,limit by day,0.1,34,0.606993036617,1,0
+flicker,limit by day,0.1,35,0.595571198056,1,0
+flicker,limit by day,0.1,36,0.26486299175,0,1
+flicker,limit by day,0.1,37,0.626848458334,1,0
+flicker,limit by day,0.1,38,0.479853702262,1,0
+flicker,limit by day,0.1,39,0.460867693146,1,0
+flicker,limit by day,0.1,40,0.609401870996,1,0
+flicker,limit by day,0.1,41,0.603196572787,1,0
+flicker,limit by day,0.1,42,0.586215137366,1,0
+flicker,limit by day,0.1,43,0.544958977228,1,0
+flicker,limit by day,0.1,44,0.614628691662,1,0
+flicker,limit by day,0.1,45,0.655622315484,1,0
+flicker,limit by day,0.1,46,0.573873465319,1,0
+flicker,limit by day,0.1,47,0.421051438822,1,0
+flicker,limit by day,0.1,48,0.627127537064,1,0
+flicker,limit by day,0.1,49,0.509489929612,1,0
+flicker,limit by day,0.1,50,0.39380367365,1,0
+flicker,limit by day,0.2,1,0.590997618013,1,0
+flicker,limit by day,0.2,2,0.607933571945,1,0
+flicker,limit by day,0.2,3,0.618324388353,1,0
+flicker,limit by day,0.2,4,0.599572056243,1,0
+flicker,limit by day,0.2,5,0.466173809688,1,0
+flicker,limit by day,0.2,6,0.638929353141,1,0
+flicker,limit by day,0.2,7,0.63250699721,1,0
+flicker,limit by day,0.2,8,0.582609475335,1,0
+flicker,limit by day,0.2,9,0.486014040165,1,0
+flicker,limit by day,0.2,10,0.611946486564,1,0
+flicker,limit by day,0.2,11,0.594352264429,1,0
+flicker,limit by day,0.2,12,0.572484896985,1,0
+flicker,limit by day,0.2,13,0.640655727881,1,0
+flicker,limit by day,0.2,14,0.617547209447,1,0
+flicker,limit by day,0.2,15,0.572765640036,1,0
+flicker,limit by day,0.2,16,0.361978010907,0,1
+flicker,limit by day,0.2,17,0.588262802413,1,0
+flicker,limit by day,0.2,18,0.653430416628,1,0
+flicker,limit by day,0.2,19,0.417543014719,1,0
+flicker,limit by day,0.2,20,0.533613871501,1,0
+flicker,limit by day,0.2,21,0.601454388057,1,0
+flicker,limit by day,0.2,22,0.638036102725,1,0
+flicker,limit by day,0.2,23,0.599719491424,1,0
+flicker,limit by day,0.2,24,0.432010403998,1,0
+flicker,limit by day,0.2,25,0.632151844861,1,0
+flicker,limit by day,0.2,26,0.0331386110917,0,1
+flicker,limit by day,0.2,27,0.571518019667,1,0
+flicker,limit by day,0.2,28,0.503176326547,1,0
+flicker,limit by day,0.2,29,0.55880503878,1,0
+flicker,limit by day,0.2,30,0.371286773488,0,1
+flicker,limit by day,0.2,31,0.450777171653,1,0
+flicker,limit by day,0.2,32,0.625338228087,1,0
+flicker,limit by day,0.2,33,0.614717483506,1,0
+flicker,limit by day,0.2,34,0.609312664808,1,0
+flicker,limit by day,0.2,35,0.568259202414,1,0
+flicker,limit by day,0.2,36,0.235684258894,0,1
+flicker,limit by day,0.2,37,0.629643918227,1,0
+flicker,limit by day,0.2,38,0.492641398301,1,0
+flicker,limit by day,0.2,39,0.48223213496,1,0
+flicker,limit by day,0.2,40,0.583702661254,1,0
+flicker,limit by day,0.2,41,0.586284946252,1,0
+flicker,limit by day,0.2,42,0.591881880822,1,0
+flicker,limit by day,0.2,43,0.557762940237,1,0
+flicker,limit by day,0.2,44,0.620714934604,1,0
+flicker,limit by day,0.2,45,0.635614365647,1,0
+flicker,limit by day,0.2,46,0.590275254135,1,0
+flicker,limit by day,0.2,47,0.41514330487,1,0
+flicker,limit by day,0.2,48,0.637588264341,1,0
+flicker,limit by day,0.2,49,0.503566593021,1,0
+flicker,limit by day,0.2,50,0.381304873174,1,0
+flicker,limit by day,0.4,1,0.580760214144,1,0
+flicker,limit by day,0.4,2,0.604267085177,1,0
+flicker,limit by day,0.4,3,0.642465296092,1,0
+flicker,limit by day,0.4,4,0.619795050823,1,0
+flicker,limit by day,0.4,5,0.469610615467,1,0
+flicker,limit by day,0.4,6,0.614501925054,1,0
+flicker,limit by day,0.4,7,0.631794073921,1,0
+flicker,limit by day,0.4,8,0.581990866389,1,0
+flicker,limit by day,0.4,9,0.483190359826,1,0
+flicker,limit by day,0.4,10,0.612175626141,1,0
+flicker,limit by day,0.4,11,0.586462522642,1,0
+flicker,limit by day,0.4,12,0.571862000877,1,0
+flicker,limit by day,0.4,13,0.630252539423,1,0
+flicker,limit by day,0.4,14,0.627942521128,1,0
+flicker,limit by day,0.4,15,0.579427380321,1,0
+flicker,limit by day,0.4,16,0.402845810502,1,0
+flicker,limit by day,0.4,17,0.58301139594,1,0
+flicker,limit by day,0.4,18,0.627695586848,1,0
+flicker,limit by day,0.4,19,0.386089288715,1,0
+flicker,limit by day,0.4,20,0.535819808358,1,0
+flicker,limit by day,0.4,21,0.597347450464,1,0
+flicker,limit by day,0.4,22,0.621963196862,1,0
+flicker,limit by day,0.4,23,0.597688418597,1,0
+flicker,limit by day,0.4,24,0.408296959777,1,0
+flicker,limit by day,0.4,25,0.620372581546,1,0
+flicker,limit by day,0.4,26,0.0331376719687,0,1
+flicker,limit by day,0.4,27,0.567820185481,1,0
+flicker,limit by day,0.4,28,0.500629405693,1,0
+flicker,limit by day,0.4,29,0.54987941055,1,0
+flicker,limit by day,0.4,30,0.368191283763,0,1
+flicker,limit by day,0.4,31,0.441763186005,0,1
+flicker,limit by day,0.4,32,0.635546522404,1,0
+flicker,limit by day,0.4,33,0.629044838134,1,0
+flicker,limit by day,0.4,34,0.633975875311,1,0
+flicker,limit by day,0.4,35,0.596093917076,1,0
+flicker,limit by day,0.4,36,0.246250560983,0,1
+flicker,limit by day,0.4,37,0.637030454588,1,0
+flicker,limit by day,0.4,38,0.476722244303,1,0
+flicker,limit by day,0.4,39,0.485972907023,1,0
+flicker,limit by day,0.4,40,0.625160966322,1,0
+flicker,limit by day,0.4,41,0.545492719745,1,0
+flicker,limit by day,0.4,42,0.597351640852,1,0
+flicker,limit by day,0.4,43,0.538541105952,1,0
+flicker,limit by day,0.4,44,0.61947923272,1,0
+flicker,limit by day,0.4,45,0.636869324054,1,0
+flicker,limit by day,0.4,46,0.582593254313,1,0
+flicker,limit by day,0.4,47,0.429195421385,1,0
+flicker,limit by day,0.4,48,0.641162483147,1,0
+flicker,limit by day,0.4,49,0.487609484217,1,0
+flicker,limit by day,0.4,50,0.409432744351,1,0
+flicker,ignore by day,0.1,1,0.574319521541,1,0
+flicker,ignore by day,0.1,2,0.603377324713,1,0
+flicker,ignore by day,0.1,3,0.647633024651,1,0
+flicker,ignore by day,0.1,4,0.602373866383,1,0
+flicker,ignore by day,0.1,5,0.455866084919,1,0
+flicker,ignore by day,0.1,6,0.618016867304,1,0
+flicker,ignore by day,0.1,7,0.621848139409,1,0
+flicker,ignore by day,0.1,8,0.530454529057,1,0
+flicker,ignore by day,0.1,9,0.433467201004,1,0
+flicker,ignore by day,0.1,10,0.597219072576,1,0
+flicker,ignore by day,0.1,11,0.593181289394,1,0
+flicker,ignore by day,0.1,12,0.560426418264,1,0
+flicker,ignore by day,0.1,13,0.635835308833,1,0
+flicker,ignore by day,0.1,14,0.627472510068,1,0
+flicker,ignore by day,0.1,15,0.57614499695,1,0
+flicker,ignore by day,0.1,16,0.408732359089,1,0
+flicker,ignore by day,0.1,17,0.566174278496,1,0
+flicker,ignore by day,0.1,18,0.593486295858,1,0
+flicker,ignore by day,0.1,19,0.422254008431,1,0
+flicker,ignore by day,0.1,20,0.489965051968,1,0
+flicker,ignore by day,0.1,21,0.592562594786,1,0
+flicker,ignore by day,0.1,22,0.647707268965,1,0
+flicker,ignore by day,0.1,23,0.603884599726,1,0
+flicker,ignore by day,0.1,24,0.417365039551,1,0
+flicker,ignore by day,0.1,25,0.630674054576,1,0
+flicker,ignore by day,0.1,26,0.0331385897023,0,1
+flicker,ignore by day,0.1,27,0.571314208881,1,0
+flicker,ignore by day,0.1,28,0.49749125581,1,0
+flicker,ignore by day,0.1,29,0.564237051867,1,0
+flicker,ignore by day,0.1,30,0.351594237617,0,1
+flicker,ignore by day,0.1,31,0.440978847731,0,1
+flicker,ignore by day,0.1,32,0.626350847607,1,0
+flicker,ignore by day,0.1,33,0.625054305678,1,0
+flicker,ignore by day,0.1,34,0.628228538946,1,0
+flicker,ignore by day,0.1,35,0.58104614998,1,0
+flicker,ignore by day,0.1,36,0.23662673534,0,1
+flicker,ignore by day,0.1,37,0.633310707781,1,0
+flicker,ignore by day,0.1,38,0.478633365446,1,0
+flicker,ignore by day,0.1,39,0.455909123862,1,0
+flicker,ignore by day,0.1,40,0.609685258623,1,0
+flicker,ignore by day,0.1,41,0.589154340381,1,0
+flicker,ignore by day,0.1,42,0.592703371376,1,0
+flicker,ignore by day,0.1,43,0.548656885221,1,0
+flicker,ignore by day,0.1,44,0.625968986399,1,0
+flicker,ignore by day,0.1,45,0.631838923324,1,0
+flicker,ignore by day,0.1,46,0.586114423853,1,0
+flicker,ignore by day,0.1,47,0.405334452848,1,0
+flicker,ignore by day,0.1,48,0.622920030275,1,0
+flicker,ignore by day,0.1,49,0.495852089081,1,0
+flicker,ignore by day,0.1,50,0.398118250343,1,0
+flicker,ignore by day,0.2,1,0.571368551976,1,0
+flicker,ignore by day,0.2,2,0.636251026081,1,0
+flicker,ignore by day,0.2,3,0.630590329314,1,0
+flicker,ignore by day,0.2,4,0.623634128753,1,0
+flicker,ignore by day,0.2,5,0.450670498018,1,0
+flicker,ignore by day,0.2,6,0.617561785639,1,0
+flicker,ignore by day,0.2,7,0.629040680027,1,0
+flicker,ignore by day,0.2,8,0.529107662571,1,0
+flicker,ignore by day,0.2,9,0.471928582512,1,0
+flicker,ignore by day,0.2,10,0.612625010214,1,0
+flicker,ignore by day,0.2,11,0.586504552732,1,0
+flicker,ignore by day,0.2,12,0.562513178392,1,0
+flicker,ignore by day,0.2,13,0.619437523904,1,0
+flicker,ignore by day,0.2,14,0.632097537343,1,0
+flicker,ignore by day,0.2,15,0.57681914497,1,0
+flicker,ignore by day,0.2,16,0.402049651632,1,0
+flicker,ignore by day,0.2,17,0.551925775171,1,0
+flicker,ignore by day,0.2,18,0.618982266437,1,0
+flicker,ignore by day,0.2,19,0.419302314291,1,0
+flicker,ignore by day,0.2,20,0.533190489414,1,0
+flicker,ignore by day,0.2,21,0.588708996434,1,0
+flicker,ignore by day,0.2,22,0.626772668312,1,0
+flicker,ignore by day,0.2,23,0.602797137659,1,0
+flicker,ignore by day,0.2,24,0.419520126535,1,0
+flicker,ignore by day,0.2,25,0.626558233247,1,0
+flicker,ignore by day,0.2,26,0.0331390812049,0,1
+flicker,ignore by day,0.2,27,0.568115464818,1,0
+flicker,ignore by day,0.2,28,0.497886255327,1,0
+flicker,ignore by day,0.2,29,0.567952363081,1,0
+flicker,ignore by day,0.2,30,0.35188058124,0,1
+flicker,ignore by day,0.2,31,0.437691883966,0,1
+flicker,ignore by day,0.2,32,0.63459424182,1,0
+flicker,ignore by day,0.2,33,0.579297823902,1,0
+flicker,ignore by day,0.2,34,0.618306458094,1,0
+flicker,ignore by day,0.2,35,0.579242337175,1,0
+flicker,ignore by day,0.2,36,0.234057739994,0,1
+flicker,ignore by day,0.2,37,0.633751201283,1,0
+flicker,ignore by day,0.2,38,0.472870385517,1,0
+flicker,ignore by day,0.2,39,0.476178661134,1,0
+flicker,ignore by day,0.2,40,0.601077109548,1,0
+flicker,ignore by day,0.2,41,0.607999258579,1,0
+flicker,ignore by day,0.2,42,0.59750248728,1,0
+flicker,ignore by day,0.2,43,0.548251731848,1,0
+flicker,ignore by day,0.2,44,0.616276572254,1,0
+flicker,ignore by day,0.2,45,0.65669498281,1,0
+flicker,ignore by day,0.2,46,0.588942089353,1,0
+flicker,ignore by day,0.2,47,0.428869906386,1,0
+flicker,ignore by day,0.2,48,0.625494068197,1,0
+flicker,ignore by day,0.2,49,0.483044262266,1,0
+flicker,ignore by day,0.2,50,0.401874360101,1,0
+flicker,ignore by day,0.4,1,0.568930902132,1,0
+flicker,ignore by day,0.4,2,0.631325837976,1,0
+flicker,ignore by day,0.4,3,0.631666458202,1,0
+flicker,ignore by day,0.4,4,0.597980803388,1,0
+flicker,ignore by day,0.4,5,0.448101884306,1,0
+flicker,ignore by day,0.4,6,0.619389318072,1,0
+flicker,ignore by day,0.4,7,0.625885061713,1,0
+flicker,ignore by day,0.4,8,0.540416540733,1,0
+flicker,ignore by day,0.4,9,0.48222677691,1,0
+flicker,ignore by day,0.4,10,0.616613349897,1,0
+flicker,ignore by day,0.4,11,0.585999741294,1,0
+flicker,ignore by day,0.4,12,0.572661966339,1,0
+flicker,ignore by day,0.4,13,0.636593182107,1,0
+flicker,ignore by day,0.4,14,0.629774711651,1,0
+flicker,ignore by day,0.4,15,0.583142314635,1,0
+flicker,ignore by day,0.4,16,0.422630541322,1,0
+flicker,ignore by day,0.4,17,0.579136589758,1,0
+flicker,ignore by day,0.4,18,0.623790868752,1,0
+flicker,ignore by day,0.4,19,0.41722204998,1,0
+flicker,ignore by day,0.4,20,0.530072133991,1,0
+flicker,ignore by day,0.4,21,0.582860249762,1,0
+flicker,ignore by day,0.4,22,0.524299814628,1,0
+flicker,ignore by day,0.4,23,0.6059807247,1,0
+flicker,ignore by day,0.4,24,0.43117287909,1,0
+flicker,ignore by day,0.4,25,0.631509630931,1,0
+flicker,ignore by day,0.4,26,0.0331385131905,0,1
+flicker,ignore by day,0.4,27,0.566199549039,1,0
+flicker,ignore by day,0.4,28,0.498713504426,1,0
+flicker,ignore by day,0.4,29,0.517359345714,1,0
+flicker,ignore by day,0.4,30,0.350506410068,0,1
+flicker,ignore by day,0.4,31,0.449713182528,1,0
+flicker,ignore by day,0.4,32,0.633621950655,1,0
+flicker,ignore by day,0.4,33,0.593302805165,1,0
+flicker,ignore by day,0.4,34,0.621837277386,1,0
+flicker,ignore by day,0.4,35,0.586307717985,1,0
+flicker,ignore by day,0.4,36,0.247875934786,0,1
+flicker,ignore by day,0.4,37,0.637135270449,1,0
+flicker,ignore by day,0.4,38,0.488932434279,1,0
+flicker,ignore by day,0.4,39,0.479328616222,1,0
+flicker,ignore by day,0.4,40,0.582552979285,1,0
+flicker,ignore by day,0.4,41,0.529376886346,1,0
+flicker,ignore by day,0.4,42,0.589698821841,1,0
+flicker,ignore by day,0.4,43,0.55945736238,1,0
+flicker,ignore by day,0.4,44,0.615073593972,1,0
+flicker,ignore by day,0.4,45,0.65254752679,1,0
+flicker,ignore by day,0.4,46,0.572496364221,1,0
+flicker,ignore by day,0.4,47,0.41703194915,1,0
+flicker,ignore by day,0.4,48,0.618529393728,1,0
+flicker,ignore by day,0.4,49,0.50654750766,1,0
+flicker,ignore by day,0.4,50,0.387230674391,1,0
+spot,nothing,0,1,0.45262364719,0,1
+spot,nothing,0,2,0.537279777778,1,0
+spot,nothing,0,3,0.585321277772,1,0
+spot,nothing,0,4,0.538628865142,1,0
+spot,nothing,0,5,0.505883500159,1,0
+spot,nothing,0,6,0.527126734464,1,0
+spot,nothing,0,7,0.562201758305,1,0
+spot,nothing,0,8,0.517114156403,1,0
+spot,nothing,0,9,0.536421310928,1,0
+spot,nothing,0,10,0.533833101065,1,0
+spot,nothing,0,11,0.490484474752,1,0
+spot,nothing,0,12,0.496528942563,1,0
+spot,nothing,0,13,0.55627110789,1,0
+spot,nothing,0,14,0.521368771085,1,0
+spot,nothing,0,15,0.466181319889,1,0
+spot,nothing,0,16,0.540711803685,1,0
+spot,nothing,0,17,0.461234903067,1,0
+spot,nothing,0,18,0.5228886642,1,0
+spot,nothing,0,19,0.504736698109,1,0
+spot,nothing,0,20,0.467835845991,1,0
+spot,nothing,0,21,0.490825147703,1,0
+spot,nothing,0,22,0.525134603395,1,0
+spot,nothing,0,23,0.468843485378,1,0
+spot,nothing,0,24,0.52702551356,1,0
+spot,nothing,0,25,0.519527001195,1,0
+spot,nothing,0,26,0.512060300266,1,0
+spot,nothing,0,27,0.525164590544,1,0
+spot,nothing,0,28,0.533659424005,1,0
+spot,nothing,0,29,0.54162614011,1,0
+spot,nothing,0,30,0.532894378929,1,0
+spot,nothing,0,31,0.496132875985,1,0
+spot,nothing,0,32,0.467053220608,1,0
+spot,nothing,0,33,0.545308559676,1,0
+spot,nothing,0,34,0.55482826311,1,0
+spot,nothing,0,35,0.499429465207,1,0
+spot,nothing,0,36,0.511837785225,1,0
+spot,nothing,0,37,0.527778050199,1,0
+spot,nothing,0,38,0.52145893924,1,0
+spot,nothing,0,39,0.502304296803,1,0
+spot,nothing,0,40,0.536428932312,1,0
+spot,nothing,0,41,0.510685761232,1,0
+spot,nothing,0,42,0.467510701351,1,0
+spot,nothing,0,43,0.46682687905,1,0
+spot,nothing,0,44,0.566729054508,1,0
+spot,nothing,0,45,0.572086704291,1,0
+spot,nothing,0,46,0.526515902404,1,0
+spot,nothing,0,47,0.527140283396,1,0
+spot,nothing,0,48,0.533868913257,1,0
+spot,nothing,0,49,0.499246239583,1,0
+spot,nothing,0,50,0.502471908232,1,0
+spot,jump,0.1,1,0.446688656852,0,1
+spot,jump,0.1,2,0.541369076249,1,0
+spot,jump,0.1,3,0.577850731921,1,0
+spot,jump,0.1,4,0.538035989602,1,0
+spot,jump,0.1,5,0.496787306949,1,0
+spot,jump,0.1,6,0.523233330396,1,0
+spot,jump,0.1,7,0.54790622464,1,0
+spot,jump,0.1,8,0.511841238321,1,0
+spot,jump,0.1,9,0.529906292081,1,0
+spot,jump,0.1,10,0.527283346186,1,0
+spot,jump,0.1,11,0.505109336126,1,0
+spot,jump,0.1,12,0.484198143885,1,0
+spot,jump,0.1,13,0.552892854988,1,0
+spot,jump,0.1,14,0.517717137108,1,0
+spot,jump,0.1,15,0.469695692007,1,0
+spot,jump,0.1,16,0.54017895037,1,0
+spot,jump,0.1,17,0.458518766811,1,0
+spot,jump,0.1,18,0.530842001282,1,0
+spot,jump,0.1,19,0.516962772454,1,0
+spot,jump,0.1,20,0.459215905936,1,0
+spot,jump,0.1,21,0.487269225252,1,0
+spot,jump,0.1,22,0.524094065819,1,0
+spot,jump,0.1,23,0.464960906492,1,0
+spot,jump,0.1,24,0.538456468461,1,0
+spot,jump,0.1,25,0.521345723992,1,0
+spot,jump,0.1,26,0.503830333466,1,0
+spot,jump,0.1,27,0.540126876294,1,0
+spot,jump,0.1,28,0.532866859719,1,0
+spot,jump,0.1,29,0.539595424254,1,0
+spot,jump,0.1,30,0.534135205429,1,0
+spot,jump,0.1,31,0.487674552014,1,0
+spot,jump,0.1,32,0.463192984226,1,0
+spot,jump,0.1,33,0.54367750792,1,0
+spot,jump,0.1,34,0.545935203108,1,0
+spot,jump,0.1,35,0.491522472485,1,0
+spot,jump,0.1,36,0.506667247339,1,0
+spot,jump,0.1,37,0.519271674543,1,0
+spot,jump,0.1,38,0.518041928898,1,0
+spot,jump,0.1,39,0.502270378307,1,0
+spot,jump,0.1,40,0.5321541605,1,0
+spot,jump,0.1,41,0.510653034223,1,0
+spot,jump,0.1,42,0.466661107313,1,0
+spot,jump,0.1,43,0.45616793809,1,0
+spot,jump,0.1,44,0.568466606382,1,0
+spot,jump,0.1,45,0.567291676195,1,0
+spot,jump,0.1,46,0.53255783432,1,0
+spot,jump,0.1,47,0.527247581655,1,0
+spot,jump,0.1,48,0.540416574231,1,0
+spot,jump,0.1,49,0.492515983845,1,0
+spot,jump,0.1,50,0.499609924567,1,0
+spot,jump,0.3,1,0.45262364719,0,1
+spot,jump,0.3,2,0.537279777778,1,0
+spot,jump,0.3,3,0.585321277772,1,0
+spot,jump,0.3,4,0.538628865142,1,0
+spot,jump,0.3,5,0.505883500159,1,0
+spot,jump,0.3,6,0.527126734464,1,0
+spot,jump,0.3,7,0.562201758305,1,0
+spot,jump,0.3,8,0.517114156403,1,0
+spot,jump,0.3,9,0.536421310928,1,0
+spot,jump,0.3,10,0.533833101065,1,0
+spot,jump,0.3,11,0.490484474752,1,0
+spot,jump,0.3,12,0.496528942563,1,0
+spot,jump,0.3,13,0.55627110789,1,0
+spot,jump,0.3,14,0.521368771085,1,0
+spot,jump,0.3,15,0.466181319889,1,0
+spot,jump,0.3,16,0.540711803685,1,0
+spot,jump,0.3,17,0.461234903067,1,0
+spot,jump,0.3,18,0.5228886642,1,0
+spot,jump,0.3,19,0.504736698109,1,0
+spot,jump,0.3,20,0.467835845991,1,0
+spot,jump,0.3,21,0.490825147703,1,0
+spot,jump,0.3,22,0.525134603395,1,0
+spot,jump,0.3,23,0.468843485378,1,0
+spot,jump,0.3,24,0.52702551356,1,0
+spot,jump,0.3,25,0.519527001195,1,0
+spot,jump,0.3,26,0.512060300266,1,0
+spot,jump,0.3,27,0.525164590544,1,0
+spot,jump,0.3,28,0.533659424005,1,0
+spot,jump,0.3,29,0.54162614011,1,0
+spot,jump,0.3,30,0.532894378929,1,0
+spot,jump,0.3,31,0.496132875985,1,0
+spot,jump,0.3,32,0.467053220608,1,0
+spot,jump,0.3,33,0.545308559676,1,0
+spot,jump,0.3,34,0.55482826311,1,0
+spot,jump,0.3,35,0.499429465207,1,0
+spot,jump,0.3,36,0.511837785225,1,0
+spot,jump,0.3,37,0.527778050199,1,0
+spot,jump,0.3,38,0.52145893924,1,0
+spot,jump,0.3,39,0.502304296803,1,0
+spot,jump,0.3,40,0.536428932312,1,0
+spot,jump,0.3,41,0.510685761232,1,0
+spot,jump,0.3,42,0.467510701351,1,0
+spot,jump,0.3,43,0.46682687905,1,0
+spot,jump,0.3,44,0.566729054508,1,0
+spot,jump,0.3,45,0.572086704291,1,0
+spot,jump,0.3,46,0.526515902404,1,0
+spot,jump,0.3,47,0.527140283396,1,0
+spot,jump,0.3,48,0.533868913257,1,0
+spot,jump,0.3,49,0.499246239583,1,0
+spot,jump,0.3,50,0.502471908232,1,0
+spot,jump,0.6,1,0.45262364719,0,1
+spot,jump,0.6,2,0.537279777778,1,0
+spot,jump,0.6,3,0.585321277772,1,0
+spot,jump,0.6,4,0.538628865142,1,0
+spot,jump,0.6,5,0.505883500159,1,0
+spot,jump,0.6,6,0.527126734464,1,0
+spot,jump,0.6,7,0.562201758305,1,0
+spot,jump,0.6,8,0.517114156403,1,0
+spot,jump,0.6,9,0.536421310928,1,0
+spot,jump,0.6,10,0.533833101065,1,0
+spot,jump,0.6,11,0.490484474752,1,0
+spot,jump,0.6,12,0.496528942563,1,0
+spot,jump,0.6,13,0.55627110789,1,0
+spot,jump,0.6,14,0.521368771085,1,0
+spot,jump,0.6,15,0.466181319889,1,0
+spot,jump,0.6,16,0.540711803685,1,0
+spot,jump,0.6,17,0.461234903067,1,0
+spot,jump,0.6,18,0.5228886642,1,0
+spot,jump,0.6,19,0.504736698109,1,0
+spot,jump,0.6,20,0.467835845991,1,0
+spot,jump,0.6,21,0.490825147703,1,0
+spot,jump,0.6,22,0.525134603395,1,0
+spot,jump,0.6,23,0.468843485378,1,0
+spot,jump,0.6,24,0.52702551356,1,0
+spot,jump,0.6,25,0.519527001195,1,0
+spot,jump,0.6,26,0.512060300266,1,0
+spot,jump,0.6,27,0.525164590544,1,0
+spot,jump,0.6,28,0.533659424005,1,0
+spot,jump,0.6,29,0.54162614011,1,0
+spot,jump,0.6,30,0.532894378929,1,0
+spot,jump,0.6,31,0.496132875985,1,0
+spot,jump,0.6,32,0.467053220608,1,0
+spot,jump,0.6,33,0.545308559676,1,0
+spot,jump,0.6,34,0.55482826311,1,0
+spot,jump,0.6,35,0.499429465207,1,0
+spot,jump,0.6,36,0.511837785225,1,0
+spot,jump,0.6,37,0.527778050199,1,0
+spot,jump,0.6,38,0.52145893924,1,0
+spot,jump,0.6,39,0.502304296803,1,0
+spot,jump,0.6,40,0.536428932312,1,0
+spot,jump,0.6,41,0.510685761232,1,0
+spot,jump,0.6,42,0.467510701351,1,0
+spot,jump,0.6,43,0.46682687905,1,0
+spot,jump,0.6,44,0.566729054508,1,0
+spot,jump,0.6,45,0.572086704291,1,0
+spot,jump,0.6,46,0.526515902404,1,0
+spot,jump,0.6,47,0.527140283396,1,0
+spot,jump,0.6,48,0.533868913257,1,0
+spot,jump,0.6,49,0.499246239583,1,0
+spot,jump,0.6,50,0.502471908232,1,0
+spot,limit by day,0.05,1,0.443681821209,0,1
+spot,limit by day,0.05,2,0.54498191086,1,0
+spot,limit by day,0.05,3,0.561785282055,1,0
+spot,limit by day,0.05,4,0.529827437805,1,0
+spot,limit by day,0.05,5,0.503421773306,1,0
+spot,limit by day,0.05,6,0.514748194361,1,0
+spot,limit by day,0.05,7,0.571784914662,1,0
+spot,limit by day,0.05,8,0.48296323107,1,0
+spot,limit by day,0.05,9,0.47696894584,1,0
+spot,limit by day,0.05,10,0.521482325081,1,0
+spot,limit by day,0.05,11,0.51762434604,1,0
+spot,limit by day,0.05,12,0.498975247094,1,0
+spot,limit by day,0.05,13,0.53572531475,1,0
+spot,limit by day,0.05,14,0.514540248344,1,0
+spot,limit by day,0.05,15,0.460468259086,1,0
+spot,limit by day,0.05,16,0.535829122414,1,0
+spot,limit by day,0.05,17,0.467957907017,1,0
+spot,limit by day,0.05,18,0.516238267396,1,0
+spot,limit by day,0.05,19,0.511545650834,1,0
+spot,limit by day,0.05,20,0.469057917473,1,0
+spot,limit by day,0.05,21,0.49095612492,1,0
+spot,limit by day,0.05,22,0.530799090063,1,0
+spot,limit by day,0.05,23,0.457754273518,1,0
+spot,limit by day,0.05,24,0.530896601075,1,0
+spot,limit by day,0.05,25,0.515053888672,1,0
+spot,limit by day,0.05,26,0.521244909486,1,0
+spot,limit by day,0.05,27,0.538305508423,1,0
+spot,limit by day,0.05,28,0.540684818855,1,0
+spot,limit by day,0.05,29,0.537240960057,1,0
+spot,limit by day,0.05,30,0.536435899808,1,0
+spot,limit by day,0.05,31,0.494511735726,1,0
+spot,limit by day,0.05,32,0.461961443744,1,0
+spot,limit by day,0.05,33,0.540234187491,1,0
+spot,limit by day,0.05,34,0.547580293571,1,0
+spot,limit by day,0.05,35,0.495058026969,1,0
+spot,limit by day,0.05,36,0.506520228267,1,0
+spot,limit by day,0.05,37,0.506910034107,0,1
+spot,limit by day,0.05,38,0.525885007227,1,0
+spot,limit by day,0.05,39,0.501929416385,1,0
+spot,limit by day,0.05,40,0.585021138929,1,0
+spot,limit by day,0.05,41,0.516629272769,1,0
+spot,limit by day,0.05,42,0.469579316216,1,0
+spot,limit by day,0.05,43,0.46432059184,1,0
+spot,limit by day,0.05,44,0.554337551171,1,0
+spot,limit by day,0.05,45,0.572813677632,1,0
+spot,limit by day,0.05,46,0.527047836443,1,0
+spot,limit by day,0.05,47,0.52264024877,1,0
+spot,limit by day,0.05,48,0.492483605865,0,1
+spot,limit by day,0.05,49,0.49440285506,1,0
+spot,limit by day,0.05,50,0.500646515805,1,0
+spot,limit by day,0.1,1,0.462756878725,1,0
+spot,limit by day,0.1,2,0.543326055782,1,0
+spot,limit by day,0.1,3,0.585031677145,1,0
+spot,limit by day,0.1,4,0.531190188156,1,0
+spot,limit by day,0.1,5,0.50717658237,1,0
+spot,limit by day,0.1,6,0.52040879348,1,0
+spot,limit by day,0.1,7,0.562869259362,1,0
+spot,limit by day,0.1,8,0.521766983119,1,0
+spot,limit by day,0.1,9,0.534458498495,1,0
+spot,limit by day,0.1,10,0.531171325504,1,0
+spot,limit by day,0.1,11,0.495629190612,1,0
+spot,limit by day,0.1,12,0.490201858763,1,0
+spot,limit by day,0.1,13,0.560269874148,1,0
+spot,limit by day,0.1,14,0.517122280248,1,0
+spot,limit by day,0.1,15,0.475997969635,1,0
+spot,limit by day,0.1,16,0.536695816172,1,0
+spot,limit by day,0.1,17,0.46212947441,1,0
+spot,limit by day,0.1,18,0.529304819665,1,0
+spot,limit by day,0.1,19,0.518776155058,1,0
+spot,limit by day,0.1,20,0.460209075045,1,0
+spot,limit by day,0.1,21,0.488158491054,1,0
+spot,limit by day,0.1,22,0.516299419612,1,0
+spot,limit by day,0.1,23,0.464086021558,1,0
+spot,limit by day,0.1,24,0.514335996242,1,0
+spot,limit by day,0.1,25,0.519304298352,1,0
+spot,limit by day,0.1,26,0.514193872379,1,0
+spot,limit by day,0.1,27,0.533166272021,1,0
+spot,limit by day,0.1,28,0.536280507729,1,0
+spot,limit by day,0.1,29,0.53612799804,1,0
+spot,limit by day,0.1,30,0.532662726018,1,0
+spot,limit by day,0.1,31,0.482981561055,1,0
+spot,limit by day,0.1,32,0.459433919157,1,0
+spot,limit by day,0.1,33,0.546289023124,1,0
+spot,limit by day,0.1,34,0.547565910904,1,0
+spot,limit by day,0.1,35,0.500332820589,1,0
+spot,limit by day,0.1,36,0.506686108875,1,0
+spot,limit by day,0.1,37,0.539494291814,1,0
+spot,limit by day,0.1,38,0.512248238207,1,0
+spot,limit by day,0.1,39,0.500776790855,1,0
+spot,limit by day,0.1,40,0.57604924565,1,0
+spot,limit by day,0.1,41,0.500994047791,1,0
+spot,limit by day,0.1,42,0.464608830051,1,0
+spot,limit by day,0.1,43,0.45931627956,1,0
+spot,limit by day,0.1,44,0.575147331016,1,0
+spot,limit by day,0.1,45,0.57338690793,1,0
+spot,limit by day,0.1,46,0.523147015648,1,0
+spot,limit by day,0.1,47,0.524362187765,1,0
+spot,limit by day,0.1,48,0.556473827925,1,0
+spot,limit by day,0.1,49,0.496355818769,1,0
+spot,limit by day,0.1,50,0.49682435361,1,0
+spot,limit by day,0.2,1,0.458602696679,0,1
+spot,limit by day,0.2,2,0.537279777778,1,0
+spot,limit by day,0.2,3,0.582117920658,1,0
+spot,limit by day,0.2,4,0.538628802319,1,0
+spot,limit by day,0.2,5,0.505882227231,1,0
+spot,limit by day,0.2,6,0.527126782801,1,0
+spot,limit by day,0.2,7,0.562201758305,1,0
+spot,limit by day,0.2,8,0.516124554014,1,0
+spot,limit by day,0.2,9,0.53642099858,1,0
+spot,limit by day,0.2,10,0.533833101065,1,0
+spot,limit by day,0.2,11,0.490484264323,1,0
+spot,limit by day,0.2,12,0.496528942563,1,0
+spot,limit by day,0.2,13,0.553535041365,1,0
+spot,limit by day,0.2,14,0.521368720674,1,0
+spot,limit by day,0.2,15,0.466180821036,1,0
+spot,limit by day,0.2,16,0.540711811514,1,0
+spot,limit by day,0.2,17,0.461234633713,1,0
+spot,limit by day,0.2,18,0.522888611324,1,0
+spot,limit by day,0.2,19,0.504736669025,1,0
+spot,limit by day,0.2,20,0.467835676312,1,0
+spot,limit by day,0.2,21,0.490823574206,1,0
+spot,limit by day,0.2,22,0.525134603395,1,0
+spot,limit by day,0.2,23,0.468843485378,1,0
+spot,limit by day,0.2,24,0.527025140864,1,0
+spot,limit by day,0.2,25,0.519527001195,1,0
+spot,limit by day,0.2,26,0.512060144027,1,0
+spot,limit by day,0.2,27,0.525164585481,1,0
+spot,limit by day,0.2,28,0.533659424005,1,0
+spot,limit by day,0.2,29,0.54162614011,1,0
+spot,limit by day,0.2,30,0.532894313872,1,0
+spot,limit by day,0.2,31,0.496132840997,1,0
+spot,limit by day,0.2,32,0.467053211118,1,0
+spot,limit by day,0.2,33,0.545524548824,1,0
+spot,limit by day,0.2,34,0.54802438202,1,0
+spot,limit by day,0.2,35,0.499429465207,1,0
+spot,limit by day,0.2,36,0.511837773821,1,0
+spot,limit by day,0.2,37,0.527778036183,1,0
+spot,limit by day,0.2,38,0.52145893924,1,0
+spot,limit by day,0.2,39,0.502297610931,1,0
+spot,limit by day,0.2,40,0.536428932312,1,0
+spot,limit by day,0.2,41,0.510685761232,1,0
+spot,limit by day,0.2,42,0.467510227393,1,0
+spot,limit by day,0.2,43,0.46682687905,1,0
+spot,limit by day,0.2,44,0.566728674417,1,0
+spot,limit by day,0.2,45,0.565338331145,1,0
+spot,limit by day,0.2,46,0.526515710925,1,0
+spot,limit by day,0.2,47,0.527140283396,1,0
+spot,limit by day,0.2,48,0.533868913257,1,0
+spot,limit by day,0.2,49,0.499245670113,1,0
+spot,limit by day,0.2,50,0.50247189864,1,0
+spot,limit by day,0.4,1,0.45262364719,0,1
+spot,limit by day,0.4,2,0.537279777778,1,0
+spot,limit by day,0.4,3,0.585321277772,1,0
+spot,limit by day,0.4,4,0.538628865142,1,0
+spot,limit by day,0.4,5,0.505883500159,1,0
+spot,limit by day,0.4,6,0.527126734464,1,0
+spot,limit by day,0.4,7,0.562201758305,1,0
+spot,limit by day,0.4,8,0.517114156403,1,0
+spot,limit by day,0.4,9,0.536421310928,1,0
+spot,limit by day,0.4,10,0.533833101065,1,0
+spot,limit by day,0.4,11,0.490484474752,1,0
+spot,limit by day,0.4,12,0.496528942563,1,0
+spot,limit by day,0.4,13,0.55627110789,1,0
+spot,limit by day,0.4,14,0.521368771085,1,0
+spot,limit by day,0.4,15,0.466181319889,1,0
+spot,limit by day,0.4,16,0.540711803685,1,0
+spot,limit by day,0.4,17,0.461234903067,1,0
+spot,limit by day,0.4,18,0.5228886642,1,0
+spot,limit by day,0.4,19,0.504736698109,1,0
+spot,limit by day,0.4,20,0.467835845991,1,0
+spot,limit by day,0.4,21,0.490825147703,1,0
+spot,limit by day,0.4,22,0.525134603395,1,0
+spot,limit by day,0.4,23,0.468843485378,1,0
+spot,limit by day,0.4,24,0.52702551356,1,0
+spot,limit by day,0.4,25,0.519527001195,1,0
+spot,limit by day,0.4,26,0.512060300266,1,0
+spot,limit by day,0.4,27,0.525164590544,1,0
+spot,limit by day,0.4,28,0.533659424005,1,0
+spot,limit by day,0.4,29,0.54162614011,1,0
+spot,limit by day,0.4,30,0.532894378929,1,0
+spot,limit by day,0.4,31,0.496132875985,1,0
+spot,limit by day,0.4,32,0.467053220608,1,0
+spot,limit by day,0.4,33,0.545308559676,1,0
+spot,limit by day,0.4,34,0.55482826311,1,0
+spot,limit by day,0.4,35,0.499429465207,1,0
+spot,limit by day,0.4,36,0.511837785225,1,0
+spot,limit by day,0.4,37,0.527778050199,1,0
+spot,limit by day,0.4,38,0.52145893924,1,0
+spot,limit by day,0.4,39,0.502304296803,1,0
+spot,limit by day,0.4,40,0.536428932312,1,0
+spot,limit by day,0.4,41,0.510685761232,1,0
+spot,limit by day,0.4,42,0.467510701351,1,0
+spot,limit by day,0.4,43,0.46682687905,1,0
+spot,limit by day,0.4,44,0.566729054508,1,0
+spot,limit by day,0.4,45,0.572086704291,1,0
+spot,limit by day,0.4,46,0.526515902404,1,0
+spot,limit by day,0.4,47,0.527140283396,1,0
+spot,limit by day,0.4,48,0.533868913257,1,0
+spot,limit by day,0.4,49,0.499246239583,1,0
+spot,limit by day,0.4,50,0.502471908232,1,0
+spot,ignore by day,0.1,1,0.453554488843,0,1
+spot,ignore by day,0.1,2,0.555214881603,1,0
+spot,ignore by day,0.1,3,0.540666366815,1,0
+spot,ignore by day,0.1,4,0.545163659078,1,0
+spot,ignore by day,0.1,5,0.486423510054,1,0
+spot,ignore by day,0.1,6,0.52511152156,1,0
+spot,ignore by day,0.1,7,0.566244443562,1,0
+spot,ignore by day,0.1,8,0.483330215526,1,0
+spot,ignore by day,0.1,9,0.530874883742,1,0
+spot,ignore by day,0.1,10,0.548899961616,1,0
+spot,ignore by day,0.1,11,0.547961637978,1,0
+spot,ignore by day,0.1,12,0.500932006899,1,0
+spot,ignore by day,0.1,13,0.522441330435,1,0
+spot,ignore by day,0.1,14,0.513335685178,1,0
+spot,ignore by day,0.1,15,0.474879182819,1,0
+spot,ignore by day,0.1,16,0.538676626924,1,0
+spot,ignore by day,0.1,17,0.447951620838,1,0
+spot,ignore by day,0.1,18,0.516002573071,1,0
+spot,ignore by day,0.1,19,0.504100801283,1,0
+spot,ignore by day,0.1,20,0.465890392576,1,0
+spot,ignore by day,0.1,21,0.492781585891,1,0
+spot,ignore by day,0.1,22,0.536750354482,1,0
+spot,ignore by day,0.1,23,0.4733230366,1,0
+spot,ignore by day,0.1,24,0.511131113514,1,0
+spot,ignore by day,0.1,25,0.525186121047,1,0
+spot,ignore by day,0.1,26,0.520527361118,1,0
+spot,ignore by day,0.1,27,0.504930848929,1,0
+spot,ignore by day,0.1,28,0.533100809226,1,0
+spot,ignore by day,0.1,29,0.521662444702,1,0
+spot,ignore by day,0.1,30,0.535121364905,1,0
+spot,ignore by day,0.1,31,0.491954439268,1,0
+spot,ignore by day,0.1,32,0.453272899778,1,0
+spot,ignore by day,0.1,33,0.546458255265,1,0
+spot,ignore by day,0.1,34,0.516281188647,1,0
+spot,ignore by day,0.1,35,0.502108530614,1,0
+spot,ignore by day,0.1,36,0.498537507841,1,0
+spot,ignore by day,0.1,37,0.53600119495,1,0
+spot,ignore by day,0.1,38,0.522479708613,1,0
+spot,ignore by day,0.1,39,0.503861875341,1,0
+spot,ignore by day,0.1,40,0.548786678393,1,0
+spot,ignore by day,0.1,41,0.517755288947,1,0
+spot,ignore by day,0.1,42,0.471458535286,1,0
+spot,ignore by day,0.1,43,0.46316677865,1,0
+spot,ignore by day,0.1,44,0.574764509838,1,0
+spot,ignore by day,0.1,45,0.574534777064,1,0
+spot,ignore by day,0.1,46,0.527136610424,1,0
+spot,ignore by day,0.1,47,0.514022518396,1,0
+spot,ignore by day,0.1,48,0.529805173994,1,0
+spot,ignore by day,0.1,49,0.489153396052,1,0
+spot,ignore by day,0.1,50,0.498357130084,1,0
+spot,ignore by day,0.2,1,0.460520771078,0,1
+spot,ignore by day,0.2,2,0.537279777778,1,0
+spot,ignore by day,0.2,3,0.579961053705,1,0
+spot,ignore by day,0.2,4,0.538626831227,1,0
+spot,ignore by day,0.2,5,0.505871336979,1,0
+spot,ignore by day,0.2,6,0.5271108101,1,0
+spot,ignore by day,0.2,7,0.562201758305,1,0
+spot,ignore by day,0.2,8,0.518482307891,1,0
+spot,ignore by day,0.2,9,0.536414917228,1,0
+spot,ignore by day,0.2,10,0.533833101065,1,0
+spot,ignore by day,0.2,11,0.490481884328,1,0
+spot,ignore by day,0.2,12,0.496528942563,1,0
+spot,ignore by day,0.2,13,0.550117601017,1,0
+spot,ignore by day,0.2,14,0.521367537029,1,0
+spot,ignore by day,0.2,15,0.466172211404,1,0
+spot,ignore by day,0.2,16,0.54071009599,1,0
+spot,ignore by day,0.2,17,0.461222620705,1,0
+spot,ignore by day,0.2,18,0.522880934429,1,0
+spot,ignore by day,0.2,19,0.504735526088,1,0
+spot,ignore by day,0.2,20,0.467826247162,1,0
+spot,ignore by day,0.2,21,0.490821124651,1,0
+spot,ignore by day,0.2,22,0.525134603395,1,0
+spot,ignore by day,0.2,23,0.468843485378,1,0
+spot,ignore by day,0.2,24,0.527018064271,1,0
+spot,ignore by day,0.2,25,0.519527001195,1,0
+spot,ignore by day,0.2,26,0.512030521006,1,0
+spot,ignore by day,0.2,27,0.525147152269,1,0
+spot,ignore by day,0.2,28,0.533659424005,1,0
+spot,ignore by day,0.2,29,0.54162614011,1,0
+spot,ignore by day,0.2,30,0.532868969306,1,0
+spot,ignore by day,0.2,31,0.496115724367,1,0
+spot,ignore by day,0.2,32,0.467040928475,1,0
+spot,ignore by day,0.2,33,0.544194282097,1,0
+spot,ignore by day,0.2,34,0.550378440579,1,0
+spot,ignore by day,0.2,35,0.499429465207,1,0
+spot,ignore by day,0.2,36,0.511835621372,1,0
+spot,ignore by day,0.2,37,0.527763612771,1,0
+spot,ignore by day,0.2,38,0.52145893924,1,0
+spot,ignore by day,0.2,39,0.502276006093,1,0
+spot,ignore by day,0.2,40,0.536428932312,1,0
+spot,ignore by day,0.2,41,0.510685761232,1,0
+spot,ignore by day,0.2,42,0.467499113668,1,0
+spot,ignore by day,0.2,43,0.46682687905,1,0
+spot,ignore by day,0.2,44,0.566722466208,1,0
+spot,ignore by day,0.2,45,0.568110544949,1,0
+spot,ignore by day,0.2,46,0.526510257907,1,0
+spot,ignore by day,0.2,47,0.527140283396,1,0
+spot,ignore by day,0.2,48,0.533868913257,1,0
+spot,ignore by day,0.2,49,0.499243132773,1,0
+spot,ignore by day,0.2,50,0.502459170525,1,0
+spot,ignore by day,0.4,1,0.45262364719,0,1
+spot,ignore by day,0.4,2,0.537279777778,1,0
+spot,ignore by day,0.4,3,0.585321277772,1,0
+spot,ignore by day,0.4,4,0.538628865142,1,0
+spot,ignore by day,0.4,5,0.505883500159,1,0
+spot,ignore by day,0.4,6,0.527126734464,1,0
+spot,ignore by day,0.4,7,0.562201758305,1,0
+spot,ignore by day,0.4,8,0.517114156403,1,0
+spot,ignore by day,0.4,9,0.536421310928,1,0
+spot,ignore by day,0.4,10,0.533833101065,1,0
+spot,ignore by day,0.4,11,0.490484474752,1,0
+spot,ignore by day,0.4,12,0.496528942563,1,0
+spot,ignore by day,0.4,13,0.55627110789,1,0
+spot,ignore by day,0.4,14,0.521368771085,1,0
+spot,ignore by day,0.4,15,0.466181319889,1,0
+spot,ignore by day,0.4,16,0.540711803685,1,0
+spot,ignore by day,0.4,17,0.461234903067,1,0
+spot,ignore by day,0.4,18,0.5228886642,1,0
+spot,ignore by day,0.4,19,0.504736698109,1,0
+spot,ignore by day,0.4,20,0.467835845991,1,0
+spot,ignore by day,0.4,21,0.490825147703,1,0
+spot,ignore by day,0.4,22,0.525134603395,1,0
+spot,ignore by day,0.4,23,0.468843485378,1,0
+spot,ignore by day,0.4,24,0.52702551356,1,0
+spot,ignore by day,0.4,25,0.519527001195,1,0
+spot,ignore by day,0.4,26,0.512060300266,1,0
+spot,ignore by day,0.4,27,0.525164590544,1,0
+spot,ignore by day,0.4,28,0.533659424005,1,0
+spot,ignore by day,0.4,29,0.54162614011,1,0
+spot,ignore by day,0.4,30,0.532894378929,1,0
+spot,ignore by day,0.4,31,0.496132875985,1,0
+spot,ignore by day,0.4,32,0.467053220608,1,0
+spot,ignore by day,0.4,33,0.545308559676,1,0
+spot,ignore by day,0.4,34,0.55482826311,1,0
+spot,ignore by day,0.4,35,0.499429465207,1,0
+spot,ignore by day,0.4,36,0.511837785225,1,0
+spot,ignore by day,0.4,37,0.527778050199,1,0
+spot,ignore by day,0.4,38,0.52145893924,1,0
+spot,ignore by day,0.4,39,0.502304296803,1,0
+spot,ignore by day,0.4,40,0.536428932312,1,0
+spot,ignore by day,0.4,41,0.510685761232,1,0
+spot,ignore by day,0.4,42,0.467510701351,1,0
+spot,ignore by day,0.4,43,0.46682687905,1,0
+spot,ignore by day,0.4,44,0.566729054508,1,0
+spot,ignore by day,0.4,45,0.572086704291,1,0
+spot,ignore by day,0.4,46,0.526515902404,1,0
+spot,ignore by day,0.4,47,0.527140283396,1,0
+spot,ignore by day,0.4,48,0.533868913257,1,0
+spot,ignore by day,0.4,49,0.499246239583,1,0
+spot,ignore by day,0.4,50,0.502471908232,1,0
+shaded,nothing,0,1,0.618538021541,1,0
+shaded,nothing,0,2,0.611774246423,1,0
+shaded,nothing,0,3,0.642305313015,1,0
+shaded,nothing,0,4,0.636633794879,1,0
+shaded,nothing,0,5,0.591952850182,1,0
+shaded,nothing,0,6,0.613836286805,1,0
+shaded,nothing,0,7,0.63286756671,1,0
+shaded,nothing,0,8,0.569904587551,1,0
+shaded,nothing,0,9,0.583430765082,1,0
+shaded,nothing,0,10,0.633730270365,1,0
+shaded,nothing,0,11,0.614355798473,1,0
+shaded,nothing,0,12,0.576595081563,1,0
+shaded,nothing,0,13,0.629348836961,1,0
+shaded,nothing,0,14,0.615130726482,1,0
+shaded,nothing,0,15,0.597060330216,1,0
+shaded,nothing,0,16,0.601927535535,1,0
+shaded,nothing,0,17,0.587072714157,1,0
+shaded,nothing,0,18,0.621693931266,1,0
+shaded,nothing,0,19,0.576594413179,1,0
+shaded,nothing,0,20,0.591212037832,1,0
+shaded,nothing,0,21,0.590071217612,1,0
+shaded,nothing,0,22,0.637273578159,1,0
+shaded,nothing,0,23,0.58808363488,1,0
+shaded,nothing,0,24,0.581626220037,1,0
+shaded,nothing,0,25,0.636424759062,1,0
+shaded,nothing,0,26,0.584948689429,1,0
+shaded,nothing,0,27,0.601102714128,1,0
+shaded,nothing,0,28,0.593083159715,1,0
+shaded,nothing,0,29,0.604809059674,1,0
+shaded,nothing,0,30,0.58362459679,1,0
+shaded,nothing,0,31,0.576274355047,1,0
+shaded,nothing,0,32,0.613171715176,1,0
+shaded,nothing,0,33,0.621955287351,1,0
+shaded,nothing,0,34,0.620817354314,1,0
+shaded,nothing,0,35,0.595843651462,1,0
+shaded,nothing,0,36,0.571950246249,1,0
+shaded,nothing,0,37,0.633203517396,1,0
+shaded,nothing,0,38,0.587807211932,1,0
+shaded,nothing,0,39,0.567026758532,1,0
+shaded,nothing,0,40,0.624126969313,1,0
+shaded,nothing,0,41,0.601823646088,1,0
+shaded,nothing,0,42,0.58070239501,1,0
+shaded,nothing,0,43,0.591953674742,1,0
+shaded,nothing,0,44,0.626662192984,1,0
+shaded,nothing,0,45,0.645033425053,1,0
+shaded,nothing,0,46,0.596845681475,1,0
+shaded,nothing,0,47,0.577044090904,1,0
+shaded,nothing,0,48,0.636755742505,1,0
+shaded,nothing,0,49,0.569249051905,1,0
+shaded,nothing,0,50,0.561346111035,1,0
+shaded,jump,0.1,1,0.618269034724,1,0
+shaded,jump,0.1,2,0.617486679082,1,0
+shaded,jump,0.1,3,0.64230029781,1,0
+shaded,jump,0.1,4,0.637811569342,1,0
+shaded,jump,0.1,5,0.588394557083,1,0
+shaded,jump,0.1,6,0.619744162147,1,0
+shaded,jump,0.1,7,0.627024467827,1,0
+shaded,jump,0.1,8,0.56715906656,1,0
+shaded,jump,0.1,9,0.582192779744,1,0
+shaded,jump,0.1,10,0.633013992594,1,0
+shaded,jump,0.1,11,0.611436628557,1,0
+shaded,jump,0.1,12,0.57644466633,1,0
+shaded,jump,0.1,13,0.628451869788,1,0
+shaded,jump,0.1,14,0.615514212386,1,0
+shaded,jump,0.1,15,0.597681062261,1,0
+shaded,jump,0.1,16,0.600770489282,1,0
+shaded,jump,0.1,17,0.587034825901,1,0
+shaded,jump,0.1,18,0.621384955113,1,0
+shaded,jump,0.1,19,0.580950954375,1,0
+shaded,jump,0.1,20,0.591577048197,1,0
+shaded,jump,0.1,21,0.599171403562,1,0
+shaded,jump,0.1,22,0.636382700977,1,0
+shaded,jump,0.1,23,0.586793639946,1,0
+shaded,jump,0.1,24,0.580664613037,1,0
+shaded,jump,0.1,25,0.640205425068,1,0
+shaded,jump,0.1,26,0.583991104268,1,0
+shaded,jump,0.1,27,0.601684583791,1,0
+shaded,jump,0.1,28,0.593905750492,1,0
+shaded,jump,0.1,29,0.603904833349,1,0
+shaded,jump,0.1,30,0.584193734349,1,0
+shaded,jump,0.1,31,0.572952593188,1,0
+shaded,jump,0.1,32,0.612871024325,1,0
+shaded,jump,0.1,33,0.626727147429,1,0
+shaded,jump,0.1,34,0.626156249509,1,0
+shaded,jump,0.1,35,0.596966368656,1,0
+shaded,jump,0.1,36,0.567063059319,1,0
+shaded,jump,0.1,37,0.633714463065,1,0
+shaded,jump,0.1,38,0.586281748016,1,0
+shaded,jump,0.1,39,0.566834656986,1,0
+shaded,jump,0.1,40,0.628639384664,1,0
+shaded,jump,0.1,41,0.605521165019,1,0
+shaded,jump,0.1,42,0.580067743072,1,0
+shaded,jump,0.1,43,0.592984190114,1,0
+shaded,jump,0.1,44,0.628029712729,1,0
+shaded,jump,0.1,45,0.643942409571,1,0
+shaded,jump,0.1,46,0.596165368552,1,0
+shaded,jump,0.1,47,0.576601268542,1,0
+shaded,jump,0.1,48,0.637236891551,1,0
+shaded,jump,0.1,49,0.56584412573,1,0
+shaded,jump,0.1,50,0.56768314887,1,0
+shaded,jump,0.3,1,0.618538021541,1,0
+shaded,jump,0.3,2,0.611774246423,1,0
+shaded,jump,0.3,3,0.642305313015,1,0
+shaded,jump,0.3,4,0.636633794879,1,0
+shaded,jump,0.3,5,0.591952850182,1,0
+shaded,jump,0.3,6,0.613836286805,1,0
+shaded,jump,0.3,7,0.63286756671,1,0
+shaded,jump,0.3,8,0.569904587551,1,0
+shaded,jump,0.3,9,0.583430765082,1,0
+shaded,jump,0.3,10,0.633730270365,1,0
+shaded,jump,0.3,11,0.614355798473,1,0
+shaded,jump,0.3,12,0.576595081563,1,0
+shaded,jump,0.3,13,0.629348836961,1,0
+shaded,jump,0.3,14,0.615130726482,1,0
+shaded,jump,0.3,15,0.597060330216,1,0
+shaded,jump,0.3,16,0.601927535535,1,0
+shaded,jump,0.3,17,0.587072714157,1,0
+shaded,jump,0.3,18,0.621693931266,1,0
+shaded,jump,0.3,19,0.576594413179,1,0
+shaded,jump,0.3,20,0.591212037832,1,0
+shaded,jump,0.3,21,0.590071217612,1,0
+shaded,jump,0.3,22,0.637273578159,1,0
+shaded,jump,0.3,23,0.58808363488,1,0
+shaded,jump,0.3,24,0.581626220037,1,0
+shaded,jump,0.3,25,0.636424759062,1,0
+shaded,jump,0.3,26,0.584948689429,1,0
+shaded,jump,0.3,27,0.601102714128,1,0
+shaded,jump,0.3,28,0.593083159715,1,0
+shaded,jump,0.3,29,0.604809059674,1,0
+shaded,jump,0.3,30,0.58362459679,1,0
+shaded,jump,0.3,31,0.576274355047,1,0
+shaded,jump,0.3,32,0.613171715176,1,0
+shaded,jump,0.3,33,0.621955287351,1,0
+shaded,jump,0.3,34,0.620817354314,1,0
+shaded,jump,0.3,35,0.595843651462,1,0
+shaded,jump,0.3,36,0.571950246249,1,0
+shaded,jump,0.3,37,0.633203517396,1,0
+shaded,jump,0.3,38,0.587807211932,1,0
+shaded,jump,0.3,39,0.567026758532,1,0
+shaded,jump,0.3,40,0.624126969313,1,0
+shaded,jump,0.3,41,0.601823646088,1,0
+shaded,jump,0.3,42,0.58070239501,1,0
+shaded,jump,0.3,43,0.591953674742,1,0
+shaded,jump,0.3,44,0.626662192984,1,0
+shaded,jump,0.3,45,0.645033425053,1,0
+shaded,jump,0.3,46,0.596845681475,1,0
+shaded,jump,0.3,47,0.577044090904,1,0
+shaded,jump,0.3,48,0.636755742505,1,0
+shaded,jump,0.3,49,0.569249051905,1,0
+shaded,jump,0.3,50,0.561346111035,1,0
+shaded,jump,0.6,1,0.618538021541,1,0
+shaded,jump,0.6,2,0.611774246423,1,0
+shaded,jump,0.6,3,0.642305313015,1,0
+shaded,jump,0.6,4,0.636633794879,1,0
+shaded,jump,0.6,5,0.591952850182,1,0
+shaded,jump,0.6,6,0.613836286805,1,0
+shaded,jump,0.6,7,0.63286756671,1,0
+shaded,jump,0.6,8,0.569904587551,1,0
+shaded,jump,0.6,9,0.583430765082,1,0
+shaded,jump,0.6,10,0.633730270365,1,0
+shaded,jump,0.6,11,0.614355798473,1,0
+shaded,jump,0.6,12,0.576595081563,1,0
+shaded,jump,0.6,13,0.629348836961,1,0
+shaded,jump,0.6,14,0.615130726482,1,0
+shaded,jump,0.6,15,0.597060330216,1,0
+shaded,jump,0.6,16,0.601927535535,1,0
+shaded,jump,0.6,17,0.587072714157,1,0
+shaded,jump,0.6,18,0.621693931266,1,0
+shaded,jump,0.6,19,0.576594413179,1,0
+shaded,jump,0.6,20,0.591212037832,1,0
+shaded,jump,0.6,21,0.590071217612,1,0
+shaded,jump,0.6,22,0.637273578159,1,0
+shaded,jump,0.6,23,0.58808363488,1,0
+shaded,jump,0.6,24,0.581626220037,1,0
+shaded,jump,0.6,25,0.636424759062,1,0
+shaded,jump,0.6,26,0.584948689429,1,0
+shaded,jump,0.6,27,0.601102714128,1,0
+shaded,jump,0.6,28,0.593083159715,1,0
+shaded,jump,0.6,29,0.604809059674,1,0
+shaded,jump,0.6,30,0.58362459679,1,0
+shaded,jump,0.6,31,0.576274355047,1,0
+shaded,jump,0.6,32,0.613171715176,1,0
+shaded,jump,0.6,33,0.621955287351,1,0
+shaded,jump,0.6,34,0.620817354314,1,0
+shaded,jump,0.6,35,0.595843651462,1,0
+shaded,jump,0.6,36,0.571950246249,1,0
+shaded,jump,0.6,37,0.633203517396,1,0
+shaded,jump,0.6,38,0.587807211932,1,0
+shaded,jump,0.6,39,0.567026758532,1,0
+shaded,jump,0.6,40,0.624126969313,1,0
+shaded,jump,0.6,41,0.601823646088,1,0
+shaded,jump,0.6,42,0.58070239501,1,0
+shaded,jump,0.6,43,0.591953674742,1,0
+shaded,jump,0.6,44,0.626662192984,1,0
+shaded,jump,0.6,45,0.645033425053,1,0
+shaded,jump,0.6,46,0.596845681475,1,0
+shaded,jump,0.6,47,0.577044090904,1,0
+shaded,jump,0.6,48,0.636755742505,1,0
+shaded,jump,0.6,49,0.569249051905,1,0
+shaded,jump,0.6,50,0.561346111035,1,0
+shaded,limit by day,0.05,1,0.615053509358,1,0
+shaded,limit by day,0.05,2,0.622209939948,1,0
+shaded,limit by day,0.05,3,0.641561789708,1,0
+shaded,limit by day,0.05,4,0.634434715321,1,0
+shaded,limit by day,0.05,5,0.58883990035,1,0
+shaded,limit by day,0.05,6,0.617006694209,1,0
+shaded,limit by day,0.05,7,0.632017881799,1,0
+shaded,limit by day,0.05,8,0.56754098463,1,0
+shaded,limit by day,0.05,9,0.582584379343,1,0
+shaded,limit by day,0.05,10,0.628074163339,1,0
+shaded,limit by day,0.05,11,0.612133000607,1,0
+shaded,limit by day,0.05,12,0.576809204689,1,0
+shaded,limit by day,0.05,13,0.628717375683,1,0
+shaded,limit by day,0.05,14,0.615637618769,1,0
+shaded,limit by day,0.05,15,0.596558427975,1,0
+shaded,limit by day,0.05,16,0.603709170818,1,0
+shaded,limit by day,0.05,17,0.586116768428,1,0
+shaded,limit by day,0.05,18,0.620745426392,1,0
+shaded,limit by day,0.05,19,0.573358328428,1,0
+shaded,limit by day,0.05,20,0.590745946852,1,0
+shaded,limit by day,0.05,21,0.598920231453,1,0
+shaded,limit by day,0.05,22,0.63341645074,1,0
+shaded,limit by day,0.05,23,0.587896529968,1,0
+shaded,limit by day,0.05,24,0.581713582959,1,0
+shaded,limit by day,0.05,25,0.640029184561,1,0
+shaded,limit by day,0.05,26,0.582567741282,1,0
+shaded,limit by day,0.05,27,0.600076753172,1,0
+shaded,limit by day,0.05,28,0.591797807873,1,0
+shaded,limit by day,0.05,29,0.604421929591,1,0
+shaded,limit by day,0.05,30,0.58360190736,1,0
+shaded,limit by day,0.05,31,0.575801648853,1,0
+shaded,limit by day,0.05,32,0.610215728559,1,0
+shaded,limit by day,0.05,33,0.617860574656,1,0
+shaded,limit by day,0.05,34,0.615730201379,1,0
+shaded,limit by day,0.05,35,0.600610477201,1,0
+shaded,limit by day,0.05,36,0.570856940632,1,0
+shaded,limit by day,0.05,37,0.633293838134,1,0
+shaded,limit by day,0.05,38,0.587725316821,1,0
+shaded,limit by day,0.05,39,0.565509642457,1,0
+shaded,limit by day,0.05,40,0.625678511045,1,0
+shaded,limit by day,0.05,41,0.607191532395,1,0
+shaded,limit by day,0.05,42,0.580421049272,1,0
+shaded,limit by day,0.05,43,0.590773636911,1,0
+shaded,limit by day,0.05,44,0.629573375356,1,0
+shaded,limit by day,0.05,45,0.634968019931,1,0
+shaded,limit by day,0.05,46,0.5959542477,1,0
+shaded,limit by day,0.05,47,0.576510293981,1,0
+shaded,limit by day,0.05,48,0.642145166117,1,0
+shaded,limit by day,0.05,49,0.567846292632,1,0
+shaded,limit by day,0.05,50,0.559976185608,1,0
+shaded,limit by day,0.1,1,0.614757095415,1,0
+shaded,limit by day,0.1,2,0.615091212215,1,0
+shaded,limit by day,0.1,3,0.640542194839,1,0
+shaded,limit by day,0.1,4,0.633069216921,1,0
+shaded,limit by day,0.1,5,0.591709482003,1,0
+shaded,limit by day,0.1,6,0.617887014956,1,0
+shaded,limit by day,0.1,7,0.629475714537,1,0
+shaded,limit by day,0.1,8,0.56695662376,1,0
+shaded,limit by day,0.1,9,0.582332327652,1,0
+shaded,limit by day,0.1,10,0.628977300345,1,0
+shaded,limit by day,0.1,11,0.613140018331,1,0
+shaded,limit by day,0.1,12,0.576294570724,1,0
+shaded,limit by day,0.1,13,0.628234671376,1,0
+shaded,limit by day,0.1,14,0.615219787628,1,0
+shaded,limit by day,0.1,15,0.596572490229,1,0
+shaded,limit by day,0.1,16,0.60187834317,1,0
+shaded,limit by day,0.1,17,0.585672354934,1,0
+shaded,limit by day,0.1,18,0.619017907167,1,0
+shaded,limit by day,0.1,19,0.575831402513,1,0
+shaded,limit by day,0.1,20,0.590606726267,1,0
+shaded,limit by day,0.1,21,0.599739779413,1,0
+shaded,limit by day,0.1,22,0.634175602593,1,0
+shaded,limit by day,0.1,23,0.587182245941,1,0
+shaded,limit by day,0.1,24,0.58149869129,1,0
+shaded,limit by day,0.1,25,0.634579978325,1,0
+shaded,limit by day,0.1,26,0.584601459536,1,0
+shaded,limit by day,0.1,27,0.599934989049,1,0
+shaded,limit by day,0.1,28,0.592667804827,1,0
+shaded,limit by day,0.1,29,0.605081053861,1,0
+shaded,limit by day,0.1,30,0.583101966096,1,0
+shaded,limit by day,0.1,31,0.576435567739,1,0
+shaded,limit by day,0.1,32,0.612087891341,1,0
+shaded,limit by day,0.1,33,0.624813096382,1,0
+shaded,limit by day,0.1,34,0.617129034041,1,0
+shaded,limit by day,0.1,35,0.599224481685,1,0
+shaded,limit by day,0.1,36,0.570606401281,1,0
+shaded,limit by day,0.1,37,0.633985517936,1,0
+shaded,limit by day,0.1,38,0.587377645269,1,0
+shaded,limit by day,0.1,39,0.566219560039,1,0
+shaded,limit by day,0.1,40,0.62496088303,1,0
+shaded,limit by day,0.1,41,0.606002024122,1,0
+shaded,limit by day,0.1,42,0.579976287128,1,0
+shaded,limit by day,0.1,43,0.591745998248,1,0
+shaded,limit by day,0.1,44,0.62966756362,1,0
+shaded,limit by day,0.1,45,0.644540610196,1,0
+shaded,limit by day,0.1,46,0.596936036593,1,0
+shaded,limit by day,0.1,47,0.576710631081,1,0
+shaded,limit by day,0.1,48,0.643011776914,1,0
+shaded,limit by day,0.1,49,0.568280472143,1,0
+shaded,limit by day,0.1,50,0.561599942594,1,0
+shaded,limit by day,0.2,1,0.617609578265,1,0
+shaded,limit by day,0.2,2,0.614863697598,1,0
+shaded,limit by day,0.2,3,0.641213525117,1,0
+shaded,limit by day,0.2,4,0.633933630151,1,0
+shaded,limit by day,0.2,5,0.590631058553,1,0
+shaded,limit by day,0.2,6,0.615083761973,1,0
+shaded,limit by day,0.2,7,0.626524490329,1,0
+shaded,limit by day,0.2,8,0.567892833213,1,0
+shaded,limit by day,0.2,9,0.582553257501,1,0
+shaded,limit by day,0.2,10,0.630827011169,1,0
+shaded,limit by day,0.2,11,0.614581936179,1,0
+shaded,limit by day,0.2,12,0.5764921033,1,0
+shaded,limit by day,0.2,13,0.628805942139,1,0
+shaded,limit by day,0.2,14,0.615283025927,1,0
+shaded,limit by day,0.2,15,0.597164819346,1,0
+shaded,limit by day,0.2,16,0.602473044088,1,0
+shaded,limit by day,0.2,17,0.585783283166,1,0
+shaded,limit by day,0.2,18,0.620711373465,1,0
+shaded,limit by day,0.2,19,0.577164318196,1,0
+shaded,limit by day,0.2,20,0.588732802102,1,0
+shaded,limit by day,0.2,21,0.590931710329,1,0
+shaded,limit by day,0.2,22,0.636924747091,1,0
+shaded,limit by day,0.2,23,0.587888892183,1,0
+shaded,limit by day,0.2,24,0.582235274521,1,0
+shaded,limit by day,0.2,25,0.635117749414,1,0
+shaded,limit by day,0.2,26,0.584058878091,1,0
+shaded,limit by day,0.2,27,0.600251607317,1,0
+shaded,limit by day,0.2,28,0.593658832945,1,0
+shaded,limit by day,0.2,29,0.604899720759,1,0
+shaded,limit by day,0.2,30,0.583280051114,1,0
+shaded,limit by day,0.2,31,0.57624625212,1,0
+shaded,limit by day,0.2,32,0.612967189414,1,0
+shaded,limit by day,0.2,33,0.624567954884,1,0
+shaded,limit by day,0.2,34,0.619603591754,1,0
+shaded,limit by day,0.2,35,0.595435142783,1,0
+shaded,limit by day,0.2,36,0.572775101115,1,0
+shaded,limit by day,0.2,37,0.635788496249,1,0
+shaded,limit by day,0.2,38,0.587691257404,1,0
+shaded,limit by day,0.2,39,0.566790165584,1,0
+shaded,limit by day,0.2,40,0.623327650584,1,0
+shaded,limit by day,0.2,41,0.603819857964,1,0
+shaded,limit by day,0.2,42,0.580311851675,1,0
+shaded,limit by day,0.2,43,0.59174665379,1,0
+shaded,limit by day,0.2,44,0.62666551821,1,0
+shaded,limit by day,0.2,45,0.645391700067,1,0
+shaded,limit by day,0.2,46,0.596497763619,1,0
+shaded,limit by day,0.2,47,0.576865663187,1,0
+shaded,limit by day,0.2,48,0.635656795937,1,0
+shaded,limit by day,0.2,49,0.56909014443,1,0
+shaded,limit by day,0.2,50,0.561266734319,1,0
+shaded,limit by day,0.4,1,0.618538021541,1,0
+shaded,limit by day,0.4,2,0.611774246423,1,0
+shaded,limit by day,0.4,3,0.642305313015,1,0
+shaded,limit by day,0.4,4,0.636633794879,1,0
+shaded,limit by day,0.4,5,0.591952850182,1,0
+shaded,limit by day,0.4,6,0.613836286805,1,0
+shaded,limit by day,0.4,7,0.63286756671,1,0
+shaded,limit by day,0.4,8,0.569904587551,1,0
+shaded,limit by day,0.4,9,0.583430765082,1,0
+shaded,limit by day,0.4,10,0.633730270365,1,0
+shaded,limit by day,0.4,11,0.614355798473,1,0
+shaded,limit by day,0.4,12,0.576595081563,1,0
+shaded,limit by day,0.4,13,0.629348836961,1,0
+shaded,limit by day,0.4,14,0.615130726482,1,0
+shaded,limit by day,0.4,15,0.597060330216,1,0
+shaded,limit by day,0.4,16,0.601927535535,1,0
+shaded,limit by day,0.4,17,0.587072714157,1,0
+shaded,limit by day,0.4,18,0.621693931266,1,0
+shaded,limit by day,0.4,19,0.576594413179,1,0
+shaded,limit by day,0.4,20,0.591212037832,1,0
+shaded,limit by day,0.4,21,0.590071217612,1,0
+shaded,limit by day,0.4,22,0.637273578159,1,0
+shaded,limit by day,0.4,23,0.58808363488,1,0
+shaded,limit by day,0.4,24,0.581626220037,1,0
+shaded,limit by day,0.4,25,0.636424759062,1,0
+shaded,limit by day,0.4,26,0.584948689429,1,0
+shaded,limit by day,0.4,27,0.601102714128,1,0
+shaded,limit by day,0.4,28,0.593083159715,1,0
+shaded,limit by day,0.4,29,0.604809059674,1,0
+shaded,limit by day,0.4,30,0.58362459679,1,0
+shaded,limit by day,0.4,31,0.576274355047,1,0
+shaded,limit by day,0.4,32,0.613171715176,1,0
+shaded,limit by day,0.4,33,0.621955287351,1,0
+shaded,limit by day,0.4,34,0.620817354314,1,0
+shaded,limit by day,0.4,35,0.595843651462,1,0
+shaded,limit by day,0.4,36,0.571950246249,1,0
+shaded,limit by day,0.4,37,0.633203517396,1,0
+shaded,limit by day,0.4,38,0.587807211932,1,0
+shaded,limit by day,0.4,39,0.567026758532,1,0
+shaded,limit by day,0.4,40,0.624126969313,1,0
+shaded,limit by day,0.4,41,0.601823646088,1,0
+shaded,limit by day,0.4,42,0.58070239501,1,0
+shaded,limit by day,0.4,43,0.591953674742,1,0
+shaded,limit by day,0.4,44,0.626662192984,1,0
+shaded,limit by day,0.4,45,0.645033425053,1,0
+shaded,limit by day,0.4,46,0.596845681475,1,0
+shaded,limit by day,0.4,47,0.577044090904,1,0
+shaded,limit by day,0.4,48,0.636755742505,1,0
+shaded,limit by day,0.4,49,0.569249051905,1,0
+shaded,limit by day,0.4,50,0.561346111035,1,0
+shaded,ignore by day,0.1,1,0.614108373123,1,0
+shaded,ignore by day,0.1,2,0.623244421953,1,0
+shaded,ignore by day,0.1,3,0.641230248601,1,0
+shaded,ignore by day,0.1,4,0.629365049045,1,0
+shaded,ignore by day,0.1,5,0.588220435413,1,0
+shaded,ignore by day,0.1,6,0.614455835793,1,0
+shaded,ignore by day,0.1,7,0.632472565033,1,0
+shaded,ignore by day,0.1,8,0.564657843556,1,0
+shaded,ignore by day,0.1,9,0.582858528242,1,0
+shaded,ignore by day,0.1,10,0.626668404434,1,0
+shaded,ignore by day,0.1,11,0.610443672066,1,0
+shaded,ignore by day,0.1,12,0.579212199411,1,0
+shaded,ignore by day,0.1,13,0.631354410185,1,0
+shaded,ignore by day,0.1,14,0.615402248359,1,0
+shaded,ignore by day,0.1,15,0.595859629311,1,0
+shaded,ignore by day,0.1,16,0.603403381175,1,0
+shaded,ignore by day,0.1,17,0.584154607739,1,0
+shaded,ignore by day,0.1,18,0.621074046094,1,0
+shaded,ignore by day,0.1,19,0.572565643726,1,0
+shaded,ignore by day,0.1,20,0.590652709738,1,0
+shaded,ignore by day,0.1,21,0.590890152639,1,0
+shaded,ignore by day,0.1,22,0.634156344857,1,0
+shaded,ignore by day,0.1,23,0.591189628906,1,0
+shaded,ignore by day,0.1,24,0.581228804061,1,0
+shaded,ignore by day,0.1,25,0.632070119472,1,0
+shaded,ignore by day,0.1,26,0.582530369787,1,0
+shaded,ignore by day,0.1,27,0.598493572909,1,0
+shaded,ignore by day,0.1,28,0.590182044086,1,0
+shaded,ignore by day,0.1,29,0.603465320772,1,0
+shaded,ignore by day,0.1,30,0.584612915791,1,0
+shaded,ignore by day,0.1,31,0.5760555736,1,0
+shaded,ignore by day,0.1,32,0.609942814912,1,0
+shaded,ignore by day,0.1,33,0.622040322469,1,0
+shaded,ignore by day,0.1,34,0.615005694162,1,0
+shaded,ignore by day,0.1,35,0.601167615229,1,0
+shaded,ignore by day,0.1,36,0.567654817229,1,0
+shaded,ignore by day,0.1,37,0.633210669444,1,0
+shaded,ignore by day,0.1,38,0.58705936328,1,0
+shaded,ignore by day,0.1,39,0.565355487447,1,0
+shaded,ignore by day,0.1,40,0.62843655551,1,0
+shaded,ignore by day,0.1,41,0.604742521231,1,0
+shaded,ignore by day,0.1,42,0.579213205888,1,0
+shaded,ignore by day,0.1,43,0.590795015842,1,0
+shaded,ignore by day,0.1,44,0.631456278791,1,0
+shaded,ignore by day,0.1,45,0.640687162305,1,0
+shaded,ignore by day,0.1,46,0.595660153473,1,0
+shaded,ignore by day,0.1,47,0.576261421998,1,0
+shaded,ignore by day,0.1,48,0.641897781841,1,0
+shaded,ignore by day,0.1,49,0.565621601157,1,0
+shaded,ignore by day,0.1,50,0.557965819163,1,0
+shaded,ignore by day,0.2,1,0.620576930017,1,0
+shaded,ignore by day,0.2,2,0.612638969785,1,0
+shaded,ignore by day,0.2,3,0.643175237517,1,0
+shaded,ignore by day,0.2,4,0.638606575693,1,0
+shaded,ignore by day,0.2,5,0.591753248307,1,0
+shaded,ignore by day,0.2,6,0.621668601276,1,0
+shaded,ignore by day,0.2,7,0.625522335143,1,0
+shaded,ignore by day,0.2,8,0.565280399796,1,0
+shaded,ignore by day,0.2,9,0.584163958786,1,0
+shaded,ignore by day,0.2,10,0.63364076871,1,0
+shaded,ignore by day,0.2,11,0.613938578947,1,0
+shaded,ignore by day,0.2,12,0.576743755297,1,0
+shaded,ignore by day,0.2,13,0.628946147513,1,0
+shaded,ignore by day,0.2,14,0.615731520676,1,0
+shaded,ignore by day,0.2,15,0.596938138551,1,0
+shaded,ignore by day,0.2,16,0.601538947091,1,0
+shaded,ignore by day,0.2,17,0.586250914343,1,0
+shaded,ignore by day,0.2,18,0.618761482117,1,0
+shaded,ignore by day,0.2,19,0.576050001991,1,0
+shaded,ignore by day,0.2,20,0.589564417687,1,0
+shaded,ignore by day,0.2,21,0.600541309892,1,0
+shaded,ignore by day,0.2,22,0.635481861058,1,0
+shaded,ignore by day,0.2,23,0.587600715342,1,0
+shaded,ignore by day,0.2,24,0.582142323946,1,0
+shaded,ignore by day,0.2,25,0.635553989484,1,0
+shaded,ignore by day,0.2,26,0.583794479878,1,0
+shaded,ignore by day,0.2,27,0.600584966483,1,0
+shaded,ignore by day,0.2,28,0.592331660133,1,0
+shaded,ignore by day,0.2,29,0.604915270702,1,0
+shaded,ignore by day,0.2,30,0.582783417493,1,0
+shaded,ignore by day,0.2,31,0.576419967293,1,0
+shaded,ignore by day,0.2,32,0.612881538856,1,0
+shaded,ignore by day,0.2,33,0.627302210177,1,0
+shaded,ignore by day,0.2,34,0.619426117396,1,0
+shaded,ignore by day,0.2,35,0.596693007137,1,0
+shaded,ignore by day,0.2,36,0.572762225485,1,0
+shaded,ignore by day,0.2,37,0.635019207874,1,0
+shaded,ignore by day,0.2,38,0.578358237592,1,0
+shaded,ignore by day,0.2,39,0.567363860577,1,0
+shaded,ignore by day,0.2,40,0.627369593992,1,0
+shaded,ignore by day,0.2,41,0.60574232592,1,0
+shaded,ignore by day,0.2,42,0.581278433366,1,0
+shaded,ignore by day,0.2,43,0.591891691241,1,0
+shaded,ignore by day,0.2,44,0.629192653937,1,0
+shaded,ignore by day,0.2,45,0.644134107497,1,0
+shaded,ignore by day,0.2,46,0.596950127076,1,0
+shaded,ignore by day,0.2,47,0.576972342044,1,0
+shaded,ignore by day,0.2,48,0.644522136361,1,0
+shaded,ignore by day,0.2,49,0.56938094729,1,0
+shaded,ignore by day,0.2,50,0.561365688658,1,0
+shaded,ignore by day,0.4,1,0.618538021541,1,0
+shaded,ignore by day,0.4,2,0.611774246423,1,0
+shaded,ignore by day,0.4,3,0.642305313015,1,0
+shaded,ignore by day,0.4,4,0.636633794879,1,0
+shaded,ignore by day,0.4,5,0.591952850182,1,0
+shaded,ignore by day,0.4,6,0.613836286805,1,0
+shaded,ignore by day,0.4,7,0.63286756671,1,0
+shaded,ignore by day,0.4,8,0.569904587551,1,0
+shaded,ignore by day,0.4,9,0.583430765082,1,0
+shaded,ignore by day,0.4,10,0.633730270365,1,0
+shaded,ignore by day,0.4,11,0.614355798473,1,0
+shaded,ignore by day,0.4,12,0.576595081563,1,0
+shaded,ignore by day,0.4,13,0.629348836961,1,0
+shaded,ignore by day,0.4,14,0.615130726482,1,0
+shaded,ignore by day,0.4,15,0.597060330216,1,0
+shaded,ignore by day,0.4,16,0.601927535535,1,0
+shaded,ignore by day,0.4,17,0.587072714157,1,0
+shaded,ignore by day,0.4,18,0.621693931266,1,0
+shaded,ignore by day,0.4,19,0.576594413179,1,0
+shaded,ignore by day,0.4,20,0.591212037832,1,0
+shaded,ignore by day,0.4,21,0.590071217612,1,0
+shaded,ignore by day,0.4,22,0.637273578159,1,0
+shaded,ignore by day,0.4,23,0.58808363488,1,0
+shaded,ignore by day,0.4,24,0.581626220037,1,0
+shaded,ignore by day,0.4,25,0.636424759062,1,0
+shaded,ignore by day,0.4,26,0.584948689429,1,0
+shaded,ignore by day,0.4,27,0.601102714128,1,0
+shaded,ignore by day,0.4,28,0.593083159715,1,0
+shaded,ignore by day,0.4,29,0.604809059674,1,0
+shaded,ignore by day,0.4,30,0.58362459679,1,0
+shaded,ignore by day,0.4,31,0.576274355047,1,0
+shaded,ignore by day,0.4,32,0.613171715176,1,0
+shaded,ignore by day,0.4,33,0.621955287351,1,0
+shaded,ignore by day,0.4,34,0.620817354314,1,0
+shaded,ignore by day,0.4,35,0.595843651462,1,0
+shaded,ignore by day,0.4,36,0.571950246249,1,0
+shaded,ignore by day,0.4,37,0.633203517396,1,0
+shaded,ignore by day,0.4,38,0.587807211932,1,0
+shaded,ignore by day,0.4,39,0.567026758532,1,0
+shaded,ignore by day,0.4,40,0.624126969313,1,0
+shaded,ignore by day,0.4,41,0.601823646088,1,0
+shaded,ignore by day,0.4,42,0.58070239501,1,0
+shaded,ignore by day,0.4,43,0.591953674742,1,0
+shaded,ignore by day,0.4,44,0.626662192984,1,0
+shaded,ignore by day,0.4,45,0.645033425053,1,0
+shaded,ignore by day,0.4,46,0.596845681475,1,0
+shaded,ignore by day,0.4,47,0.577044090904,1,0
+shaded,ignore by day,0.4,48,0.636755742505,1,0
+shaded,ignore by day,0.4,49,0.569249051905,1,0
+shaded,ignore by day,0.4,50,0.561346111035,1,0
