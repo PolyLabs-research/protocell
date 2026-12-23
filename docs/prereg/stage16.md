@@ -109,3 +109,101 @@ wall of the relative reading; what differs from node to node (the cell's own sha
 On the owner's word the look runs on a pod, beside stage 17's, and not here. Its work is cut into smaller jobs (the
 champions three at a time, the candidates five at a time); a life is the same bits in any batch. The run begun here is a
 fallback: it is stopped when the pod's job starts, unread. Everything else stands as written.
+
+## 11. Outcome (read 2026-12-23, D137)
+
+The data is the pod's (code `045c67f`, a clean tree; committed unread as `68ee022`). Both checks pass: every cell under
+flicker as it is equals its recorded life on every start, and so does the written generalist with nothing mended. What is
+marked *after the reading* was not planned.
+
+### Where the light is lost, and whose flicker it is
+
+| the clouds dim | the nine's loss against a clear sky | median arrival | starved | burnt |
+|---|---|---|---|---|
+| senses and body (the world) | 0.065 [0.048, 0.084] | 1.44 h | 10% | 3% |
+| the senses only | 0.135 [0.116, 0.155] | 1.45 h | 6% | 28% |
+| the body only | 0.005 [−0.003, 0.013] | 0.83 h | 1% | 0% |
+| nothing (clear) | | 0.83 h | 0% | 5% |
+
+- **The loss comes through the senses.** The food the clouds take away costs next to nothing.
+- **The clouds also shield.** Dimming the senses alone is twice as bad as the world itself: 28% of the lives burn, because a
+  cell whose sense keeps jumping cannot hold its distance. In the world as it is the same clouds shade the body too, and
+  that spares it most of the harm.
+- **The journey takes 1.74 times as long,** and all of that is the senses'.
+- **Who starves** *(after the reading)*: 93 of the nine's 900 lives, from 19 of the 100 starts; four of those starts starve
+  all nine champions. 44 die in the first six hours of a day, not having reached the light since the sunrise. The other
+  49 die in the last three hours of a night, having reached it the day before: they had not fed enough to last.
+
+### What would mend it: nothing tried here
+
+The written generalist, on the reporting starts, against itself unmended:
+
+| family | level chosen | flicker | home | spot | shaded | share of the gap closed |
+|---|---|---|---|---|---|---|
+| limit | 0.4 | −0.006 | −0.004 | −0.001 | 0.000 | −0.07 |
+| ignore | 0.4 | −0.095 | −0.082 | −0.067 | −0.043 | −1.25 |
+| memory | 20 s | −0.021 | +0.002 | −0.007 | 0.000 | −0.28 |
+| gain | 2 | −0.059 | −0.063 | −0.016 | −0.013 | −0.77 |
+
+*The mend* (limit 0.4) moves the nine champions by −0.004 [−0.012, +0.004] under flicker and by 0.003 or less anywhere
+else.
+
+**A fault in §5, found after the reading.** What §5 calls the common change is not always a change. In the dark the wall-wide
+reading is a steady −0.38 (the sense's two floors, stage 5's amendment R1), and the cell rests by it. In its own lives at
+home the written generalist reads a wall-wide 0.01 to 0.05 by day near the light, and −0.38 all night. So every limit below
+0.38 also took away the night, and so did ignoring, and they fail at home too, where there are no clouds. Tested on the
+choosing starts at home: left off wherever the wall's mean light is under 0.05, a limit of 0.1 costs 0.002 and not 0.200, a
+limit of 0.2 nothing and not 0.093, and ignoring beyond 0.2 nothing and not 0.206. So their failure says nothing about
+clouds.
+
+- **What stands:** none of the mends as written works; neither does a longer or shorter memory or another gain; and
+  cutting the clouds' jump from 1.2 to 0.4 alone gains nothing.
+- **What is not answered:** whether the cell does better with a cloud's sudden jump taken out and the dark left alone.
+
+### The predictions
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | the clouds act through the senses | **holds**: the senses only bring 2.07 of the loss, the body only 0.08 |
+| 2 | B14 loses under 0.04, the nine at least 0.05 | **holds by its letter and says nothing**: B14's settings for flicker burn it in 81% of its lives under a clear sky, so its "loss" is −0.318 |
+| 3 | arrival takes at least 1.5 times as long | **holds**: 1.74 |
+| 4 | three-quarters of the starving die within six hours of a sunrise, not having arrived | **fails**: 47% |
+| 5 | the limit works, at 0.1 or 0.2, and is the best family | **fails**: it is the best family at 0.4, where it changes almost nothing |
+| 6 | neither memory nor gain works | **holds** |
+| 7 | the mend carries: seven of the nine better under flicker, five do the bar's job everywhere | **fails**: three; one (two before) |
+| 8 | the nine rise by 0.02 in the held-back worlds with clouds | **fails**: −0.003 and +0.001 |
+
+Four hold, one of them empty; four fail. A fair form of prediction 2 *(after the reading)*: with the body under the clouds
+either way, letting the senses have them too costs B14 0.029 [0.018, 0.044], the nine 0.060 [0.046, 0.075] and the rule
+that circles 0.083 [0.068, 0.101]. The rule that loops does lose less.
+
+### Part D, on record
+
+**Where each keeper's valve settles.** The damage at which it begins to close (0.95 or less) and is shut (0 or less), by
+the reserve; past that it reverses. Where the neurons start matters by 0.035 at most.
+
+| | closes from, at a reserve of 0.2 / 0.5 / 1.0 | shut at |
+|---|---|---|
+| valve-bolted 15011 | 0.55 / 0.75 / 0.70 | 0.80 / 1.00 / 0.80 |
+| valve-bolted 15012 | 0.70 / 0.65 / 0.55 | 0.85 / 0.80 / 0.70 |
+| valve-bolted 15013 | 0.85 / 0.80 / 0.70 | 1.00 / 1.00 / 0.85 |
+| valve-bolted 15014 | 0.90 / 0.85 / 0.75 | 1.00 / 0.95 / 0.85 |
+| valve-bolted 15015 | 0.75 / 0.80 / 0.80 | 0.90 / 1.00 / 0.80 |
+| valve-grown 15021 | 0.90 / 0.85 / 0.70 | 0.95 / 0.90 / 0.75 |
+| valve-grown 15022 | 0.90 / 0.75 / 0.65 | 1.00 / 0.90 / 0.80 |
+| valve-grown 15023 | 0.65 / 0.65 / 0.50 | 0.85 / 0.80 / 0.65 |
+| valve-grown 15025 | 0.90 / 0.80 / 0.70 | never / 0.95 / 0.80 |
+| valve-grown 15024 | never | never |
+
+Nine keepers let the harm run high before they act. They shut the valve soonest, or equally soon, when the reserve is full:
+they retreat late, and most of them later still when hungry.
+
+**When shaded, the hour a life starts decides it for cells without a working valve.** Lives that last, by the quarter of
+the day they begin (from sunrise):
+
+| | morning | afternoon | evening | small hours |
+|---|---|---|---|---|
+| bolted 10123 | 0 of 23 | 7 of 27 | 26 of 26 | 24 of 24 |
+| valve-grown 15024 | 0 of 23 | 6 of 27 | 26 of 26 | 24 of 24 |
+| the untouched swimmer | 0 of 23 | 6 of 27 | 5 of 26 | 8 of 24 |
+| valve-bolted 15011 | 23 of 23 | 27 of 27 | 26 of 26 | 24 of 24 |
