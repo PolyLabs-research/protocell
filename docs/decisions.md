@@ -5321,3 +5321,19 @@ These are the searches' own validation starts, not the test; nothing is conclude
 2. **His answer:** "OK go".
 
 **Impact:** this entry.
+
+## D131 — No machine free for eleven hours; the owner's word: either of two sizes
+
+**Date:** 2026-12-23  
+**Why:** D130.
+1. **What happened.** From 22:07 UTC on 2026-12-22 to 09:23 on 2026-12-23 every try (135 of them, five minutes apart)
+   found no cpu5c 16-vCPU machine free. Nothing was spent and no pod started. The last pod's launch has used $0.56 of
+   the $2.10 agreed.
+2. **What was put to him:** (1, recommended) try two sizes each round and take whichever is free first: cpu5c 16 vCPU
+   at $0.56/h with a 2.5 h deadline (worst $1.40, as D130), or cpu5c 8 vCPU at $0.28/h with a 5 h deadline (worst
+   $1.40); (2) keep waiting for the 16-vCPU pod only. One pod is started either way, and a failed setup stops the loop.
+3. **His answer:** "1".
+4. **What the smaller pod changes:** eight workers in place of sixteen, so the same work in about twice the time. The
+   searches and the test are the same jobs with the same seeds.
+
+**Impact:** this entry.
