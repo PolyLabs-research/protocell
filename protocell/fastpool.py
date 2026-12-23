@@ -257,7 +257,9 @@ def _pool(t0, t1, at, n, h, N, m, valve, valve2, day, phase, consts, rule, geno,
 
 # --- the searches' kernel ----------------------------------------------------------------------------------------------------
 # The same tick for the same cells, its loops of fixed lengths that fill the processor's registers. Nothing here is held to the
-# last digit, so sums may be added in any order; the exponential and the logarithm may not (they lean on the order).
+# last digit, so sums may be added in any order. The exponential and the logarithm lean on theirs, and must say so: a function
+# that does not set ``fastmath`` takes on its caller's when the two are compiled together, and the exponential is then wrong by
+# up to 41% (tests/test_fastpool.py compiles them so).
 
 WALL, SWIM, PAD, KEEP, KEEP_PAD = 16, 24, 32, 5, 8  # the wall; the swimmer, wall and core; a cell's row; its keeper, and its row
 LOOSE = {"contract", "reassoc", "nsz", "arcp"}
@@ -278,7 +280,7 @@ def _bits(typingctx, x):
     return types.int64(types.float64), lambda context, builder, sig, args: builder.bitcast(args[0], ir.IntType(64))
 
 
-@njit(nogil=True, cache=True, error_model="numpy")
+@njit(nogil=True, cache=True, error_model="numpy", fastmath=False)
 def _exp(x):
     """e^x for |x| below 700: x = k ln 2 + r with |r| at most ln 2 / 2, e^r by its series, 2^k from its bits."""
     shifted = x * PER_LN2 + ROUND
@@ -300,7 +302,7 @@ def _exp(x):
     return (p * r + 1.0) * _double((_bits(shifted) + 1023) << 52)
 
 
-@njit(nogil=True, cache=True, error_model="numpy")
+@njit(nogil=True, cache=True, error_model="numpy", fastmath=False)
 def _log(x):
     """ln x for an ordinary x above 0: x = 2^k (1 + f) with 1 + f between the square roots of a half and of two, and the C
     library's own series for ln(1 + f) in s = f / (2 + f)."""

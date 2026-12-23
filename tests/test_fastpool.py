@@ -6,6 +6,10 @@ from __future__ import annotations
 import dataclasses
 import json
 import math
+import os
+import subprocess
+import sys
+from pathlib import Path
 
 import protocell  # noqa: F401
 import numpy as np
@@ -123,6 +127,27 @@ def test_the_searches_kernel_keeps_to_the_exact_one(compiled, name) -> None:
         assert np.allclose(a[1], b[1], rtol=0, atol=1e-6)
         happened += np.array([a[0].catches.sum(), a[0].hunters_starved.sum()])
     assert happened.min() > 5
+
+
+def test_compiled_from_nothing_the_pool_first_it_is_the_same(tmp_path) -> None:
+    """A fresh machine compiles the pool's kernel first and the exponential on the way: the exponential must not take on the
+    kernel's leave to reorder sums (it once did, and was wrong by up to 41%)."""
+    code = """
+import math
+import protocell, numpy as np
+from experiments import stage10b, stage10b_test as test
+from protocell import cell, fastpool, keeper, pool
+cfg, starts = test.test_world("home", "grown", True), test.starts_for("home", True)[1]
+p = cell.decode(cfg, "k-forage-grown", keeper.forager(cfg, "k-forage-grown", stage10b.reference_genome())[None])
+a, b = (fastpool.run_pools(cfg, starts, 0, pool.Rules(eaters=3), p, p, [fastpool.Team(0)], seed=7, ticks=200, strict=strict)[0] for strict in (False, True))
+assert np.allclose(a.eater_fitness, b.eater_fitness, rtol=0, atol=1e-9) and np.allclose(a.hunter_fitness, b.hunter_fitness, rtol=0, atol=1e-9)
+x = np.linspace(-40.0, 40.0, 999)
+assert max(abs(fastpool._exp(float(v)) / math.exp(v) - 1.0) for v in x) < 5e-16
+assert max(abs(fastpool._log(math.exp(v / 4.0)) - v / 4.0) for v in x) < 1e-14
+"""
+    root = Path(__file__).resolve().parent.parent
+    done = subprocess.run([sys.executable, "-c", code], cwd=root, env={**os.environ, "NUMBA_CACHE_DIR": str(tmp_path), "PYTHONPATH": str(root)}, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-2000:]
 
 
 def test_the_searches_kernel_refuses_what_it_is_not_laid_out_for() -> None:
