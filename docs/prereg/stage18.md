@@ -343,3 +343,50 @@ other pools:
 not 4.10 when it crosses a pool to the light, and gave up a little of its old living for it (0.564 alone in the light, and not
 0.613). The keeper adds next to nothing. So the grown arm wins here because the first system had to change, which bolting on
 forbids, and not because two systems grew to work as one.
+
+## 15. Amendment A4 (2026-12-25, D149; written before any run of it): the light-eaters' turn
+
+**The owner's word,** "1", to the choice put in D148: the light-eaters are evolved anew under the pool's second rules, against the
+hunter that makes a living. This takes the place of Part I's repeats (§12).
+
+**What it is.** Run 11 of each light-eaters' arm, `eaters-bolted` 18111 and `eaters-grown` 18121, 400 generations.
+
+- **What they meet:** the hunter `hunters-grown` 18141 (D148), frozen (`docs/data/stage18/predator.json`).
+- **Both arms go on from the same cell,** the better of the two light-eaters there are: the bolted champion 18011 at 800 generations. D148 had
+  each arm going on from its own; from one cell the arms differ in nothing but whether the swimmer may change, and that is what decided
+  the hunters' turn. The two light-eaters fare alike against this hunter (0.156 and 0.168).
+- **The search** is Part I's: 96 cells on 8 starts, ten light-eaters of one kind in a pool, the champion chosen on 12 pools a world. **The first
+  step** of every gene is the largest at which the middle one of 48 samples keeps 0.8 of the start cell's score
+  (`docs/data/stage18/step-probe/`): **0.01** for the bolted arm (it keeps 0.86; at 0.02, 0.75) and **0.005** for the grown one (0.88; at 0.01,
+  0.75).
+
+**What was measured before this was written,** on the validation pools, under the second rules:
+
+| the light-eaters | score | eaten | the hunter's lives that last | catches a day |
+|---|---|---|---|---|
+| the cell both arms go on from | 0.152 | 93% | 85% | 20.8 |
+| the same with no hunter in the pool | 0.569 | | | |
+| stage 15's cell, which cannot smell it | 0.032 | 100% | 100% | 140 |
+| the same with stage 17's alarm, from 400 R | 0.078 | | 100% | 46 |
+
+The alarm written by hand, which starved stage 17's hunter, does next to nothing against this one.
+
+**How it is read** (`experiments/stage18_look.py --side eaters`, written now): on the reference, on the 100 pools no search or choice has used (pools
+1 to 25 of each world), beside the cell they went on from, paired, with 95% bootstrap intervals; and each with no hunter in the pool.
+
+- **A light-eater works** if it beats the cell it went on from, the interval above 0.
+- **It gets away** if the hunter no longer makes a living on it: under half of the hunter's lives last.
+- **Then:** if either gets away it is the hunter's turn again, and the owner's characteristics for it (D147) have something to be measured
+  against. If one works and none gets away, carrying on is put to the owner. If none works, the hunter has won under these rules, and
+  that is put to the owner.
+
+**Predictions** (mine):
+
+1. **Both work.**
+2. **The grown one is ahead of the bolted one,** the interval clear of 0: this time only a new swimmer can keep up.
+3. **It is faster:** with the hunter within 400 R it makes at least 1.2 times the bolted one's way a tick.
+4. **The grown one gets away and the bolted one does not.**
+5. **The grown one scores at least 0.25.**
+
+**Terms:** the pilots' so far. A pod a run, 16 vCPU at $0.56/h for up to 3.5 h or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a pod and $4.40
+for the whole launch; $1.50 to $3 expected.

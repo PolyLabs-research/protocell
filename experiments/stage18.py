@@ -66,7 +66,7 @@ LENGTHS = {400: (200, 250, 300, 350, 400), 800: (400, 500, 600, 700, 800)}  # wh
 WORKS = 0.194  # a light-eaters' run works from here: half of the way from the start cell (0.068) to the alarm (0.319)
 HUNTER_WORKS, LIVING = 0.124, 0.5  # Part II (amendment A2): a hunters' run works from twice what lying still earns (0.062), and makes a living when half its lives last
 FIRST_STEPS_2 = {"hunters-bolted": 0.02, "hunters-grown": 0.01,  # the second rules' (amendments A3 and A4): every gene's first step, the largest that keeps the start cell's skill
-                 "eaters-bolted": float("nan"), "eaters-grown": float("nan")}
+                 "eaters-bolted": 0.01, "eaters-grown": 0.005}
 VALIDATION_EACH_2 = 36  # and their champions are chosen on as many pools a world: a hunter's score swings by 0.17 from pool to pool
 EASE = 200  # a hunters' search under the first rules: the light-eaters' nose for it grows from nothing to its full over these generations, and the champion comes after them
 SETTLED = 0.005  # a champion has settled when it validates within this of its run's final one

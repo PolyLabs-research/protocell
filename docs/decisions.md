@@ -5754,3 +5754,17 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 
 **Impact:** this entry; `docs/prereg/stage18.md` §14; `docs/data/stage18/run/`, `docs/data/stage18/pilot-look/`,
 `docs/data/stage18/pilot-summary-hunters-2.json`; `docs/chapter4.md`.
+
+## D149 — The owner's word: the light-eaters' turn
+
+**Date:** 2026-12-25  
+**Why:** D148, item 7, put two ways on. The answer: "1", the light-eaters' turn against the hunter that makes a living; the hunter's own
+characteristics (D147) wait for its next turn.
+1. **What it is:** `docs/prereg/stage18.md` §15 (amendment A4), its marks and five predictions written before it runs: run 11 of each
+   light-eaters' arm under the second rules, 400 generations.
+2. **One change from what D148 put to the owner:** both arms go on from the same light-eater, 18011, and not each from its own, so that
+   they differ only in whether the swimmer may change.
+3. **The terms are the pilots' so far:** at most $1.96 a pod and $4.40 for the whole launch; $1.50 to $3 expected.
+
+**Impact:** this entry; `docs/prereg/stage18.md` §15; `experiments/stage18.py`, `experiments/stage18_look.py`; `docs/data/stage18/predator.json`,
+`docs/data/stage18/step-probe/`, `docs/data/stage18/yardsticks-2/`.

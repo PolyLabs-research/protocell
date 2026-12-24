@@ -58,7 +58,7 @@ def test_the_second_rules_have_runs_of_their_own() -> None:
             stage18.seed_for("hunters-bolted", r)
 
 
-def test_the_light_eaters_turn(tmp_path, monkeypatch) -> None:
+def test_the_light_eaters_turn(tmp_path) -> None:
     """Amendment A4: under the second rules both light-eaters' arms go on from the first rules' bolted champion and meet the hunter that
     makes a living; the step probe names their first steps."""
     cfg = stage18.world("home", True)
@@ -76,10 +76,15 @@ def test_the_light_eaters_turn(tmp_path, monkeypatch) -> None:
     assert not np.array_equal(stage18.opponents(cfg, "eaters-bolted", tmp_path).W, stage18.opponents(cfg, "eaters-bolted", tmp_path, 11).W)
     probe = stage18.step_probe("eaters-grown", 11, tmp_path, 1, True)
     assert probe["first_step"] in stage18.PROBE_STEPS[:2] and (tmp_path / "step-probe" / "eaters-grown-2" / "manifest.json").exists()
-    monkeypatch.setattr(stage18, "FIRST_STEPS_2", {**stage18.FIRST_STEPS_2, "eaters-bolted": 0.02, "eaters-grown": 0.01})
+    assert stage18.FIRST_STEPS_2["eaters-bolted"] == 0.01 and stage18.FIRST_STEPS_2["eaters-grown"] == 0.005  # what the probe gave (amendment A4)
     stage18.run_phase("eaters-grown", 11, tmp_path, 1, True)
     m = json.loads((tmp_path / "run" / "eaters-grown-18121" / "manifest.json").read_text())["settings"]
-    assert m["met"] == [["hunters-grown", 18141]] and m["rules"]["reach"] == 5.0 and m["first_steps"] == [0.01] and m["ease_generations"] == 0 and "18011" in m["start"]
+    assert m["met"] == [["hunters-grown", 18141]] and m["rules"]["reach"] == 5.0 and m["first_steps"] == [0.005] and m["ease_generations"] == 0 and "18011" in m["start"]
+    stage18.run_phase("eaters-bolted", 11, tmp_path, 1, True)
+    stage18_look.live_eaters(tmp_path / "look", 11, 1, True, tmp_path)
+    judged = stage18_look.read_eaters(tmp_path / "look", True)
+    assert set(judged["cells"]) == {stage18_look.BEGAN, "eaters-bolted", "eaters-grown"} and [p["number"] for p in judged["predictions"]] == [1, 2, 3, 4, 5]
+    assert judged["cells"][stage18_look.BEGAN]["less_began"]["mean"] == 0.0 and len(judged["cells"]["eaters-grown"]["way"]) == len(stage18_look.EDGES) - 1
     marks = stage18.yardsticks(tmp_path, 1, True, "eaters", 11)
     assert [r["what"] for r in marks[::4]] == list(stage18.YARDSTICKS_2) and all(np.isnan(r["hunter_lived"]) == r["what"].endswith("no hunter") for r in marks)
 
