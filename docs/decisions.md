@@ -5757,7 +5757,7 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 
 ## D149 — The owner's word: the light-eaters' turn
 
-**Date:** 2026-12-25  
+**Date:** 2026-12-24  
 **Why:** D148, item 7, put two ways on. The answer: "1", the light-eaters' turn against the hunter that makes a living; the hunter's own
 characteristics (D147) wait for its next turn.
 1. **What it is:** `docs/prereg/stage18.md` §15 (amendment A4), its marks and five predictions written before it runs: run 11 of each

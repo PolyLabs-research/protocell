@@ -344,7 +344,7 @@ not 4.10 when it crosses a pool to the light, and gave up a little of its old li
 0.613). The keeper adds next to nothing. So the grown arm wins here because the first system had to change, which bolting on
 forbids, and not because two systems grew to work as one.
 
-## 15. Amendment A4 (2026-12-25, D149; written before any run of it): the light-eaters' turn
+## 15. Amendment A4 (2026-12-24, D149; written before any run of it): the light-eaters' turn
 
 **The owner's word,** "1", to the choice put in D148: the light-eaters are evolved anew under the pool's second rules, against the
 hunter that makes a living. This takes the place of Part I's repeats (§12).
