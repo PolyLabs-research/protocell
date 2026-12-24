@@ -1,0 +1,70 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-s18/experiments/stage18.py --part yardsticks --side hunters --workers 2",
+ "created_at": "2026-12-24T15:42:52+00:00",
+ "git": {
+  "branch": "stage18",
+  "dirty": false,
+  "sha": "5112570a48908b72dea4f3a185c7e510393c7e7e"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage18/yardsticks-hunters",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage18/yardsticks",
+ "seeds": [
+  91
+ ],
+ "settings": {
+  "engine": "the reference (protocell.pool)",
+  "light_eater": "valve-bolted 15012",
+  "prey": [
+   [
+    "eaters-bolted",
+    18011
+   ],
+   [
+    "eaters-grown",
+    18021
+   ]
+  ],
+  "quick": false,
+  "rules": {
+   "eaters": 10,
+   "hunter_start": 0.5,
+   "hunters": 1,
+   "passed": 0.1,
+   "reach": 2.0,
+   "scent_peak": 10.0,
+   "scent_range": 300.0
+  },
+  "what": [
+   "the start hunter",
+   "lying still",
+   "among light-eaters that cannot smell it"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 612.4778299331665,
+  "workers": 2
+ }
+}

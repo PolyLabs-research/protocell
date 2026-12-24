@@ -63,7 +63,7 @@ def test_strict_it_is_the_reference_bit_for_bit(c_library_maths, name) -> None:
     e, h = genomes(cfg, 2, 3), genomes(cfg, 2, 4)
     ep, hp = cell.decode(cfg, MODE, e), cell.decode(cfg, MODE, h)
     caught = 0
-    for row, rules, ticks in ((0, pool.Rules(eaters=4, hunters=2, reach=260.0, hunter_start=0.01), 600), (1, pool.Rules(eaters=3, hunters=1, reach=40.0, scent_range=90.0), 500)):
+    for row, rules, ticks in ((0, pool.Rules(eaters=4, hunters=2, reach=260.0, hunter_start=0.01), 600), (1, pool.Rules(eaters=3, hunters=1, reach=40.0, scent_range=90.0, nose=0.3), 500)):
         got, beat = fastpool.run_pools(cfg, starts, row, rules, ep, hp, [fastpool.Team(0, 1), fastpool.Team(1, 0)], seed=7, ticks=ticks, strict=True, stretch=170)
         for w, (i, j) in enumerate(((0, 1), (1, 0))):
             want = reference(cfg, starts.take([row]), rules, e[i], h[j], 7, ticks)
@@ -118,7 +118,7 @@ def test_the_searches_kernel_keeps_to_the_exact_one(compiled, name) -> None:
     teams = [fastpool.Team(0, 0), fastpool.Team(1, 3), fastpool.Team(2, 1), fastpool.Team(0, 2)]
     dark = dataclasses.replace(starts, phase=np.full(len(starts), cfg.day_ticks - 100))  # a sunrise on the way
     happened = np.zeros(2, dtype=np.int64)
-    for begin, row, rules in ((starts, 0, pool.Rules(eaters=4, hunters=2, reach=1200.0, hunter_start=0.002, passed=0.001)), (dark, 1, pool.Rules(eaters=3, hunters=1, reach=1500.0)),
+    for begin, row, rules in ((starts, 0, pool.Rules(eaters=4, hunters=2, reach=1200.0, hunter_start=0.002, passed=0.001)), (dark, 1, pool.Rules(eaters=3, hunters=1, reach=1500.0, nose=0.4)),
                                (starts, 2, pool.Rules(eaters=3, hunters=0))):
         a, b = (fastpool.run_pools(cfg, begin, row, rules, e, h if rules.hunters else None, teams, seed=7, ticks=250, strict=strict, stretch=170) for strict in (True, False))
         for f in FIELDS:

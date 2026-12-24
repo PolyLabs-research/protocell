@@ -46,6 +46,7 @@ class Rules:
     reach: float = 2.0  # the centres are this near: the two bodies touch
     passed: float = 0.1  # the share of the eaten one's reserve that the hunter gains
     hunter_start: float = 0.5
+    nose: float = 1.0  # how strongly the light-eaters smell the hunters, as a share: a search may ease it in (docs/prereg/stage18.md §13)
 
 
 # --- the cells ---------------------------------------------------------------------------------------------------------------
@@ -290,7 +291,7 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
             if eaters.smells:
                 ex, ey = node_normals(cfg, heading)
                 ex, ey = (pos[:, 0:1] + ex).reshape(W, n, N), (pos[:, 1:2] + ey).reshape(W, n, N)
-                danger = scent_at(rules, ex, ey, hpos.reshape(W, h, 2)).reshape(W * n, N)
+                danger = rules.nose * scent_at(rules, ex, ey, hpos.reshape(W, h, 2)).reshape(W * n, N)
                 eaters.smell(danger, danger + nose.at(t) if nose is not None else danger)
         if eaters.reads_body:
             eaters.body(energy, damage)

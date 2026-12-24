@@ -58,7 +58,8 @@ GENERATIONS = 400
 KEEP_AT = (200, 250, 300, 350, 400, 500, 600, 700)  # the champion as it stands then is kept too, for the rule on the runs' length
 LENGTHS = {400: (200, 250, 300, 350, 400), 800: (400, 500, 600, 700, 800)}  # what the rule chooses among when the pilot has run so long (plan §4; amendment A1)
 WORKS = 0.194  # a light-eaters' run works from here: half of the way from the start cell (0.068) to the alarm (0.319)
-HUNTER_WORKS, LIVING = 0.12, 0.5  # Part II (amendment A2): a hunters' run works from twice what lying still earns, and makes a living when half its lives last
+HUNTER_WORKS, LIVING = 0.124, 0.5  # Part II (amendment A2): a hunters' run works from twice what lying still earns (0.062), and makes a living when half its lives last
+EASE = 200  # a hunters' search: the light-eaters' nose for it grows from nothing to its full over these generations, and the champion comes after them
 SETTLED = 0.005  # a champion has settled when it validates within this of its run's final one
 FINISHED_STEP, NEW_STEP = 0.02, stage10b.KEEPER_STEP  # stage 10b's two steps: 0.02 of a gene's range for a finished part, 0.3 for a new one
 DEFAULT_OUT = Path("docs/data/stage18")
@@ -246,6 +247,7 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
     worlds, home = [world(w, quick) for w in TRAINED], world("home", quick)
     cma, seed, out = cma_for(quick, generations), seed_for(arm, replicate), out_root / run_dir(arm, replicate)
     against = Against(SIDES[side], opponents(home, arm, out_root), RULES)
+    ease = 0 if side == EATERS else 1 if quick else EASE
     start, sc, before = start_genome(home, arm), scales(home, arm, cma.sigma0), carry_on(out, cma.generations)
     import numba
 
@@ -255,7 +257,7 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
                                         "met": "the finished swimmer on the light-eaters' scent" if side == EATERS else [[c["arm"], c["seed"]] for c in prey(out_root)["cells"]],
                                         "genome_length": genome_length(home, mode), "search": "CMA-ES", "cma": cma.as_dict(), "engine": "the compiled pool (protocell/fastpool.py)",
                                         "numba": numba.__version__, "trained": list(TRAINED), "harm": stage10b.HARM, "start": " ".join(map(str, stage17_look.CHAMPION)) if side == EATERS else str(stage10b.REFERENCE),
-                                        "finished_step": FINISHED_STEP, "new_step": NEW_STEP, "validation_each": 2 if quick else stage10b.VALIDATION_EACH, "carried_on_from": before, "quick": quick},
+                                        "finished_step": FINISHED_STEP, "new_step": NEW_STEP, "validation_each": 2 if quick else stage10b.VALIDATION_EACH, "carried_on_from": before, "ease_generations": ease, "champion_from": ease + 1, "quick": quick},
                               seeds=[seed], extra={"out": str(out)})
     t0 = time.time()
 
@@ -263,7 +265,14 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
         print(f"{time.time() - t0:8.1f}s [{arm}-{seed}] {msg}", flush=True)
 
     with ProcessPoolExecutor(max_workers=max(1, workers)) as ex:
-        state = run(home, mode, cma, seed, out, PoolMapper(ex.map, against), log=log, stop_after=stop_after, world_for=lambda g: worlds, start=start,
+        mapper = PoolMapper(ex.map, against)
+
+        def worlds_in(generation: int) -> List[Config]:
+            """The four trained worlds; and, while a hunters' search is eased in, what its training meets in them."""
+            if ease:
+                mapper.training = dataclasses.replace(against, rules=dataclasses.replace(RULES, nose=stage10b.harm_share(generation, ease)))
+            return worlds
+        state = run(home, mode, cma, seed, out, mapper, log=log, stop_after=stop_after, world_for=worlds_in, champion_from=ease + 1, start=start,
                     validation_worlds=stage10b.validation_worlds("forage-bolted", quick), scales=sc, keep_at=KEEP_AT)
     if state["next_generation"] >= cma.generations:
         finish_manifest(manifest, wall_seconds=time.time() - t0, generations=cma.generations, workers=workers)

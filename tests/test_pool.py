@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 
 import protocell  # noqa: F401
@@ -10,6 +11,7 @@ import pytest
 
 from experiments import stage10b, stage15
 from experiments import stage10b_test as test
+from experiments import stage17_look as look
 from protocell import cell, keeper, pool
 from protocell.energy import start_reserve
 from protocell.evolve import NOISE_CELL_ID
@@ -128,3 +130,19 @@ def test_the_alarm_writes_what_the_plan_says() -> None:
     e.smell(np.full((5, 16), 2.9), np.full((5, 16), 2.9))  # too faint: the alarm is off
     assert np.array_equal(e.told(drive), drive)
     assert BURNT != pool.EATEN
+
+
+def test_light_eaters_without_a_nose_for_it_do_not_know_the_hunter() -> None:
+    """``Rules.nose``: at nothing, an alarm never sounds and the light-eaters live as those that cannot smell the hunter; at its full,
+    the pool is the pool as it was."""
+    cfg = test.test_world("home", "grown", True)
+    starts = test.starts_for("home", True)[1]
+    n, champion = len(starts) * 3, look.champion(stage15.DEFAULT_OUT)
+    rules = pool.Rules(eaters=3)
+
+    def live(write, r):
+        return pool.simulate_pools(cfg, starts, r, look.light_eaters(champion, np.full(n, write), np.full(n, look.level_at(6000.0))), look.hunters(np.full(len(starts), pool.SMELL)), seed=4, ticks=300)
+    flee, blind = live(pool.FLEE, rules), live(pool.NONE, rules)
+    assert not np.array_equal(flee.eater_fitness, blind.eater_fitness)
+    assert np.array_equal(live(pool.FLEE, dataclasses.replace(rules, nose=0.0)).eater_fitness, blind.eater_fitness)
+    assert np.array_equal(live(pool.FLEE, dataclasses.replace(rules, nose=1.0)).eater_fitness, flee.eater_fitness)

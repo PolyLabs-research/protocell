@@ -5649,3 +5649,20 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 
 **Impact:** this entry; `docs/data/stage18/run/`, `docs/data/stage18/pilot-summary.json` (the reading at 400 is
 `pilot-summary-400.json`), `docs/data/stage18/pilot-look/`; `docs/prereg/stage18.md` §12.
+
+## D144 — The owner's word: the hunters' pilot next
+
+**Date:** 2026-12-24  
+**Why:** D143, item 5, put two ways on. The answer: "1", the hunters' pilot before the light-eaters' repeats.
+1. **What it is:** `docs/prereg/stage18.md` §13 (amendment A2): run 1 of each hunters' arm against the two evolved light-eaters, its
+   marks and five predictions, written before it runs.
+2. **One thing added to what was put to the owner:** the prey's nose for the hunter is eased in over the first 200 of the 400
+   generations. The hunters' yardsticks showed why: among these light-eaters lying still earns 0.062 and hunting 0.051, so a
+   search begun at the full nose would learn to lie still. The reading always meets the full nose.
+3. **What it took:** one number in the pool's rules (`Rules.nose`), in the reference and both compiled kernels; at its full they
+   are what they were, bit for bit.
+4. **The terms are Part I's pilot's:** at most $1.96 a pod and $4.40 for the whole launch, by the same ledger. I now expect $2 to
+   $3, not the $1 to $3 I had said, since hunters live longer while the prey's nose is weak.
+
+**Impact:** this entry; `docs/prereg/stage18.md` §13; `protocell/pool.py`, `protocell/fastpool.py`, `protocell/poolsearch.py`,
+`experiments/stage18.py`; `docs/data/stage18/prey.json`, `docs/data/stage18/yardsticks-hunters/`.

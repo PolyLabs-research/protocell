@@ -75,10 +75,14 @@ JOBS = {evolve.train_job: train_job, evolve.validation_job: validation_job}
 
 class PoolMapper:
     """A mapper for ``protocell.cmaes.run`` that lives the searches' two jobs in shared pools ``against`` a frozen other
-    side, and passes every other job on unchanged: ``PoolMapper(pool.map, against)``."""
+    side, and passes every other job on unchanged: ``PoolMapper(pool.map, against)``. ``training``, what the training meets, may
+    be set anew before a generation (an easing in); the validation always meets ``against``."""
 
     def __init__(self, inner: Callable[[Callable[[Any], Any], Iterable[Any]], Iterable[Any]], against: Against) -> None:
-        self.inner, self.against = inner, against
+        self.inner, self.against, self.training = inner, against, against
 
     def __call__(self, fn: Callable[[Any], Any], jobs: Iterable[Any]) -> Iterable[Any]:
-        return self.inner(JOBS[fn], [{**job, "against": self.against} for job in jobs]) if fn in JOBS else self.inner(fn, jobs)
+        if fn not in JOBS:
+            return self.inner(fn, jobs)
+        meets = self.training if fn is evolve.train_job else self.against
+        return self.inner(JOBS[fn], [{**job, "against": meets} for job in jobs])

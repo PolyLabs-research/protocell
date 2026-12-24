@@ -48,6 +48,18 @@ def test_every_search_starts_from_the_look_s_cells() -> None:
         assert all(np.array_equal(getattr(mine, f), getattr(look, f)) for f in FIELDS), wiring
 
 
+def test_the_training_is_eased_in_and_the_validation_is_not() -> None:
+    from protocell import evolve, poolsearch
+    seen = []
+    against = poolsearch.Against(poolsearch.EATERS, None, pool.Rules(hunters=0))
+    m = poolsearch.PoolMapper(lambda fn, jobs: seen.append((fn.__name__, [j["against"].rules.nose for j in jobs])), against)
+    m.training = dataclasses.replace(against, rules=pool.Rules(hunters=0, nose=0.25))
+    m(evolve.train_job, [{}, {}])
+    m(evolve.validation_job, [{}])
+    assert seen == [("train_job", [0.25, 0.25]), ("validation_job", [1.0])]
+    assert [stage10b.harm_share(g, stage18.EASE) for g in (1, 101, 201, 400)] == [0.0, 0.5, 1.0, 1.0]
+
+
 def test_a_bolted_champion_is_the_same_network_as_a_grown_genome() -> None:
     cfg = stage18.world("spot", True)
     lo, hi = cell.genome_ranges(cfg, "k-forage-bolted")
@@ -136,7 +148,10 @@ def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     assert (tmp_path / "pilot-summary-hunters.json").exists() and not (tmp_path / "pilot-summary.json").exists()
     marks = stage18.yardsticks(tmp_path, 1, True, "hunters")
     assert [(r["what"], r["world"]) for r in marks] == [(x, w) for x in stage18.HUNTER_YARDSTICKS for w in stage18.TRAINED] and (tmp_path / "yardsticks-hunters" / "manifest.json").exists()
+    champ = json.loads((tmp_path / "run" / "hunters-bolted-18031" / "champion.json").read_text())
+    assert champ["generation"] > 1  # none while the prey's nose is being eased in
     m = json.loads((tmp_path / "run" / "hunters-bolted-18031" / "manifest.json").read_text())["settings"]
+    assert m["ease_generations"] == 1 and json.loads((tmp_path / "run" / "eaters-bolted-18011" / "manifest.json").read_text())["settings"]["ease_generations"] == 0
     assert m["met"] == [["eaters-bolted", 18011], ["eaters-grown", 18021]] and m["searched"] == "hunters" and m["genome_length"] == 50 and m["rules"]["eaters"] == 10
     done = {(r["arm"], r["seed"]) for r in stage18.status(tmp_path) if r["done"]}
     assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031), ("hunters-grown", 18041)}

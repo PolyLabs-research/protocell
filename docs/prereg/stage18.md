@@ -171,3 +171,56 @@ or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a pod and $4.40 for the whole 
 
 **What came of it** (read 2026-12-24, D143): **a** holds (+0.033 and +0.032); **b** fails: the grown champion gained no more than
 the bolted one, 0.360 against 0.293, a gap of 0.067 where it was 0.066; **c** holds: the rule gives 800; **d** holds: 0.579.
+
+## 13. Amendment A2 (2026-12-24, D144; written before any hunters' run): Part II's pilot, before Part I is finished
+
+**Why now.** The owner's word, "1", to the choice put in D143. If no hunter can live on light-eaters that flee, the pool's rules
+may want changing, and repeats of Part I made under the old ones would be paid for twice. Part I's repeats and its test wait.
+
+**What it is.** Run 1 of each hunters' arm: `hunters-bolted` 18031 (50 numbers) and `hunters-grown` 18041 (185), 400 generations
+each. Both start as stage 17's hunter, the finished swimmer on the light-eaters' scent, with a silent keeper; the light is
+their other sense. The search is Part I's: 96 cells on 8 starts, two a world, each cell the one hunter in a pool of its own;
+its score is its mean reserve; first steps 0.02 of range for the swimmer and 0.3 for the keeper, which is all new. A pool stops
+once its first hunter has died.
+
+**What they meet:** the two pilot runs' champions at 800 generations, bolted 18011 and grown 18021, taking turns by the pool's
+number (`docs/data/stage18/prey.json`). Every world meets both, in the training and in the validation.
+
+**What was measured before this was written:**
+
+| the start hunter, on the validation pools | score | lives that last | catches a day |
+|---|---|---|---|
+| among these light-eaters | 0.051 | 0% | 1.7 |
+| lying still among them | 0.062 | 0% | 0 |
+| among light-eaters that cannot smell it | 0.661 | 88% | 97 |
+
+**So hunting does not pay,** and a search begun here would learn to lie still. It has to be led in.
+
+**The easing.** While the search trains, the light-eaters' nose for the hunter grows in a straight line from nothing in the first
+generation to its full in the 201st (`Rules.nose`, a share of the scent they smell). On other pools the start hunter scores
+0.51 at nothing, 0.23 at a fifth, 0.12 at two-fifths, 0.09 at a half and 0.06 from seven-tenths on, so there is a slope to
+follow. The validation always meets the full nose, and the champion is chosen from generation 201 on. The study has eased its
+harms in this way before (stages 10b to 15).
+
+**How it is read.**
+
+- **A run works** if its champion validates at 0.124 or more, twice what lying still earns.
+- **It makes a living** if at least half of its lives on the validation pools last.
+- **Then:** if either makes a living, repeats of both sides are put to the owner. If one works and neither makes a living,
+  carrying on to 800 generations is put to the owner, with Part I's rule for the length. If neither works, the light-eaters have
+  won under these rules, and what might change in them is put to the owner before anything is repeated.
+- **A free look** on pools 1 to 25, as in D141: how fast each hunter swims by how near its nearest prey is, and what it catches of
+  each light-eater.
+
+**Predictions** (mine):
+
+1. **Neither makes a living.** A hunter spends 1.4 to 2 of a full reserve a day and a meal of these light-eaters brings about
+   0.06, so it needs some 30 catches a day.
+2. **The grown one works; the bolted one does not.**
+3. **The grown one is ahead of the bolted one** by at least 0.03, the first time in this project.
+4. **It is faster:** with a light-eater within 400 R it makes at least 1.3 times the bolted one's way a tick. Its prey flee at 6 to
+   7 R a tick and a body allows 10; a keeper on a frozen swimmer cannot add speed.
+5. **Both catch more of the bolted light-eater** than of the grown one.
+
+**Terms:** Part I's pilot's. A pod a run, 16 vCPU at $0.56/h for up to 3.5 h or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a
+pod and $4.40 for the whole launch; $2 to $3 expected (the easing makes the first generations as long as Part I's).
