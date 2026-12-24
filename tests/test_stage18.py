@@ -74,6 +74,31 @@ def test_the_yardsticks_and_the_pilot_s_rules(tmp_path, monkeypatch) -> None:
     assert cut["length"] is None and not cut["runs"]["eaters-grown"]["complete"] and cut["runs"]["eaters-grown"]["validation"] == s["runs"]["eaters-grown"]["validation"]
 
 
+def test_a_finished_run_carried_on_is_the_run_straight_through(tmp_path, monkeypatch) -> None:
+    """Amendment A1: a run that ended at two generations goes on to four as if it had never stopped, and what it had is kept."""
+    monkeypatch.setattr(stage18, "KEEP_AT", (1, 3))
+    straight, carried = tmp_path / "straight", tmp_path / "carried"
+    stage18.run_phase("eaters-grown", 1, straight, 1, True, generations=4)
+    stage18.run_phase("eaters-grown", 1, carried, 1, True, generations=2)
+    d, e = carried / stage18.run_dir("eaters-grown", 1), straight / stage18.run_dir("eaters-grown", 1)
+    then = json.loads((d / "champion.json").read_text())
+    assert json.loads((d / "manifest.json").read_text())["settings"]["carried_on_from"] is None
+    stage18.run_phase("eaters-grown", 1, carried, 1, True, generations=4)
+    rows = lambda f: [r.rsplit(",", 1)[0] for r in f.read_text().splitlines()]  # noqa: E731  # all but the seconds a generation took
+    assert rows(d / "generations.csv") == rows(e / "generations.csv") and len(rows(d / "generations.csv")) == 5
+    assert all((d / f).read_text() == (e / f).read_text() for f in ("champion.json", "validation.csv", "validation_worlds.csv", "champion-at-1.json", "champion-at-3.json"))
+    assert json.loads((d / "champion-at-2.json").read_text()) == then and np.array_equal(np.load(d / "mean.npy"), np.load(e / "mean.npy"))
+    m = json.loads((d / "manifest.json").read_text())["settings"]
+    assert m["carried_on_from"]["generation"] == 2 and m["cma"]["generations"] == 4
+    monkeypatch.setattr(stage18, "KEEP_AT", (1, 2, 3))  # the pilot ran before its own end was among these: carrying it on keeps it
+    monkeypatch.setattr(stage18, "LENGTHS", {4: (2, 3, 4)})
+    monkeypatch.setattr(stage18, "SETTLED", 1.0)  # anything has settled: the least length the rule may choose
+    stage18.run_phase("eaters-bolted", 1, carried, 1, True, generations=2)
+    assert stage18.pilot_outcome(carried)["length"] is None  # one has gone on and the other has not
+    stage18.run_phase("eaters-bolted", 1, carried, 1, True, generations=4)
+    assert stage18.pilot_outcome(carried)["length"] == 2
+
+
 def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     """The light-eaters' runs, the prey chosen from them, and a hunters' run that meets it, at the smoke test's sizes."""
     with pytest.raises(SystemExit):  # no prey yet

@@ -134,3 +134,37 @@ cell to the alarm.
 - **The other eight runs and the test:** put to the owner with the pilot's times. My guess is $6 to $12 for the eight and
   about $1 for the test.
 - **Part II:** its own terms, later.
+
+## 11. The owner's word, and the pilot (2026-12-23, D139, D141)
+
+"Yes, start". Part I stands as written. The pilot ran on §10's terms. Both runs work: at 400 generations the bolted champion
+validates at 0.327 and the grown one at 0.261. The length rule gives 400, its longest.
+
+## 12. Amendment A1 (2026-12-24, D142; written before the pilot runs are carried on)
+
+**Why.** Neither pilot run had settled at 400 generations, and §4's rule knows no longer length. The bolted run gained 0.020
+in its last fifty; the grown one, with 185 numbers against 50, still searches with twice the step. At 400 the arms might be
+compared part-way, and the one with more to learn the further from its end.
+
+**What changes, and only this:**
+
+1. **The two pilot runs are carried on from their checkpoints to 800 generations,** the same bits as runs of 800 straight
+   through (tested).
+2. **The length of every run** is read by §4's rule at 800: the least of 400, 500, 600, 700 and 800 at which both pilot runs'
+   champions were already within 0.005 of their validation at 800. Every run's champion is taken at that generation. The rule
+   does not ask which arm is ahead.
+3. **How many runs:** at 400 or 500 generations five an arm, as planned. At 600 or more, three an arm are proposed, for the
+   cost. An arm's median champion is then the second of its three, and "at least eight of the ten" in predictions 6 and 10
+   reads "at least five of the six". Either way the terms go to the owner before any further run.
+4. **Everything else stands:** the arms, the test, the criteria and the ten predictions.
+
+**What I expect of it** (mine; written before it runs):
+
+- **a.** Both champions validate at least 0.03 higher at 800 than at 400.
+- **b.** The grown one gains more than the bolted one, and is still behind it.
+- **c.** The rule gives 700 or 800: the grown run is still gaining.
+- **d.** The grown champion wins back some of its swimming: alone, without harm or hunter, its swimmer scores at least 0.50 on
+  D141's pools (0.466 at 400).
+
+**Terms** (the owner's word, "1", to the choice put in D141): the pilot's own. A pod a run, 16 vCPU at $0.56/h for up to 3.5 h
+or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a pod and $4.40 for the whole launch; about $2.70 expected.

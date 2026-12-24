@@ -53,7 +53,8 @@ RUNS = 5
 SEEDS = {arm: tuple(18000 + 10 * (i + 1) + r for r in range(1, RUNS + 1)) for i, arm in enumerate(ARMS)}  # 18011-5, 18021-5, 18031-5, 18041-5
 RULES = stage17_look.RULES  # the pool's rules, as stage 17 looked at them
 GENERATIONS = 400
-KEEP_AT = (200, 250, 300, 350)  # the champion as it stands then is kept too, for the plan's rule on the runs' length
+KEEP_AT = (200, 250, 300, 350, 400, 500, 600, 700)  # the champion as it stands then is kept too, for the rule on the runs' length
+LENGTHS = {400: (200, 250, 300, 350, 400), 800: (400, 500, 600, 700, 800)}  # what the rule chooses among when the pilot has run so long (plan §4; amendment A1)
 WORKS = 0.194  # a light-eaters' run works from here: half of the way from the start cell (0.068) to the alarm (0.319)
 SETTLED = 0.005  # a champion has settled when it validates within this of its run's final one
 FINISHED_STEP, NEW_STEP = 0.02, stage10b.KEEPER_STEP  # stage 10b's two steps: 0.02 of a gene's range for a finished part, 0.3 for a new one
@@ -193,16 +194,30 @@ def yardsticks(out_root: Path, workers: int, quick: bool) -> List[Dict[str, Any]
 
 # --- the searches ------------------------------------------------------------------------------------------------------------
 
-def cma_for(quick: bool, generations: int) -> CMA:
-    return stage10b.cma_for(quick, FINISHED_STEP).but(generations=3 if quick else generations)
+def cma_for(quick: bool, generations: Optional[int]) -> CMA:
+    """The search's sizes; its length is the plan's (the smoke test's: 3) unless it is given."""
+    return stage10b.cma_for(quick, FINISHED_STEP).but(generations=generations if generations is not None else 3 if quick else GENERATIONS)
 
 
-def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: bool, stop_after: Optional[int] = None, generations: int = GENERATIONS) -> Path:
+def carry_on(out: Path, generations: int) -> Optional[Dict[str, Any]]:
+    """A finished run about to go on past its end (amendment A1): its champion so far is kept beside the others that are, and where
+    it is taken up is told to the manifest."""
+    if not (out / "champion.json").exists() or not (out / "manifest.json").exists():
+        return None
+    was = json.loads((out / "manifest.json").read_text())
+    at = int(was["settings"]["cma"]["generations"])
+    if at >= generations:
+        return None
+    (out / f"champion-at-{at}.json").write_text((out / "champion.json").read_text())
+    return {"generation": at, "code": was["git"]["sha"]}
+
+
+def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: bool, stop_after: Optional[int] = None, generations: Optional[int] = None) -> Path:
     side, wiring, mode = parts_of(arm)
     worlds, home = [world(w, quick) for w in TRAINED], world("home", quick)
     cma, seed, out = cma_for(quick, generations), seed_for(arm, replicate), out_root / run_dir(arm, replicate)
     against = Against(SIDES[side], opponents(home, arm, out_root), RULES)
-    start, sc = start_genome(home, arm), scales(home, arm, cma.sigma0)
+    start, sc, before = start_genome(home, arm), scales(home, arm, cma.sigma0), carry_on(out, cma.generations)
     import numba
 
     manifest = build_manifest(protocol="stage18/run",
@@ -211,7 +226,7 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
                                         "met": "the finished swimmer on the light-eaters' scent" if side == EATERS else [[c["arm"], c["seed"]] for c in prey(out_root)["cells"]],
                                         "genome_length": genome_length(home, mode), "search": "CMA-ES", "cma": cma.as_dict(), "engine": "the compiled pool (protocell/fastpool.py)",
                                         "numba": numba.__version__, "trained": list(TRAINED), "harm": stage10b.HARM, "start": " ".join(map(str, stage17_look.CHAMPION)) if side == EATERS else str(stage10b.REFERENCE),
-                                        "finished_step": FINISHED_STEP, "new_step": NEW_STEP, "validation_each": 2 if quick else stage10b.VALIDATION_EACH, "quick": quick},
+                                        "finished_step": FINISHED_STEP, "new_step": NEW_STEP, "validation_each": 2 if quick else stage10b.VALIDATION_EACH, "carried_on_from": before, "quick": quick},
                               seeds=[seed], extra={"out": str(out)})
     t0 = time.time()
 
@@ -230,8 +245,8 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
 
 
 def pilot_outcome(out_root: Path) -> Dict[str, Any]:
-    """The plan's two rules for Part I (§4): which pilot runs work, and how long the other eight need be. A run cut before its
-    end is read from its checkpoint, and says so; the length is then not settled."""
+    """The plan's two rules for Part I (§4; amendment A1): which pilot runs work, and how long every run need be. A run cut before
+    its end is read from its checkpoint, and says so; the length is then not settled."""
     runs: Dict[str, Any] = {}
     for arm in ARMS:
         if parts_of(arm)[0] != EATERS or (rec := run_record(out_root / run_dir(arm, 1))) is None:
@@ -243,15 +258,17 @@ def pilot_outcome(out_root: Path) -> Dict[str, Any]:
                      "by_world": {r["world"]: float(r["validation_fitness"]) for r in rec["worlds"] if int(r["generation"]) == int(best["generation"]) and int(r["rank"]) == int(best["rank"])},
                      "median_by_50": {int(r["generation"]): float(r["median_fitness"]) for r in rec["history"] if int(r["generation"]) == 1 or int(r["generation"]) % 50 == 0},
                      "hours": sum(float(r["seconds"]) for r in rec["history"]) / 3600}
-    whole = len(runs) == 2 and all(r["complete"] for r in runs.values())
-    settled = [g for g in KEEP_AT if whole and all(r["champion_at"].get(g, -1.0) >= r["validation"] - SETTLED for r in runs.values())]
-    out_ = {"runs": runs, "works": [a for a, r in runs.items() if r["works"]], "length": None if not whole else (settled + [GENERATIONS])[0]}
+    ran = {r["generations"] for r in runs.values()}
+    whole = len(runs) == 2 and all(r["complete"] for r in runs.values()) and len(ran) == 1
+    last = max(ran) if ran else 0
+    settled = [g for g in LENGTHS.get(last, KEEP_AT) if g < last and whole and all(r["champion_at"].get(g, -1.0) >= r["validation"] - SETTLED for r in runs.values())]
+    out_ = {"runs": runs, "works": [a for a, r in runs.items() if r["works"]], "length": None if not whole else (settled + [last])[0]}
     (out_root / "pilot-summary.json").write_text(json.dumps(out_, indent=1) + "\n")
     for a, r in runs.items():
         print(f"{a}: champion of generation {r['champion_generation']} validates at {r['validation']:.3f} ({'works' if r['works'] else 'DOES NOT WORK'}; the mark is {WORKS}), {r['survival']:.0%} live; "
               + ", ".join(f"{w} {v:.3f}" for w, v in r["by_world"].items()) + "; as it stood: " + ", ".join(f"{g}: {v:.3f}" for g, v in r["champion_at"].items()) + f"; {r['hours']:.2f} h"
               + ("" if r["complete"] else f"; CUT at generation {r['generations']}"), flush=True)
-    print(f"the other runs' length: {out_['length']} generations")
+    print(f"every run's length: {out_['length']} generations")
     return out_
 
 
@@ -278,7 +295,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser.add_argument("--replicate", type=int, nargs="+", default=[1])
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--stop-after", type=int, default=None)
-    parser.add_argument("--generations", type=int, default=GENERATIONS, help="the plan's length for the runs after the pilot")
+    parser.add_argument("--generations", type=int, default=None, help="the runs' length, when it is not the plan's 400 (amendment A1); a finished run goes on to it")
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes: not a result")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)

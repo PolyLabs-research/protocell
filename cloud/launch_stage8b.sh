@@ -97,7 +97,7 @@ done
 echo "$staged" | grep -E '^tests: ' | grep -q ' passed' || fail "the pod's tests did not pass"
 if echo "$staged" | grep -E '^tests: ' | grep -q -E 'failed|error'; then fail "the pod's tests failed"; fi
 # Start the job detached on the pod; the local ssh is cut after 30 s (the job is setsid and nohup there, so it lives on).
-timeout 30 "${RP[@]}" ssh "$POD" -- "cd /root/protocell && STAGE=$STAGE LOG_TAG=$TAG ${CHUNK:+CHUNK=$CHUNK }nohup setsid bash /root/pc/pod_job.sh /root/protocell/pc-job $PULL_WAIT -- bash /root/protocell/cloud/run_stage8b.sh $WORKERS ${RUNS[*]} > /dev/null 2>&1 < /dev/null &" > /dev/null 2>&1
+timeout 30 "${RP[@]}" ssh "$POD" -- "cd /root/protocell && STAGE=$STAGE LOG_TAG=$TAG ${CHUNK:+CHUNK=$CHUNK }${STAGE8B_EXTRA:+STAGE8B_EXTRA='$STAGE8B_EXTRA' }nohup setsid bash /root/pc/pod_job.sh /root/protocell/pc-job $PULL_WAIT -- bash /root/protocell/cloud/run_stage8b.sh $WORKERS ${RUNS[*]} > /dev/null 2>&1 < /dev/null &" > /dev/null 2>&1
 sleep 25
 try "${RP[@]}" ssh "$POD" -- "grep -q 'job start' /root/protocell/pc-job/lifecycle.log" || fail "the job did not start"
 say "job started on $POD"

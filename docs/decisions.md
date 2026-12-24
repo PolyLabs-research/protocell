@@ -5595,3 +5595,16 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 6. **The pilot's cost:** about $2.47 (18:45 to 21:12 UTC at $0.56/h; 18:49 to 22:43 at $0.28/h), of the $4.40 agreed.
 
 **Impact:** this entry; `docs/data/stage18/run/`, `docs/data/stage18/pilot-summary.json`, `docs/data/stage18/pilot-look/`.
+
+## D142 — The owner's word: both pilot runs carried on to 800 generations
+
+**Date:** 2026-12-24  
+**Why:** D141, item 5, put two ways on. The answer: "1".
+1. **What it is:** the two pilot runs go on from their checkpoints to 800 generations, to see whether growing together is losing
+   or only slower to learn. `docs/prereg/stage18.md` §12 (amendment A1) says what changes, how the length of every run is then
+   read, and what I expect, all written before the runs go on.
+2. **The terms are the pilot's:** a pod a run, 16 vCPU for up to 3.5 h or 8 vCPU for up to 7 h, at most $1.96 a pod and $4.40
+   for the whole launch, by the same ledger. About $2.70 expected.
+3. **Afterwards** the length, the number of further runs and their terms are put to the owner.
+
+**Impact:** this entry; `docs/prereg/stage18.md` §11, §12; `experiments/stage18.py`; `cloud/launch_stage8b.sh`.
