@@ -58,6 +58,32 @@ def test_the_second_rules_have_runs_of_their_own() -> None:
             stage18.seed_for("hunters-bolted", r)
 
 
+def test_the_light_eaters_turn(tmp_path, monkeypatch) -> None:
+    """Amendment A4: under the second rules both light-eaters' arms go on from the first rules' bolted champion and meet the hunter that
+    makes a living; the step probe names their first steps."""
+    cfg = stage18.world("home", True)
+    evolved, hunter = stage18.start_genome(cfg, "eaters-bolted") + 0.01, stage18.start_genome(cfg, "hunters-grown") + 0.01
+    (tmp_path / stage18.PREY_FILE).write_text(json.dumps({"cells": [{"arm": "eaters-bolted", "seed": 18011, "genome": evolved.tolist()}, {"arm": "eaters-grown", "seed": 18021, "genome": [0.0] * 185}]}))
+    with pytest.raises(SystemExit):
+        stage18.opponents(cfg, "eaters-grown", tmp_path, 11)
+    d = tmp_path / stage18.run_dir(*stage18.PREDATOR)
+    d.mkdir(parents=True)
+    (d / "champion.json").write_text(json.dumps({"validation_fitness": 0.8, "generation": 250, "genome": hunter.tolist()}))
+    assert stage18.choose_predator(tmp_path)["cells"][0]["seed"] == 18141
+    a, b = (cell.decode(cfg, stage18.parts_of(arm)[2], stage18.start_genome(cfg, arm, 11, tmp_path)[None]) for arm in ("eaters-bolted", "eaters-grown"))
+    assert all(np.array_equal(getattr(a, k), getattr(b, k)) for k in ("W", "bias", "tau", "gain", "alpha", "body", "nose"))  # one cell, two arms
+    assert np.array_equal(stage18.opponents(cfg, "eaters-bolted", tmp_path, 11).W, cell.decode(cfg, "k-forage-grown", hunter[None]).W)
+    assert not np.array_equal(stage18.opponents(cfg, "eaters-bolted", tmp_path).W, stage18.opponents(cfg, "eaters-bolted", tmp_path, 11).W)
+    probe = stage18.step_probe("eaters-grown", 11, tmp_path, 1, True)
+    assert probe["first_step"] in stage18.PROBE_STEPS[:2] and (tmp_path / "step-probe" / "eaters-grown-2" / "manifest.json").exists()
+    monkeypatch.setattr(stage18, "FIRST_STEPS_2", {**stage18.FIRST_STEPS_2, "eaters-bolted": 0.02, "eaters-grown": 0.01})
+    stage18.run_phase("eaters-grown", 11, tmp_path, 1, True)
+    m = json.loads((tmp_path / "run" / "eaters-grown-18121" / "manifest.json").read_text())["settings"]
+    assert m["met"] == [["hunters-grown", 18141]] and m["rules"]["reach"] == 5.0 and m["first_steps"] == [0.01] and m["ease_generations"] == 0 and "18011" in m["start"]
+    marks = stage18.yardsticks(tmp_path, 1, True, "eaters", 11)
+    assert [r["what"] for r in marks[::4]] == list(stage18.YARDSTICKS_2) and all(np.isnan(r["hunter_lived"]) == r["what"].endswith("no hunter") for r in marks)
+
+
 def test_the_second_rules_hunters_start_gently_and_are_chosen_on_more_pools() -> None:
     cfg = stage18.world("home", False)
     for arm, step in (("hunters-bolted", 0.02), ("hunters-grown", 0.01)):
