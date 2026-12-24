@@ -224,3 +224,24 @@ harms in this way before (stages 10b to 15).
 
 **Terms:** Part I's pilot's. A pod a run, 16 vCPU at $0.56/h for up to 3.5 h or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a
 pod and $4.40 for the whole launch; $2 to $3 expected (the easing makes the first generations as long as Part I's).
+
+**What came of it** (read 2026-12-24, D145). Neither run works. At the prey's full nose the bolted hunter validates at 0.071 and the
+grown one at 0.064, where lying still earns 0.062; no life of either lasts. In the free look on pools 1 to 25:
+
+| | score | catches a day, of the bolted and the grown light-eater | way a tick with prey within 400 R | what it does |
+|---|---|---|---|---|
+| the start hunter | 0.053 | 1.6, 1.5 | 6.3 R | swims all the time |
+| bolted, 18031 | 0.067 | 2.3, 2.0 | 4.8 R (6.1 within 200) | rests while its prey is far and strikes when it is near |
+| grown, 18041 | 0.062 | 0.1, 0.1 | 0.3 R | lies still |
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | neither makes a living | **holds**: no life lasts |
+| 2 | the grown one works, the bolted one does not | **fails**: neither does |
+| 3 | the grown one is ahead by at least 0.03 | **fails**: behind by 0.007 |
+| 4 | near its prey it is 1.3 times as fast | **fails**: it does not swim |
+| 5 | both catch more of the bolted light-eater | **fails**: the bolted hunter does; the grown one catches nothing to speak of |
+
+One of five holds. The speed I counted on was never found: while the prey's nose was being eased in, both searches stayed close
+to what the start hunter earns at each step, and once it was at its full there was no slope left to climb. By this
+amendment's rule the light-eaters have won under these rules.

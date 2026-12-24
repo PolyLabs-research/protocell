@@ -5666,3 +5666,42 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 
 **Impact:** this entry; `docs/prereg/stage18.md` §13; `protocell/pool.py`, `protocell/fastpool.py`, `protocell/poolsearch.py`,
 `experiments/stage18.py`; `docs/data/stage18/prey.json`, `docs/data/stage18/yardsticks-hunters/`.
+
+## D145 — The hunters' pilot, read: under these rules the light-eaters have won
+
+**Date:** 2026-12-24  
+**Why:** D144. Both runs are complete; their data was committed unread (`f6e5ad9`). The outcome in full: `docs/prereg/stage18.md` §13.
+1. **No hunter evolved a living.** At the prey's full nose the bolted hunter validates at 0.071 and the grown one at 0.064; the mark
+   was 0.124 and lying still earns 0.062. The bolted one learned to rest until its prey is near and to strike then, at about the
+   speed its prey flees at. The grown one lies still. One of my five predictions holds. One run an arm.
+2. **What stands in the way** is arithmetic: a hunter spends 1.4 to 2 of a full reserve a day, a meal brings 0.06, and it catches
+   about 2 a day.
+3. **By the plan** what might change in the pool's rules is put to the owner before anything is repeated. A free scan with the
+   cells there are, no search (`docs/data/stage18/levers/`; today's unevolved hunter among the two evolved light-eaters):
+
+   | rule changed | its score | its lives that last | catches a day | the light-eaters' score |
+   |---|---|---|---|---|
+   | none | 0.06 | 0% | 1.9 | 0.34 |
+   | it keeps 0.5 of a meal, not 0.1 | 0.10 | 0% | 1.8 | 0.35 |
+   | it is smelt at half strength | 0.09 | 0% | 6.5 | 0.28 |
+   | it seizes prey at 5 R, not 2 | 0.07 | 0% | 6.5 | 0.29 |
+   | keeps 0.5 and seizes at 5 R | **0.23** | **17%** | 5.8 | **0.30** |
+   | keeps 0.5 and is smelt at half strength | 0.18 | 8% | 6.4 | 0.28 |
+   | keeps 0.5 and seizes at 10 R | 0.59 | 67% | 12.1 | 0.23 |
+
+   No one rule is enough by itself, short of an extreme.
+4. **Put to the owner:**
+   - **(1, recommended) change two rules and run the hunters' pilot again:** the hunter keeps **half** of what its prey held, and
+     seizes it at **5 R** between centres. The tenth was my proposal and a poor one: it is what passes between whole levels of a
+     food web, while one animal keeps well over half of what it eats. A cell's radius is 1 R, so 5 R is an arm of about three
+     body radii, as some hunting protists have. Hunting then pays from the start (0.23 against 0.06 for lying still), so nothing
+     need be eased in, and the light-eaters still have a life. The pilot's terms again: at most $1.96 a pod and $4.40 for the
+     launch; $1.50 to $3 expected.
+   - **(2) keep the rules:** the light-eaters have won; go back to their repeats and their test (D143: about $12, at most $15.50).
+   - Any other setting of these rules is the owner's to choose; the scan can price it for nothing.
+5. **If the rules change, Part I changes with them:** its light-eaters were evolved against a hunter of the old rules. They serve
+   as prey now; Part I's own runs would be made anew under the new rules, in place of the repeats.
+6. **The cost:** $1.27 (two pods for about an hour each, and two slow hosts given back, $0.03), of the $4.40 agreed.
+
+**Impact:** this entry; `docs/prereg/stage18.md` §13; `docs/data/stage18/run/`, `docs/data/stage18/pilot-summary-hunters.json`,
+`docs/data/stage18/pilot-look/hunters.json`, `docs/data/stage18/levers/`; `docs/chapter4.md`.
