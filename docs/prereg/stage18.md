@@ -269,7 +269,7 @@ each first step, on sixteen starts (`docs/data/stage18/step-probe/`), the middle
 | first step | 0.005 | 0.01 | 0.02 | 0.05 | 0.1 | 0.2 | 0.3 |
 |---|---|---|---|---|---|---|---|
 | second rules, bolted | 0.206 | 0.202 | 0.171 | 0.092 | 0.062 | 0.062 | 0.074 |
-| second rules, grown (the swimmer's genes at 0.02 from there on) | 0.204 | 0.182 | 0.120 | 0.081 | 0.080 | 0.064 | |
+| second rules, grown (the swimmer's genes at 0.02 from there on) | 0.204 | 0.182 | 0.120 | 0.081 | 0.080 | 0.064 | 0.074 |
 
 So A2's searches began among hunters worse than the one they were given. **What that does to D145:** under the first rules small
 steps give no hunter that lives either (the best of 95 scores 0.076 to 0.084 at steps of 0.01 and 0.02, no life of theirs
