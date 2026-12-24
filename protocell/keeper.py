@@ -100,6 +100,7 @@ VALVED = ("valve-bolted", "valve-grown")  # stage 15: the keeper's first neuron 
 FORAGERS = ("forage-bolted", "forage-grown")  # stage 18: two senses, a valve on each
 FROZEN = ("bolted", "valve-bolted", "forage-bolted")  # the wirings that hold their seeker fixed (``Config.seeker``)
 MASTERS = ("master",) + RICHER + LAYERS
+THROTTLE = 2  # the forager's keeper's third neuron holds the throttle, in a hunter that has one (``protocell.pool.Rules.sprint``)
 MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS + VALVED + FORAGERS)
 FORAGER, FORAGER_SIGNALS = 5, 3  # a forager's keeper: its neurons, and what they are told (the reserve, the damage, how near the other is)
 LAYER = 32  # the layer's neurons
@@ -253,6 +254,12 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
 def valve_other(m: np.ndarray) -> np.ndarray:
     """Stage 18's valve on the other sense, for a neuron's output ``m``: 4m - 2 kept within -1 and +1, shut at a half."""
     return np.minimum(np.maximum(4.0 * m - 2.0, -1.0), 1.0)
+
+
+def throttle(m: np.ndarray, most: float) -> np.ndarray:
+    """A hunter's hold on its own speed, for a neuron's output ``m``: what its cilia's strength is multiplied by, anything from
+    nothing (m at a quarter or less) through 1 (a half, where a silent neuron stands) to ``most`` (three-quarters or more)."""
+    return np.minimum(np.maximum(4.0 * m - 1.0, 0.0), 1.0) + (most - 1.0) * np.minimum(np.maximum(4.0 * m - 2.0, 0.0), 1.0)
 
 
 def forager(cfg: Config, mode: str, seeker: np.ndarray, keeper_block: Optional[np.ndarray] = None) -> np.ndarray:

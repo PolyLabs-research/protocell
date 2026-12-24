@@ -63,7 +63,9 @@ def test_strict_it_is_the_reference_bit_for_bit(c_library_maths, name) -> None:
     e, h = genomes(cfg, 2, 3), genomes(cfg, 2, 4)
     ep, hp = cell.decode(cfg, MODE, e), cell.decode(cfg, MODE, h)
     caught = 0
-    for row, rules, ticks in ((0, pool.Rules(eaters=4, hunters=2, reach=260.0, hunter_start=0.01), 600), (1, pool.Rules(eaters=3, hunters=1, reach=40.0, scent_range=90.0, nose=0.3), 500)):
+    own = dict(sprint=2.5, stir=6.0, stir_range=150.0, told_scent=True, store=1.7, upkeep=1.3, girth=2.0)  # a hunter with everything of its own
+    for row, rules, ticks in ((0, pool.Rules(eaters=4, hunters=2, reach=260.0, hunter_start=0.01), 600), (1, pool.Rules(eaters=3, hunters=1, reach=40.0, scent_range=90.0, nose=0.3), 500),
+                              (0, pool.Rules(eaters=4, hunters=2, reach=300.0, hunter_start=0.02, **own), 500)):
         got, beat = fastpool.run_pools(cfg, starts, row, rules, ep, hp, [fastpool.Team(0, 1), fastpool.Team(1, 0)], seed=7, ticks=ticks, strict=True, stretch=170)
         for w, (i, j) in enumerate(((0, 1), (1, 0))):
             want = reference(cfg, starts.take([row]), rules, e[i], h[j], 7, ticks)
@@ -119,7 +121,7 @@ def test_the_searches_kernel_keeps_to_the_exact_one(compiled, name) -> None:
     dark = dataclasses.replace(starts, phase=np.full(len(starts), cfg.day_ticks - 100))  # a sunrise on the way
     happened = np.zeros(2, dtype=np.int64)
     for begin, row, rules in ((starts, 0, pool.Rules(eaters=4, hunters=2, reach=1200.0, hunter_start=0.002, passed=0.001)), (dark, 1, pool.Rules(eaters=3, hunters=1, reach=1500.0, nose=0.4)),
-                               (starts, 2, pool.Rules(eaters=3, hunters=0))):
+                               (starts, 2, pool.Rules(eaters=3, hunters=0)), (starts, 1, pool.Rules(eaters=4, hunters=2, reach=1200.0, hunter_start=0.004, passed=0.001, sprint=2.0, stir=5.0, told_scent=True, store=2.0, girth=3.0))):
         a, b = (fastpool.run_pools(cfg, begin, row, rules, e, h if rules.hunters else None, teams, seed=7, ticks=250, strict=strict, stretch=170) for strict in (True, False))
         for f in FIELDS:
             x, y = getattr(a[0], f), getattr(b[0], f)

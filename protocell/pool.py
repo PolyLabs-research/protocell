@@ -47,6 +47,14 @@ class Rules:
     passed: float = 0.1  # the share of the eaten one's reserve that the hunter gains
     hunter_start: float = 0.5
     nose: float = 1.0  # how strongly the light-eaters smell the hunters, as a share: a search may ease it in (docs/prereg/stage18.md §13)
+    # What a hunter may have of its own. As these stand it has nothing: it is its prey's twin but for its food.
+    sprint: float = 1.0  # it holds a throttle: its cilia's strength times anything from 0 to this, swimming's cost times the square; at 1 it has none
+    stir: float = 0.0  # its other sense is the water its prey stir, not the light: one at top speed is worth this much at no distance; at 0 it has no such sense
+    stir_range: float = 300.0  # and that much less with distance, as scent is
+    told_scent: bool = False  # its keeper is told how strong its prey's scent is (x / (1 + x)), where a light-eater's is told its harm
+    store: float = 1.0  # its full reserve, in its prey's
+    upkeep: float = 1.0  # its costs, in its prey's
+    girth: float = 1.0  # its radius, R: how far apart its wall senses
 
 
 # --- the cells ---------------------------------------------------------------------------------------------------------------
@@ -176,6 +184,10 @@ class Forager(PoolCell):
     def told(self, drive: np.ndarray) -> np.ndarray:
         return drive + keeper.valve_other(self.output[:, self.params.valve2])[:, None] * self.other_reading
 
+    def throttle(self, most: float) -> np.ndarray:
+        """What its keeper sets its cilia's strength to, as it stood after the tick before, like the valves."""
+        return keeper.throttle(self.output[:, self.params.valve + keeper.THROTTLE], most)
+
     def hunt(self, scent: np.ndarray, light: np.ndarray, tick: int) -> np.ndarray:
         self.smell(light, light)
         return self.beats(scent, tick)
@@ -214,6 +226,16 @@ def scent_at(rules: Rules, x: np.ndarray, y: np.ndarray, sources: np.ndarray) ->
     for k in range(sources.shape[1]):
         dx, dy = x - sources[:, k, 0][:, None, None], y - sources[:, k, 1][:, None, None]
         total = total + rules.scent_peak / (1.0 + (dx * dx + dy * dy) / (rules.scent_range * rules.scent_range))
+    return total
+
+
+def stir_at(rules: Rules, x: np.ndarray, y: np.ndarray, sources: np.ndarray, swum: np.ndarray) -> np.ndarray:
+    """The stirred water at the same nodes: each source gives off ``stir`` times the share of a body's top speed it made in the tick
+    before, ``swum`` ``(W, b)``, and that falls off with distance as scent does, over ``stir_range``."""
+    total = np.zeros_like(x)
+    for k in range(sources.shape[1]):
+        dx, dy = x - sources[:, k, 0][:, None, None], y - sources[:, k, 1][:, None, None]
+        total = total + (rules.stir * swum[:, k])[:, None, None] / (1.0 + (dx * dx + dy * dy) / (rules.stir_range * rules.stir_range))
     return total
 
 
@@ -263,6 +285,9 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
     hnose = noise(STREAM_SCENT, hkeys, (N,), cfg.sensor_noise_sd) if hunters is not None and hunters.two_senses else None  # a second sense has its own noise
     sky = Sky(cfg, seed, starts.index.tolist()) if cfg.cloud_shade != 1.0 else None
 
+    if hunters is not None and rules.sprint != 1.0 and not hasattr(hunters, "throttle"):
+        raise ValueError("a throttle needs a keeper to hold it")
+    swum = np.zeros(W * n)  # the share of a body's top speed each light-eater made in the tick before
     first, hfirst = np.ones(W * n, dtype=bool), np.ones(W * h, dtype=bool)  # the cells the pool began with, while they live
     fitness, hfitness = np.zeros(W * n), np.zeros(W * h)
     cause, death, hdeath = np.zeros(W * n, dtype=np.int64), np.full(W * n, -1, dtype=np.int64), np.full(W * h, -1, dtype=np.int64)
@@ -282,11 +307,14 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
         sensed = light + sensors.at(t) if sensors is not None else light
         if hunters is not None:
             hx, hy = node_normals(cfg, hheading)
-            hx, hy = (hpos[:, 0:1] + hx).reshape(W, h, N), (hpos[:, 1:2] + hy).reshape(W, h, N)
+            hx, hy = (hpos[:, 0:1] + rules.girth * hx).reshape(W, h, N), (hpos[:, 1:2] + rules.girth * hy).reshape(W, h, N)
             prey_scent = scent_at(rules, hx, hy, pos.reshape(W, n, 2)).reshape(W * h, N)
-            hlight = node_light(cfg, "cave", source_h, hpos, hheading, htime)
-            if cover is not None:
-                hlight = hlight * cover[pool_h][:, None]
+            if rules.stir > 0.0:
+                hother = stir_at(rules, hx, hy, pos.reshape(W, n, 2), swum.reshape(W, n)).reshape(W * h, N)
+            else:
+                hother = node_light(cfg, "cave", source_h, hpos, hheading, htime)
+                if cover is not None:
+                    hother = hother * cover[pool_h][:, None]
             hn = hsensors.at(t) if hsensors is not None else 0.0
             if eaters.smells:
                 ex, ey = node_normals(cfg, heading)
@@ -298,6 +326,8 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
         beats = eaters.beats(sensed, t)
         v, omega = cilia_motion(cfg, beats, heading, eaters.alpha)
         new_pos, new_heading = move(cfg, pos, heading, v, omega, motion.at(t) if motion is not None else None)
+        step = new_pos - pos
+        swum = np.sqrt(step[:, 0] * step[:, 0] + step[:, 1] * step[:, 1]) / cfg.v_max
         pos, heading = np.where(on[:, None], new_pos, pos), np.where(on, new_heading, heading)
         new_energy, soaked, effort = energy_step(cfg, energy, light, beats)
         new_damage = damage_step(cfg, damage, light)
@@ -308,9 +338,15 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
         eaten = np.zeros(W * n, dtype=bool)
         if hunters is not None:
             if hunters.reads_body:  # a hunter takes no harm (docs/prereg/stage17.md §2): its damage is always nothing
-                hunters.body(henergy, np.zeros(W * h))
-            hbeats = hunters.hunt(prey_scent + hn, hlight + (hnose.at(t) if hnose is not None else hn), t)
+                told = np.zeros(W * h)
+                if rules.told_scent:
+                    strong = np.maximum(prey_scent + hn, 0.0).mean(axis=1)
+                    told = strong / (1.0 + strong)
+                hunters.body(henergy, told)
+            push = hunters.throttle(rules.sprint) if rules.sprint != 1.0 else np.ones(W * h)
+            hbeats = hunters.hunt(prey_scent + hn, hother + (hnose.at(t) if hnose is not None else hn), t)
             hv, homega = cilia_motion(cfg, hbeats, hheading, hunters.alpha)
+            hv, homega = hv * push[:, None], homega * push
             hnew, hhnew = move(cfg, hpos, hheading, hv, homega, hmotion.at(t) if hmotion is not None else None)
             hpos, hheading = np.where(hon[:, None], hnew, hpos), np.where(hon, hhnew, hheading)
             gap = pos.reshape(W, n, 1, 2) - hpos.reshape(W, 1, h, 2)
@@ -324,7 +360,7 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
                 np.add.at(count["catches"], pool_e[rows], 1)
                 np.add.at(count["by_day"], pool_e[rows], (daylight(cfg, etime[rows]) > 0.0).astype(np.int64))
                 np.add.at(eaten_reserve, pool_e[rows], new_energy[rows])
-            hnew_energy = np.minimum(henergy - (cfg.c0 + cfg.c1 * hbeats.mean(axis=1)) + gain, 1.0)
+            hnew_energy = np.minimum(henergy - (cfg.c0 + cfg.c1 * hbeats.mean(axis=1) * push * push) * (rules.upkeep / rules.store) + gain / rules.store, 1.0)
             hstarved = hon & (hnew_energy <= 0.0)
             henergy = np.where(hon, np.where(hstarved, 0.0, hnew_energy), henergy)
             hfitness += np.where(hon & hfirst, henergy, 0.0)
@@ -344,7 +380,7 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
             np.add.at(count["born"], pool_e[rows], 1)
             for r in rows:
                 heading[r], pos[r, 0], pos[r, 1] = _place(births[pool_e[r]], cfg)
-            energy[rows], damage[rows] = start_reserve(cfg, (etime[rows] + 1) % cfg.day_ticks), 0.0
+            energy[rows], damage[rows], swum[rows] = start_reserve(cfg, (etime[rows] + 1) % cfg.day_ticks), 0.0, 0.0
             eaters.begin(rows)
         if hunters is not None and hstarved.any():
             rows = np.flatnonzero(hstarved)

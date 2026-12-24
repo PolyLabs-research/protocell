@@ -146,3 +146,41 @@ def test_light_eaters_without_a_nose_for_it_do_not_know_the_hunter() -> None:
     assert not np.array_equal(flee.eater_fitness, blind.eater_fitness)
     assert np.array_equal(live(pool.FLEE, dataclasses.replace(rules, nose=0.0)).eater_fitness, blind.eater_fitness)
     assert np.array_equal(live(pool.FLEE, dataclasses.replace(rules, nose=1.0)).eater_fitness, flee.eater_fitness)
+
+
+def test_the_throttle_runs_from_nothing_through_one_to_its_most() -> None:
+    m = np.array([0.0, 0.25, 0.375, 0.5, 0.625, 0.75, 1.0])
+    assert np.allclose(keeper.throttle(m, 2.0), [0.0, 0.0, 0.5, 1.0, 1.5, 2.0, 2.0]) and np.all(np.diff(keeper.throttle(np.linspace(0, 1, 101), 3.0)) >= 0)
+    assert keeper.throttle(np.array([0.5]), 7.0)[0] == 1.0  # a silent neuron's hunter swims as it would without one
+
+
+def test_a_hunter_s_own_body_does_what_it_says() -> None:
+    """A finished hunter with a silent keeper lives the same with a throttle it does not use; held open, it covers more ground and pays
+    the square; a bigger reserve lasts longer; and what its prey stir reaches it only while they swim."""
+    cfg = test.test_world("home", "grown", True)
+    starts = test.starts_for("home", True)[1]
+    n, mode, ref = len(starts), "k-forage-grown", stage10b.reference_genome()
+    silent = keeper.forager(cfg, mode, ref)
+    block = keeper.layout(cfg, mode).blocks["forager"]
+    at = block.start + keeper.FORAGER * keeper.FORAGER  # the keeper's biases
+
+    def live(genome, ticks=400, **own):
+        rules, seen = pool.Rules(eaters=3, hunter_start=0.5, reach=0.0, **own), []
+        eaters = look.light_eaters(look.champion(stage15.DEFAULT_OUT), np.full(n * 3, pool.NONE), np.zeros(n * 3))
+        r = pool.simulate_pools(cfg, starts, rules, eaters, lambda c, p: pool.Forager(c, cell.decode(c, mode, np.repeat(genome[None], p, axis=0))), seed=4, ticks=ticks,
+                                observe=lambda t, s: seen.append((s["hunter_pos"].copy(), s["hunter_energy"].copy())))
+        return r, np.array([x[0] for x in seen]), np.array([x[1] for x in seen])
+    plain, same = live(silent), live(silent, sprint=3.0)
+    assert np.array_equal(plain[1], same[1]) and np.array_equal(plain[2], same[2])
+    fast = silent.copy()
+    fast[at + keeper.THROTTLE] = 8.0  # its throttle neuron always on
+    way = lambda p: np.linalg.norm(np.diff(p, axis=0), axis=2).mean()  # noqa: E731
+    sprinter = live(fast, sprint=2.0)
+    assert way(sprinter[1]) > 1.5 * way(plain[1]) and np.all(sprinter[2][-1] < plain[2][-1])
+    big = live(silent, store=4.0)
+    assert np.allclose(0.5 - big[2][-1], (0.5 - plain[2][-1]) / 4.0)
+    rules, x = pool.Rules(stir=10.0, stir_range=100.0), np.zeros((1, 1, 16))
+    where = np.array([[[100.0, 0.0], [0.0, 100.0]]])
+    assert np.allclose(pool.stir_at(rules, x, x, where, np.array([[1.0, 0.0]])), 5.0) and np.all(pool.stir_at(rules, x, x, where, np.zeros((1, 2))) == 0.0)
+    with pytest.raises(ValueError):  # a hunter without a keeper has nothing to hold a throttle with
+        pool.simulate_pools(cfg, starts, pool.Rules(sprint=2.0), look.light_eaters(look.champion(stage15.DEFAULT_OUT), np.full(n * 10, pool.NONE), np.zeros(n * 10)), look.hunters(np.full(n, pool.SMELL)), seed=4, ticks=2)

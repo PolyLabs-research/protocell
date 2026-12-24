@@ -31,6 +31,7 @@ from protocell.energy import start_reserve
 from protocell.evolve import NOISE_CELL_ID
 from protocell.fast import (C_ADAPT, C_C0, C_C1, C_CLAMP, C_DAMAGE_AT, C_DAMAGE_RATE, C_FALLOFF, C_LEVEL_FLOOR, C_OMEGA, C_OVERFLOW, C_REPAIR,
                             C_SENSE_FLOOR, C_VMAX, N_SCHED, S_COVER, S_SCALE, S_X, S_Y, constants, sky_cover)
+from protocell.keeper import THROTTLE
 from protocell.pool import EATEN, HUNTER_ID, STREAM_POOL, STREAM_SCENT, PoolResult, Rules, _place
 from protocell.rng import stream
 from protocell.sim import BURNT, STARVED, STREAM_MOTION, STREAM_SENSORS
@@ -39,12 +40,12 @@ from protocell.world import Starts, daylight, lifetimes, mouth_position, node_an
 STRETCH = 1024  # the ticks whose luck is drawn at once
 BIRTHS = 512  # newborns' places drawn at first; more are drawn if a pool needs them
 # a cell's numbers that change from tick to tick, in ``state``
-Q_X, Q_Y, Q_HEADING, Q_ENERGY, Q_DAMAGE, Q_LEVEL, Q_LEVEL2, Q_NEW, Q_FIRST, Q_FITNESS, Q_CAUSE, Q_DEATH, Q_EFFORT, N_STATE = range(14)
+Q_X, Q_Y, Q_HEADING, Q_ENERGY, Q_DAMAGE, Q_LEVEL, Q_LEVEL2, Q_NEW, Q_FIRST, Q_FITNESS, Q_CAUSE, Q_DEATH, Q_EFFORT, Q_SWUM, N_STATE = range(15)
 # a pool's counts, in ``count``
 N_CATCHES, N_BY_DAY, N_RESERVE, N_BURNT, N_STARVED, N_HUNTERS, N_BORN, N_COUNT = range(8)
 WATCH_EATERS, WATCH_HUNTERS = 1, 2  # whose first cells a pool may be stopped for
 # the rules a pool reads, in ``rule``
-R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA, R_HALF_NIGHT, R_AT_SUNRISE, R_RISE, R_NOSE, N_RULE = range(12)
+R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA, R_HALF_NIGHT, R_AT_SUNRISE, R_RISE, R_NOSE, R_SPRINT, R_STIR, R_STIR_RANGE, R_TOLD, R_SHARE, R_STORE, R_GIRTH, R_TOP, N_RULE = range(20)
 
 
 @njit(nogil=True, cache=True)
@@ -101,12 +102,13 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
     damage_at, damage_rate, repair, overflow_harm = consts[C_DAMAGE_AT], consts[C_DAMAGE_RATE], consts[C_REPAIR], consts[C_OVERFLOW]
     adapt, floor, level_floor = consts[C_ADAPT], consts[C_SENSE_FLOOR], consts[C_LEVEL_FLOOR]
     peak, reach2, passed, shade, eta = rule[R_PEAK], rule[R_REACH] * rule[R_REACH], rule[R_PASSED], rule[R_SHADE], rule[R_ETA]
-    range2, smells = rule[R_RANGE] * rule[R_RANGE], rule[R_NOSE]
+    range2, smells, stir2 = rule[R_RANGE] * rule[R_RANGE], rule[R_NOSE], rule[R_STIR_RANGE] * rule[R_STIR_RANGE]
+    sprint, stir, told, share, store, girth, top = rule[R_SPRINT], rule[R_STIR], rule[R_TOLD] != 0.0, rule[R_SHARE], rule[R_STORE], rule[R_GIRTH], rule[R_TOP]
     shaded, nf = shade != 1.0, float(N)
     nx, ny, lt, food, other = np.empty((c, N)), np.empty((c, N)), np.empty((c, N)), np.empty((c, N)), np.empty((c, N))
     x, r1, r2, tmp, acc = np.empty(N), np.empty(N), np.empty(N), np.empty(N), np.empty(m)
     ate, dead = np.empty(h + 1), np.zeros(c, dtype=np.int64)
-    beaten = np.empty(c)
+    beaten, pushed = np.empty(c), np.ones(c)
     for t in range(t0, t1):
         k = t - at
         source_x, source_y, scale, cover = sched[t, S_X], sched[t, S_Y], sched[t, S_SCALE], sched[t, S_COVER]
@@ -129,14 +131,21 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
                     light = light * (shade + (1.0 - shade) * max(0.0, (nx[a, i] * tx + ny[a, i] * ty) / tn))
                 lt[a, i] = light * cover
             first, last = (n, c) if a < n else (0, n)  # whose scent it can smell: the other lifeform's
+            wide = 1.0 if a < n else girth
             for i in range(N):
                 scent = 0.0
-                ex, ey = px + nx[a, i], py + ny[a, i]
+                ex, ey = px + wide * nx[a, i], py + wide * ny[a, i]
                 for b in range(first, last):
                     dx, dy = ex - state[b, Q_X], ey - state[b, Q_Y]
                     scent = scent + peak / (1.0 + (dx * dx + dy * dy) / range2)
                 if a < n:
                     food[a, i], other[a, i] = lt[a, i] + noise1[k, a, i], smells * scent + noise2[k, a, i]
+                elif stir > 0.0:
+                    stirred = 0.0
+                    for b in range(first, last):
+                        dx, dy = ex - state[b, Q_X], ey - state[b, Q_Y]
+                        stirred = stirred + (stir * state[b, Q_SWUM]) / (1.0 + (dx * dx + dy * dy) / stir2)
+                    food[a, i], other[a, i] = scent + noise1[k, a, i], stirred + noise2[k, a, i]
                 else:
                     food[a, i], other[a, i] = scent + noise1[k, a, i], lt[a, i] + noise2[k, a, i]
         # every cell's network, its cilia and its move
@@ -151,6 +160,12 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
                 for i in range(N):
                     r2[i] = 0.0
             state[a, Q_LEVEL], mean = _read(food[a], N, state[a, Q_LEVEL], new, floor, level_floor, adapt, r1, x)
+            if a >= n:
+                if told:
+                    damage = mean / (1.0 + mean)
+                if sprint != 1.0:
+                    held = o[a, valve + THROTTLE]
+                    pushed[a] = min(max(4.0 * held - 1.0, 0.0), 1.0) + (sprint - 1.0) * min(max(4.0 * held - 2.0, 0.0), 1.0)
             state[a, Q_NEW] = 0.0
             open1 = min(max(3.0 - 4.0 * o[a, valve], -1.0), 1.0)
             open2 = min(max(4.0 * o[a, valve2] - 2.0, -1.0), 1.0)
@@ -174,13 +189,15 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
                 tmp[i] = o[a, i] * math.sin(heading + theta[i] + alpha[g])
             vy = v_max * _add(tmp, N)
             beats = _add(o[a], N)
-            px, py = px + vx, py + vy
+            x0, y0 = px, py
+            px, py = px + vx * pushed[a], py + vy * pushed[a]
             r = math.sqrt(px * px + py * py)
             if r > clamp_radius:
                 pull = clamp_radius / max(r, 1e-300)
                 px, py = px * pull, py * pull
             state[a, Q_X], state[a, Q_Y] = px, py
-            state[a, Q_HEADING] = (heading + omega_max * beats * sin_alpha[g]) + turn[k, a]
+            state[a, Q_SWUM] = math.sqrt((px - x0) * (px - x0) + (py - y0) * (py - y0)) / top
+            state[a, Q_HEADING] = (heading + (omega_max * beats * sin_alpha[g]) * pushed[a]) + turn[k, a]
             beaten[a] = beats / nf
         # the light feeds and harms the light-eaters; the hunters eat those they touch
         for j in range(h):
@@ -225,7 +242,7 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
                     state[a, Q_FITNESS] = state[a, Q_FITNESS] + new_energy
                     state[a, Q_EFFORT] = state[a, Q_EFFORT] + effort
         for a in range(n, c):
-            energy = min(state[a, Q_ENERGY] - (c0 + c1 * beaten[a]) + ate[a - n], 1.0)
+            energy = min(state[a, Q_ENERGY] - (c0 + c1 * beaten[a] * pushed[a] * pushed[a]) * share + ate[a - n] / store, 1.0)
             dead[a] = STARVED if energy <= 0.0 else 0
             state[a, Q_ENERGY] = 0.0 if dead[a] else energy
             if state[a, Q_FIRST] != 0.0:
@@ -248,7 +265,7 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
                 b = int(count[N_BORN])
                 count[N_BORN] += 1.0
                 state[a, Q_HEADING], state[a, Q_X], state[a, Q_Y] = births[b, 0], births[b, 1], births[b, 2]
-                state[a, Q_DAMAGE], state[a, Q_NEW] = 0.0, 1.0
+                state[a, Q_DAMAGE], state[a, Q_NEW], state[a, Q_SWUM] = 0.0, 1.0, 0.0
                 if a < n:
                     hour = float((phase + t + 1) % day)
                     state[a, Q_ENERGY] = min(1.0, rule[R_AT_SUNRISE] + rule[R_RISE] * hour) if hour < rule[R_HALF_NIGHT] else 1.0 - c0 * (hour - rule[R_HALF_NIGHT])
@@ -343,10 +360,11 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
     per_adapt, floor, level_floor = 1.0 / consts[C_ADAPT], consts[C_SENSE_FLOOR], consts[C_LEVEL_FLOOR]
     peak, reach2, passed, shade, eta = rule[R_PEAK], rule[R_REACH] * rule[R_REACH], rule[R_PASSED], rule[R_SHADE], rule[R_ETA]
     per_range2, per_falloff2, smells = 1.0 / (rule[R_RANGE] * rule[R_RANGE]), 1.0 / (consts[C_FALLOFF] * consts[C_FALLOFF]), rule[R_NOSE]
-    shaded = shade != 1.0
+    shaded, per_stir2 = shade != 1.0, 1.0 / (rule[R_STIR_RANGE] * rule[R_STIR_RANGE])
+    sprint, stir, told, share, store, girth, top = rule[R_SPRINT], rule[R_STIR], rule[R_TOLD] != 0.0, rule[R_SHARE], rule[R_STORE], rule[R_GIRTH], rule[R_TOP]
     lt, food, other = np.zeros((c, WALL)), np.empty((c, WALL)), np.empty((c, WALL))
     nx, ny, smell, x, r1, r2, acc = np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(PAD)
-    cos_h, sin_h, beaten, ate, dead = np.empty(c), np.empty(c), np.empty(c), np.empty(h + 1), np.zeros(c, dtype=np.int64)
+    cos_h, sin_h, beaten, ate, dead, pushed, stirred = np.empty(c), np.empty(c), np.empty(c), np.empty(h + 1), np.zeros(c, dtype=np.int64), np.ones(c), np.empty(WALL)
     for t in range(t0, t1):
         k = t - at
         source_x, source_y, scale, cover = sched[t, S_X], sched[t, S_Y], sched[t, S_SCALE], sched[t, S_COVER]
@@ -373,14 +391,25 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
             for i in range(N):
                 smell[i] = 0.0
             first, last = (n, c) if a < n else (0, n)  # whose scent it can smell: the other lifeform's
+            wide = 1.0 if a < n else girth
             for b in range(first, last):
                 bx, by = px - state[b, Q_X], py - state[b, Q_Y]
                 for i in range(N):
-                    dx, dy = bx + nx[i], by + ny[i]
+                    dx, dy = bx + wide * nx[i], by + wide * ny[i]
                     smell[i] += peak / (1.0 + (dx * dx + dy * dy) * per_range2)
             if a < n:
                 for i in range(N):
                     food[a, i], other[a, i] = lt[a, i] + noise1[k, a, i], smells * smell[i] + noise2[k, a, i]
+            elif stir > 0.0:
+                for i in range(N):
+                    stirred[i] = 0.0
+                for b in range(first, last):
+                    bx, by, strength = px - state[b, Q_X], py - state[b, Q_Y], stir * state[b, Q_SWUM]
+                    for i in range(N):
+                        dx, dy = bx + wide * nx[i], by + wide * ny[i]
+                        stirred[i] += strength / (1.0 + (dx * dx + dy * dy) * per_stir2)
+                for i in range(N):
+                    food[a, i], other[a, i] = smell[i] + noise1[k, a, i], stirred[i] + noise2[k, a, i]
             else:
                 for i in range(N):
                     food[a, i], other[a, i] = smell[i] + noise1[k, a, i], lt[a, i] + noise2[k, a, i]
@@ -410,6 +439,12 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
                 x[i] = food[a, i] if food[a, i] > 0.0 else 0.0
                 total += x[i]
             mean = total / WALL
+            if a >= n:
+                if told:
+                    damage = mean / (1.0 + mean)
+                if sprint != 1.0:
+                    held = o[a, SWIM + THROTTLE]
+                    pushed[a] = min(max(4.0 * held - 1.0, 0.0), 1.0) + (sprint - 1.0) * min(max(4.0 * held - 2.0, 0.0), 1.0)
             level = mean if new else state[a, Q_LEVEL]
             state[a, Q_LEVEL] = level + (mean - level) * per_adapt
             below = 1.0 / (level + level_floor)
@@ -450,12 +485,14 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
                 across += o[a, i] * sta[g, i]
                 beats += o[a, i]
             ch, sh = cos_h[a], sin_h[a]
-            px, py = state[a, Q_X] + v_max * (ch * along - sh * across), state[a, Q_Y] + v_max * (sh * along + ch * across)
+            x0, y0 = state[a, Q_X], state[a, Q_Y]
+            px, py = x0 + v_max * pushed[a] * (ch * along - sh * across), y0 + v_max * pushed[a] * (sh * along + ch * across)
             r = math.sqrt(px * px + py * py)
             if r > clamp_radius:
                 px, py = px * (clamp_radius / r), py * (clamp_radius / r)
             state[a, Q_X], state[a, Q_Y] = px, py
-            state[a, Q_HEADING] = state[a, Q_HEADING] + omega_max * beats * sin_alpha[g] + turn[k, a]
+            state[a, Q_SWUM] = math.sqrt((px - x0) * (px - x0) + (py - y0) * (py - y0)) / top
+            state[a, Q_HEADING] = state[a, Q_HEADING] + omega_max * beats * sin_alpha[g] * pushed[a] + turn[k, a]
             beaten[a] = beats / WALL
         # the light feeds and harms the light-eaters; the hunters eat those they touch
         for j in range(h):
@@ -499,7 +536,7 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
                     state[a, Q_FITNESS] += new_energy
                     state[a, Q_EFFORT] += effort
         for a in range(n, c):
-            energy = min(state[a, Q_ENERGY] - (c0 + c1 * beaten[a]) + ate[a - n], 1.0)
+            energy = min(state[a, Q_ENERGY] - (c0 + c1 * beaten[a] * pushed[a] * pushed[a]) * share + ate[a - n] / store, 1.0)
             dead[a] = STARVED if energy <= 0.0 else 0
             state[a, Q_ENERGY] = 0.0 if dead[a] else energy
             if state[a, Q_FIRST] != 0.0:
@@ -522,7 +559,7 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
                 b = int(count[N_BORN])
                 count[N_BORN] += 1.0
                 state[a, Q_HEADING], state[a, Q_X], state[a, Q_Y] = births[b, 0], births[b, 1], births[b, 2]
-                state[a, Q_DAMAGE], state[a, Q_NEW] = 0.0, 1.0
+                state[a, Q_DAMAGE], state[a, Q_NEW], state[a, Q_SWUM] = 0.0, 1.0, 0.0
                 if a < n:
                     hour = float((phase + t + 1) % day)
                     state[a, Q_ENERGY] = min(1.0, rule[R_AT_SUNRISE] + rule[R_RISE] * hour) if hour < rule[R_HALF_NIGHT] else 1.0 - c0 * (hour - rule[R_HALF_NIGHT])
@@ -595,6 +632,7 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
     consts, half, m = constants(cfg, strict), cfg.day_ticks / 2.0, bias.shape[1]
     rule = np.zeros(N_RULE)
     rule[[R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA, R_NOSE]] = rules.scent_peak, rules.scent_range, rules.reach, rules.passed, rules.hunter_start, cfg.shade_floor, cfg.eta, rules.nose
+    rule[[R_SPRINT, R_STIR, R_STIR_RANGE, R_TOLD, R_SHARE, R_STORE, R_GIRTH, R_TOP]] = rules.sprint, rules.stir, rules.stir_range, float(rules.told_scent), rules.upkeep / rules.store, rules.store, rules.girth, cfg.v_max
     rule[R_HALF_NIGHT], rule[R_AT_SUNRISE], rule[R_RISE] = half, 1.0 - cfg.c0 * half, cfg.eta * cfg.fill_light / (1.0 + cfg.fill_light) - cfg.c0  # energy.start_reserve's
     k = len(teams)
     state, y, count = np.zeros((k, c, N_STATE)), np.zeros((k, c, m if strict else PAD)), np.zeros((k, N_COUNT))
