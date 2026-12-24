@@ -306,3 +306,40 @@ used** (pools 1 to 25 of each world), beside the start hunter on the same pools,
 
 **Terms:** the first hunters' pilot's: at most $1.96 a pod and $4.40 for the whole launch; $2 to $3.50 expected, more if the hunters
 come to live long. A run cut by its deadline is read as it stands and said to be cut.
+
+**What came of it** (read 2026-12-24, D148). Both runs are complete (code `402206c`, clean trees; committed unread as `b052d5a` and
+`9e7b66a`, the judging pools as `fe9e253`). On the 100 pools no search or choice had used, on the reference:
+
+| | score | less the start hunter | its lives that last | catches a day | way a tick, prey within 400 R | the light-eaters' score |
+|---|---|---|---|---|---|---|
+| the start hunter | 0.220 | | 12% | 5.7 | 6.27 R | 0.281 |
+| bolted on, 18131 | 0.290 | +0.070 [+0.010, +0.129] | 25% | 7.7 | 6.15 R | 0.269 |
+| **grown together, 18141** | **0.821** | **+0.601 [+0.553, +0.645]** | **97%** | **21.1** | **8.42 R** | 0.162 |
+
+Grown together less bolted on: **+0.532 [+0.476, +0.583]**.
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | both work | **holds** |
+| 2 | at least one makes a living | **holds**: the grown one |
+| 3 | the bolted one is ahead of the grown one | **fails**: far behind it |
+| 4 | near its prey the grown one makes at least 1.1 times the way | **holds**: 1.37 times |
+| 5 | against the better of the two the light-eaters score at least 0.20 | **fails**: 0.162 |
+
+Three of five hold.
+
+**What did it** *(after the reading, not planned; `docs/data/stage18/pilot-look/parts-swap.json`)*. Swimmer and keeper swapped, on 96
+other pools:
+
+| | score | its lives that last |
+|---|---|---|
+| the grown hunter | 0.794 | 97% |
+| its swimmer with a silent keeper | 0.781 | 97% |
+| the finished swimmer with its keeper | 0.228 | 17% |
+| the bolted hunter | 0.367 | 35% |
+| the start hunter | 0.206 | 12% |
+
+**All of it is the swimmer.** Free to change, the network made for swimming to light became one that swims faster, 6.15 R a tick and
+not 4.10 when it crosses a pool to the light, and gave up a little of its old living for it (0.564 alone in the light, and not
+0.613). The keeper adds next to nothing. So the grown arm wins here because the first system had to change, which bolting on
+forbids, and not because two systems grew to work as one.

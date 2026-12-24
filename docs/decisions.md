@@ -5774,3 +5774,30 @@ currently 'sense'?"
 
 **Impact:** this entry; `protocell/pool.py`, `protocell/fastpool.py`, `protocell/keeper.py`, `experiments/stage19_traits.py`, their tests;
 `docs/data/stage19/traits/`.
+
+## D148 — The hunters' second pilot, read: a hunter that makes a living, in its prey's own body
+
+**Date:** 2026-12-24  
+**Why:** D146. Both runs are complete, their data and the judging pools' committed unread. The outcome in full:
+`docs/prereg/stage18.md` §14.
+1. **The hunter grown together makes a living:** on 100 fresh pools it scores 0.821 and 97% of its lives last. The bolted one scores
+   0.290 and 25% last; the start hunter 0.220 and 12%.
+2. **Growing together beats bolting on, for the first time in this project,** by 0.532 [+0.476, +0.583]. One run an arm.
+3. **What did it is the swimmer alone.** With its keeper silenced the grown hunter does as well (97% last). Its swimmer became half as
+   fast again, in the very body it was given. So this shows what bolting on costs when the first system itself has to change; it
+   does not show two systems working as one.
+4. **On the owner's point in D147,** that hunter and prey cannot be expected to part ways with identical capabilities: these two have
+   the same body, senses of the same make and the same costs, and they have parted. It took a brain free to change, and the rules
+   of D146. What the hunter needed of its own was its swimmer, the fifth characteristic of D147's list.
+5. **The light-eaters now fare badly:** 0.162, 92% of them eaten.
+6. **Predictions:** three of five hold.
+7. **What follows,** by the plan: the light-eaters' turn, evolved anew under the second rules, in place of Part I's repeats. Put to the
+   owner:
+   - **(1, recommended) the light-eaters' turn now,** against this hunter: a run of each arm, 400 generations, each going on from the
+     light-eater it has; the pilots' terms (at most $1.96 a pod and $4.40 for the launch; $1.50 to $3 expected).
+   - **(2) the hunter's new characteristics first** (D147: the dial, and the sense of movement in the light's place), going on from this
+     hunter; the same terms. Against the prey there are it has little left to gain, so what they are worth would hardly show.
+8. **The cost:** $2.90 (two pods, 2.4 and 2.8 hours, and two slow hosts given back), of the $4.40 agreed.
+
+**Impact:** this entry; `docs/prereg/stage18.md` §14; `docs/data/stage18/run/`, `docs/data/stage18/pilot-look/`,
+`docs/data/stage18/pilot-summary-hunters-2.json`; `docs/chapter4.md`.

@@ -1,7 +1,7 @@
 # Chapter 4, so far: a second lifeform (stages 17 and 18)
 
 **Written:** 2026-12-23, from the decisions log (D134, D135, D138) and the data under `docs/data/stage17/`; stage 18's pilots
-added 2026-12-24 (D139 to D145, `docs/data/stage18/`). It adds no result; each number is from the entry named beside it, or
+added 2026-12-24 (D139 to D148, `docs/data/stage18/`). It adds no result; each number is from the entry named beside it, or
 from `docs/prereg/stage17.md` §12.
 
 ## The question
@@ -19,7 +19,7 @@ is evolved against the other?
 | can they get away | Yes, in all four worlds, if they turn from the hunter's scent early and stop attending to the light meanwhile. The hunter then starves | D138 |
 | can light-eaters evolve a way out | Yes, in both pilot runs. They are caught less often than with the hand-written alarm, and starve more | D141, D143 |
 | does growing the whole cell together beat bolting the new sense on | Not in the pilot, one run each: 0.293 against 0.360, and twice the time did not close the gap | D143 |
-| can a hunter evolve to live on those that get away | Not under these rules, in one run each | D145 |
+| can a hunter evolve to live on those that get away | Not under the pool's first rules. Under the second (the hunter keeps half a meal and seizes prey at 5 R) yes, if its whole network may change: 97% of its lives last, against 25% bolted on. One run each | D145, D148 |
 
 ## The pool they share
 
@@ -50,7 +50,7 @@ Fifty pools a world, two days each, on the reference simulator.
   hunter. Each has something to gain.
 - **Of eight predictions three hold.**
 
-## Each side evolved against the other: the pilots (stage 18; D139 to D145)
+## Each side evolved against the other: the pilots (stage 18; D139 to D148)
 
 Both lifeforms get a second sense, each sense behind a valve that a keeper of five neurons sets. One run an arm so far, so all
 of this is a pilot's word.
@@ -65,7 +65,14 @@ of this is a pilot's word.
 - **The hunters** then met these two light-eaters, with the prey's nose for them eased in over 200 generations, since at its full
   hunting pays less than lying still. Neither works: 0.071 bolted on, 0.064 grown together, 0.062 for lying still. One learned to
   rest and strike; the other lies still.
-- **Under these rules the light-eaters have won.** A meal is too small and too rare. Which rules to change is the owner's choice.
+- **Under these rules the light-eaters have won.** A meal is too small and too rare. (That pilot also searched badly, with first steps
+  that took a working hunter's skill away; small steps give no living hunter under these rules either, D146.)
+- **The owner changed two rules** (D146): a hunter keeps half of what its prey held, not a tenth, and seizes it at 5 R, not 2.
+- **Under them a hunter makes a living** (D148), judged on 100 pools nothing else had used: grown together 0.821, with 97% of its lives
+  lasting; bolted on 0.290, with 25%; the hunter they began from 0.220, with 12%. It swims at 8.4 R a tick near its prey, where the
+  others make 6.2, in the same body.
+- **All of that is its swimmer.** With its keeper silenced it does as well. Growing together won because the first system had to
+  change, which bolting on forbids, and not because two systems came to work as one.
 
 ## What this does and does not show
 
@@ -76,5 +83,5 @@ of this is a pilot's word.
 
 ## Cost
 
-One pod for stage 17's look and stage 16's, about $0.37 (D138). Stage 18's pilots: $2.47, $3.20 and $1.27, each within the $4.40
-agreed for it (D141, D143, D145).
+One pod for stage 17's look and stage 16's, about $0.37 (D138). Stage 18's pilots: $2.47, $3.20, $1.27 and $2.90, each within the
+$4.40 agreed for it (D141, D143, D145, D148).
