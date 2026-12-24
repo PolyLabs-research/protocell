@@ -39,12 +39,17 @@ class Against:
             raise ValueError("a pool has hunters if it is given any, and hunters are searched among light-eaters")
 
 
+def met(number: int, opponents: int) -> int:
+    """Which of several opponents the pool of this number meets: they take turns."""
+    return (int(number) - 1) % opponents
+
+
 def score(cfg: Config, mode: str, genomes: np.ndarray, starts: Starts, row: int, seed: int, against: Against) -> Dict[str, np.ndarray]:
     """Each genome's pool on one start, all with the same luck: the searched side's mean score, the share of its first cells
     that lasted, and their mean beat."""
     mine, theirs, eaters = cell.decode(cfg, mode, np.asarray(genomes)), against.opponents, against.searched == EATERS
     k, n = len(genomes), against.rules.eaters
-    foe = 0 if theirs is None else (int(starts.index[row]) - 1) % len(theirs)
+    foe = 0 if theirs is None else met(starts.index[row], len(theirs))
     teams = [fastpool.Team(i, foe) if eaters else fastpool.Team(foe, i) for i in range(k)]
     r, beat = fastpool.run_pools(cfg, starts, row, against.rules, mine if eaters else theirs, theirs if eaters else mine, teams, seed=seed,
                                  watch=fastpool.WATCH_EATERS if eaters else fastpool.WATCH_HUNTERS)  # once its last first cell is dead a pool's score is settled

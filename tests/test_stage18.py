@@ -57,6 +57,27 @@ def test_a_bolted_champion_is_the_same_network_as_a_grown_genome() -> None:
     assert (a.valve, a.valve2) == (b.valve, b.valve2)
 
 
+def test_the_evolved_prey_are_the_searches_own(tmp_path) -> None:
+    """The start hunter among the evolved light-eaters on the reference is the pool the searches live, its prey taking turns by the
+    pool's number: in the compiled exact kernel's terms, genome for genome."""
+    from protocell import fastpool, poolsearch
+    cfg = stage18.world("home", True)
+    lo, hi = cell.genome_ranges(cfg, "k-forage-bolted")
+    cells = [{"arm": "eaters-bolted", "seed": k, "genome": np.clip(stage18.start_genome(cfg, "eaters-bolted") + 0.1 * (hi - lo) * np.random.default_rng(k).standard_normal(len(lo)), lo, hi).tolist()} for k in (1, 2)]
+    (tmp_path / stage18.PREY_FILE).write_text(json.dumps({"cells": cells}))
+    starts, rules = sample_starts(cfg, "cave", 3, 5), dataclasses.replace(stage18.RULES, eaters=3)
+    r = pool.simulate_pools(cfg, starts, rules, stage18.evolved_prey(starts, 3, tmp_path), stage17_look.hunters(np.full(3, pool.SMELL)), seed=6, ticks=200)
+    theirs = stage18.opponents(cfg, "hunters-grown", tmp_path)
+    mine = cell.decode(cfg, "k-forage-grown", stage18.start_genome(cfg, "hunters-grown")[None])
+    for i in range(3):
+        which = poolsearch.met(starts.index[i], 2)
+        q, _ = fastpool.run_pools(cfg, starts, i, rules, theirs, mine, [fastpool.Team(which, 0)], seed=6, ticks=200, strict=True)
+        assert np.allclose(q.eater_fitness[0], r.eater_fitness[i], rtol=0, atol=1e-9) and np.allclose(q.hunter_fitness[0], r.hunter_fitness[i], rtol=0, atol=1e-9)
+        other, _ = fastpool.run_pools(cfg, starts, i, rules, theirs, mine, [fastpool.Team(1 - which, 0)], seed=6, ticks=200, strict=True)
+        assert not np.allclose(other.eater_fitness[0], r.eater_fitness[i], rtol=0, atol=1e-9)
+    assert [poolsearch.met(k, 2) for k in (1, 2, 3)] == [0, 1, 0]
+
+
 def test_the_yardsticks_and_the_pilot_s_rules(tmp_path, monkeypatch) -> None:
     rows = stage18.yardsticks(tmp_path, 1, True)
     assert [(r["what"], r["world"]) for r in rows] == [(x, w) for x in stage18.YARDSTICKS for w in stage18.TRAINED] and (tmp_path / "yardsticks" / "manifest.json").exists()
@@ -109,8 +130,14 @@ def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     assert [c["arm"] for c in picked] == ["eaters-bolted", "eaters-grown"] and [len(c["genome"]) for c in picked] == [50, 185]
     assert len(stage18.opponents(stage18.world("home", True), "hunters-grown", tmp_path)) == 2
     stage18.run_phase("hunters-bolted", 1, tmp_path, 1, True)
+    stage18.run_phase("hunters-grown", 1, tmp_path, 1, True)
+    pilot = stage18.pilot_outcome(tmp_path, "hunters")
+    assert set(pilot["runs"]) == {"hunters-bolted", "hunters-grown"} and all(r["makes_a_living"] == (r["survival"] >= 0.5) for r in pilot["runs"].values())
+    assert (tmp_path / "pilot-summary-hunters.json").exists() and not (tmp_path / "pilot-summary.json").exists()
+    marks = stage18.yardsticks(tmp_path, 1, True, "hunters")
+    assert [(r["what"], r["world"]) for r in marks] == [(x, w) for x in stage18.HUNTER_YARDSTICKS for w in stage18.TRAINED] and (tmp_path / "yardsticks-hunters" / "manifest.json").exists()
     m = json.loads((tmp_path / "run" / "hunters-bolted-18031" / "manifest.json").read_text())["settings"]
     assert m["met"] == [["eaters-bolted", 18011], ["eaters-grown", 18021]] and m["searched"] == "hunters" and m["genome_length"] == 50 and m["rules"]["eaters"] == 10
     done = {(r["arm"], r["seed"]) for r in stage18.status(tmp_path) if r["done"]}
-    assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031)}
+    assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031), ("hunters-grown", 18041)}
     assert stage10b.TRAINED == stage18.TRAINED

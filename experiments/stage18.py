@@ -10,10 +10,12 @@ cell, the hunters from the finished swimmer. Finished parts take first steps of 
 The searches run on the compiled pool; every reported number is made on the reference (``protocell.pool``), by the test.
 
 Parts:
-  ``yardsticks``  on the validation pools, on the reference: the start cell, the start cell with stage 17's alarm, and the
-                  start cell with no hunter in the pool.
+  ``yardsticks``  on the validation pools, on the reference. For the light-eaters: the start cell, the start cell with stage
+                  17's alarm, and the start cell with no hunter in the pool. For the hunters (``--side hunters``): the start
+                  hunter among the evolved light-eaters, one that lies still there, and the start hunter among light-eaters
+                  that cannot smell it.
   ``run``         an arm's runs. Run 1 of each arm is the pilot (plan §4).
-  ``pilot-read``  the pilot's rule for Part I, and the length of the other eight runs.
+  ``pilot-read``  a side's pilot by the plan's rule, and what it says of the runs' length.
   ``prey``        the light-eaters that the hunters' searches meet: the best of each arm, by validation (plan §8).
   ``status``      where each run stands.
 
@@ -56,6 +58,7 @@ GENERATIONS = 400
 KEEP_AT = (200, 250, 300, 350, 400, 500, 600, 700)  # the champion as it stands then is kept too, for the rule on the runs' length
 LENGTHS = {400: (200, 250, 300, 350, 400), 800: (400, 500, 600, 700, 800)}  # what the rule chooses among when the pilot has run so long (plan §4; amendment A1)
 WORKS = 0.194  # a light-eaters' run works from here: half of the way from the start cell (0.068) to the alarm (0.319)
+HUNTER_WORKS, LIVING = 0.12, 0.5  # Part II (amendment A2): a hunters' run works from twice what lying still earns, and makes a living when half its lives last
 SETTLED = 0.005  # a champion has settled when it validates within this of its run's final one
 FINISHED_STEP, NEW_STEP = 0.02, stage10b.KEEPER_STEP  # stage 10b's two steps: 0.02 of a gene's range for a finished part, 0.3 for a new one
 DEFAULT_OUT = Path("docs/data/stage18")
@@ -151,6 +154,7 @@ def choose_prey(out_root: Path) -> Dict[str, Any]:
         if done:
             r, best = max(done, key=lambda d: d[1]["validation_fitness"])
             cells.append({"arm": arm, "seed": seed_for(arm, r), "validation_fitness": best["validation_fitness"], "genome": best["genome"]})
+            cells[-1]["generations"] = best["generation"]
     if not cells:
         raise SystemExit("no light-eaters' run has finished")
     out = {"cells": cells}
@@ -163,6 +167,30 @@ def choose_prey(out_root: Path) -> Dict[str, Any]:
 # --- before the searches -----------------------------------------------------------------------------------------------------
 
 YARDSTICKS = ("cannot smell it", "flee, from 400 R", "no hunter")
+HUNTER_YARDSTICKS = ("the start hunter", "lying still", "among light-eaters that cannot smell it")
+
+
+def evolved_prey(starts: Any, eaters: int, out_root: Path) -> Any:
+    """The light-eaters that part ``prey`` named, on the reference, a pool's by its number as the searches have it."""
+    mode, cells = stage10b.mode_of("forage-grown"), prey(out_root)["cells"]
+    which = np.repeat([poolsearch.met(k, len(cells)) for k in starts.index], eaters)
+
+    def make(c: Config, p: int) -> pool.Forager:
+        genomes = np.array([as_grown(c, r["arm"], np.asarray(r["genome"], dtype=np.float64)) for r in cells])
+        return pool.Forager(c, cell.decode(c, mode, genomes[which]))
+    return make
+
+
+def hunter_yardstick_job(job: Mapping[str, Any]) -> Dict[str, Any]:
+    """The start hunter, or one that lies still, in one world's validation pools, on the reference."""
+    name, cfg, starts = next(v for v in stage10b.validation_worlds("forage-bolted", job["quick"]) if v[0] == job["world"])
+    n, blind = len(starts), job["what"] == HUNTER_YARDSTICKS[2]
+    cells = n * RULES.eaters
+    eaters = stage17_look.light_eaters(stage17_look.champion(stage15.DEFAULT_OUT), np.full(cells, pool.NONE), np.zeros(cells)) if blind else evolved_prey(starts, RULES.eaters, job["out"])
+    kind = pool.STILL if job["what"] == HUNTER_YARDSTICKS[1] else pool.SMELL
+    r = pool.simulate_pools(cfg, starts, RULES, eaters, stage17_look.hunters(np.full(n * RULES.hunters, kind)), seed=stage10b.VALIDATION_SEED)
+    return {"world": name, "what": job["what"], "score": float(r.hunter_fitness.mean()), "lived": float(r.hunter_survived.mean()),
+            "catches_a_day": float((r.catches / (r.ticks / cfg.day_ticks)).mean())}
 
 
 def yardstick_job(job: Mapping[str, Any]) -> Dict[str, Any]:
@@ -177,18 +205,19 @@ def yardstick_job(job: Mapping[str, Any]) -> Dict[str, Any]:
             "hunter_lived": float(r.hunter_survived.mean()) if rules.hunters else float("nan")}
 
 
-def yardsticks(out_root: Path, workers: int, quick: bool) -> List[Dict[str, Any]]:
-    out, t0 = out_root / "yardsticks", time.time()
-    manifest = build_manifest(protocol="stage18/yardsticks", settings={"what": list(YARDSTICKS), "rules": RULES.__dict__, "light_eater": " ".join(map(str, stage17_look.CHAMPION)),
+def yardsticks(out_root: Path, workers: int, quick: bool, side: str = EATERS) -> List[Dict[str, Any]]:
+    hunting = side == HUNTERS
+    out, t0, what, fn = out_root / ("yardsticks-hunters" if hunting else "yardsticks"), time.time(), HUNTER_YARDSTICKS if hunting else YARDSTICKS, hunter_yardstick_job if hunting else yardstick_job
+    manifest = build_manifest(protocol="stage18/yardsticks", settings={"what": list(what), "prey": [[c["arm"], c["seed"]] for c in prey(out_root)["cells"]] if hunting else None, "rules": RULES.__dict__, "light_eater": " ".join(map(str, stage17_look.CHAMPION)),
                                                                        "engine": "the reference (protocell.pool)", "quick": quick}, seeds=[stage10b.VALIDATION_SEED], extra={"out": str(out)})
     with ProcessPoolExecutor(max_workers=max(1, workers)) as ex:
-        rows = list(ex.map(yardstick_job, [{"world": w, "what": x, "quick": quick} for x in YARDSTICKS for w in TRAINED]))
+        rows = list(ex.map(fn, [{"world": w, "what": x, "quick": quick, "out": out_root} for x in what for w in TRAINED]))
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "scores.csv", tuple(rows[0]), rows)
     finish_manifest(manifest, wall_seconds=time.time() - t0, workers=workers)
     write_manifest(out / "manifest.json", manifest)
-    for x in YARDSTICKS:
-        print(f"{x}: {np.mean([r['score'] for r in rows if r['what'] == x]):.3f}; " + ", ".join(f"{r['world']} {r['score']:.3f}" for r in rows if r["what"] == x), flush=True)
+    for x in what:
+        print(f"{x}: {np.mean([r['score'] for r in rows if r['what'] == x]):.3f}, {np.mean([r['lived'] for r in rows if r['what'] == x]):.0%} live; " + ", ".join(f"{r['world']} {r['score']:.3f}" for r in rows if r["what"] == x), flush=True)
     return rows
 
 
@@ -244,28 +273,32 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
     return out
 
 
-def pilot_outcome(out_root: Path) -> Dict[str, Any]:
-    """The plan's two rules for Part I (§4; amendment A1): which pilot runs work, and how long every run need be. A run cut before
-    its end is read from its checkpoint, and says so; the length is then not settled."""
+def pilot_outcome(out_root: Path, side: str = EATERS) -> Dict[str, Any]:
+    """A side's pilot by the plan's rules (§4 and amendment A1 for the light-eaters, amendment A2 for the hunters): which runs work,
+    and the length its rule gives. A run cut before its end is read from its checkpoint, and says so; the length is then not
+    settled."""
     runs: Dict[str, Any] = {}
+    mark = WORKS if side == EATERS else HUNTER_WORKS
     for arm in ARMS:
-        if parts_of(arm)[0] != EATERS or (rec := run_record(out_root / run_dir(arm, 1))) is None:
+        if parts_of(arm)[0] != side or (rec := run_record(out_root / run_dir(arm, 1))) is None:
             continue
         best, out = rec["champion"], out_root / run_dir(arm, 1)
         at = {g: float(json.loads((out / f"champion-at-{g}.json").read_text())["validation_fitness"]) for g in KEEP_AT if (out / f"champion-at-{g}.json").exists()}
         runs[arm] = {"seed": seed_for(arm, 1), "complete": rec["complete"], "generations": rec["reached"], "champion_generation": int(best["generation"]),
-                     "validation": float(best["validation_fitness"]), "survival": float(best["validation_survival"]), "works": float(best["validation_fitness"]) >= WORKS, "champion_at": at,
+                     "validation": float(best["validation_fitness"]), "survival": float(best["validation_survival"]), "works": float(best["validation_fitness"]) >= mark, "champion_at": at,
                      "by_world": {r["world"]: float(r["validation_fitness"]) for r in rec["worlds"] if int(r["generation"]) == int(best["generation"]) and int(r["rank"]) == int(best["rank"])},
                      "median_by_50": {int(r["generation"]): float(r["median_fitness"]) for r in rec["history"] if int(r["generation"]) == 1 or int(r["generation"]) % 50 == 0},
                      "hours": sum(float(r["seconds"]) for r in rec["history"]) / 3600}
+        if side == HUNTERS:
+            runs[arm]["makes_a_living"] = runs[arm]["survival"] >= LIVING
     ran = {r["generations"] for r in runs.values()}
     whole = len(runs) == 2 and all(r["complete"] for r in runs.values()) and len(ran) == 1
     last = max(ran) if ran else 0
     settled = [g for g in LENGTHS.get(last, KEEP_AT) if g < last and whole and all(r["champion_at"].get(g, -1.0) >= r["validation"] - SETTLED for r in runs.values())]
     out_ = {"runs": runs, "works": [a for a, r in runs.items() if r["works"]], "length": None if not whole else (settled + [last])[0]}
-    (out_root / "pilot-summary.json").write_text(json.dumps(out_, indent=1) + "\n")
+    (out_root / ("pilot-summary.json" if side == EATERS else "pilot-summary-hunters.json")).write_text(json.dumps(out_, indent=1) + "\n")
     for a, r in runs.items():
-        print(f"{a}: champion of generation {r['champion_generation']} validates at {r['validation']:.3f} ({'works' if r['works'] else 'DOES NOT WORK'}; the mark is {WORKS}), {r['survival']:.0%} live; "
+        print(f"{a}: champion of generation {r['champion_generation']} validates at {r['validation']:.3f} ({'works' if r['works'] else 'DOES NOT WORK'}; the mark is {mark}), {r['survival']:.0%} live; "
               + ", ".join(f"{w} {v:.3f}" for w, v in r["by_world"].items()) + "; as it stood: " + ", ".join(f"{g}: {v:.3f}" for g, v in r["champion_at"].items()) + f"; {r['hours']:.2f} h"
               + ("" if r["complete"] else f"; CUT at generation {r['generations']}"), flush=True)
     print(f"every run's length: {out_['length']} generations")
@@ -292,6 +325,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--part", "--phase", dest="part", required=True, choices=["yardsticks", "run", "pilot-read", "prey", "status"])
     parser.add_argument("--wiring", dest="arm", choices=list(ARMS), help="the arm (the pod runner's word for it)")
+    parser.add_argument("--side", choices=list(SIDES), default=EATERS, help="with yardsticks and pilot-read: whose")
     parser.add_argument("--replicate", type=int, nargs="+", default=[1])
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--stop-after", type=int, default=None)
@@ -300,9 +334,9 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
     if args.part == "yardsticks":
-        return yardsticks(args.out, args.workers, args.quick)
+        return yardsticks(args.out, args.workers, args.quick, args.side)
     if args.part == "pilot-read":
-        return pilot_outcome(args.out)
+        return pilot_outcome(args.out, args.side)
     if args.part == "prey":
         return choose_prey(args.out)
     if args.part == "status":
