@@ -5725,3 +5725,52 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 
 **Impact:** this entry; `docs/prereg/stage18.md` §14; `experiments/stage18.py`, `experiments/stage18_look.py`;
 `docs/data/stage18/yardsticks-hunters-2/`, `docs/data/stage18/step-probe/`.
+
+## D147 — The owner's word: the hunter is to have characteristics of its own
+
+**Date:** 2026-12-24  
+**Why:** while the hunters' pilot of D146 was starting, the owner wrote: "I think we need to go e the hunter different
+characteristics, it's unfair to assume we can diverge at this point with identical capabilities. What can the predator
+currently 'sense'?"
+1. **The answer given:** its prey's scent at the sixteen points of its wall, as which side is stronger and whether it grows; in the
+   evolving hunters also its own reserve, and the light as a second sense, shut at the start. Not how many prey there are, how
+   far, which way they move, whether they have noticed it; not touch, nor the pool's edge. In body, costs and swimmer it is its
+   prey's twin.
+2. **The owner agreed** to a free look at five characteristics, and to let the pilot of D146 run on: it asks whether a twin of its
+   prey can make a living, and is what a hunter of its own kind will be measured against.
+3. **On speed the owner asked** for control "between levels, rather than giving it a 'fast' switch". So speed is a dial: the
+   hunter's own keeper multiplies the way it makes by anything from nothing to twice, from tick to tick, and swimming costs the
+   square of it, as swimming at this scale does. Its keeper is told how strong its prey's scent is, in the place of the harm a
+   hunter never takes. At rest the dial stands at 1, today's hunter bit for bit.
+4. **What was built** (branch `stage19`; `Rules` in `protocell/pool.py`): the dial; a sense of the water its prey stir as they swim;
+   its scent's strength; its reserve, costs and width. In the reference and both compiled kernels, the exact one held to the
+   reference bit for bit with all of them at work.
+5. **The free look** (`experiments/stage19_traits.py`, `docs/data/stage19/traits/`): today's unevolved hunter among stage 18's two evolved
+   light-eaters under the second rules, 96 pools a setting, controls set crudely by hand. A guide, not a result.
+
+   | the hunter's own | score | its lives that last | catches a day | the light-eaters' score |
+   |---|---|---|---|---|
+   | nothing | 0.21 | 12% | 5.6 | 0.30 |
+   | speed, always 1.5 times | 0.78 | 95% | 20.2 | 0.16 |
+   | speed, always twice | 0.62 | 74% | 24.4 | 0.15 |
+   | a dial: as today far off, twice when near | 0.69 | 84% | 23.5 | 0.15 |
+   | a dial: half far off, as today when near | 0.28 | 22% | 6.6 | 0.29 |
+   | a dial: half far off, three times when near | 0.25 | 15% | 19.2 | 0.17 |
+   | a scent 0.7 as strong | 0.39 | 35% | 8.9 | 0.26 |
+   | a scent 0.5 as strong | 0.54 | 58% | 18.4 | 0.20 |
+   | twice the reserve, at today's costs | 0.36 | 52% | 5.8 | 0.29 |
+   | twice as wide, scaled as real bodies are | 0.12 | 0% | 7.3 | 0.27 |
+   | a sense of movement, simply switched on | 0.06 | 0% | 0.2 | 0.47 |
+
+   - **Speed is worth most, and its worth has a middle:** 1.5 times beats twice, and three times is ruin. That is what a dial can find
+     and a switch cannot.
+   - **The sense of movement ruins today's hunter:** what its prey stir comes and goes with their every stroke, and its swimmer
+     was made for a steady light. That says it needs a brain to use it, not that it is worth nothing.
+   - **The rules of D146 are still needed:** at 1.5 times under the first rules no hunter lives, nor with either rule alone but for one
+     life in seventeen.
+   - **A fifth characteristic, a swimmer of its own,** needs evolution to try. The grown arm of the pilot now running is its first test.
+6. **A dead end on the way:** the dial first worked on the cilia's whole strength, which spins the body faster too. Held at twice,
+   today's hunter then caught nothing: its steering is made for its own spin. The dial is now a push along the way it swims.
+
+**Impact:** this entry; `protocell/pool.py`, `protocell/fastpool.py`, `protocell/keeper.py`, `experiments/stage19_traits.py`, their tests;
+`docs/data/stage19/traits/`.

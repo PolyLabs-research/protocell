@@ -1,0 +1,212 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-s19/experiments/stage19_traits.py --workers 2",
+ "created_at": "2026-12-24T19:13:24+00:00",
+ "git": {
+  "branch": "stage19",
+  "dirty": false,
+  "sha": "6e40f05cc94dd5cadb261eaa367f60143c5e9585"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage19/traits",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage19/traits",
+ "seeds": [
+  77
+ ],
+ "settings": {
+  "each": 24,
+  "engine": "the compiled pool (protocell/fastpool.py)",
+  "quick": false,
+  "rules": {
+   "eaters": 10,
+   "girth": 1.0,
+   "hunter_start": 0.5,
+   "hunters": 1,
+   "nose": 1.0,
+   "passed": 0.5,
+   "reach": 5.0,
+   "scent_peak": 10.0,
+   "scent_range": 300.0,
+   "sprint": 1.0,
+   "stir": 0.0,
+   "stir_range": 300.0,
+   "store": 1.0,
+   "told_scent": false,
+   "upkeep": 1.0
+  },
+  "settings": [
+   [
+    "today's hunter",
+    "as it is",
+    {}
+   ],
+   [
+    "speed",
+    "always 1.5 times",
+    {
+     "sprint": 2.0
+    }
+   ],
+   [
+    "speed",
+    "always twice",
+    {
+     "sprint": 2.0
+    }
+   ],
+   [
+    "speed",
+    "a dial: as today far off, twice when near",
+    {
+     "sprint": 2.0,
+     "told_scent": true
+    }
+   ],
+   [
+    "speed",
+    "a dial: half far off, twice when near",
+    {
+     "sprint": 2.0,
+     "told_scent": true
+    }
+   ],
+   [
+    "speed",
+    "a dial: half far off, as today when near",
+    {
+     "sprint": 2.0,
+     "told_scent": true
+    }
+   ],
+   [
+    "speed",
+    "a dial: half far off, three times when near",
+    {
+     "sprint": 3.0,
+     "told_scent": true
+    }
+   ],
+   [
+    "movement",
+    "felt beside the scent",
+    {
+     "stir": 10.0
+    }
+   ],
+   [
+    "movement",
+    "felt in the scent's place",
+    {
+     "stir": 10.0
+    }
+   ],
+   [
+    "movement",
+    "felt beside the scent, twice as far",
+    {
+     "stir": 10.0,
+     "stir_range": 600.0
+    }
+   ],
+   [
+    "a fainter scent",
+    "0.7 as strong",
+    {
+     "nose": 0.7
+    }
+   ],
+   [
+    "a fainter scent",
+    "0.5 as strong",
+    {
+     "nose": 0.5
+    }
+   ],
+   [
+    "a fainter scent",
+    "0.3 as strong",
+    {
+     "nose": 0.3
+    }
+   ],
+   [
+    "a bigger body",
+    "twice the reserve at today's costs",
+    {
+     "store": 2.0
+    }
+   ],
+   [
+    "a bigger body",
+    "twice as wide: 8 times the reserve, 4.8 times the costs",
+    {
+     "girth": 2.0,
+     "reach": 6.0,
+     "store": 8.0,
+     "upkeep": 4.8
+    }
+   ],
+   [
+    "in pairs",
+    "the dial (half, twice) and 0.7 of the scent",
+    {
+     "nose": 0.7,
+     "sprint": 2.0,
+     "told_scent": true
+    }
+   ],
+   [
+    "in pairs",
+    "the dial (half, twice) and twice the reserve",
+    {
+     "sprint": 2.0,
+     "store": 2.0,
+     "told_scent": true
+    }
+   ],
+   [
+    "in pairs",
+    "0.7 of the scent and twice the reserve",
+    {
+     "nose": 0.7,
+     "store": 2.0
+    }
+   ],
+   [
+    "in pairs",
+    "all three",
+    {
+     "nose": 0.7,
+     "sprint": 2.0,
+     "store": 2.0,
+     "told_scent": true
+    }
+   ]
+  ]
+ },
+ "timing": {
+  "wall_seconds": 659.4440908432007,
+  "workers": 2
+ }
+}
