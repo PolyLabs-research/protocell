@@ -168,3 +168,6 @@ compared part-way, and the one with more to learn the further from its end.
 
 **Terms** (the owner's word, "1", to the choice put in D141): the pilot's own. A pod a run, 16 vCPU at $0.56/h for up to 3.5 h
 or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a pod and $4.40 for the whole launch; about $2.70 expected.
+
+**What came of it** (read 2026-12-24, D143): **a** holds (+0.033 and +0.032); **b** fails: the grown champion gained no more than
+the bolted one, 0.360 against 0.293, a gap of 0.067 where it was 0.066; **c** holds: the rule gives 800; **d** holds: 0.579.

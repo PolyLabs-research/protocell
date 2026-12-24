@@ -5608,3 +5608,44 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 3. **Afterwards** the length, the number of further runs and their terms are put to the owner.
 
 **Impact:** this entry; `docs/prereg/stage18.md` §11, §12; `experiments/stage18.py`; `cloud/launch_stage8b.sh`.
+
+## D143 — The pilot runs at 800 generations, read: growing together is not catching up
+
+**Date:** 2026-12-24  
+**Why:** D142. Both runs went on to 800 generations and are complete; their data was committed unread (`5ff164e`).
+1. **The validation scores:**
+
+   | | at 400 | 500 | 600 | 700 | at 800 | |
+   |---|---|---|---|---|---|---|
+   | bolted on, 18011 | 0.327 | 0.340 | 0.352 | 0.360 | **0.360** | settled |
+   | grown together, 18021 | 0.261 | 0.269 | 0.276 | 0.276 | **0.293** | still gaining, slowly |
+
+   The hand-written alarm is at 0.319 and no hunter at 0.581. **The gap is what it was:** 0.066 at 400, 0.067 at 800. Twice the
+   time did not turn it. One run an arm.
+2. **The length rule gives 800.** Of the four expectations in the plan's §12 three hold; the grown run did not gain more than
+   the bolted one.
+3. **The free look again,** on the same pools 1 to 25 (`docs/data/stage18/pilot-look/look-800.json`; at 400 in brackets):
+
+   | | score | caught, a day | eaten | starved | way a tick, the hunter within 100 R | its swimmer alone |
+   |---|---|---|---|---|---|---|
+   | with the alarm | 0.350 | 5.2 | 48% | 19% | 6.1 R | 0.613 |
+   | bolted on | 0.368 (0.343) | 1.8 (2.1) | 21% (24%) | 50% (55%) | 6.1 R (6.4) | 0.613 |
+   | grown together | 0.316 (0.276) | 1.5 (1.8) | 16% (17%) | 68% (67%) | 6.8 R (7.1) | 0.579 (0.466) |
+
+   The grown cell won back most of its swimming and kept most of its speed. It is caught least and starves most.
+4. **A free probe for the other side:** against these two light-eaters stage 17's hunter scores 0.061, about what lying still
+   earns (0.059 in stage 17), and in a first generation of either hunters' arm no hunter lives out its life; the best sample
+   scores 0.070. Whether a hunter can be evolved that lives on them is open.
+5. **Put to the owner:**
+   - **(1, recommended) the hunters' pilot next:** one run of each hunters' arm, 400 generations, against the two light-eaters
+     there are, on the terms of the light-eaters' pilot (at most $1.96 a pod and $4.40 for the launch; $1 to $3 expected). It
+     would come before Part I is finished, by an amendment with its own rule and predictions. **Why first:** if no hunter can live
+     on light-eaters that flee, the pool's rules may want changing, and they are the owner's; repeats made under the old rules
+     would then be paid for twice.
+   - **(2) the light-eaters' repeats first,** as §12 has it: four more runs of 800 generations, three an arm in all, and the test:
+     about $12, at most $15.50.
+6. **The cost of this step:** $3.20 (09:50 to 12:43 and 09:57 to 12:46 UTC at $0.56/h), of the $4.40 agreed; I had said about
+   $2.70. The later generations were slower than I had allowed for.
+
+**Impact:** this entry; `docs/data/stage18/run/`, `docs/data/stage18/pilot-summary.json` (the reading at 400 is
+`pilot-summary-400.json`), `docs/data/stage18/pilot-look/`; `docs/prereg/stage18.md` §12.
