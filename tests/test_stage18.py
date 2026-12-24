@@ -48,6 +48,16 @@ def test_every_search_starts_from_the_look_s_cells() -> None:
         assert all(np.array_equal(getattr(mine, f), getattr(look, f)) for f in FIELDS), wiring
 
 
+def test_the_second_rules_have_runs_of_their_own() -> None:
+    """D146: replicates 11 to 15, their seeds 100 above, under the owner's changed rules; the first rules are stage 17's still."""
+    assert [stage18.seed_for(a, 11) for a in stage18.ARMS] == [18111, 18121, 18131, 18141] and stage18.run_name("run:hunters-grown:12") == "run/hunters-grown-18142"
+    first, second = stage18.rules_of(5), stage18.rules_of(11)
+    assert first == stage17_look.RULES == pool.Rules() and second == dataclasses.replace(first, passed=0.5, reach=5.0)
+    for r in (0, 6, 10, 16):
+        with pytest.raises(SystemExit):
+            stage18.seed_for("hunters-bolted", r)
+
+
 def test_the_training_is_eased_in_and_the_validation_is_not() -> None:
     from protocell import evolve, poolsearch
     seen = []
@@ -146,6 +156,12 @@ def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     pilot = stage18.pilot_outcome(tmp_path, "hunters")
     assert set(pilot["runs"]) == {"hunters-bolted", "hunters-grown"} and all(r["makes_a_living"] == (r["survival"] >= 0.5) for r in pilot["runs"].values())
     assert (tmp_path / "pilot-summary-hunters.json").exists() and not (tmp_path / "pilot-summary.json").exists()
+    stage18.run_phase("hunters-bolted", 11, tmp_path, 1, True)
+    again = json.loads((tmp_path / "run" / "hunters-bolted-18131" / "manifest.json").read_text())["settings"]
+    assert again["rules"]["passed"] == 0.5 and again["rules"]["reach"] == 5.0 and again["ease_generations"] == 0
+    assert set(stage18.pilot_outcome(tmp_path, "hunters", 11)["runs"]) == {"hunters-bolted"} and (tmp_path / "pilot-summary-hunters-2.json").exists()
+    marks = stage18.yardsticks(tmp_path, 1, True, "hunters", 11)
+    assert (tmp_path / "yardsticks-hunters-2" / "manifest.json").exists()
     marks = stage18.yardsticks(tmp_path, 1, True, "hunters")
     assert [(r["what"], r["world"]) for r in marks] == [(x, w) for x in stage18.HUNTER_YARDSTICKS for w in stage18.TRAINED] and (tmp_path / "yardsticks-hunters" / "manifest.json").exists()
     champ = json.loads((tmp_path / "run" / "hunters-bolted-18031" / "champion.json").read_text())
@@ -154,5 +170,5 @@ def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     assert m["ease_generations"] == 1 and json.loads((tmp_path / "run" / "eaters-bolted-18011" / "manifest.json").read_text())["settings"]["ease_generations"] == 0
     assert m["met"] == [["eaters-bolted", 18011], ["eaters-grown", 18021]] and m["searched"] == "hunters" and m["genome_length"] == 50 and m["rules"]["eaters"] == 10
     done = {(r["arm"], r["seed"]) for r in stage18.status(tmp_path) if r["done"]}
-    assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031), ("hunters-grown", 18041)}
+    assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031), ("hunters-grown", 18041), ("hunters-bolted", 18131)}
     assert stage10b.TRAINED == stage18.TRAINED

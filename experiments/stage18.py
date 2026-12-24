@@ -53,13 +53,16 @@ SIDES = {EATERS: poolsearch.EATERS, HUNTERS: poolsearch.HUNTERS}
 ARMS = ("eaters-bolted", "eaters-grown", "hunters-bolted", "hunters-grown")
 RUNS = 5
 SEEDS = {arm: tuple(18000 + 10 * (i + 1) + r for r in range(1, RUNS + 1)) for i, arm in enumerate(ARMS)}  # 18011-5, 18021-5, 18031-5, 18041-5
-RULES = stage17_look.RULES  # the pool's rules, as stage 17 looked at them
+RULES = stage17_look.RULES  # the pool's first rules, as stage 17 looked at them
+SECOND_RULES = dataclasses.replace(RULES, passed=0.5, reach=5.0)  # the owner's change (D146): the hunter keeps half of what its prey held, and seizes it at 5 R
+SECOND = 10  # replicates 11 to 15 are the second rules' five runs, their seeds 100 above the first's
 GENERATIONS = 400
 KEEP_AT = (200, 250, 300, 350, 400, 500, 600, 700)  # the champion as it stands then is kept too, for the rule on the runs' length
 LENGTHS = {400: (200, 250, 300, 350, 400), 800: (400, 500, 600, 700, 800)}  # what the rule chooses among when the pilot has run so long (plan §4; amendment A1)
 WORKS = 0.194  # a light-eaters' run works from here: half of the way from the start cell (0.068) to the alarm (0.319)
 HUNTER_WORKS, LIVING = 0.124, 0.5  # Part II (amendment A2): a hunters' run works from twice what lying still earns (0.062), and makes a living when half its lives last
-EASE = 200  # a hunters' search: the light-eaters' nose for it grows from nothing to its full over these generations, and the champion comes after them
+HUNTER_WORKS_2 = float("nan")  # under the second rules (amendment A3): set there
+EASE = 200  # a hunters' search under the first rules: the light-eaters' nose for it grows from nothing to its full over these generations, and the champion comes after them
 SETTLED = 0.005  # a champion has settled when it validates within this of its run's final one
 FINISHED_STEP, NEW_STEP = 0.02, stage10b.KEEPER_STEP  # stage 10b's two steps: 0.02 of a gene's range for a finished part, 0.3 for a new one
 DEFAULT_OUT = Path("docs/data/stage18")
@@ -74,11 +77,21 @@ def parts_of(arm: str) -> Tuple[str, str, str]:
     return side, "forage-" + wiring, stage10b.mode_of("forage-" + wiring)
 
 
+def second(replicate: int) -> bool:
+    """Whether a run is one of the second rules'."""
+    return replicate > SECOND
+
+
+def rules_of(replicate: int) -> pool.Rules:
+    return SECOND_RULES if second(replicate) else RULES
+
+
 def seed_for(arm: str, replicate: int) -> int:
     parts_of(arm)
-    if not 1 <= replicate <= RUNS:
-        raise SystemExit(f"stage 18 has {RUNS} runs an arm")
-    return SEEDS[arm][replicate - 1]
+    r = replicate - SECOND if second(replicate) else replicate
+    if not 1 <= r <= RUNS:
+        raise SystemExit(f"stage 18 has {RUNS} runs an arm under each of its rules: 1 to {RUNS}, and {SECOND + 1} to {SECOND + RUNS}")
+    return SEEDS[arm][r - 1] + (100 if second(replicate) else 0)
 
 
 def run_dir(arm: str, replicate: int) -> Path:
@@ -185,13 +198,13 @@ def evolved_prey(starts: Any, eaters: int, out_root: Path) -> Any:
 def hunter_yardstick_job(job: Mapping[str, Any]) -> Dict[str, Any]:
     """The start hunter, or one that lies still, in one world's validation pools, on the reference."""
     name, cfg, starts = next(v for v in stage10b.validation_worlds("forage-bolted", job["quick"]) if v[0] == job["world"])
-    n, blind = len(starts), job["what"] == HUNTER_YARDSTICKS[2]
-    cells = n * RULES.eaters
-    eaters = stage17_look.light_eaters(stage17_look.champion(stage15.DEFAULT_OUT), np.full(cells, pool.NONE), np.zeros(cells)) if blind else evolved_prey(starts, RULES.eaters, job["out"])
+    n, blind, rules = len(starts), job["what"] == HUNTER_YARDSTICKS[2], rules_of(job["replicate"])
+    cells = n * rules.eaters
+    eaters = stage17_look.light_eaters(stage17_look.champion(stage15.DEFAULT_OUT), np.full(cells, pool.NONE), np.zeros(cells)) if blind else evolved_prey(starts, rules.eaters, job["out"])
     kind = pool.STILL if job["what"] == HUNTER_YARDSTICKS[1] else pool.SMELL
-    r = pool.simulate_pools(cfg, starts, RULES, eaters, stage17_look.hunters(np.full(n * RULES.hunters, kind)), seed=stage10b.VALIDATION_SEED)
+    r = pool.simulate_pools(cfg, starts, rules, eaters, stage17_look.hunters(np.full(n * rules.hunters, kind)), seed=stage10b.VALIDATION_SEED)
     return {"world": name, "what": job["what"], "score": float(r.hunter_fitness.mean()), "lived": float(r.hunter_survived.mean()),
-            "catches_a_day": float((r.catches / (r.ticks / cfg.day_ticks)).mean())}
+            "catches_a_day": float((r.catches / (r.ticks / cfg.day_ticks)).mean()), "light_eaters": float(r.eater_fitness.mean())}
 
 
 def yardstick_job(job: Mapping[str, Any]) -> Dict[str, Any]:
@@ -206,13 +219,17 @@ def yardstick_job(job: Mapping[str, Any]) -> Dict[str, Any]:
             "hunter_lived": float(r.hunter_survived.mean()) if rules.hunters else float("nan")}
 
 
-def yardsticks(out_root: Path, workers: int, quick: bool, side: str = EATERS) -> List[Dict[str, Any]]:
-    hunting = side == HUNTERS
-    out, t0, what, fn = out_root / ("yardsticks-hunters" if hunting else "yardsticks"), time.time(), HUNTER_YARDSTICKS if hunting else YARDSTICKS, hunter_yardstick_job if hunting else yardstick_job
-    manifest = build_manifest(protocol="stage18/yardsticks", settings={"what": list(what), "prey": [[c["arm"], c["seed"]] for c in prey(out_root)["cells"]] if hunting else None, "rules": RULES.__dict__, "light_eater": " ".join(map(str, stage17_look.CHAMPION)),
+def yardsticks(out_root: Path, workers: int, quick: bool, side: str = EATERS, replicate: int = 1) -> List[Dict[str, Any]]:
+    """A side's yardsticks, under the rules of the replicate named."""
+    hunting, rules = side == HUNTERS, rules_of(replicate)
+    if second(replicate) and not hunting:
+        raise SystemExit("the light-eaters' yardsticks under the second rules are not planned yet")
+    out = out_root / (("yardsticks-hunters" if hunting else "yardsticks") + ("-2" if second(replicate) else ""))
+    t0, what, fn = time.time(), HUNTER_YARDSTICKS if hunting else YARDSTICKS, hunter_yardstick_job if hunting else yardstick_job
+    manifest = build_manifest(protocol="stage18/yardsticks", settings={"what": list(what), "prey": [[c["arm"], c["seed"]] for c in prey(out_root)["cells"]] if hunting else None, "rules": rules.__dict__, "light_eater": " ".join(map(str, stage17_look.CHAMPION)),
                                                                        "engine": "the reference (protocell.pool)", "quick": quick}, seeds=[stage10b.VALIDATION_SEED], extra={"out": str(out)})
     with ProcessPoolExecutor(max_workers=max(1, workers)) as ex:
-        rows = list(ex.map(fn, [{"world": w, "what": x, "quick": quick, "out": out_root} for x in what for w in TRAINED]))
+        rows = list(ex.map(fn, [{"world": w, "what": x, "quick": quick, "out": out_root, "replicate": replicate} for x in what for w in TRAINED]))
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "scores.csv", tuple(rows[0]), rows)
     finish_manifest(manifest, wall_seconds=time.time() - t0, workers=workers)
@@ -246,14 +263,15 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
     side, wiring, mode = parts_of(arm)
     worlds, home = [world(w, quick) for w in TRAINED], world("home", quick)
     cma, seed, out = cma_for(quick, generations), seed_for(arm, replicate), out_root / run_dir(arm, replicate)
-    against = Against(SIDES[side], opponents(home, arm, out_root), RULES)
-    ease = 0 if side == EATERS else 1 if quick else EASE
+    rules = rules_of(replicate)
+    against = Against(SIDES[side], opponents(home, arm, out_root), rules)
+    ease = 0 if side == EATERS or second(replicate) else 1 if quick else EASE  # under the second rules hunting pays from the start (amendment A3)
     start, sc, before = start_genome(home, arm), scales(home, arm, cma.sigma0), carry_on(out, cma.generations)
     import numba
 
     manifest = build_manifest(protocol="stage18/run",
                               settings={**{k: v for k, v in home.as_dict().items() if k != "seeker"}, "world": "stage 8's four trained worlds under both harms", "arm": arm, "wiring": wiring,
-                                        "mode": mode, "rules": RULES.__dict__, "searched": side,
+                                        "mode": mode, "rules": rules.__dict__, "searched": side,
                                         "met": "the finished swimmer on the light-eaters' scent" if side == EATERS else [[c["arm"], c["seed"]] for c in prey(out_root)["cells"]],
                                         "genome_length": genome_length(home, mode), "search": "CMA-ES", "cma": cma.as_dict(), "engine": "the compiled pool (protocell/fastpool.py)",
                                         "numba": numba.__version__, "trained": list(TRAINED), "harm": stage10b.HARM, "start": " ".join(map(str, stage17_look.CHAMPION)) if side == EATERS else str(stage10b.REFERENCE),
@@ -270,7 +288,7 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
         def worlds_in(generation: int) -> List[Config]:
             """The four trained worlds; and, while a hunters' search is eased in, what its training meets in them."""
             if ease:
-                mapper.training = dataclasses.replace(against, rules=dataclasses.replace(RULES, nose=stage10b.harm_share(generation, ease)))
+                mapper.training = dataclasses.replace(against, rules=dataclasses.replace(rules, nose=stage10b.harm_share(generation, ease)))
             return worlds
         state = run(home, mode, cma, seed, out, mapper, log=log, stop_after=stop_after, world_for=worlds_in, champion_from=ease + 1, start=start,
                     validation_worlds=stage10b.validation_worlds("forage-bolted", quick), scales=sc, keep_at=KEEP_AT)
@@ -282,18 +300,18 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
     return out
 
 
-def pilot_outcome(out_root: Path, side: str = EATERS) -> Dict[str, Any]:
+def pilot_outcome(out_root: Path, side: str = EATERS, replicate: int = 1) -> Dict[str, Any]:
     """A side's pilot by the plan's rules (§4 and amendment A1 for the light-eaters, amendment A2 for the hunters): which runs work,
     and the length its rule gives. A run cut before its end is read from its checkpoint, and says so; the length is then not
     settled."""
     runs: Dict[str, Any] = {}
-    mark = WORKS if side == EATERS else HUNTER_WORKS
+    mark = WORKS if side == EATERS else HUNTER_WORKS_2 if second(replicate) else HUNTER_WORKS
     for arm in ARMS:
-        if parts_of(arm)[0] != side or (rec := run_record(out_root / run_dir(arm, 1))) is None:
+        if parts_of(arm)[0] != side or (rec := run_record(out_root / run_dir(arm, replicate))) is None:
             continue
-        best, out = rec["champion"], out_root / run_dir(arm, 1)
+        best, out = rec["champion"], out_root / run_dir(arm, replicate)
         at = {g: float(json.loads((out / f"champion-at-{g}.json").read_text())["validation_fitness"]) for g in KEEP_AT if (out / f"champion-at-{g}.json").exists()}
-        runs[arm] = {"seed": seed_for(arm, 1), "complete": rec["complete"], "generations": rec["reached"], "champion_generation": int(best["generation"]),
+        runs[arm] = {"seed": seed_for(arm, replicate), "complete": rec["complete"], "generations": rec["reached"], "champion_generation": int(best["generation"]),
                      "validation": float(best["validation_fitness"]), "survival": float(best["validation_survival"]), "works": float(best["validation_fitness"]) >= mark, "champion_at": at,
                      "by_world": {r["world"]: float(r["validation_fitness"]) for r in rec["worlds"] if int(r["generation"]) == int(best["generation"]) and int(r["rank"]) == int(best["rank"])},
                      "median_by_50": {int(r["generation"]): float(r["median_fitness"]) for r in rec["history"] if int(r["generation"]) == 1 or int(r["generation"]) % 50 == 0},
@@ -305,7 +323,7 @@ def pilot_outcome(out_root: Path, side: str = EATERS) -> Dict[str, Any]:
     last = max(ran) if ran else 0
     settled = [g for g in LENGTHS.get(last, KEEP_AT) if g < last and whole and all(r["champion_at"].get(g, -1.0) >= r["validation"] - SETTLED for r in runs.values())]
     out_ = {"runs": runs, "works": [a for a, r in runs.items() if r["works"]], "length": None if not whole else (settled + [last])[0]}
-    (out_root / ("pilot-summary.json" if side == EATERS else "pilot-summary-hunters.json")).write_text(json.dumps(out_, indent=1) + "\n")
+    (out_root / (("pilot-summary" if side == EATERS else "pilot-summary-hunters") + ("-2" if second(replicate) else "") + ".json")).write_text(json.dumps(out_, indent=1) + "\n")
     for a, r in runs.items():
         print(f"{a}: champion of generation {r['champion_generation']} validates at {r['validation']:.3f} ({'works' if r['works'] else 'DOES NOT WORK'}; the mark is {mark}), {r['survival']:.0%} live; "
               + ", ".join(f"{w} {v:.3f}" for w, v in r["by_world"].items()) + "; as it stood: " + ", ".join(f"{g}: {v:.3f}" for g, v in r["champion_at"].items()) + f"; {r['hours']:.2f} h"
@@ -317,7 +335,7 @@ def pilot_outcome(out_root: Path, side: str = EATERS) -> Dict[str, Any]:
 def status(out_root: Path) -> List[Dict[str, Any]]:
     rows = []
     for arm in ARMS:
-        for r in range(1, RUNS + 1):
+        for r in [*range(1, RUNS + 1), *range(SECOND + 1, SECOND + RUNS + 1)]:
             rec = run_record(out_root / run_dir(arm, r))
             rows.append({"arm": arm, "seed": seed_for(arm, r), "generation": None if rec is None else rec["reached"], "done": rec is not None and rec["complete"],
                          "validation_fitness": None if rec is None else rec["champion"].get("validation_fitness")})
@@ -343,9 +361,9 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
     if args.part == "yardsticks":
-        return yardsticks(args.out, args.workers, args.quick, args.side)
+        return yardsticks(args.out, args.workers, args.quick, args.side, args.replicate[0])
     if args.part == "pilot-read":
-        return pilot_outcome(args.out, args.side)
+        return pilot_outcome(args.out, args.side, args.replicate[0])
     if args.part == "prey":
         return choose_prey(args.out)
     if args.part == "status":
