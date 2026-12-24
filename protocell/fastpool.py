@@ -197,7 +197,7 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
                 px, py = px * pull, py * pull
             state[a, Q_X], state[a, Q_Y] = px, py
             state[a, Q_SWUM] = math.sqrt((px - x0) * (px - x0) + (py - y0) * (py - y0)) / top
-            state[a, Q_HEADING] = (heading + (omega_max * beats * sin_alpha[g]) * pushed[a]) + turn[k, a]
+            state[a, Q_HEADING] = (heading + omega_max * beats * sin_alpha[g]) + turn[k, a]
             beaten[a] = beats / nf
         # the light feeds and harms the light-eaters; the hunters eat those they touch
         for j in range(h):
@@ -492,7 +492,7 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
                 px, py = px * (clamp_radius / r), py * (clamp_radius / r)
             state[a, Q_X], state[a, Q_Y] = px, py
             state[a, Q_SWUM] = math.sqrt((px - x0) * (px - x0) + (py - y0) * (py - y0)) / top
-            state[a, Q_HEADING] = state[a, Q_HEADING] + omega_max * beats * sin_alpha[g] * pushed[a] + turn[k, a]
+            state[a, Q_HEADING] = state[a, Q_HEADING] + omega_max * beats * sin_alpha[g] + turn[k, a]
             beaten[a] = beats / WALL
         # the light feeds and harms the light-eaters; the hunters eat those they touch
         for j in range(h):

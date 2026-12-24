@@ -48,7 +48,7 @@ class Rules:
     hunter_start: float = 0.5
     nose: float = 1.0  # how strongly the light-eaters smell the hunters, as a share: a search may ease it in (docs/prereg/stage18.md §13)
     # What a hunter may have of its own. As these stand it has nothing: it is its prey's twin but for its food.
-    sprint: float = 1.0  # it holds a throttle: its cilia's strength times anything from 0 to this, swimming's cost times the square; at 1 it has none
+    sprint: float = 1.0  # it holds a throttle, a push along the way it is swimming, as a tail gives: that way times anything from 0 to this, its spin as it was, swimming's cost times the square; at 1 it has none
     stir: float = 0.0  # its other sense is the water its prey stir, not the light: one at top speed is worth this much at no distance; at 0 it has no such sense
     stir_range: float = 300.0  # and that much less with distance, as scent is
     told_scent: bool = False  # its keeper is told how strong its prey's scent is (x / (1 + x)), where a light-eater's is told its harm
@@ -185,7 +185,7 @@ class Forager(PoolCell):
         return drive + keeper.valve_other(self.output[:, self.params.valve2])[:, None] * self.other_reading
 
     def throttle(self, most: float) -> np.ndarray:
-        """What its keeper sets its cilia's strength to, as it stood after the tick before, like the valves."""
+        """What its keeper multiplies its way by, as it stood after the tick before, like the valves."""
         return keeper.throttle(self.output[:, self.params.valve + keeper.THROTTLE], most)
 
     def hunt(self, scent: np.ndarray, light: np.ndarray, tick: int) -> np.ndarray:
@@ -346,7 +346,7 @@ def simulate_pools(cfg: Config, starts: Starts, rules: Rules, make_eaters: Calla
             push = hunters.throttle(rules.sprint) if rules.sprint != 1.0 else np.ones(W * h)
             hbeats = hunters.hunt(prey_scent + hn, hother + (hnose.at(t) if hnose is not None else hn), t)
             hv, homega = cilia_motion(cfg, hbeats, hheading, hunters.alpha)
-            hv, homega = hv * push[:, None], homega * push
+            hv = hv * push[:, None]
             hnew, hhnew = move(cfg, hpos, hheading, hv, homega, hmotion.at(t) if hmotion is not None else None)
             hpos, hheading = np.where(hon[:, None], hnew, hpos), np.where(hon, hhnew, hheading)
             gap = pos.reshape(W, n, 1, 2) - hpos.reshape(W, 1, h, 2)

@@ -257,7 +257,7 @@ def valve_other(m: np.ndarray) -> np.ndarray:
 
 
 def throttle(m: np.ndarray, most: float) -> np.ndarray:
-    """A hunter's hold on its own speed, for a neuron's output ``m``: what its cilia's strength is multiplied by, anything from
+    """A hunter's hold on its own speed, for a neuron's output ``m``: what the way it makes is multiplied by, anything from
     nothing (m at a quarter or less) through 1 (a half, where a silent neuron stands) to ``most`` (three-quarters or more)."""
     return np.minimum(np.maximum(4.0 * m - 1.0, 0.0), 1.0) + (most - 1.0) * np.minimum(np.maximum(4.0 * m - 2.0, 0.0), 1.0)
 

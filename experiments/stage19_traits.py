@@ -69,16 +69,10 @@ def held(u: float, most: float) -> Dict[str, Any]:
 
 
 FEELS = {"stir": 10.0}  # as strong as scent, and as far
+# Tried first: a throttle on the cilia's whole strength, which spins the body faster too. Held at twice, today's hunter then catches
+# nothing: its steering is made for its own spin. So the throttle is a push along the way it swims (``Rules.sprint``).
 ADDED, INSTEAD = {"bias": {OTHER: 5.0}}, {"bias": {OTHER: 5.0, FOOD: logit(0.75)}}
 DIAL = {"sprint": 2.0, "told_scent": True}
-
-
-def both(*hands: Mapping[str, Any]) -> Dict[str, Any]:
-    out: Dict[str, Dict[int, float]] = {"bias": {}, "scent": {}}
-    for h in hands:
-        for k, v in h.items():
-            out[k].update(v)
-    return out
 
 
 #: (group, setting, what the rules give it, how its keeper is set)
@@ -98,10 +92,10 @@ SETTINGS: Tuple[Tuple[str, str, Dict[str, Any], Dict[str, Any]], ...] = (
     ("a fainter scent", "0.3 as strong", {"nose": 0.3}, {}),
     ("a bigger body", "twice the reserve at today's costs", {"store": 2.0}, {}),
     ("a bigger body", "twice as wide: 8 times the reserve, 4.8 times the costs", {"girth": 2.0, "store": 8.0, "upkeep": 4.8, "reach": 6.0}, {}),
-    ("in pairs", "the dial (half, twice) and movement", {**DIAL, **FEELS}, both(dial(0.5, 2.0, 2.0), ADDED)),
     ("in pairs", "the dial (half, twice) and 0.7 of the scent", {**DIAL, "nose": 0.7}, dial(0.5, 2.0, 2.0)),
-    ("in pairs", "movement and 0.7 of the scent", {**FEELS, "nose": 0.7}, ADDED),
-    ("in pairs", "all three", {**DIAL, **FEELS, "nose": 0.7}, both(dial(0.5, 2.0, 2.0), ADDED)),
+    ("in pairs", "the dial (half, twice) and twice the reserve", {**DIAL, "store": 2.0}, dial(0.5, 2.0, 2.0)),
+    ("in pairs", "0.7 of the scent and twice the reserve", {"nose": 0.7, "store": 2.0}, {}),
+    ("in pairs", "all three", {**DIAL, "nose": 0.7, "store": 2.0}, dial(0.5, 2.0, 2.0)),
 )
 
 
