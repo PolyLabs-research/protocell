@@ -5766,8 +5766,8 @@ currently 'sense'?"
      and a switch cannot.
    - **The sense of movement ruins today's hunter:** what its prey stir comes and goes with their every stroke, and its swimmer
      was made for a steady light. That says it needs a brain to use it, not that it is worth nothing.
-   - **The rules of D146 are still needed:** at 1.5 times under the first rules no hunter lives, nor with either rule alone but for one
-     life in seventeen.
+   - **The rules of D146 are still needed:** at 1.5 times under the first rules no hunter lives, nor with either rule alone but for
+     three lives of 48 with the bigger meal.
    - **A fifth characteristic, a swimmer of its own,** needs evolution to try. The grown arm of the pilot now running is its first test.
 6. **A dead end on the way:** the dial first worked on the cilia's whole strength, which spins the body faster too. Held at twice,
    today's hunter then caught nothing: its steering is made for its own spin. The dial is now a push along the way it swims.
