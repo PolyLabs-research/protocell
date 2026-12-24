@@ -46,6 +46,7 @@ from protocell.config import Config
 from protocell.manifest import build_manifest, finish_manifest, write_manifest
 from protocell.poolsearch import Against, PoolMapper
 from protocell.tables import write_csv
+from protocell.world import sample_starts
 
 TRAINED = stage10b.TRAINED
 EATERS, HUNTERS = "eaters", "hunters"
@@ -61,7 +62,8 @@ KEEP_AT = (200, 250, 300, 350, 400, 500, 600, 700)  # the champion as it stands 
 LENGTHS = {400: (200, 250, 300, 350, 400), 800: (400, 500, 600, 700, 800)}  # what the rule chooses among when the pilot has run so long (plan §4; amendment A1)
 WORKS = 0.194  # a light-eaters' run works from here: half of the way from the start cell (0.068) to the alarm (0.319)
 HUNTER_WORKS, LIVING = 0.124, 0.5  # Part II (amendment A2): a hunters' run works from twice what lying still earns (0.062), and makes a living when half its lives last
-HUNTER_WORKS_2 = float("nan")  # under the second rules (amendment A3): set there
+FIRST_STEPS_2 = {"hunters-bolted": 0.02, "hunters-grown": 0.01}  # the second rules' hunters (amendment A3): every gene's first step, the largest that keeps the start hunter's skill
+VALIDATION_EACH_2 = 36  # and their champions are chosen on as many pools a world: a hunter's score swings by 0.17 from pool to pool
 EASE = 200  # a hunters' search under the first rules: the light-eaters' nose for it grows from nothing to its full over these generations, and the champion comes after them
 SETTLED = 0.005  # a champion has settled when it validates within this of its run's final one
 FINISHED_STEP, NEW_STEP = 0.02, stage10b.KEEPER_STEP  # stage 10b's two steps: 0.02 of a gene's range for a finished part, 0.3 for a new one
@@ -112,11 +114,13 @@ def start_genome(cfg: Config, arm: str) -> np.ndarray:
     return keeper.forager(cfg, mode, stage10b.reference_genome(), stage17_look.champion(stage15.DEFAULT_OUT) if side == EATERS else None)
 
 
-def scales(cfg: Config, arm: str, sigma0: float) -> np.ndarray:
+def scales(cfg: Config, arm: str, sigma0: float, replicate: int = 1) -> np.ndarray:
     """Each gene's first step as a multiple of ``sigma0``: ``FINISHED_STEP`` for the seeker's and, in a light-eater, for the
-    genes of stage 15's keeper; ``NEW_STEP`` for the rest."""
+    genes of stage 15's keeper; ``NEW_STEP`` for the rest. The second rules' hunters take ``FIRST_STEPS_2`` in every gene."""
     side, _, mode = parts_of(arm)
     lay, k, f, s = keeper.layout(cfg, mode), keeper.KEEPER, keeper.FORAGER, keeper.FORAGER_SIGNALS
+    if second(replicate) and side == HUNTERS:
+        return np.full(lay.length, FIRST_STEPS_2[arm] / sigma0)
     out = np.full(lay.length, NEW_STEP / sigma0)
     if "seeker" in lay.blocks:
         out[lay.blocks["seeker"]] = FINISHED_STEP / sigma0
@@ -129,6 +133,14 @@ def scales(cfg: Config, arm: str, sigma0: float) -> np.ndarray:
         block[old] = FINISHED_STEP / sigma0
         out[lay.blocks["forager"]] = block
     return out
+
+
+def validation_worlds(arm: str, replicate: int, quick: bool) -> List[Tuple[str, Config, Any]]:
+    """The pools a run's champion is chosen on: stage 10b's twelve a world, and for the second rules' hunters the first 36 of the
+    same draw."""
+    if quick or not second(replicate) or parts_of(arm)[0] == EATERS:
+        return stage10b.validation_worlds("forage-bolted", quick)
+    return [(w, world(w, quick), sample_starts(world(w, quick), "cave", VALIDATION_EACH_2, stage10b.VALIDATION_SEED)) for w in TRAINED]
 
 
 def opponents(cfg: Config, arm: str, out_root: Path) -> Params:
@@ -266,7 +278,8 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
     rules = rules_of(replicate)
     against = Against(SIDES[side], opponents(home, arm, out_root), rules)
     ease = 0 if side == EATERS or second(replicate) else 1 if quick else EASE  # under the second rules hunting pays from the start (amendment A3)
-    start, sc, before = start_genome(home, arm), scales(home, arm, cma.sigma0), carry_on(out, cma.generations)
+    start, sc, before = start_genome(home, arm), scales(home, arm, cma.sigma0, replicate), carry_on(out, cma.generations)
+    judged = validation_worlds(arm, replicate, quick)
     import numba
 
     manifest = build_manifest(protocol="stage18/run",
@@ -275,7 +288,7 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
                                         "met": "the finished swimmer on the light-eaters' scent" if side == EATERS else [[c["arm"], c["seed"]] for c in prey(out_root)["cells"]],
                                         "genome_length": genome_length(home, mode), "search": "CMA-ES", "cma": cma.as_dict(), "engine": "the compiled pool (protocell/fastpool.py)",
                                         "numba": numba.__version__, "trained": list(TRAINED), "harm": stage10b.HARM, "start": " ".join(map(str, stage17_look.CHAMPION)) if side == EATERS else str(stage10b.REFERENCE),
-                                        "finished_step": FINISHED_STEP, "new_step": NEW_STEP, "validation_each": 2 if quick else stage10b.VALIDATION_EACH, "carried_on_from": before, "ease_generations": ease, "champion_from": ease + 1, "quick": quick},
+                                        "finished_step": FINISHED_STEP, "new_step": NEW_STEP, "first_steps": sorted({round(float(x) * cma.sigma0, 6) for x in sc}), "validation_each": len(judged[0][2]), "carried_on_from": before, "ease_generations": ease, "champion_from": ease + 1, "quick": quick},
                               seeds=[seed], extra={"out": str(out)})
     t0 = time.time()
 
@@ -291,7 +304,7 @@ def run_phase(arm: str, replicate: int, out_root: Path, workers: int, quick: boo
                 mapper.training = dataclasses.replace(against, rules=dataclasses.replace(rules, nose=stage10b.harm_share(generation, ease)))
             return worlds
         state = run(home, mode, cma, seed, out, mapper, log=log, stop_after=stop_after, world_for=worlds_in, champion_from=ease + 1, start=start,
-                    validation_worlds=stage10b.validation_worlds("forage-bolted", quick), scales=sc, keep_at=KEEP_AT)
+                    validation_worlds=judged, scales=sc, keep_at=KEEP_AT)
     if state["next_generation"] >= cma.generations:
         finish_manifest(manifest, wall_seconds=time.time() - t0, generations=cma.generations, workers=workers)
         write_manifest(out / "manifest.json", manifest)
@@ -305,18 +318,18 @@ def pilot_outcome(out_root: Path, side: str = EATERS, replicate: int = 1) -> Dic
     and the length its rule gives. A run cut before its end is read from its checkpoint, and says so; the length is then not
     settled."""
     runs: Dict[str, Any] = {}
-    mark = WORKS if side == EATERS else HUNTER_WORKS_2 if second(replicate) else HUNTER_WORKS
+    mark = WORKS if side == EATERS else None if second(replicate) else HUNTER_WORKS  # the second rules' hunters are judged on pools of their own (experiments/stage18_look.py)
     for arm in ARMS:
         if parts_of(arm)[0] != side or (rec := run_record(out_root / run_dir(arm, replicate))) is None:
             continue
         best, out = rec["champion"], out_root / run_dir(arm, replicate)
         at = {g: float(json.loads((out / f"champion-at-{g}.json").read_text())["validation_fitness"]) for g in KEEP_AT if (out / f"champion-at-{g}.json").exists()}
         runs[arm] = {"seed": seed_for(arm, replicate), "complete": rec["complete"], "generations": rec["reached"], "champion_generation": int(best["generation"]),
-                     "validation": float(best["validation_fitness"]), "survival": float(best["validation_survival"]), "works": float(best["validation_fitness"]) >= mark, "champion_at": at,
+                     "validation": float(best["validation_fitness"]), "survival": float(best["validation_survival"]), "works": None if mark is None else float(best["validation_fitness"]) >= mark, "champion_at": at,
                      "by_world": {r["world"]: float(r["validation_fitness"]) for r in rec["worlds"] if int(r["generation"]) == int(best["generation"]) and int(r["rank"]) == int(best["rank"])},
                      "median_by_50": {int(r["generation"]): float(r["median_fitness"]) for r in rec["history"] if int(r["generation"]) == 1 or int(r["generation"]) % 50 == 0},
                      "hours": sum(float(r["seconds"]) for r in rec["history"]) / 3600}
-        if side == HUNTERS:
+        if side == HUNTERS and mark is not None:
             runs[arm]["makes_a_living"] = runs[arm]["survival"] >= LIVING
     ran = {r["generations"] for r in runs.values()}
     whole = len(runs) == 2 and all(r["complete"] for r in runs.values()) and len(ran) == 1
@@ -325,7 +338,7 @@ def pilot_outcome(out_root: Path, side: str = EATERS, replicate: int = 1) -> Dic
     out_ = {"runs": runs, "works": [a for a, r in runs.items() if r["works"]], "length": None if not whole else (settled + [last])[0]}
     (out_root / (("pilot-summary" if side == EATERS else "pilot-summary-hunters") + ("-2" if second(replicate) else "") + ".json")).write_text(json.dumps(out_, indent=1) + "\n")
     for a, r in runs.items():
-        print(f"{a}: champion of generation {r['champion_generation']} validates at {r['validation']:.3f} ({'works' if r['works'] else 'DOES NOT WORK'}; the mark is {mark}), {r['survival']:.0%} live; "
+        print(f"{a}: champion of generation {r['champion_generation']} validates at {r['validation']:.3f} ({'judged on pools of its own' if mark is None else ('works' if r['works'] else 'DOES NOT WORK') + f'; the mark is {mark}'}), {r['survival']:.0%} live; "
               + ", ".join(f"{w} {v:.3f}" for w, v in r["by_world"].items()) + "; as it stood: " + ", ".join(f"{g}: {v:.3f}" for g, v in r["champion_at"].items()) + f"; {r['hours']:.2f} h"
               + ("" if r["complete"] else f"; CUT at generation {r['generations']}"), flush=True)
     print(f"every run's length: {out_['length']} generations")

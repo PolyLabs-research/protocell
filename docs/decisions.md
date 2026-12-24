@@ -5705,3 +5705,23 @@ free; its data was committed unread (`e948cdd`). The outcome in full: its §13.
 
 **Impact:** this entry; `docs/prereg/stage18.md` §13; `docs/data/stage18/run/`, `docs/data/stage18/pilot-summary-hunters.json`,
 `docs/data/stage18/pilot-look/hunters.json`, `docs/data/stage18/levers/`; `docs/chapter4.md`.
+
+## D146 — The owner's word: two rules changed, and the hunters' pilot again
+
+**Date:** 2026-12-24  
+**Why:** D145, item 4, put two ways on. The answer: "1".
+1. **The pool's second rules:** a hunter gains half of what its prey held, not a tenth, and seizes prey at 5 R, not 2. Everything
+   made under the first rules stands as it is, and the second rules' runs have numbers of their own.
+2. **The hunters' pilot again under them:** `docs/prereg/stage18.md` §14 (amendment A3), its marks and five predictions written before
+   it runs.
+3. **A correction to how D145 was reached:** the first hunters' pilot searched badly. Its first steps for the keeper were 0.3 of
+   range, which takes a working hunter's skill away; found now by a probe of the first step. Under the first rules small steps
+   give no living hunter either, so D145's conclusion stands, but on that and on the arithmetic of a meal more than on those two
+   runs.
+4. **So the search changes too:** first steps of 0.02 (bolted) and 0.01 (grown) by one rule for both; no easing in; champions
+   chosen on three times as many pools; and the pilot judged on 100 pools nothing else has used, since a hunter's score swings
+   widely from pool to pool.
+5. **The terms are the pilots' so far:** at most $1.96 a pod and $4.40 for the whole launch. I now expect $2 to $3.50.
+
+**Impact:** this entry; `docs/prereg/stage18.md` §14; `experiments/stage18.py`, `experiments/stage18_look.py`;
+`docs/data/stage18/yardsticks-hunters-2/`, `docs/data/stage18/step-probe/`.

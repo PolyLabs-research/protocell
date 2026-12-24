@@ -245,3 +245,64 @@ grown one at 0.064, where lying still earns 0.062; no life of either lasts. In t
 One of five holds. The speed I counted on was never found: while the prey's nose was being eased in, both searches stayed close
 to what the start hunter earns at each step, and once it was at its full there was no slope left to climb. By this
 amendment's rule the light-eaters have won under these rules.
+
+## 14. Amendment A3 (2026-12-24, D146; written before any run of it): the pool's second rules, and the hunters' pilot again
+
+**The second rules** (the owner's word, "1", to the choice put in D145). As stage 17's, but for two things: a hunter gains
+**half** of what its prey held, not a tenth; and it seizes prey at **5 R** between centres, not 2. Results under them carry
+their own runs (`Rules(passed=0.5, reach=5)`; replicates 11 to 15, seeds 100 above the first rules').
+
+**What was measured before this was written:**
+
+| under the second rules, on the validation pools | the hunter's score | its lives that last | catches a day | the light-eaters' score |
+|---|---|---|---|---|
+| the start hunter, among the two evolved light-eaters | 0.164 | 10% | 5.8 | 0.255 |
+| lying still among them | 0.065 | 0% | 0 | 0.521 |
+| the start hunter, among light-eaters that cannot smell it | 0.972 | 100% | 144 | 0.034 |
+
+On three times as many pools the start hunter earns 0.209, and 14% of its lives last.
+
+**A fault in A2's search, found now.** The keeper's genes took first steps of 0.3 of their range, stage 10b's step for parts that
+are new. But the start hunter is a whole hunter already, and a step that size takes its skill away. Around it, 95 samples at
+each first step, on sixteen starts (`docs/data/stage18/step-probe/`), the middle sample's score:
+
+| first step | 0.005 | 0.01 | 0.02 | 0.05 | 0.1 | 0.2 | 0.3 |
+|---|---|---|---|---|---|---|---|
+| second rules, bolted | 0.206 | 0.202 | 0.171 | 0.092 | 0.062 | 0.062 | 0.074 |
+| second rules, grown (the swimmer's genes at 0.02 from there on) | 0.204 | 0.182 | 0.120 | 0.081 | 0.080 | 0.064 | |
+
+So A2's searches began among hunters worse than the one they were given. **What that does to D145:** under the first rules small
+steps give no hunter that lives either (the best of 95 scores 0.076 to 0.084 at steps of 0.01 and 0.02, no life of theirs
+lasts), and the arithmetic of a meal is what it was. That the light-eaters won under the first rules rests on this now, more
+than on A2's searches.
+
+**What changes in the hunters' search, and only this:**
+
+1. **The first step** of every gene is the largest at which the middle sample keeps at least 0.8 of what the start hunter earns
+   on average (0.8 of 0.2): **0.02** for the bolted arm, **0.01** for the grown one.
+2. **No easing in:** under the second rules hunting pays from the start, 0.164 to 0.209 against 0.065 for lying still.
+3. **The champion is chosen on 36 pools a world,** not 12. A hunter's score swings by 0.17 from pool to pool, so the best of 160
+   candidates on 48 pools would look some 0.07 better than it is; on 144, about 0.04.
+
+Everything else is A2's: run 1 of each arm (`hunters-bolted` 18131, `hunters-grown` 18141), 400 generations of 96 cells on 8
+starts, the same two light-eaters as prey, the start hunter to begin from.
+
+**How it is read** (`experiments/stage18_look.py`, written now): on the reference, on **100 pools that no search or choice has
+used** (pools 1 to 25 of each world), beside the start hunter on the same pools, paired, with 95% bootstrap intervals.
+
+- **A hunter works** if it beats the start hunter, the interval above 0.
+- **It makes a living** if at least half of its lives last.
+- **Then:** if one makes a living, the light-eaters are to be evolved anew under the second rules, against it or against the start
+  hunter, in place of Part I's repeats; the terms go to the owner. If one works and none makes a living, carrying on is put to the
+  owner. If none works, the contest stays the light-eaters' and is put to the owner as it stands.
+
+**Predictions** (mine):
+
+1. **Both work.**
+2. **At least one makes a living.**
+3. **The bolted one is ahead of the grown one,** the interval clear of 0, as in every pilot so far.
+4. **The grown one is the faster:** within 400 R of its prey it makes at least 1.1 times the bolted one's way a tick.
+5. **The light-eaters still have a life:** against the better of the two they score at least 0.20.
+
+**Terms:** the first hunters' pilot's: at most $1.96 a pod and $4.40 for the whole launch; $2 to $3.50 expected, more if the hunters
+come to live long. A run cut by its deadline is read as it stands and said to be cut.

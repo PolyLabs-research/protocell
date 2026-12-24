@@ -9,7 +9,7 @@ import protocell  # noqa: F401
 import numpy as np
 import pytest
 
-from experiments import stage10b, stage15, stage17_look, stage18
+from experiments import stage10b, stage15, stage17_look, stage18, stage18_look
 from protocell import cell, keeper, pool
 from protocell.world import sample_starts
 
@@ -56,6 +56,15 @@ def test_the_second_rules_have_runs_of_their_own() -> None:
     for r in (0, 6, 10, 16):
         with pytest.raises(SystemExit):
             stage18.seed_for("hunters-bolted", r)
+
+
+def test_the_second_rules_hunters_start_gently_and_are_chosen_on_more_pools() -> None:
+    cfg = stage18.world("home", False)
+    for arm, step in (("hunters-bolted", 0.02), ("hunters-grown", 0.01)):
+        assert np.allclose(stage18.scales(cfg, arm, 0.02, 11) * 0.02, step) and not np.allclose(stage18.scales(cfg, arm, 0.02, 1) * 0.02, step)
+    few, many = stage18.validation_worlds("hunters-grown", 1, False), stage18.validation_worlds("hunters-grown", 11, False)
+    assert [len(v[2]) for v in few] == [12] * 4 and [len(v[2]) for v in many] == [36] * 4 and [len(v[2]) for v in stage18.validation_worlds("eaters-grown", 11, False)] == [12] * 4
+    assert all(np.array_equal(a[2].pos, b[2].pos[:12]) and np.array_equal(a[2].phase, b[2].phase[:12]) for a, b in zip(few, many))  # the twelve there were, and more
 
 
 def test_the_training_is_eased_in_and_the_validation_is_not() -> None:
@@ -160,6 +169,11 @@ def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     again = json.loads((tmp_path / "run" / "hunters-bolted-18131" / "manifest.json").read_text())["settings"]
     assert again["rules"]["passed"] == 0.5 and again["rules"]["reach"] == 5.0 and again["ease_generations"] == 0
     assert set(stage18.pilot_outcome(tmp_path, "hunters", 11)["runs"]) == {"hunters-bolted"} and (tmp_path / "pilot-summary-hunters-2.json").exists()
+    stage18.run_phase("hunters-grown", 11, tmp_path, 1, True)
+    stage18_look.live(tmp_path / "look", 11, 1, True, tmp_path)
+    judged = stage18_look.read(tmp_path / "look", True)
+    assert set(judged["cells"]) == {"the start hunter", "hunters-bolted", "hunters-grown"} and [p["number"] for p in judged["predictions"]] == [1, 2, 3, 4, 5]
+    assert judged["cells"]["the start hunter"]["less_start"]["mean"] == 0.0 and not judged["cells"]["the start hunter"]["works"]
     marks = stage18.yardsticks(tmp_path, 1, True, "hunters", 11)
     assert (tmp_path / "yardsticks-hunters-2" / "manifest.json").exists()
     marks = stage18.yardsticks(tmp_path, 1, True, "hunters")
@@ -170,5 +184,5 @@ def test_the_two_sides_run_one_after_the_other(tmp_path) -> None:
     assert m["ease_generations"] == 1 and json.loads((tmp_path / "run" / "eaters-bolted-18011" / "manifest.json").read_text())["settings"]["ease_generations"] == 0
     assert m["met"] == [["eaters-bolted", 18011], ["eaters-grown", 18021]] and m["searched"] == "hunters" and m["genome_length"] == 50 and m["rules"]["eaters"] == 10
     done = {(r["arm"], r["seed"]) for r in stage18.status(tmp_path) if r["done"]}
-    assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031), ("hunters-grown", 18041), ("hunters-bolted", 18131)}
+    assert done == {("eaters-bolted", 18011), ("eaters-grown", 18021), ("hunters-bolted", 18031), ("hunters-grown", 18041), ("hunters-bolted", 18131), ("hunters-grown", 18141)}
     assert stage10b.TRAINED == stage18.TRAINED
