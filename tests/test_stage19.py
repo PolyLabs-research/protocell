@@ -9,7 +9,7 @@ import protocell  # noqa: F401
 import numpy as np
 import pytest
 
-from experiments import stage18, stage19, stage19_look
+from experiments import stage18, stage19, stage19_after, stage19_look
 from protocell import cell, fastpool, keeper, pool
 from protocell.world import sample_starts
 
@@ -103,6 +103,13 @@ def test_the_stage_runs_end_to_end(tmp_path, monkeypatch) -> None:
     told = stage19_look.read(root, True)
     assert set(told["hunters"]) == set(stage19_look.WHO) and told["hunters"][stage19_look.BEGAN]["less_began"]["mean"] == 0.0 and [p["number"] for p in told["predictions"]] == list(range(1, 8))
     assert all(abs(x - 1.0) < 1e-12 or x == 0.0 for who in (stage19_look.BEGAN, "twin-grown") for x in told["hunters"][who]["dial"])  # a hunter without a dial, or with one at rest
+    for part in ("motion", "held"):
+        stage19_after.go(part, root, 1, True)
+    after = stage19_after.told_motion(json.loads((root / "after" / "motion" / "motion.json").read_text()), stage19_look.BEGAN)
+    assert 0.0 < after["headway"] <= after["way"] <= 10.0 and after["cost"] > 1.0 and after["outputs"]["dial"] == {"mean": 0.5, "spread": 0.0}  # its keeper is silent
+    if (stage18.DEFAULT_OUT / stage18.run_dir("eaters-grown", 11) / "champion.json").exists():
+        stage19_after.go("meets", root, 1, True)
+        assert set(stage19_after.read(root, True)["held"]["dial-grown"]) == set(stage19_after.HELD)
 
 
 def test_the_parts_are_swapped_whole_and_the_marks_mean_what_they_say(tmp_path, monkeypatch) -> None:
@@ -129,3 +136,14 @@ def test_the_parts_are_swapped_whole_and_the_marks_mean_what_they_say(tmp_path, 
     assert marks(0.9, 0.4, 0.5, 0.6, 0.7, 0.1) == (True, True)
     assert marks(0.9, 0.4, 0.5, 0.45, 0.7, 0.1) == (False, True)  # the grown one's keeper is better on both swimmers: it fits neither in particular
     assert marks(0.75, 0.4, 0.5, 0.6, 0.7, 0.1) == (True, False)  # less than the parts added up
+
+
+def test_a_held_neuron_says_one_thing_and_the_rest_are_as_they_were() -> None:
+    cfg, rng = stage19.world("home", True), np.random.default_rng(5)
+    g = stage19.start_genome(cfg, "dial-grown") + 0.2 * rng.standard_normal(185)
+    outputs = {"food": {"mean": 0.62}, "dial": {"mean": 0.71}, "other": {"mean": 0.35}}
+    a, b = (cell.decode(cfg, stage19.MODE, x[None]) for x in (g, stage19_after.held(cfg, g, outputs, ("dial",))))
+    k = a.valve + keeper.THROTTLE
+    assert not b.W[0, k].any() and not b.body[0, k].any() and b.nose[0, k] == 0.0 and abs(1.0 / (1.0 + np.exp(-b.bias[0, k])) - 0.71) < 1e-12
+    rest = np.arange(a.W.shape[1]) != k
+    assert np.array_equal(a.W[0, rest], b.W[0, rest]) and np.array_equal(a.bias[0, rest], b.bias[0, rest]) and np.array_equal(a.body[0, rest], b.body[0, rest]) and np.array_equal(a.nose[0, rest], b.nose[0, rest])
