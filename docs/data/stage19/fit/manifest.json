@@ -1,0 +1,63 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-s19/experiments/stage19_look.py --part fit --workers 2",
+ "created_at": "2026-12-25T17:38:33+00:00",
+ "git": {
+  "branch": "stage19",
+  "dirty": false,
+  "sha": "f5069dc5cbddd802f7aa23844c687213114710a5"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage19/fit",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage19/fit",
+ "seeds": [
+  1902
+ ],
+ "settings": {
+  "each": 100,
+  "engine": "the compiled pool (protocell/fastpool.py)",
+  "quick": false,
+  "rules": {
+   "eaters": 10,
+   "girth": 1.0,
+   "hunter_start": 0.5,
+   "hunters": 1,
+   "nose": 1.0,
+   "passed": 0.5,
+   "reach": 5.0,
+   "scent_peak": 10.0,
+   "scent_range": 300.0,
+   "sprint": 2.0,
+   "stir": 0.0,
+   "stir_range": 300.0,
+   "store": 1.0,
+   "told_scent": true,
+   "upkeep": 1.0
+  }
+ },
+ "timing": {
+  "wall_seconds": 481.41439509391785,
+  "workers": 2
+ }
+}
