@@ -5864,7 +5864,7 @@ characteristics (D147) wait for its next turn.
    | a scent 0.5 as strong | 0.45 | 46% | 9.9 | 0.25 |
    | a scent 0.3 as strong | 0.63 | 73% | 32.6 | 0.19 |
    | twice the reserve, at today's costs | 0.26 | 30% | 4.7 | 0.32 |
-   | a sense of movement, simply switched on | 0.05 | 0% | 0.4 | 0.42 |
+   | a sense of movement, beside the scent or in its place | 0.05 | 0% | 0.4, 0.3 | 0.41, 0.44 |
 
 2. **The dial can bring the hunter back,** even set by hand. A dial is now ahead of every speed held still, where in D147 it was
    behind: over the best of them by 0.067 [-0.012, +0.147], so not clearly.
