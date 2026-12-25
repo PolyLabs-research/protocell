@@ -5841,6 +5841,9 @@ characteristics (D147) wait for its next turn.
 **Impact:** this entry; `docs/prereg/stage18.md` §15; `experiments/stage18_parts.py`, `tests/test_stage18_parts.py`; `docs/data/stage18/run/`,
 `docs/data/stage18/pilot-look/`, `docs/data/stage18/pilot-summary-2.json`; `docs/chapter4.md`.
 
+**Corrected 2026-12-25,** item 3: 8 of the "400 new pools" were not new. The step probe had used them to set the searches' first step; no cell
+was chosen on them. On the other 392 every mark falls as it did (`docs/prereg/stage18.md` §15, its last note).
+
 ## D151 — The hunter's own characteristics, looked at again against the light-eater that got away
 
 **Date:** 2026-12-25  

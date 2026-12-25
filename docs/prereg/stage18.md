@@ -469,3 +469,8 @@ is 0.055 and the keeper that fits it 0.030.
 show: whether another run would give the same (there is one an arm), or whether the two had to grow at the same time. A keeper
 bolted onto the new swimmer afterwards, and evolved there with the swimmer held still, might come to fit it as well. That has not been
 tried.
+
+*Corrected 2026-12-25:* "which nothing has used", of the 400 pools, was wrong. The step probe of this amendment draws on seed 78 too, and had
+used the first two pools of each world, 8 of the 400, to set the searches' first step. No cell was chosen on them. On the other 392 every
+mark falls as it did: for the light-eaters +0.031 [+0.023, +0.038], +0.044 [+0.036, +0.052] and +0.040 [+0.030, +0.050], both holding;
+for the hunters neither.
