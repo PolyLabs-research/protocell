@@ -5935,3 +5935,52 @@ was chosen on them. On the other 392 every mark falls as it did (`docs/prereg/st
 
 **Impact:** this entry; `docs/prereg/stage19.md` §10; `experiments/stage19_after.py`, `experiments/stage18_look.py`, `experiments/stage19_look.py`,
 `tests/test_stage19.py`; `docs/data/stage19/`; `docs/chapter4.md`.
+
+## D154 — The owner's word: a free look at what the light-eaters might be given of their own. Hiding is worth the most
+
+**Date:** 2026-12-25  
+**Why:** D153, item 10, put three ways on. The answer: "Yes, do the free look for the light-eaters first".
+1. **What was built** (branch `stage20`; `Rules` in `protocell/pool.py`, the reference and both compiled kernels): scent that a light-eater gives
+   off only by swimming (`hush`), and a dial on its speed (`dash`), from nothing to twice at the square of the cost, as the hunter's. The
+   dial is held by a sixth neuron of its keeper's, since its five are all in use. A keener nose was there already. With none of them it is
+   the light-eater it was. The exact kernel is the reference bit for bit with all of them at work.
+2. **The look** (`experiments/stage20_traits.py`, `docs/data/stage20/traits/`): the light-eater 18121 among the hunter that lives on it now, 19011;
+   96 pools a setting; the dial set by hand, by how near the hunter smells. Nothing is evolved. A guide, not a result.
+
+   | the light-eater's own | score | eaten | starved | the hunter's lives that last | catches a day |
+   |---|---|---|---|---|---|
+   | nothing | 0.106 | 98% | 2% | 98% | 36.9 |
+   | a nose 2, 4 or 8 times as keen | 0.096, 0.105, 0.088 | 95% to 98% | 1% to 5% | 99% to 100% | 36 to 38 |
+   | a dial, always 1.25, 1.5 or 2 times | 0.156, 0.165, 0.117 | 89%, 67%, 31% | 10%, 33%, 69% | 47%, 6%, 0% | 22, 13, 6 |
+   | a dial, 1.5 times when the hunter is near | 0.202 | 69% | 24% | 8% | 12.2 |
+   | a dial, twice when the hunter is near | 0.183 | 37% | 58% | 0% | 5.7 |
+   | half of its scent comes of swimming | 0.182 | 82% | 15% | 27% | 17.4 |
+   | all of its scent comes of swimming | 0.307 | 34% | 52% | 0% | 3.5 |
+   | **the same, and it stops when the hunter is within 900 R** | **0.371** | **13%** | 46% | **0%** | **1.0** |
+   | it stops just so, but is smelled as ever | 0.059 | 99% | 0% | 100% | 61.2 |
+   | all of its scent comes of swimming, and twice when the hunter is near | 0.263 | 9% | 84% | 0% | 0.9 |
+   | *no hunter in the pool* | *0.564* | | 8% | | |
+
+   - **Hiding is worth the most:** 0.265 [+0.239, +0.290] over the light-eater as it is, and the hunter starves.
+   - **It is the hiding, not the lying still.** The same stop by a light-eater that is smelled as ever makes it easy prey.
+   - **Running is worth less than half as much** (0.202 at best), because it is dear: the faster it is the more of its lives starve.
+   - **A keener nose is worth nothing** to a light-eater that cannot outrun what it smells.
+   - **A caution:** scent that comes only of swimming beats this hunter by itself (0.307, none of the hunter's lives last), before the
+     light-eater has learned anything. This hunter was made on prey that smells whatever it does. What evolution can add is the use of it.
+3. **My guesses,** five, sealed before the look ran with their odds and controls (`docs/prereg/stage20-look.md`, marked by the prediction loop's
+   script in `docs/prereg/protocell-stage20-look-results.md`): four hold; the one that fails had some setting reach 0.40.
+4. **The fast kernel** was held to the exact one over whole lives with all three at work: 0.007 [-0.000, +0.014] and 0.003 [-0.011, +0.017] apart
+   in the light-eaters' score on 100 pools each. Adding a neuron moved its last digits, so pools lived on an older version of it are lived
+   again only by the commit their manifests name.
+5. **Put to the owner,** the light-eaters' turn against the hunter 19011:
+   - **(1, recommended) hide or run, three runs,** all going on from 18121. Their scent comes only of swimming, and their keepers hold a dial from a
+     stop to twice. One with everything free; one with the new parts bolted on, its swimmer held still; and a third with none of it and
+     everything free. The first against the third says what characteristics of its own are worth to a light-eater that can evolve; the
+     first against the second is this project's question; and whether its keeper then works from moment to moment is D153's third mark.
+     At most $1.96 a pod and $6.40 for the launch; $4 to $5 expected.
+   - **(2) the first two only:** at most $4.40; about $3 expected.
+   - **(3) a milder hiding,** half of their scent, which leaves the hunter some of its living (27% of its lives) before anything is evolved: three
+     runs on (1)'s terms.
+
+**Impact:** this entry; `protocell/pool.py`, `protocell/fastpool.py`, `protocell/keeper.py`, `protocell/cell.py`; `experiments/stage20_traits.py`; their
+tests; `docs/prereg/stage20-look.md`, `docs/prereg/protocell-stage20-look-results.md`; `docs/data/stage20/traits/`.
