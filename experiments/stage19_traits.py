@@ -5,9 +5,13 @@ one characteristic of its own at a time (``protocell.pool.Rules``), then a few i
 needs someone to use it, the keeper's numbers are set by hand here, as simply as they can be: so this says what a characteristic is
 worth to a hunter that uses it crudely, not what evolution would make of it.
 
+``--turn 2``: the same question a turn later (D151). The hunter is the one that made a living, 18141, and its prey the light-eater that
+then got away from it, 18121. Its own keeper is worth next to nothing (D148), so here it is its swimmer with a silent keeper, and the
+controls are set in that.
+
 On the searches' compiled pool, 24 pools a world of the four trained worlds (seed 77).
 
-    .venv/bin/python -W error::RuntimeWarning -m experiments.stage19_traits --workers 2
+    .venv/bin/python -W error::RuntimeWarning -m experiments.stage19_traits --turn 2 --workers 2
 """
 
 from __future__ import annotations
@@ -44,9 +48,9 @@ def logit(m: float) -> float:
     return float(np.log(m / (1.0 - m)))
 
 
-def hand(cfg: Config, bias: Optional[Mapping[int, float]] = None, scent: Optional[Mapping[int, float]] = None) -> np.ndarray:
+def hand(cfg: Config, bias: Optional[Mapping[int, float]] = None, scent: Optional[Mapping[int, float]] = None, swimmer: Optional[np.ndarray] = None) -> np.ndarray:
     """Today's hunter with some of its keeper's numbers set: a neuron's bias, and its weight from how strong its prey's scent is."""
-    g = keeper.forager(cfg, MODE, stage10b.reference_genome())
+    g = keeper.forager(cfg, MODE, stage10b.reference_genome() if swimmer is None else swimmer)
     at, f, s = keeper.layout(cfg, MODE).blocks["forager"].start, keeper.FORAGER, keeper.FORAGER_SIGNALS
     for k, v in (bias or {}).items():
         g[at + f * f + k] = v
@@ -99,13 +103,47 @@ SETTINGS: Tuple[Tuple[str, str, Dict[str, Any], Dict[str, Any]], ...] = (
 )
 
 
+AS_IT_IS = "the hunter as it evolved"
+#: The second turn's: around today's speed the dial's middle matters most, for the hunter is 8% faster than its prey already.
+SETTINGS_2: Tuple[Tuple[str, str, Dict[str, Any], Dict[str, Any]], ...] = (
+    ("today's hunter", AS_IT_IS, {}, {}),
+    ("today's hunter", "its keeper silent", {}, {}),
+    ("speed", "always 1.1 times", {"sprint": 2.0}, held(1.1, 2.0)),
+    ("speed", "always 1.25 times", {"sprint": 2.0}, held(1.25, 2.0)),
+    ("speed", "always 1.5 times", {"sprint": 2.0}, held(1.5, 2.0)),
+    ("speed", "always twice", {"sprint": 2.0}, held(2.0, 2.0)),
+    ("speed", "a dial: as today far off, 1.5 times when near", DIAL, dial(1.0, 1.5, 2.0)),
+    ("speed", "a dial: as today far off, twice when near", DIAL, dial(1.0, 2.0, 2.0)),
+    ("speed", "a dial: half far off, 1.5 times when near", DIAL, dial(0.5, 1.5, 2.0)),
+    ("speed", "a dial: half far off, twice when near", DIAL, dial(0.5, 2.0, 2.0)),
+    ("movement", "felt beside the scent", FEELS, ADDED),
+    ("movement", "felt in the scent's place", FEELS, INSTEAD),
+    ("a fainter scent", "0.7 as strong", {"nose": 0.7}, {}),
+    ("a fainter scent", "0.5 as strong", {"nose": 0.5}, {}),
+    ("a fainter scent", "0.3 as strong", {"nose": 0.3}, {}),
+    ("a bigger body", "twice the reserve at today's costs", {"store": 2.0}, {}),
+)
+PREY_2 = ("eaters-grown", stage18.SECOND + 1)  # 18121, the light-eater that gets away (D150)
+TURNS = {1: SETTINGS, 2: SETTINGS_2}
+
+
+def both_of(c: Config, turn: int, setting: str, keeps: Mapping[str, Any], runs: Path) -> Tuple[Any, Any]:
+    """The light-eaters there are and the hunter of a setting."""
+    if turn == 1:
+        return stage18.opponents(c, "hunters-grown", runs), cell.decode(c, MODE, hand(c, **keeps)[None])
+    arm, replicate = PREY_2
+    prey = np.asarray(json.loads((runs / stage18.run_dir(arm, replicate) / "champion.json").read_text())["genome"], dtype=np.float64)
+    evolved = np.asarray(stage18.predator(runs)["cells"][0]["genome"], dtype=np.float64)
+    hunter = evolved if setting == AS_IT_IS else hand(c, **keeps, swimmer=evolved[keeper.layout(c, MODE).blocks["seeker"]])
+    return cell.decode(c, MODE, prey[None]), cell.decode(c, MODE, hunter[None])
+
+
 def job(j: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    group, setting, own, keeps = SETTINGS[j["setting"]]
+    group, setting, own, keeps = TURNS[j["turn"]][j["setting"]]
     world, each, t0 = j["world"], j["each"], time.time()
     c = stage18.world(world, j["quick"])
     rules = dataclasses.replace(stage18.SECOND_RULES, **own)
-    theirs = stage18.opponents(c, "hunters-grown", j["runs"])
-    mine = cell.decode(c, MODE, hand(c, **keeps)[None])
+    theirs, mine = both_of(c, j["turn"], setting, keeps, j["runs"])
     starts, rows = sample_starts(c, "cave", each, SEED), []
     for i in range(each):
         r, _ = fastpool.run_pools(c, starts, i, rules, theirs, mine, [fastpool.Team(met(starts.index[i], len(theirs)), 0)], seed=SEED)
@@ -117,20 +155,22 @@ def job(j: Mapping[str, Any]) -> List[Dict[str, Any]]:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--turn", type=int, choices=sorted(TURNS), default=1)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes")
     parser.add_argument("--runs", type=Path, default=stage18.DEFAULT_OUT)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
-    each, t0 = 2 if args.quick else EACH, time.time()
-    manifest = build_manifest(protocol="stage19/traits", settings={"settings": [[g, s, o] for g, s, o, _ in SETTINGS], "rules": stage18.SECOND_RULES.__dict__, "each": each, "engine": "the compiled pool (protocell/fastpool.py)",
-                                                                   "quick": args.quick}, seeds=[SEED], extra={"out": str(args.out)})
+    args.out = args.out or (DEFAULT_OUT if args.turn == 1 else DEFAULT_OUT.with_name(f"traits-{args.turn}"))
+    each, t0, settings = 2 if args.quick else EACH, time.time(), TURNS[args.turn]
+    manifest = build_manifest(protocol="stage19/traits", settings={"settings": [[g, s, o] for g, s, o, _ in settings], "rules": stage18.SECOND_RULES.__dict__, "each": each, "engine": "the compiled pool (protocell/fastpool.py)",
+                                                                   "quick": args.quick, "turn": args.turn}, seeds=[SEED], extra={"out": str(args.out)})
     with ProcessPoolExecutor(max_workers=max(1, args.workers)) as ex:
-        rows = [r for rs in ex.map(job, [{"setting": k, "world": w, "each": each, "quick": args.quick, "runs": args.runs} for k in range(len(SETTINGS)) for w in stage18.TRAINED]) for r in rs]
+        rows = [r for rs in ex.map(job, [{"turn": args.turn, "setting": k, "world": w, "each": each, "quick": args.quick, "runs": args.runs} for k in range(len(settings)) for w in stage18.TRAINED]) for r in rs]
     args.out.mkdir(parents=True, exist_ok=True)
     write_csv(args.out / "per_pool.csv", COLUMNS, rows)
     table = []
-    for group, setting, _, _ in SETTINGS:
+    for group, setting, _, _ in settings:
         m = [r for r in rows if r["setting"] == setting and r["group"] == group]
         f = lambda k: np.array([r[k] for r in m], dtype=float)  # noqa: E731, B023
         table.append({"group": group, "setting": setting, "score": float(f("score").mean()), "swing": float(f("score").std(ddof=1) / len(m) ** 0.5), "lived": float(f("lived").mean()),

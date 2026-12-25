@@ -31,3 +31,17 @@ def test_the_look_runs_end_to_end(tmp_path) -> None:
     table = json.loads((tmp_path / "summary.json").read_text())
     assert [(t["group"], t["setting"]) for t in table] == [(g, s) for g, s, _, _ in traits.SETTINGS] and len({(t["group"], t["setting"]) for t in table}) == len(table)
     assert (tmp_path / "manifest.json").exists() and all(0.0 <= t["lived"] <= 1.0 for t in table)
+
+
+def test_the_second_turn_s_hunter_and_prey(tmp_path) -> None:
+    """The hunter that made a living, as it is or with its keeper silent and set by hand, among the light-eater that got away from it."""
+    cfg = stage18.world("home", True)
+    champion = lambda arm: np.asarray(json.loads((stage18.DEFAULT_OUT / stage18.run_dir(arm, 11) / "champion.json").read_text())["genome"])  # noqa: E731
+    prey, whole = traits.both_of(cfg, 2, traits.AS_IT_IS, {}, stage18.DEFAULT_OUT)
+    assert np.array_equal(prey.W, cell.decode(cfg, traits.MODE, champion("eaters-grown")[None]).W) and np.array_equal(whole.W, cell.decode(cfg, traits.MODE, champion("hunters-grown")[None]).W)
+    _, silent = traits.both_of(cfg, 2, "its keeper silent", {}, stage18.DEFAULT_OUT)
+    n = cfg.n_wall + cfg.n_core
+    assert np.array_equal(silent.W[:, :n, :n], whole.W[:, :n, :n]) and not silent.W[:, n:].any() and not silent.bias[:, n:].any()  # its swimmer, and nothing else
+    traits.main(["--turn", "2", "--quick", "--workers", "2", "--out", str(tmp_path)])
+    table = json.loads((tmp_path / "summary.json").read_text())
+    assert [(t["group"], t["setting"]) for t in table] == [(g, s) for g, s, _, _ in traits.SETTINGS_2]
