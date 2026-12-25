@@ -1,8 +1,8 @@
-# Chapter 4, so far: a second lifeform (stages 17 and 18)
+# Chapter 4, so far: a second lifeform (stages 17 to 19)
 
 **Written:** 2026-12-23, from the decisions log (D134, D135, D138) and the data under `docs/data/stage17/`; stage 18's pilots
-added 2026-12-24 and 25 (D139 to D150, `docs/data/stage18/`). It adds no result; each number is from the entry named beside it, or
-from `docs/prereg/stage17.md` §12.
+added 2026-12-24 and 25 (D139 to D150, `docs/data/stage18/`), stage 19 on 2026-12-25 (D151 to D153, `docs/data/stage19/`). It adds no
+result; each number is from the entry named beside it, or from `docs/prereg/stage17.md` §12.
 
 ## The question
 
@@ -21,7 +21,8 @@ is evolved against the other?
 | does growing the whole cell together beat bolting the new sense on | Under the pool's first rules no: 0.293 against 0.360, and twice the time did not close the gap. Under the second, against a hunter that makes a living, yes: 0.320 against 0.219. One run each | D143, D150 |
 | can a hunter evolve to live on those that get away | Not under the pool's first rules. Under the second (the hunter keeps half a meal and seizes prey at 5 R) yes, if its whole network may change: 97% of its lives last, against 25% bolted on. One run each | D145, D148 |
 | can the light-eaters then get away again | Yes, the one grown together: 2% of that hunter's lives last on it. On the bolted one 91% do. One run each | D150 |
-| do two systems that grew together work as one | In the light-eater that got away, yes: each keeper does best with the swimmer it grew with, and the two are worth more together than each alone, added up. In the hunter no: all of it is the swimmer | D148, D150 |
+| what is a characteristic of its own worth to a hunter | A dial on its speed, 0.51: with it a hunter lives on the light-eater that had got away (96% of its lives last grown together, 86% bolted on), and without it one does not (33%). Neither turns the dial: both hold it still. One run each | D153 |
+| do two systems that grew together work as one | In the light-eater that got away, yes: each keeper does best with the swimmer it grew with, the two are worth more together than each alone, added up, and with its keeper held still the cell loses nearly everything. In the hunters no: first all of it was the swimmer, then the keeper became a setting | D148, D150, D153 |
 
 ## The pool they share
 
@@ -87,6 +88,30 @@ of this is a pilot's word.
 - **It pays for it:** 44% of its lives starve, and the hunter that cannot live on it still costs it 0.25 of the 0.573 it earns with no
   hunter about.
 
+## A hunter with a characteristic of its own (stage 19; D147, D151 to D153)
+
+The owner's point: hunter and prey should not be expected to part ways with identical capabilities. So the hunter's keeper was given
+**a dial on its speed**, from nothing to twice, at the square of the cost, and was told how strong its prey's scent is. Three hunters
+went on from the one that had made a living, against the light-eater that had got away from it.
+
+| | score | its lives that last | catches a day |
+|---|---|---|---|
+| the hunter all three began as | 0.160 | 8% | 5 |
+| the same with the dial set by hand | 0.563 | 67% | 18 |
+| its prey's twin, no dial, grown together | 0.335 | 33% | 8 |
+| the dial bolted on | 0.730 | 86% | 27 |
+| **grown together with the dial** | **0.847** | **96%** | **35** |
+
+- **The dial is worth 0.513** to a hunter that can evolve, and growing together again beats bolting on, by 0.117.
+- **It is speed that does it:** 14 R a tick where the light-eaters make under 8.
+- **Nobody turns the dial.** The grown one holds it at its most, the bolted one at 1.6 times, near prey and far off. The likely reason, not
+  yet tested: prey is always near in this pool and food is plenty, so slowing down saves little.
+- **So its two parts fit, and only one of them is at work.** They are worth 0.425 more together than apart, far more than the light-eater's
+  0.040. But with the keeper held still at its averages the hunter does as well. The second system has turned into a setting that the first has
+  grown to need. The light-eater's keeper, held still in the same way, costs it nearly everything (0.305 to 0.047): that one does steer from
+  moment to moment.
+- **The light-eaters now score 0.106,** and 98% of them are eaten. Their turn is next.
+
 ## What this does and does not show
 
 - **Shown:** in this pool, with these rules, hunting is a living for a cell built to swim to light; and an exact alarm at the
@@ -97,4 +122,4 @@ of this is a pilot's word.
 ## Cost
 
 One pod for stage 17's look and stage 16's, about $0.37 (D138). Stage 18's pilots: $2.47, $3.20, $1.27, $2.90 and $2.61, each within
-the $4.40 agreed for it (D141, D143, D145, D148, D150).
+the $4.40 agreed for it (D141, D143, D145, D148, D150). Stage 19: $4.53, of $6.40 agreed (D153).

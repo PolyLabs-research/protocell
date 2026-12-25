@@ -116,3 +116,79 @@ off, 1.5 times when near), and the three champions. Paired by pool, with 95% boo
 
 A pod a run, 16 vCPU at $0.56/h for up to 3.5 h or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a pod and **$6.40 for the whole launch**, by a
 ledger that charges every failed start; $4 to $5 expected. A run cut by its deadline is read as it stands and said to be cut.
+
+## 10. What came of it (read 2026-12-25, D153)
+
+All three runs are complete (code `818a4fe`, clean trees; committed unread as `f5069dc`, the judging pools and the fit's as `9340daa`). On the
+100 judging pools, on the reference:
+
+| | score | less the hunter all three began as | its lives that last | catches a day | its dial, near prey and far off | the light-eaters' score |
+|---|---|---|---|---|---|---|
+| the hunter all three began as | 0.160 | | 8% | 5.0 | | 0.301 |
+| the same with the dial set by hand | 0.563 | +0.404 [+0.342, +0.462] | 67% | 18.1 | 1.58, 1.05 | 0.187 |
+| its prey's twin, grown together, 19031 | 0.335 | +0.175 [+0.120, +0.232] | 33% | 8.3 | | 0.235 |
+| the dial bolted on, 19021 | 0.730 | +0.570 [+0.517, +0.620] | 86% | 26.6 | 1.60, 1.61 | 0.119 |
+| **grown together with the dial, 19011** | **0.847** | **+0.688 [+0.649, +0.723]** | **96%** | **35.1** | **2.00, 1.93** | 0.106 |
+
+- **What the dial is worth** to a hunter that can change everything: **+0.513 [+0.458, +0.565]**.
+- **Growing together** less bolting on, both with the dial: **+0.117 [+0.066, +0.173]**.
+- The grown one less the dial set by hand: +0.284 [+0.225, +0.343].
+
+**The fit,** on 400 other pools:
+
+| the swimmer | the keeper | score | lives that last |
+|---|---|---|---|
+| the grown one's | its own | 0.858 | 98% |
+| the grown one's | the bolted one's | 0.660 | 78% |
+| the grown one's | silent | 0.080 | 0% |
+| the one they began with | the bolted one's | 0.733 | 86% |
+| the one they began with | the grown one's | 0.500 | 50% |
+| the one they began with | silent | 0.147 | 4% |
+
+- *Each keeper is its own swimmer's:* +0.198 [+0.173, +0.224] and +0.233 [+0.200, +0.266]. **Holds.**
+- *More together than apart:* +0.425 [+0.393, +0.457]. **Holds.**
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | all three work | **holds** |
+| 2 | both with the dial make a living, the twin does not | **holds**: 96% and 86%, and 33% |
+| 3 | the dial is worth at least 0.20 | **holds**: 0.513 |
+| 4 | growing together is ahead of bolting on | **holds** |
+| 5 | the grown one uses it as a dial: 1.2 times as high near prey | **fails**: 1.04 times. It holds it at its most, always |
+| 6 | the grown one's two parts fit one another | **holds**, and see below what that is worth |
+| 7 | the grown one beats the dial set by hand | **holds** |
+
+Six of seven hold.
+
+### After the reading, not planned (`experiments/stage19_after.py`, `docs/data/stage19/after/`)
+
+**The keepers of both hunters with a dial have become settings.** With all three of its working neurons, the dial's and the two valves', held
+still at their averages, the grown one scores 0.847 where it scores 0.855 on the same 200 pools, and the bolted one 0.706 for 0.729: a
+loss of 0.008 [-0.019, +0.036] and of 0.023 [-0.022, +0.068], none that 200 pools can tell from nothing. So the marks of the fit hold by a long way, and yet no two systems are at
+work here. A swimmer has been made for twice the push and a scent turned down to half, and the keeper holds both where they are. **The two
+marks cannot tell that from two systems working as one.** They want a third: does the second system do anything from moment to moment?
+
+**Put to the light-eater of the turn before** (18121, D150), whose two parts held the same two marks: with its valves held at their
+averages it falls from 0.305 to 0.047, 96% of it eaten, and every life of the hunter it got away from lasts. Its keeper does work from
+moment to moment. D150's sign of two systems working as one stands, on firmer ground than it had.
+
+**Why the dial is not turned** (a reading, not a test). Prey is always near: 72% of the grown hunter's time is within 400 R of a light-eater. It takes in some 10.7
+reserves a day (35 meals of 0.31) and spends 3.2. Saving on the rare empty stretch is worth next to nothing. A dial needs lean times to be
+worth turning, and this pool has none.
+
+**How they hunt** (32 pools on the reference). It is speed:
+
+| | way a tick | closes on prey 100 to 1,000 R off, a tick | what swimming and living cost, in lying still |
+|---|---|---|---|
+| the hunter all three began as | 8.2 R | 0.03 R | 1.4 |
+| the twin | 8.8 R | 0.03 R | 1.4 |
+| the dial bolted on | 13.2 R | 0.22 R | 2.0 |
+| grown together with the dial | 14.2 R | 0.53 R | 2.2 |
+
+**Among every light-eater there is** (D150's 96 pools): at least 96% of the grown one's lives last on each of the four, 88% to 99% of the bolted
+one's, 30% to 81% of the twin's.
+
+**A mend in the judge.** The judge dropped every step over 12 R as a newborn's jump, which was right for bodies that make 10; with the dial
+a hunter makes up to 20. So its first reading of the way a tick was wrong for the hunters with a dial. No mark and no prediction uses
+that number. The rule was mended and the pools run again (code `d185832`): all 500 came out the same, bit for bit, and so did every other
+reading. Within 400 R of its prey the grown one makes 14.6 R a tick, where the first reading had 7.2.

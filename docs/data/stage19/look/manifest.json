@@ -1,13 +1,13 @@
 {
- "command": "/home/michael/Documents/dev/protocell-s19/experiments/stage19_look.py --part live --workers 2",
- "created_at": "2026-12-25T17:06:04+00:00",
+ "command": "/home/michael/Documents/dev/protocell-s19/experiments/stage19_look.py --part live --workers 2 --out /home/michael/protocell-runs/s19-look2",
+ "created_at": "2026-12-25T18:39:36+00:00",
  "git": {
   "branch": "stage19",
   "dirty": false,
-  "sha": "f5069dc5cbddd802f7aa23844c687213114710a5"
+  "sha": "d18583259a19098f0fdc2a7984e4c06023f1bc1e"
  },
  "manifest_version": 1,
- "out": "docs/data/stage19/look",
+ "out": "/home/michael/protocell-runs/s19-look2/look",
  "platform": {
   "blas_runtime": [
    {
@@ -90,7 +90,7 @@
   ]
  },
  "timing": {
-  "wall_seconds": 1949.7042820453644,
+  "wall_seconds": 1866.1931536197662,
   "workers": 2
  }
 }

@@ -5902,3 +5902,36 @@ was chosen on them. On the other 392 every mark falls as it did (`docs/prereg/st
 
 **Impact:** this entry; `docs/prereg/stage19.md`; `experiments/stage19.py`, `experiments/stage19_look.py`, `tests/test_stage19.py`;
 `cloud/sparse-stage19.txt`; `docs/data/stage19/`.
+
+## D153 — The hunter's turn, read: a dial on its speed wins it back its living, and nobody turns the dial
+
+**Date:** 2026-12-25  
+**Why:** D152. All three runs are complete, their data and the judging pools' committed unread. The outcome in full: `docs/prereg/stage19.md` §10.
+1. **The hunter grown together with the dial lives again:** on 100 pools it scores 0.847 and 96% of its lives last, where the hunter it began as
+   scores 0.160 and 8% last. With the dial bolted on: 0.730 and 86%. Its prey's twin, without the dial: 0.335 and 33%.
+2. **On the owner's point in D147:** a characteristic of its own is worth 0.513 [+0.458, +0.565] to a hunter that can evolve. Its prey's twin gets
+   better too, and does not make a living.
+3. **Growing together beats bolting on,** by 0.117 [+0.066, +0.173]: the third turn running under the second rules, one run an arm each time.
+4. **Nobody turns the dial.** The grown one holds it at its most, twice, near prey and far off; the bolted one at 1.6. That was my prediction
+   that failed. My reading of why, not a test of it: prey is always near here (72% of the time within 400 R) and food is plenty, so
+   there is little to save by slowing down.
+5. **The two marks of the fit hold, by a long way** (0.425 more together than apart), **and they are not enough.** With their keepers held still at
+   their averages both hunters do as well, as far as 200 pools can tell: the second system has become a setting that the first has
+   grown to need. Two systems
+   working as one must also be at work from moment to moment. That is to be a third mark from here on.
+6. **The light-eater of D150 passes the third mark:** its keeper held still, it falls from 0.305 to 0.047. So D150's sign stands.
+7. **The light-eaters now score 0.106,** 98% of them eaten.
+8. **Predictions:** six of seven hold.
+9. **A mend:** the judge had the way a tick wrong for hunters with a dial; `docs/prereg/stage19.md` §10, its last note.
+10. **What follows,** by the plan (§7): the light-eaters' turn, against this hunter. Whether they get something of their own is the owner's to say:
+   - **(1, recommended) yes, and a free look first** at what a few things would be worth to them against this hunter, set by hand as the hunter's
+     were in D147 and D151: giving off less scent when it lies still; a keener nose for the hunter; a dial of its own. Then the paid runs are put
+     to the owner with numbers.
+   - **(2) no: their turn as they are,** two runs, bolted on and grown together, on the pilots' terms: at most $1.96 a pod and $4.40 for the
+     launch; about $2.60 expected.
+   - **(3) lean times for the hunter first:** a free look for the rules (smaller meals, fewer light-eaters) under which a dial pays to be turned,
+     since a second system that has nothing to decide turns into a setting.
+11. **The cost:** $4.53 (three pods, 3.3, 3.0 and 1.8 hours, none lost), of the $6.40 agreed.
+
+**Impact:** this entry; `docs/prereg/stage19.md` §10; `experiments/stage19_after.py`, `experiments/stage18_look.py`, `experiments/stage19_look.py`,
+`tests/test_stage19.py`; `docs/data/stage19/`; `docs/chapter4.md`.
