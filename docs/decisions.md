@@ -5776,7 +5776,8 @@ characteristics (D147) wait for its next turn.
 `docs/prereg/stage18.md` §15.
 1. **The light-eater grown together gets away.** On 100 fresh pools it scores 0.320, where the cell both began as scores 0.166, and 2% of
    the hunter's lives last, where 97% did. The bolted one scores 0.219, and 91% of the hunter's lives last.
-2. **Growing together beats bolting on again,** by 0.101 [+0.087, +0.116]: in this contest twice in two turns, one run an arm each time.
+2. **Growing together beats bolting on again,** by 0.101 [+0.087, +0.116]: under the second rules twice in two turns, one run an arm
+   each time. Under the first rules it did not (D143, D145).
 3. **This time the swimmer is not all of it.** The new swimmer does most. But each keeper does best with the swimmer it was evolved
    with, and the grown cell's two parts are worth 0.040 [+0.030, +0.050] more together than each alone, added up. Found by looking,
    then asked again on 400 new pools by marks written first; both held. The hunters' parts, put to the same marks, held neither.
