@@ -5840,3 +5840,43 @@ characteristics (D147) wait for its next turn.
 
 **Impact:** this entry; `docs/prereg/stage18.md` §15; `experiments/stage18_parts.py`, `tests/test_stage18_parts.py`; `docs/data/stage18/run/`,
 `docs/data/stage18/pilot-look/`, `docs/data/stage18/pilot-summary-2.json`; `docs/chapter4.md`.
+
+## D151 — The hunter's own characteristics, looked at again against the light-eater that got away
+
+**Date:** 2026-12-25  
+**Why:** D150, item 8. It is the hunter's turn, and the owner's characteristics for it (D147) now have something to be measured against.
+1. **The look** (`experiments/stage19_traits.py --turn 2`, `docs/data/stage19/traits-2/`): the hunter that made a living, 18141, among the
+   light-eater grown together, 18121, under the second rules; 96 pools a setting. Its own keeper is worth nothing here either, so it is
+   silenced, and one characteristic at a time is set by hand, crudely. Nothing is evolved. A guide, not a result.
+
+   | the hunter's own | score | its lives that last | catches a day | the light-eaters' score |
+   |---|---|---|---|---|
+   | nothing | 0.15 | 6% | 4.7 | 0.32 |
+   | speed, always 1.1 times | 0.22 | 17% | 7.4 | 0.29 |
+   | speed, always 1.25 times | 0.42 | 45% | 12.3 | 0.23 |
+   | speed, always 1.5 times | 0.54 | 66% | 18.7 | 0.19 |
+   | speed, always twice | 0.41 | 44% | 22.7 | 0.16 |
+   | **a dial: as today far off, 1.5 times when near** | **0.61** | **75%** | 17.8 | 0.19 |
+   | a dial: as today far off, twice when near | 0.48 | 51% | 20.0 | 0.17 |
+   | a dial: half far off, 1.5 times when near | 0.43 | 46% | 14.4 | 0.23 |
+   | a dial: half far off, twice when near | 0.30 | 21% | 14.6 | 0.23 |
+   | a scent 0.7 as strong | 0.22 | 15% | 6.3 | 0.30 |
+   | a scent 0.5 as strong | 0.45 | 46% | 9.9 | 0.25 |
+   | a scent 0.3 as strong | 0.63 | 73% | 32.6 | 0.19 |
+   | twice the reserve, at today's costs | 0.26 | 30% | 4.7 | 0.32 |
+   | a sense of movement, simply switched on | 0.05 | 0% | 0.4 | 0.42 |
+
+2. **The dial can bring the hunter back,** even set by hand. A dial is now ahead of every speed held still, where in D147 it was
+   behind: over the best of them by 0.067 [-0.012, +0.147], so not clearly.
+3. **A faint scent does as much,** but it is given, not something the hunter's network could learn to use. The sense of movement still
+   ruins a hunter that has not learned to use it. Both wait.
+4. **Put to the owner,** the hunter's turn, against the light-eater 18121:
+   - **(1, recommended) three runs,** all going on from the hunter 18141: with the dial and everything free; with the dial bolted on,
+     its swimmer held still; and with no dial, everything free. The first against the third says what a characteristic of its own is
+     worth to a hunter that can evolve, which is the owner's point in D147. The first against the second is this project's question
+     again, with a new part whose use depends on how the body swims. At most $1.96 a pod and $6.40 for the launch; $4 to $5 expected.
+   - **(2) two runs,** the first and the third: at most $4.40; about $3 expected.
+   - **(3) D150 made firm first:** four more runs of each arm of the light-eaters' turn. At most $1.96 a pod and $16.20 for the launch;
+     about $10.50 expected.
+
+**Impact:** this entry; `experiments/stage19_traits.py`, `tests/test_stage19_traits.py`; `docs/data/stage19/traits-2/`.
