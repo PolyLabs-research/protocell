@@ -1,6 +1,6 @@
 """The shared pool, compiled (docs/prereg/stage18.md): ``protocell.pool``'s tick as scalar code for one pool, for the
-searches. Every cell in it is a forager (``protocell.keeper``: 29 neurons); stage 15's cells and the finished swimmer are
-foragers whose new parts are silent, bit for bit (tests/test_pool.py), so nothing else is needed.
+searches. Every cell in it is a forager (``protocell.keeper``: 29 neurons, or 30 with a sixth for a dial); stage 15's cells and the
+finished swimmer are foragers whose new parts are silent, bit for bit (tests/test_pool.py), so nothing else is needed.
 
 As with ``protocell.fast``, the reference stays the reference: every reported number is made there. The luck is its own
 streams, drawn a stretch of ticks at a time and shared by every pool on the same start. There are two kernels for a tick:
@@ -8,7 +8,7 @@ streams, drawn a stretch of ticks at a time and shared by every pool on the same
 - The exact one (``strict``): the reference's arithmetic, operation for operation and in its order. Under the C library's
   maths a pool is the reference's bit for bit (tests/test_fastpool.py).
 - The searches' (``_swift``), about three times as fast as the first version of this file: the same tick, laid out so that the
-  processor works on eight numbers at a time. A cell's 29 neurons sit in rows of 32, its two networks are apart, the light is
+  processor works on eight numbers at a time. A cell's neurons sit in rows of 32, its two networks are apart, the light is
   left out at night, and the exponential and the logarithm are its own, good to the last digit or two. It adds up in another
   order, so a pool parts from the exact one's in the last digits and, as any two such lives do, drifts from there: the two
   agree tick by tick at first (tested) and in distribution after.
@@ -17,7 +17,7 @@ streams, drawn a stretch of ticks at a time and shared by every pool on the same
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -31,7 +31,7 @@ from protocell.energy import start_reserve
 from protocell.evolve import NOISE_CELL_ID
 from protocell.fast import (C_ADAPT, C_C0, C_C1, C_CLAMP, C_DAMAGE_AT, C_DAMAGE_RATE, C_FALLOFF, C_LEVEL_FLOOR, C_OMEGA, C_OVERFLOW, C_REPAIR,
                             C_SENSE_FLOOR, C_VMAX, N_SCHED, S_COVER, S_SCALE, S_X, S_Y, constants, sky_cover)
-from protocell.keeper import THROTTLE
+from protocell.keeper import widen
 from protocell.pool import EATEN, HUNTER_ID, STREAM_POOL, STREAM_SCENT, PoolResult, Rules, _place
 from protocell.rng import stream
 from protocell.sim import BURNT, STARVED, STREAM_MOTION, STREAM_SENSORS
@@ -45,7 +45,7 @@ Q_X, Q_Y, Q_HEADING, Q_ENERGY, Q_DAMAGE, Q_LEVEL, Q_LEVEL2, Q_NEW, Q_FIRST, Q_FI
 N_CATCHES, N_BY_DAY, N_RESERVE, N_BURNT, N_STARVED, N_HUNTERS, N_BORN, N_COUNT = range(8)
 WATCH_EATERS, WATCH_HUNTERS = 1, 2  # whose first cells a pool may be stopped for
 # the rules a pool reads, in ``rule``
-R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA, R_HALF_NIGHT, R_AT_SUNRISE, R_RISE, R_NOSE, R_SPRINT, R_STIR, R_STIR_RANGE, R_TOLD, R_SHARE, R_STORE, R_GIRTH, R_TOP, N_RULE = range(20)
+R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA, R_HALF_NIGHT, R_AT_SUNRISE, R_RISE, R_NOSE, R_SPRINT, R_STIR, R_STIR_RANGE, R_TOLD, R_SHARE, R_STORE, R_GIRTH, R_TOP, R_HUSH, R_DASH, N_RULE = range(22)
 
 
 @njit(nogil=True, cache=True)
@@ -91,7 +91,7 @@ def _read(sensed, k, level, new, floor, level_floor, tau, out, x):
 
 
 @njit(nogil=True, cache=True)
-def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule, geno, Wt, bias, tau, body, nose, gain, alpha, sin_alpha, theta, sched, noise1, noise2, turn, births,
+def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, dial, dial_h, day, phase, consts, rule, geno, Wt, bias, tau, body, nose, gain, alpha, sin_alpha, theta, sched, noise1, noise2, turn, births,
           state, y, o, count):
     """Ticks ``t0`` to ``t1`` of one pool, its luck's stretch beginning at tick ``at``. Cells 0 to n - 1 are the
     light-eaters, the rest the hunters. Returns the tick it stopped at: ``t1``, or an earlier one when the newborns' places ran
@@ -104,14 +104,18 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
     peak, reach2, passed, shade, eta = rule[R_PEAK], rule[R_REACH] * rule[R_REACH], rule[R_PASSED], rule[R_SHADE], rule[R_ETA]
     range2, smells, stir2 = rule[R_RANGE] * rule[R_RANGE], rule[R_NOSE], rule[R_STIR_RANGE] * rule[R_STIR_RANGE]
     sprint, stir, told, share, store, girth, top = rule[R_SPRINT], rule[R_STIR], rule[R_TOLD] != 0.0, rule[R_SHARE], rule[R_STORE], rule[R_GIRTH], rule[R_TOP]
+    hush, dash = rule[R_HUSH], rule[R_DASH]
     shaded, nf = shade != 1.0, float(N)
     nx, ny, lt, food, other = np.empty((c, N)), np.empty((c, N)), np.empty((c, N)), np.empty((c, N)), np.empty((c, N))
     x, r1, r2, tmp, acc = np.empty(N), np.empty(N), np.empty(N), np.empty(N), np.empty(m)
     ate, dead = np.empty(h + 1), np.zeros(c, dtype=np.int64)
-    beaten, pushed = np.empty(c), np.ones(c)
+    beaten, pushed, given = np.empty(c), np.ones(c), np.full(c, peak)
     for t in range(t0, t1):
         k = t - at
         source_x, source_y, scale, cover = sched[t, S_X], sched[t, S_Y], sched[t, S_SCALE], sched[t, S_COVER]
+        if hush != 0.0:  # what each light-eater gives off, by how fast it swam in the tick before
+            for b in range(n):
+                given[b] = peak * ((1.0 - hush) + hush * state[b, Q_SWUM])
         # what every wall meets, at the poses the tick begins with
         for a in range(c):
             heading, px, py = state[a, Q_HEADING], state[a, Q_X], state[a, Q_Y]
@@ -137,7 +141,7 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
                 ex, ey = px + wide * nx[a, i], py + wide * ny[a, i]
                 for b in range(first, last):
                     dx, dy = ex - state[b, Q_X], ey - state[b, Q_Y]
-                    scent = scent + peak / (1.0 + (dx * dx + dy * dy) / range2)
+                    scent = scent + given[b] / (1.0 + (dx * dx + dy * dy) / range2)
                 if a < n:
                     food[a, i], other[a, i] = lt[a, i] + noise1[k, a, i], smells * scent + noise2[k, a, i]
                 elif stir > 0.0:
@@ -163,9 +167,10 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
             if a >= n:
                 if told:
                     damage = mean / (1.0 + mean)
-                if sprint != 1.0:
-                    held = o[a, valve + THROTTLE]
-                    pushed[a] = min(max(4.0 * held - 1.0, 0.0), 1.0) + (sprint - 1.0) * min(max(4.0 * held - 2.0, 0.0), 1.0)
+            most = dash if a < n else sprint
+            if most != 1.0:
+                held = o[a, dial if a < n else dial_h]
+                pushed[a] = min(max(4.0 * held - 1.0, 0.0), 1.0) + (most - 1.0) * min(max(4.0 * held - 2.0, 0.0), 1.0)
             state[a, Q_NEW] = 0.0
             open1 = min(max(3.0 - 4.0 * o[a, valve], -1.0), 1.0)
             open2 = min(max(4.0 * o[a, valve2] - 2.0, -1.0), 1.0)
@@ -207,7 +212,7 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
             for i in range(N):
                 tmp[i] = lt[a, i] / (1.0 + lt[a, i])
             soaked = _add(tmp, N) / nf
-            raw = energy + eta * soaked - (c0 + c1 * effort)
+            raw = energy + eta * soaked - (c0 + c1 * (effort * pushed[a] * pushed[a]))
             new_energy = min(max(raw, 0.0), 1.0)
             for i in range(N):
                 tmp[i] = max(0.0, lt[a, i] - damage_at)
@@ -286,7 +291,7 @@ def _pool(t0, t1, at, n, h, N, m, watch, valve, valve2, day, phase, consts, rule
 # that does not set ``fastmath`` takes on its caller's when the two are compiled together, and the exponential is then wrong by
 # up to 41% (tests/test_fastpool.py compiles them so).
 
-WALL, SWIM, PAD, KEEP, KEEP_PAD = 16, 24, 32, 5, 8  # the wall; the swimmer, wall and core; a cell's row; its keeper, and its row
+WALL, SWIM, PAD, KEEP, KEEPS, KEEP_PAD = 16, 24, 32, 5, 6, 8  # the wall; the swimmer, wall and core; a cell's row; its keeper, the most a keeper has, and its row
 LOOSE = {"contract", "reassoc", "nsz", "arcp"}
 LN2_HIGH, LN2_LOW, PER_LN2 = 6.93147180369123816490e-01, 1.90821492927058770002e-10, 1.44269504088896338700e+00
 ROUND = 6755399441055744.0  # 1.5 x 2^52: added, it leaves the nearest whole number in a double's lowest bits
@@ -348,9 +353,9 @@ def _log(x):
 
 
 @njit(nogil=True, cache=True, error_model="numpy", fastmath=LOOSE)
-def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, bias, rate, on_energy, on_damage, on_near, gain, sin_alpha, cta, sta, ct, st, sched, noise1, noise2, turn, births,
+def _swift(t0, t1, at, n, h, N, watch, dial, dial_h, day, phase, consts, rule, geno, Ws, Wk, bias, rate, on_energy, on_damage, on_near, gain, sin_alpha, cta, sta, ct, st, sched, noise1, noise2, turn, births,
            state, y, o, count):
-    """``_pool`` for the searches, tick for tick. ``Ws`` ``(G, 24, 24)`` and ``Wk`` ``(G, 5, 8)`` are the weights among the
+    """``_pool`` for the searches, tick for tick. ``Ws`` ``(G, 24, 24)`` and ``Wk`` ``(G, 6, 8)`` are the weights among the
     swimmer's neurons and among the keeper's, from row to column; the keeper's weights from what it is told are rows of 8, and
     ``bias``, ``rate`` (one over the time constant), ``y`` and ``o`` rows of 32. ``N`` is always 16: were it written here, the
     compiler would write out the loops over the wall one number at a time."""
@@ -360,14 +365,18 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
     per_adapt, floor, level_floor = 1.0 / consts[C_ADAPT], consts[C_SENSE_FLOOR], consts[C_LEVEL_FLOOR]
     peak, reach2, passed, shade, eta = rule[R_PEAK], rule[R_REACH] * rule[R_REACH], rule[R_PASSED], rule[R_SHADE], rule[R_ETA]
     per_range2, per_falloff2, smells = 1.0 / (rule[R_RANGE] * rule[R_RANGE]), 1.0 / (consts[C_FALLOFF] * consts[C_FALLOFF]), rule[R_NOSE]
-    shaded, per_stir2 = shade != 1.0, 1.0 / (rule[R_STIR_RANGE] * rule[R_STIR_RANGE])
+    shaded, per_stir2, six = shade != 1.0, 1.0 / (rule[R_STIR_RANGE] * rule[R_STIR_RANGE]), max(dial, dial_h) >= SWIM + KEEP
     sprint, stir, told, share, store, girth, top = rule[R_SPRINT], rule[R_STIR], rule[R_TOLD] != 0.0, rule[R_SHARE], rule[R_STORE], rule[R_GIRTH], rule[R_TOP]
+    hush, dash = rule[R_HUSH], rule[R_DASH]
     lt, food, other = np.zeros((c, WALL)), np.empty((c, WALL)), np.empty((c, WALL))
     nx, ny, smell, x, r1, r2, acc = np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(WALL), np.empty(PAD)
-    cos_h, sin_h, beaten, ate, dead, pushed, stirred = np.empty(c), np.empty(c), np.empty(c), np.empty(h + 1), np.zeros(c, dtype=np.int64), np.ones(c), np.empty(WALL)
+    cos_h, sin_h, beaten, ate, dead, pushed, stirred, given = np.empty(c), np.empty(c), np.empty(c), np.empty(h + 1), np.zeros(c, dtype=np.int64), np.ones(c), np.empty(WALL), np.full(c, peak)
     for t in range(t0, t1):
         k = t - at
         source_x, source_y, scale, cover = sched[t, S_X], sched[t, S_Y], sched[t, S_SCALE], sched[t, S_COVER]
+        if hush != 0.0:  # what each light-eater gives off, by how fast it swam in the tick before
+            for b in range(n):
+                given[b] = peak * ((1.0 - hush) + hush * state[b, Q_SWUM])
         light = scale > 0.0
         # what every wall meets, at the poses the tick begins with
         for a in range(c):
@@ -393,10 +402,10 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
             first, last = (n, c) if a < n else (0, n)  # whose scent it can smell: the other lifeform's
             wide = 1.0 if a < n else girth
             for b in range(first, last):
-                bx, by = px - state[b, Q_X], py - state[b, Q_Y]
+                bx, by, strength = px - state[b, Q_X], py - state[b, Q_Y], given[b]
                 for i in range(N):
                     dx, dy = bx + wide * nx[i], by + wide * ny[i]
-                    smell[i] += peak / (1.0 + (dx * dx + dy * dy) * per_range2)
+                    smell[i] += strength / (1.0 + (dx * dx + dy * dy) * per_range2)
             if a < n:
                 for i in range(N):
                     food[a, i], other[a, i] = lt[a, i] + noise1[k, a, i], smells * smell[i] + noise2[k, a, i]
@@ -442,9 +451,10 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
             if a >= n:
                 if told:
                     damage = mean / (1.0 + mean)
-                if sprint != 1.0:
-                    held = o[a, SWIM + THROTTLE]
-                    pushed[a] = min(max(4.0 * held - 1.0, 0.0), 1.0) + (sprint - 1.0) * min(max(4.0 * held - 2.0, 0.0), 1.0)
+            most = dash if a < n else sprint
+            if most != 1.0:
+                held = o[a, dial if a < n else dial_h]
+                pushed[a] = min(max(4.0 * held - 1.0, 0.0), 1.0) + (most - 1.0) * min(max(4.0 * held - 2.0, 0.0), 1.0)
             level = mean if new else state[a, Q_LEVEL]
             state[a, Q_LEVEL] = level + (mean - level) * per_adapt
             below = 1.0 / (level + level_floor)
@@ -472,6 +482,10 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
                 oj = o[a, SWIM + j]
                 for i in range(KEEP_PAD):
                     acc[SWIM + i] += Wk[g, j, i] * oj
+            if six:  # apart from the five, so that a keeper of five lives the life it lived before there were any of six
+                oj = o[a, SWIM + KEEP]
+                for i in range(KEEP_PAD):
+                    acc[SWIM + i] += Wk[g, KEEP, i] * oj
             for i in range(PAD):
                 y[a, i] += (acc[i] - y[a, i]) * rate[g, i]
             for i in range(PAD):
@@ -505,7 +519,7 @@ def _swift(t0, t1, at, n, h, N, watch, day, phase, consts, rule, geno, Ws, Wk, b
                     over = lt[a, i] - damage_at
                     soaked += lt[a, i] / (1.0 + lt[a, i])
                     hurt += over if over > 0.0 else 0.0
-            raw = energy + eta * (soaked / WALL) - (c0 + c1 * effort)
+            raw = energy + eta * (soaked / WALL) - (c0 + c1 * (effort * pushed[a] * pushed[a]))
             new_energy = min(max(raw, 0.0), 1.0)
             damage = max(0.0, damage + damage_rate * (hurt / WALL) - repair * damage) + overflow_harm * max(0.0, raw - 1.0)
             end = 0
@@ -593,8 +607,8 @@ def _arrays(cfg: Config, eaters: Params, hunters: Optional[Params], strict: bool
     if strict:
         return [np.ascontiguousarray(W), join("bias"), join("tau"), join("body"), join("nose"), join("gain"), alpha, np.sin(alpha), theta]
     wall, m, body, nose = cfg.n_wall, W.shape[1], join("body"), join("nose")
-    if (wall, m, eaters.valve, eaters.valve2) != (WALL, SWIM + KEEP, SWIM, SWIM + KEEP - 1):
-        raise ValueError("the searches' kernel is laid out for a forager of 29 neurons")
+    if (wall, eaters.valve, eaters.valve2) != (WALL, SWIM, SWIM + KEEP - 1) or m not in (SWIM + KEEP, SWIM + KEEPS):
+        raise ValueError("the searches' kernel is laid out for a forager of 29 neurons, or of 30")
     if W[:, :SWIM, SWIM:].any() or W[:, SWIM:, :SWIM].any() or body[:, :SWIM].any() or nose[:, :SWIM].any():
         raise ValueError("a forager's keeper acts through its valves alone, and it alone is told of the body")
 
@@ -604,7 +618,9 @@ def _arrays(cfg: Config, eaters: Params, hunters: Optional[Params], strict: bool
         return out
 
     lean = theta[None, :] + alpha[:, None]
-    return [np.ascontiguousarray(W[:, :SWIM, :SWIM]), rows(W[:, SWIM:, SWIM:], KEEP_PAD), rows(join("bias"), PAD), rows(1.0 / join("tau"), PAD), rows(body[:, SWIM:, 0], KEEP_PAD),
+    among = np.zeros((len(W), KEEPS, KEEP_PAD))
+    among[:, :m - SWIM, :m - SWIM] = W[:, SWIM:, SWIM:]
+    return [np.ascontiguousarray(W[:, :SWIM, :SWIM]), among, rows(join("bias"), PAD), rows(1.0 / join("tau"), PAD), rows(body[:, SWIM:, 0], KEEP_PAD),
             rows(body[:, SWIM:, 1], KEEP_PAD), rows(nose[:, SWIM:], KEEP_PAD), join("gain"), np.sin(alpha), np.cos(lean), np.sin(lean), np.cos(theta), np.sin(theta)]
 
 
@@ -618,6 +634,11 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
     n, h, N, one = rules.eaters, rules.hunters, cfg.n_wall, starts.take([row])
     if (h > 0) != (hunters is not None):
         raise ValueError("a pool has hunters if it is given any")
+    if hunters is not None and eaters.bias.shape[1] != hunters.bias.shape[1]:  # a keeper of five beside one of six: a silent sixth, which nothing hears
+        short = lambda p, q: replace(widen(p), dial=p.dial) if p.bias.shape[1] < q.bias.shape[1] else p  # noqa: E731
+        eaters, hunters = short(eaters, hunters), short(hunters, eaters)
+    if rules.dash != 1.0 and eaters.dial is None or hunters is not None and rules.sprint != 1.0 and hunters.dial is None:
+        raise ValueError("a throttle needs a keeper to hold it")
     c, number, phase = n + h, int(one.index[0]), int(one.phase[0])
     T = int(lifetimes(cfg, one)[0]) if ticks is None else int(ticks)
     time = phase + np.arange(T, dtype=np.int64)
@@ -633,6 +654,7 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
     rule = np.zeros(N_RULE)
     rule[[R_PEAK, R_RANGE, R_REACH, R_PASSED, R_START, R_SHADE, R_ETA, R_NOSE]] = rules.scent_peak, rules.scent_range, rules.reach, rules.passed, rules.hunter_start, cfg.shade_floor, cfg.eta, rules.nose
     rule[[R_SPRINT, R_STIR, R_STIR_RANGE, R_TOLD, R_SHARE, R_STORE, R_GIRTH, R_TOP]] = rules.sprint, rules.stir, rules.stir_range, float(rules.told_scent), rules.upkeep / rules.store, rules.store, rules.girth, cfg.v_max
+    rule[R_HUSH], rule[R_DASH] = rules.hush, rules.dash
     rule[R_HALF_NIGHT], rule[R_AT_SUNRISE], rule[R_RISE] = half, 1.0 - cfg.c0 * half, cfg.eta * cfg.fill_light / (1.0 + cfg.fill_light) - cfg.c0  # energy.start_reserve's
     k = len(teams)
     state, y, count = np.zeros((k, c, N_STATE)), np.zeros((k, c, m if strict else PAD)), np.zeros((k, N_COUNT))
@@ -646,6 +668,7 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
     o = np.full(y.shape, 0.5)
     o[:, :, :m] = 1.0 / (1.0 + np.exp(-np.clip(bias[geno], -500.0, 500.0)))
     valve, valve2, going = int(eaters.valve), int(eaters.valve2), np.ones(k, dtype=bool)
+    dials = -1 if eaters.dial is None else int(eaters.dial), -1 if hunters is None or hunters.dial is None else int(hunters.dial)
     for t0 in range(0, T, stretch):
         if not going.any():
             break
@@ -659,9 +682,9 @@ def run_pools(cfg: Config, starts: Starts, row: int, rules: Rules, eaters: Param
                     births = np.concatenate([births, np.array([_place(places, cfg) for _ in range(BIRTHS)])])
                 rest = (sched, noise1, noise2, turn, births, state[w], y[w], o[w], count[w])
                 if strict:
-                    t = _pool(t, t1, t0, n, h, N, m, watch, valve, valve2, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
+                    t = _pool(t, t1, t0, n, h, N, m, watch, valve, valve2, *dials, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
                 else:
-                    t = _swift(t, t1, t0, n, h, N, watch, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
+                    t = _swift(t, t1, t0, n, h, N, watch, *dials, cfg.day_ticks, phase, consts, rule, geno[w], *net, *rest)
             going[w] = t >= 0
     e, u = state[:, :n], state[:, n:]
     ints = lambda j: count[:, j].astype(np.int64)  # noqa: E731

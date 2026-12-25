@@ -68,12 +68,15 @@ biases, their log time constants, and each one's weights from the three signals.
 
   ``forage-bolted``  onto a seeker held fixed (``Config.seeker``).               forager
   ``forage-grown``   everything free.                                              seeker | forager
+
+A forager may hold a dial on its speed (``protocell.pool.Rules``: ``sprint`` for a hunter, ``dash`` for a light-eater), in its keeper's
+third neuron (stage 19's hunters, whose keepers began silent), or in a sixth (``widen``; stage 20: a light-eater's five are all in use).
 """
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Dict, Optional, Tuple
@@ -213,7 +216,7 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
         W[:, per:, per:], bias[:, per:], tau[:, per:] = block[:, :q].reshape(p, FORAGER, FORAGER), block[:, q:q + FORAGER], np.exp(block[:, q + FORAGER:q + 2 * FORAGER])
         signals = block[:, q + 2 * FORAGER:].reshape(p, FORAGER, FORAGER_SIGNALS)
         body[:, per:, :], nose[:, per:] = signals[:, :, :SIGNALS], signals[:, :, SIGNALS]
-        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, valve=per, nose=nose, valve2=m - 1)
+        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, valve=per, nose=nose, valve2=m - 1, dial=per + THROTTLE)
     kw, kb, kt, kbody = _keeper_parts(genomes[:, b["keeper"]])
     at = m - KEEPER  # the keeper's (or the master's) neurons come last
     W[:, at:, at:], bias[:, at:], tau[:, at:], body[:, at:, :] = kw, kb, kt, kbody
@@ -260,6 +263,20 @@ def throttle(m: np.ndarray, most: float) -> np.ndarray:
     """A hunter's hold on its own speed, for a neuron's output ``m``: what the way it makes is multiplied by, anything from
     nothing (m at a quarter or less) through 1 (a half, where a silent neuron stands) to ``most`` (three-quarters or more)."""
     return np.minimum(np.maximum(4.0 * m - 1.0, 0.0), 1.0) + (most - 1.0) * np.minimum(np.maximum(4.0 * m - 2.0, 0.0), 1.0)
+
+
+def widen(params: cell.Params, bias: float = 0.0, near: float = 0.0) -> cell.Params:
+    """Foragers with one keeper neuron more, which holds the dial on their speed and which nothing else hears. Silent, it leaves
+    them the cells they were, the dial at 1. Set by hand it has a bias, and a weight from how near the other is."""
+    m = params.bias.shape[1]
+
+    def grow(a: np.ndarray, fill: float = 0.0) -> np.ndarray:
+        return np.concatenate([a, np.full(a.shape[:1] + (1,) + a.shape[2:], fill)], axis=1)
+    W = np.zeros((len(params), m + 1, m + 1))
+    W[:, :m, :m] = params.W
+    out = replace(params, W=W, bias=grow(params.bias), tau=grow(params.tau, 1.0), body=grow(params.body), nose=grow(params.nose), dial=m)
+    out.bias[:, m], out.nose[:, m] = bias, near
+    return out
 
 
 def forager(cfg: Config, mode: str, seeker: np.ndarray, keeper_block: Optional[np.ndarray] = None) -> np.ndarray:

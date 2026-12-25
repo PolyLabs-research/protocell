@@ -184,3 +184,49 @@ def test_a_hunter_s_own_body_does_what_it_says() -> None:
     assert np.allclose(pool.stir_at(rules, x, x, where, np.array([[1.0, 0.0]])), 5.0) and np.all(pool.stir_at(rules, x, x, where, np.zeros((1, 2))) == 0.0)
     with pytest.raises(ValueError):  # a hunter without a keeper has nothing to hold a throttle with
         pool.simulate_pools(cfg, starts, pool.Rules(sprint=2.0), look.light_eaters(look.champion(stage15.DEFAULT_OUT), np.full(n * 10, pool.NONE), np.zeros(n * 10)), look.hunters(np.full(n, pool.SMELL)), seed=4, ticks=2)
+
+
+def test_a_light_eater_s_own_body_does_what_it_says() -> None:
+    """A sixth keeper neuron, silent, leaves the light-eaters the lives they had, with a dial or without one; held open they cover more
+    ground and pay the square; held shut they stay where they are and pay what a cell that lies still does, though they beat; and
+    the scent they give off by swimming is gone when they stop."""
+    cfg = test.test_world("home", "grown", True)
+    starts = test.starts_for("home", True)[1].take([0, 1])
+    mode, g = "k-forage-grown", keeper.forager(cfg, "k-forage-grown", stage10b.reference_genome(), look.champion(stage15.DEFAULT_OUT))
+
+    def live(widened=None, **own):
+        rules, seen = pool.Rules(eaters=3, hunters=0, **own), []
+
+        def make(c, p):
+            params = cell.decode(c, mode, np.repeat(g[None], p, axis=0))
+            return pool.Forager(c, params if widened is None else keeper.widen(params, *widened))
+        pool.simulate_pools(cfg, starts, rules, make, None, seed=4, ticks=300, observe=lambda t, s: seen.append((s["pos"].copy(), s["energy"].copy(), s["light"].copy(), s["eaters"].output[:, :16].mean(axis=1), s["dead"].any())))
+        assert not any(x[4] for x in seen)
+        return tuple(np.array([x[k] for x in seen]) for k in range(4))
+    plain, same, unused = live(), live((0.0, 0.0)), live((0.0, 0.0), dash=2.0)
+    assert all(np.array_equal(a, b) and np.array_equal(a, c) for a, b, c in zip(plain, same, unused))
+    way = lambda p: np.linalg.norm(np.diff(p[0], axis=0), axis=2).mean()  # noqa: E731
+    fast, still = live((8.0, 0.0), dash=2.0), live((-8.0, 0.0), dash=2.0)
+    assert way(fast) > 1.5 * way(plain) and way(still) == 0.0 and still[3].mean() > 0.01
+    paid = lambda p, push: np.clip(p[1][:-1] + cfg.eta * (p[2][1:] / (1.0 + p[2][1:])).mean(axis=2) - (cfg.c0 + cfg.c1 * p[3][1:] * push ** 2), 0.0, 1.0)  # noqa: E731
+    assert np.allclose(fast[1][1:], paid(fast, 2.0), atol=1e-12) and np.allclose(still[1][1:], paid(still, 0.0), atol=1e-12)
+    rules, x = pool.Rules(hush=1.0), np.zeros((1, 1, 16))
+    where, swum = np.array([[[300.0, 0.0], [0.0, 300.0]]]), np.array([[0.5, 0.0]])
+    assert np.allclose(pool.scent_at(rules, x, x, where, swum), 2.5) and np.allclose(pool.scent_at(rules, x, x, where), 10.0) and np.all(pool.scent_at(rules, x, x, where, np.zeros((1, 2))) == 0.0)
+
+
+def test_a_light_eater_that_lies_still_can_hide_only_if_its_scent_comes_of_swimming() -> None:
+    """What the hunter's wall takes in, with the light-eaters held still by the dial: their scent as ever without ``hush``, and none with it."""
+    cfg = test.test_world("home", "grown", True).but(sensor_noise_sd=0.0)
+    starts = test.starts_for("home", True)[1].take([0])
+    mode, ref = "k-forage-grown", stage10b.reference_genome()
+    felt = {}
+    for hush in (0.0, 1.0):
+        def hunters(c, p):
+            h = pool.Forager(c, cell.decode(c, mode, np.repeat(keeper.forager(c, mode, ref)[None], p, axis=0)))
+            hunt = h.hunt
+            h.hunt = lambda scent, light, tick: felt.setdefault(hush, []).append(scent.mean()) or hunt(scent, light, tick)
+            return h
+        eaters = lambda c, p: pool.Forager(c, keeper.widen(cell.decode(c, mode, np.repeat(keeper.forager(c, mode, ref)[None], p, axis=0)), -8.0))  # noqa: E731
+        pool.simulate_pools(cfg, starts, pool.Rules(eaters=3, hunters=1, dash=2.0, hush=hush), eaters, hunters, seed=4, ticks=40)
+    assert min(felt[0.0]) > 0.0 and max(np.abs(felt[1.0])) == 0.0

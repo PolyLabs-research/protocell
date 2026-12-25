@@ -131,6 +131,7 @@ class Params:
     # source smells, (P, M); and the neuron that sets the valve on that sense: 4 m - 2 kept within -1 and +1, shut at rest.
     nose: Optional[np.ndarray] = None
     valve2: Optional[int] = None
+    dial: Optional[int] = None  # the keeper neuron that holds the dial on its speed, in a cell that has one (``protocell.pool.Rules``)
 
     def __len__(self) -> int:
         return int(self.gain.shape[0])
@@ -141,7 +142,7 @@ class Params:
                       None if self.extra is None else self.extra[idx].copy(), None if self.body is None else self.body[idx].copy(),
                       self.wall2, None if self.gain2 is None else self.gain2[idx].copy(), self.mixer, self.shaped, self.noise_at,
                       self.noise_mean, self.noise_a, self.noise_c, self.valve,
-                      None if self.nose is None else self.nose[idx].copy(), self.valve2)
+                      None if self.nose is None else self.nose[idx].copy(), self.valve2, self.dial)
 
 
 def topology_mask(cfg: Config) -> np.ndarray:

@@ -76,6 +76,26 @@ def test_strict_it_is_the_reference_bit_for_bit(c_library_maths, name) -> None:
     assert caught > 0
 
 
+@pytest.mark.parametrize("name", ("home", "flicker"))
+def test_strict_with_what_a_light_eater_may_have_of_its_own_too(c_library_maths, name) -> None:
+    """Stage 20: scent that comes of swimming, and a dial on the light-eaters' speed in a sixth neuron of their keepers', beside a hunter
+    whose keeper has five and holds its dial in the third: still the reference bit for bit."""
+    cfg, starts = test.test_world(name, "grown", True), test.starts_for(name, True)[1]
+    e, h = genomes(cfg, 2, 5), genomes(cfg, 1, 6)
+    wide = lambda g: keeper.widen(cell.decode(cfg, MODE, g), bias=0.4, near=-3.0)  # noqa: E731
+    make = lambda g: (lambda c, p: pool.Forager(c, wide(np.repeat(g[None], p, axis=0))))  # noqa: E731
+    five = lambda g: (lambda c, p: pool.Forager(c, cell.decode(c, MODE, np.repeat(g[None], p, axis=0))))  # noqa: E731
+    caught = 0
+    for row, rules, ticks in ((0, pool.Rules(eaters=4, hunters=2, reach=1200.0, hunter_start=0.02, passed=0.01, hush=0.7, dash=1.8, sprint=2.0, told_scent=True), 500), (1, pool.Rules(eaters=3, hunters=1, reach=900.0, hush=1.0), 400),
+                              (1, pool.Rules(eaters=3, hunters=0, dash=2.0), 300)):
+        got, _ = fastpool.run_pools(cfg, starts, row, rules, wide(e), cell.decode(cfg, MODE, h) if rules.hunters else None, [fastpool.Team(0), fastpool.Team(1)], seed=7, ticks=ticks, strict=True, stretch=170)
+        for w in range(2):
+            want = pool.simulate_pools(cfg, starts.take([row]), rules, make(e[w]), five(h[0]) if rules.hunters else None, seed=7, ticks=ticks)
+            assert all(np.array_equal(getattr(got, f)[w], getattr(want, f)[0]) for f in FIELDS), (name, row, w)
+            caught += int(want.catches[0])
+    assert caught > 0
+
+
 def test_a_pool_without_a_hunter_and_a_whole_short_life(c_library_maths) -> None:
     cfg, starts = test.test_world("flicker", "grown", True).but(day_ticks=700), test.starts_for("flicker", True)[1]
     starts = dataclasses.replace(starts, phase=starts.phase % 700)
@@ -129,6 +149,26 @@ def test_the_searches_kernel_keeps_to_the_exact_one(compiled, name) -> None:
         assert np.allclose(a[1], b[1], rtol=0, atol=1e-6)
         happened += np.array([a[0].catches.sum(), a[0].hunters_starved.sum()])
     assert happened.min() > 5
+    wide = keeper.widen(e, bias=0.4, near=-3.0)  # and with a light-eater's own: a dial in a sixth neuron, and scent that comes of swimming
+    rules = pool.Rules(eaters=4, hunters=2, reach=2500.0, hunter_start=0.004, passed=0.001, sprint=2.0, told_scent=True, hush=0.8, dash=1.7)
+    a, b = (fastpool.run_pools(cfg, starts, 0, rules, wide, h, teams, seed=7, ticks=250, strict=strict, stretch=170)[0] for strict in (True, False))
+    for f in FIELDS:
+        x, y = getattr(a, f), getattr(b, f)
+        assert np.array_equal(x, y) if x.dtype != np.float64 else np.allclose(x, y, rtol=0, atol=1e-6), (name, f)
+    assert a.catches.sum() > 0
+
+
+@pytest.mark.parametrize("strict", (True, False))
+def test_a_silent_sixth_neuron_changes_nothing(compiled, strict) -> None:
+    """On either side or both, and with a dial that is never turned: the same pools, bit for bit."""
+    cfg, starts = test.test_world("home", "grown", True), test.starts_for("home", True)[1]
+    p = cell.decode(cfg, MODE, genomes(cfg, 2, 3))
+    rules, k = pool.Rules(eaters=3, hunters=1, reach=2500.0, hunter_start=0.004, passed=0.002), dict(seed=7, ticks=600, strict=strict, stretch=170)
+    want = fastpool.run_pools(cfg, starts, 0, rules, p, p, [fastpool.Team(0, 1)], **k)[0]
+    for e, h, r in ((keeper.widen(p), p, rules), (p, keeper.widen(p), rules), (keeper.widen(p), keeper.widen(p), dataclasses.replace(rules, dash=2.0, sprint=2.0))):
+        got = fastpool.run_pools(cfg, starts, 0, r, e, h, [fastpool.Team(0, 1)], **k)[0]
+        assert all(np.array_equal(getattr(got, f), getattr(want, f)) for f in FIELDS)
+    assert want.catches[0] > 0
 
 
 @pytest.mark.parametrize("strict", (True, False))
