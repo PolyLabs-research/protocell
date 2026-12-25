@@ -9,8 +9,8 @@
 The first two on the searches' compiled pool, 24 pools a world of the four trained worlds (seed 77), which no search, choice or test
 uses; the swimmers on the reference, on the judging pools' starts (1 to 25, seed 95).
 
-``--fit``: do the two parts fit one another? The swapped cells again on 100 new pools a world (seed 78). Two marks, written in §15
-before these pools were run:
+``--fit``: do the two parts fit one another? The swapped cells again on 100 pools a world (seed 78, whose first two a world stage 18's
+step probe had used; §15's last note). Two marks, written in §15 before these pools were run:
   each keeper is its own swimmer's   with the evolved swimmer the grown one's keeper does better than the bolted one's, and with the
                                      finished swimmer the bolted one's does better than the grown one's: both intervals above 0.
   more together than apart           what the grown one's two parts are worth together, over the cell both began as, is more than
