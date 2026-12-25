@@ -1,0 +1,146 @@
+[
+ {
+  "group": "today's hunter",
+  "setting": "the hunter as it evolved",
+  "score": 0.14711792051213377,
+  "swing": 0.013835840785396894,
+  "lived": 0.052083333333333336,
+  "catches_a_day": 4.646866246394478,
+  "eaters": 0.3156614757833502
+ },
+ {
+  "group": "today's hunter",
+  "setting": "its keeper silent",
+  "score": 0.1457181693794775,
+  "swing": 0.015415302996831123,
+  "lived": 0.0625,
+  "catches_a_day": 4.662884048732108,
+  "eaters": 0.31540416820775724
+ },
+ {
+  "group": "speed",
+  "setting": "always 1.1 times",
+  "score": 0.22200135880633684,
+  "swing": 0.021246212608442838,
+  "lived": 0.16666666666666666,
+  "catches_a_day": 7.381291898790448,
+  "eaters": 0.28869401771004966
+ },
+ {
+  "group": "speed",
+  "setting": "always 1.25 times",
+  "score": 0.42106124894631186,
+  "swing": 0.030008178380628293,
+  "lived": 0.4479166666666667,
+  "catches_a_day": 12.332997245454857,
+  "eaters": 0.23282228553235873
+ },
+ {
+  "group": "speed",
+  "setting": "always 1.5 times",
+  "score": 0.5422268449480399,
+  "swing": 0.03123055811966564,
+  "lived": 0.65625,
+  "catches_a_day": 18.742615416607663,
+  "eaters": 0.18650267035760124
+ },
+ {
+  "group": "speed",
+  "setting": "always twice",
+  "score": 0.414974353885394,
+  "swing": 0.03286463363674536,
+  "lived": 0.4375,
+  "catches_a_day": 22.707330179521477,
+  "eaters": 0.15771291495427386
+ },
+ {
+  "group": "speed",
+  "setting": "a dial: as today far off, 1.5 times when near",
+  "score": 0.6093097900666651,
+  "swing": 0.026493011759304727,
+  "lived": 0.75,
+  "catches_a_day": 17.83561375229727,
+  "eaters": 0.18599851956703986
+ },
+ {
+  "group": "speed",
+  "setting": "a dial: as today far off, twice when near",
+  "score": 0.4760194756796834,
+  "swing": 0.030909596993141115,
+  "lived": 0.5104166666666666,
+  "catches_a_day": 20.048805272821493,
+  "eaters": 0.16831463138699201
+ },
+ {
+  "group": "speed",
+  "setting": "a dial: half far off, 1.5 times when near",
+  "score": 0.4347759724873576,
+  "swing": 0.02845548904665519,
+  "lived": 0.4583333333333333,
+  "catches_a_day": 14.447037653233332,
+  "eaters": 0.22588453585120316
+ },
+ {
+  "group": "speed",
+  "setting": "a dial: half far off, twice when near",
+  "score": 0.3016196330961016,
+  "swing": 0.02477236395072908,
+  "lived": 0.20833333333333334,
+  "catches_a_day": 14.63981300236909,
+  "eaters": 0.22641596735973166
+ },
+ {
+  "group": "movement",
+  "setting": "felt beside the scent",
+  "score": 0.05110153485564323,
+  "swing": 0.0018336988324397503,
+  "lived": 0.0,
+  "catches_a_day": 0.38993138312988834,
+  "eaters": 0.40925788582585754
+ },
+ {
+  "group": "movement",
+  "setting": "felt in the scent's place",
+  "score": 0.05102214054269518,
+  "swing": 0.0018271927740935456,
+  "lived": 0.0,
+  "catches_a_day": 0.2630516626930944,
+  "eaters": 0.44490377949834664
+ },
+ {
+  "group": "a fainter scent",
+  "setting": "0.7 as strong",
+  "score": 0.2169571056697197,
+  "swing": 0.022564498084956496,
+  "lived": 0.14583333333333334,
+  "catches_a_day": 6.278906139412926,
+  "eaters": 0.2964368274229776
+ },
+ {
+  "group": "a fainter scent",
+  "setting": "0.5 as strong",
+  "score": 0.4467475630147688,
+  "swing": 0.028647431543668986,
+  "lived": 0.4583333333333333,
+  "catches_a_day": 9.863391837951239,
+  "eaters": 0.25200737309654514
+ },
+ {
+  "group": "a fainter scent",
+  "setting": "0.3 as strong",
+  "score": 0.6286848882316286,
+  "swing": 0.027486038849100263,
+  "lived": 0.7291666666666666,
+  "catches_a_day": 32.59495679135483,
+  "eaters": 0.19028155237094543
+ },
+ {
+  "group": "a bigger body",
+  "setting": "twice the reserve at today's costs",
+  "score": 0.2627212922747282,
+  "swing": 0.019744185973997873,
+  "lived": 0.3020833333333333,
+  "catches_a_day": 4.693116225172659,
+  "eaters": 0.3162201002406148
+ }
+]
