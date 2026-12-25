@@ -9,6 +9,13 @@
 The first two on the searches' compiled pool, 24 pools a world of the four trained worlds (seed 77), which no search, choice or test
 uses; the swimmers on the reference, on the judging pools' starts (1 to 25, seed 95).
 
+``--fit``: do the two parts fit one another? The swapped cells again on 100 new pools a world (seed 78). Two marks, written in §15
+before these pools were run:
+  each keeper is its own swimmer's   with the evolved swimmer the grown one's keeper does better than the bolted one's, and with the
+                                     finished swimmer the bolted one's does better than the grown one's: both intervals above 0.
+  more together than apart           what the grown one's two parts are worth together, over the cell both began as, is more than
+                                     what each is worth alone there, added up: the interval above 0.
+
     .venv/bin/python -W error::RuntimeWarning -m experiments.stage18_parts --side eaters --workers 2
 """
 
@@ -38,6 +45,7 @@ from protocell.tables import write_csv
 from protocell.world import sample_starts
 
 MODE, EACH, SEED = "k-forage-grown", 24, 77
+FIT_EACH, FIT_SEED = 100, 78
 REPLICATE = stage18.SECOND + 1
 DEFAULT_OUT = stage18.DEFAULT_OUT / "pilot-look"
 GROWN, ITS_SWIMMER, ITS_KEEPER, BOLTED, BOTH, BEGAN = ("grown together", "its swimmer, the keeper it began with", "the finished swimmer, its keeper", "bolted on",
@@ -92,7 +100,8 @@ def job(j: Mapping[str, Any]) -> Any:
     c, rules = stage18.world(world, j["quick"]), stage18.SECOND_RULES
     if part == "swimmers":
         return stage18_test.swimmers_job({"part": part, "world": world, "quick": j["quick"], "pools": (1, 25), "genomes": swimmers(c, runs)})
-    starts, rows = sample_starts(c, "cave", each, SEED), []
+    seed = j.get("seed", SEED)
+    starts, rows = sample_starts(c, "cave", each, seed), []
     decode = lambda cells: cell.decode(c, MODE, np.array(list(cells.values())))  # noqa: E731
     if part == "swap":
         cells = swapped(c, side, runs)
@@ -100,7 +109,7 @@ def job(j: Mapping[str, Any]) -> Any:
         for i in range(each):
             other = met(starts.index[i], len(theirs))
             teams = [fastpool.Team(k, other) if side == "eaters" else fastpool.Team(other, k) for k in range(len(cells))]
-            r, _ = fastpool.run_pools(c, starts, i, rules, *((mine, theirs) if side == "eaters" else (theirs, mine)), teams, seed=SEED)
+            r, _ = fastpool.run_pools(c, starts, i, rules, *((mine, theirs) if side == "eaters" else (theirs, mine)), teams, seed=seed)
             rows += [told(part, name, "what it was evolved against", world, int(starts.index[i]), c.day_ticks, r, k) for k, name in enumerate(cells)]
     else:
         eaters, hunters = eaters_there_are(c, runs), hunters_there_are(c, runs)
@@ -139,25 +148,43 @@ def tell(rows: Sequence[Mapping[str, Any]], swam: Sequence[Mapping[str, Any]], s
     return out
 
 
+def fits(rows: Sequence[Mapping[str, Any]], side: str, resamples: int = RESAMPLES) -> Dict[str, Any]:
+    """The two marks of ``--fit``, each difference paired by pool."""
+    f = {name: np.array([r["score" if side == "eaters" else "hunter"] for r in rows if r["cell"] == name]) for name in dict.fromkeys(r["cell"] for r in rows)}
+    differences = {"with the evolved swimmer, the grown one's keeper less the bolted one's": f[GROWN] - f[BOTH], "with the finished swimmer, the bolted one's keeper less the grown one's": f[BOLTED] - f[ITS_KEEPER],
+                   "both parts together less each alone, added up": (f[GROWN] - f[BEGAN]) - (f[ITS_SWIMMER] - f[BEGAN]) - (f[ITS_KEEPER] - f[BEGAN])}
+    told_ = {name: dict(zip(("mean", "low", "high"), bootstrap_ci(d, 10 + k, resamples, seed=BOOTSTRAP_SEED))) for k, (name, d) in enumerate(differences.items())}
+    own, other, more = (v["low"] > 0 for v in told_.values())
+    out = {"pools": len(f[GROWN]), "score": {k: float(v.mean()) for k, v in f.items()}, "differences": told_, "each keeper is its own swimmer's": bool(own and other), "more together than apart": bool(more)}
+    for name, v in out["score"].items():
+        print(f"{name:50s} {v:.3f}")
+    for name, v in told_.items():
+        print(f"{name}: {v['mean']:+.3f} [{v['low']:+.3f}, {v['high']:+.3f}]")
+    for k in ("each keeper is its own swimmer's", "more together than apart"):
+        print(f"{k}: {'holds' if out[k] else 'FAILS'}", flush=True)
+    return out
+
+
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--side", choices=["hunters", "eaters"], required=True)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--fit", action="store_true", help="only the swapped cells, on new pools, by the two marks above")
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes: not a result")
     parser.add_argument("--runs", type=Path, default=stage18.DEFAULT_OUT)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
-    each, t0, out = 2 if args.quick else EACH, time.time(), args.out / f"parts-{args.side}"
+    each, seed, t0, out = 2 if args.quick else FIT_EACH if args.fit else EACH, FIT_SEED if args.fit else SEED, time.time(), args.out / f"{'fit' if args.fit else 'parts'}-{args.side}"
     manifest = build_manifest(protocol="stage18/parts", settings={"side": args.side, "rules": stage18.SECOND_RULES.__dict__, "each": each, "engine": "the compiled pool (protocell/fastpool.py); the swimmers on the reference", "quick": args.quick},
-                              seeds=[SEED, stage18_test.test.TEST_SEED], extra={"out": str(out)})
-    parts = ("swap", "meets", "swimmers") if args.side == "eaters" else ("swap",)
-    jobs = [{"part": p, "side": args.side, "world": w, "runs": args.runs, "each": each, "quick": args.quick} for p in parts for w in stage18.TRAINED]
+                              seeds=[seed] if args.fit else [seed, stage18_test.test.TEST_SEED], extra={"out": str(out)})
+    parts = ("swap", "meets", "swimmers") if args.side == "eaters" and not args.fit else ("swap",)
+    jobs = [{"part": p, "side": args.side, "world": w, "runs": args.runs, "each": each, "quick": args.quick, "seed": seed} for p in parts for w in stage18.TRAINED]
     with ProcessPoolExecutor(max_workers=max(1, args.workers)) as ex:
         done = list(zip(jobs, ex.map(job, jobs)))
     rows, swam = [r for j, rs in done if j["part"] != "swimmers" for r in rs], [s for j, s in done if j["part"] == "swimmers"]
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "per_pool.csv", COLUMNS, rows)
-    summary = tell(rows, swam, args.side, 200 if args.quick else RESAMPLES)
+    summary = fits(rows, args.side, 200 if args.quick else RESAMPLES) if args.fit else tell(rows, swam, args.side, 200 if args.quick else RESAMPLES)
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     finish_manifest(manifest, wall_seconds=time.time() - t0, workers=args.workers)
     write_manifest(out / "manifest.json", manifest)

@@ -49,3 +49,20 @@ def test_both_sides_run_end_to_end(tmp_path) -> None:
         if side == "eaters":
             assert len(told["meets"]) == 4 and all(len(v) == 4 and v[parts.NO_HUNTER]["hunter_lived"] == -1.0 for v in told["meets"].values())
             assert len(told["swimmers"]) == 4 and "the finished swimmer" in told["swimmers"]
+
+
+def test_the_marks_of_the_fit(tmp_path) -> None:
+    """Each mark needs what its words say: two keepers each better on its own swimmer, and more together than the parts added up."""
+    def told(**scores) -> dict:
+        names = dict(zip(("grown", "swimmer", "keeper", "bolted", "both", "began"), (parts.GROWN, parts.ITS_SWIMMER, parts.ITS_KEEPER, parts.BOLTED, parts.BOTH, parts.BEGAN)))
+        return parts.fits([{"cell": names[k], "score": v + 0.01 * np.sin(i), "hunter": -v} for k, v in scores.items() for i in range(40)], "eaters", 200)
+    began = {"began": 0.1}
+    both = told(grown=0.40, swimmer=0.25, keeper=0.12, bolted=0.20, both=0.30, **began)
+    assert both["each keeper is its own swimmer's"] and both["more together than apart"]
+    better = told(grown=0.40, swimmer=0.25, keeper=0.22, bolted=0.20, both=0.30, **began)  # a keeper better on both swimmers fits neither in particular
+    assert not better["each keeper is its own swimmer's"] and better["more together than apart"]
+    apart = told(grown=0.295, swimmer=0.25, keeper=0.15, bolted=0.20, both=0.28, **began)  # a little less than the parts added up
+    assert apart["each keeper is its own swimmer's"] and not apart["more together than apart"]
+    fake_runs(tmp_path)
+    out = parts.main(["--side", "hunters", "--fit", "--quick", "--runs", str(tmp_path), "--out", str(tmp_path / "out")])
+    assert out["pools"] == 8 and json.loads((tmp_path / "out" / "fit-hunters" / "manifest.json").read_text())["seeds"] == [parts.FIT_SEED]
