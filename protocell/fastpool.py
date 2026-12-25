@@ -11,7 +11,8 @@ streams, drawn a stretch of ticks at a time and shared by every pool on the same
   processor works on eight numbers at a time. A cell's neurons sit in rows of 32, its two networks are apart, the light is
   left out at night, and the exponential and the logarithm are its own, good to the last digit or two. It adds up in another
   order, so a pool parts from the exact one's in the last digits and, as any two such lives do, drifts from there: the two
-  agree tick by tick at first (tested) and in distribution after.
+  agree tick by tick at first (tested) and in distribution after. The same holds from one version of this kernel to the next: any
+  change to its code may move the last digit, so a pool lived on it is lived again only by the commit its manifest names.
 """
 
 from __future__ import annotations
@@ -365,7 +366,7 @@ def _swift(t0, t1, at, n, h, N, watch, dial, dial_h, day, phase, consts, rule, g
     per_adapt, floor, level_floor = 1.0 / consts[C_ADAPT], consts[C_SENSE_FLOOR], consts[C_LEVEL_FLOOR]
     peak, reach2, passed, shade, eta = rule[R_PEAK], rule[R_REACH] * rule[R_REACH], rule[R_PASSED], rule[R_SHADE], rule[R_ETA]
     per_range2, per_falloff2, smells = 1.0 / (rule[R_RANGE] * rule[R_RANGE]), 1.0 / (consts[C_FALLOFF] * consts[C_FALLOFF]), rule[R_NOSE]
-    shaded, per_stir2, six = shade != 1.0, 1.0 / (rule[R_STIR_RANGE] * rule[R_STIR_RANGE]), max(dial, dial_h) >= SWIM + KEEP
+    shaded, per_stir2 = shade != 1.0, 1.0 / (rule[R_STIR_RANGE] * rule[R_STIR_RANGE])
     sprint, stir, told, share, store, girth, top = rule[R_SPRINT], rule[R_STIR], rule[R_TOLD] != 0.0, rule[R_SHARE], rule[R_STORE], rule[R_GIRTH], rule[R_TOP]
     hush, dash = rule[R_HUSH], rule[R_DASH]
     lt, food, other = np.zeros((c, WALL)), np.empty((c, WALL)), np.empty((c, WALL))
@@ -478,14 +479,10 @@ def _swift(t0, t1, at, n, h, N, watch, dial, dial_h, day, phase, consts, rule, g
                     acc[i] += open2 * r2[i]
             for i in range(KEEP_PAD):
                 acc[SWIM + i] = on_energy[g, i] * energy + on_damage[g, i] * damage + on_near[g, i] * near
-            for j in range(KEEP):
+            for j in range(KEEPS):
                 oj = o[a, SWIM + j]
                 for i in range(KEEP_PAD):
                     acc[SWIM + i] += Wk[g, j, i] * oj
-            if six:  # apart from the five, so that a keeper of five lives the life it lived before there were any of six
-                oj = o[a, SWIM + KEEP]
-                for i in range(KEEP_PAD):
-                    acc[SWIM + i] += Wk[g, KEEP, i] * oj
             for i in range(PAD):
                 y[a, i] += (acc[i] - y[a, i]) * rate[g, i]
             for i in range(PAD):
