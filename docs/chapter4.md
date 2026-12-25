@@ -1,7 +1,7 @@
 # Chapter 4, so far: a second lifeform (stages 17 and 18)
 
 **Written:** 2026-12-23, from the decisions log (D134, D135, D138) and the data under `docs/data/stage17/`; stage 18's pilots
-added 2026-12-24 (D139 to D148, `docs/data/stage18/`). It adds no result; each number is from the entry named beside it, or
+added 2026-12-24 and 25 (D139 to D150, `docs/data/stage18/`). It adds no result; each number is from the entry named beside it, or
 from `docs/prereg/stage17.md` §12.
 
 ## The question
@@ -18,8 +18,10 @@ is evolved against the other?
 | do the light-eaters as they are stand a chance | No: 97% to 100% of those a pool begins with are eaten | D138 |
 | can they get away | Yes, in all four worlds, if they turn from the hunter's scent early and stop attending to the light meanwhile. The hunter then starves | D138 |
 | can light-eaters evolve a way out | Yes, in both pilot runs. They are caught less often than with the hand-written alarm, and starve more | D141, D143 |
-| does growing the whole cell together beat bolting the new sense on | Not in the pilot, one run each: 0.293 against 0.360, and twice the time did not close the gap | D143 |
+| does growing the whole cell together beat bolting the new sense on | Under the pool's first rules no: 0.293 against 0.360, and twice the time did not close the gap. Under the second, against a hunter that makes a living, yes: 0.320 against 0.219. One run each | D143, D150 |
 | can a hunter evolve to live on those that get away | Not under the pool's first rules. Under the second (the hunter keeps half a meal and seizes prey at 5 R) yes, if its whole network may change: 97% of its lives last, against 25% bolted on. One run each | D145, D148 |
+| can the light-eaters then get away again | Yes, the one grown together: 2% of that hunter's lives last on it. On the bolted one 91% do. One run each | D150 |
+| do two systems that grew together work as one | In the light-eater that got away, yes: each keeper does best with the swimmer it grew with, and the two are worth more together than each alone, added up. In the hunter no: all of it is the swimmer | D148, D150 |
 
 ## The pool they share
 
@@ -50,7 +52,7 @@ Fifty pools a world, two days each, on the reference simulator.
   hunter. Each has something to gain.
 - **Of eight predictions three hold.**
 
-## Each side evolved against the other: the pilots (stage 18; D139 to D148)
+## Each side evolved against the other: the pilots (stage 18; D139 to D150)
 
 Both lifeforms get a second sense, each sense behind a valve that a keeper of five neurons sets. One run an arm so far, so all
 of this is a pilot's word.
@@ -73,6 +75,17 @@ of this is a pilot's word.
   others make 6.2, in the same body.
 - **All of that is its swimmer.** With its keeper silenced it does as well. Growing together won because the first system had to
   change, which bolting on forbids, and not because two systems came to work as one.
+- **Then the light-eaters' turn** (D150), against that hunter, both arms going on from the same evolved cell. Bolted on it scores 0.219,
+  where the cell it began as scores 0.166, and the hunter still lives. **Grown together it scores 0.320 and gets away:** it is caught 4
+  times a day and not 21, and 2% of the hunter's lives last. No other hunter there is can live on it either.
+- **It swims at 7.8 R a tick near the hunter,** where the others make 6.3 and the hunter 8.4; and it turns from the hunter's scent about
+  twice as hard as the bolted one does.
+- **Its two parts fit one another.** On 400 new pools each keeper does best with the swimmer it was evolved with. Over the cell both
+  began as, the new swimmer is worth 0.091 alone, the new keeper 0.009, and the two together 0.040 more than that. It is the first
+  sign in this project of two systems working as one. It is one run, and whether the two had to grow at the same time has not been
+  tried.
+- **It pays for it:** 44% of its lives starve, and the hunter that cannot live on it still costs it 0.25 of the 0.573 it earns with no
+  hunter about.
 
 ## What this does and does not show
 
@@ -83,5 +96,5 @@ of this is a pilot's word.
 
 ## Cost
 
-One pod for stage 17's look and stage 16's, about $0.37 (D138). Stage 18's pilots: $2.47, $3.20, $1.27 and $2.90, each within the
-$4.40 agreed for it (D141, D143, D145, D148).
+One pod for stage 17's look and stage 16's, about $0.37 (D138). Stage 18's pilots: $2.47, $3.20, $1.27, $2.90 and $2.61, each within
+the $4.40 agreed for it (D141, D143, D145, D148, D150).

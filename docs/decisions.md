@@ -5768,3 +5768,27 @@ characteristics (D147) wait for its next turn.
 
 **Impact:** this entry; `docs/prereg/stage18.md` §15; `experiments/stage18.py`, `experiments/stage18_look.py`; `docs/data/stage18/predator.json`,
 `docs/data/stage18/step-probe/`, `docs/data/stage18/yardsticks-2/`.
+
+## D150 — The light-eaters' turn, read: the one grown together gets away, and its two parts fit one another
+
+**Date:** 2026-12-25  
+**Why:** D149. Both runs are complete, their data and the judging pools' committed unread. The outcome in full:
+`docs/prereg/stage18.md` §15.
+1. **The light-eater grown together gets away.** On 100 fresh pools it scores 0.320, where the cell both began as scores 0.166, and 2% of
+   the hunter's lives last, where 97% did. The bolted one scores 0.219, and 91% of the hunter's lives last.
+2. **Growing together beats bolting on again,** by 0.101 [+0.087, +0.116]: in this contest twice in two turns, one run an arm each time.
+3. **This time the swimmer is not all of it.** The new swimmer does most. But each keeper does best with the swimmer it was evolved
+   with, and the grown cell's two parts are worth 0.040 [+0.030, +0.050] more together than each alone, added up. Found by looking,
+   then asked again on 400 new pools by marks written first; both held. The hunters' parts, put to the same marks, held neither.
+   **It is this project's first sign of two systems working as one.**
+4. **What that does not show:** that another run would give it; or that the two had to grow at the same time. A keeper evolved
+   afterwards on the new swimmer, held still, has not been tried.
+5. **It is no trick against one hunter:** none of the three hunters there are can live on it (0%, 0% and 3% of their lives last).
+6. **It pays for it.** 44% of its lives starve, and with no hunter about it earns 0.573.
+7. **Predictions:** all five hold.
+8. **What follows,** by the plan: the hunter's turn again, now with the characteristics of its own that the owner asked for (D147). What
+   those are worth against this prey is looked at first (D151, on branch `stage19`), and the choice is put to the owner there.
+9. **The cost:** $2.61 (two pods, 4.1 and 2.5 hours), of the $4.40 agreed.
+
+**Impact:** this entry; `docs/prereg/stage18.md` §15; `experiments/stage18_parts.py`, `tests/test_stage18_parts.py`; `docs/data/stage18/run/`,
+`docs/data/stage18/pilot-look/`, `docs/data/stage18/pilot-summary-2.json`; `docs/chapter4.md`.

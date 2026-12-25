@@ -450,3 +450,22 @@ pools (100 a world, seed 78, which nothing has used):
 - The hunters' cells are put to the same two marks.
 
 Predictions (mine): for the light-eaters both hold; for the hunters neither.
+
+**What came of that** (400 pools a side, `docs/data/stage18/pilot-look/fit-eaters/` and `fit-hunters/`, committed unread as `7ba97e9`):
+
+| | the light-eaters | the hunters |
+|---|---|---|
+| with the evolved swimmer, the grown one's keeper less the bolted one's | +0.030 [+0.023, +0.038] | -0.001 [-0.018, +0.017] |
+| with the finished swimmer, the bolted one's keeper less the grown one's | +0.045 [+0.038, +0.053] | +0.123 [+0.095, +0.151] |
+| **each keeper is its own swimmer's** | **holds** | fails |
+| both parts together less each alone, added up | +0.040 [+0.030, +0.050] | +0.017 [-0.018, +0.053] |
+| **more together than apart** | **holds** | fails |
+
+Both predictions hold. On these pools the grown light-eater scores 0.140 more than the cell both began as: 0.091 of it its swimmer
+brings alone, 0.009 its keeper alone, and **0.040 comes only of having both**. Of its lead over the bolted one, 0.086, the swimmer
+is 0.055 and the keeper that fits it 0.030.
+
+**So this grown cell is more than a better swimmer:** its two parts work as one, the first sign of that in this project. What it does not
+show: whether another run would give the same (there is one an arm), or whether the two had to grow at the same time. A keeper
+bolted onto the new swimmer afterwards, and evolved there with the swimmer held still, might come to fit it as well. That has not been
+tried.
