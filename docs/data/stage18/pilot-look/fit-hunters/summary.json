@@ -1,0 +1,30 @@
+{
+ "pools": 400,
+ "score": {
+  "grown together": 0.8101066598692799,
+  "its swimmer, the keeper it began with": 0.7816705340810635,
+  "the finished swimmer, its keeper": 0.21963289463755756,
+  "bolted on": 0.34232923328824555,
+  "the grown one's swimmer, the bolted one's keeper": 0.8106150743132241,
+  "the cell both began as": 0.20836466833579886
+ },
+ "differences": {
+  "with the evolved swimmer, the grown one's keeper less the bolted one's": {
+   "mean": -0.0005084144439442561,
+   "low": -0.018024660956476313,
+   "high": 0.016613598806780785
+  },
+  "with the finished swimmer, the bolted one's keeper less the grown one's": {
+   "mean": 0.12269633865068799,
+   "low": 0.09508422711935023,
+   "high": 0.1508864029566718
+  },
+  "both parts together less each alone, added up": {
+   "mean": 0.017167899486457805,
+   "low": -0.018215872531806142,
+   "high": 0.05262308631616097
+  }
+ },
+ "each keeper is its own swimmer's": false,
+ "more together than apart": false
+}
