@@ -1,0 +1,1601 @@
+world,pool,who,kernel,score,lived,catches,light_eaters
+home,1,the hunter they begin as,exact,0.0862666818609,0,10,0.328208718398
+home,1,the same with the dial set by hand,exact,0.307304228674,0,20,0.326488705923
+home,1,the hunter they begin as,fast,0.267900116755,0,7,0.384952184071
+home,1,the same with the dial set by hand,fast,0.162871993215,0,30,0.241886981638
+home,2,the hunter they begin as,exact,0.065881185648,0,8,0.359661270747
+home,2,the same with the dial set by hand,exact,0.798919905927,1,21,0.142598476935
+home,2,the hunter they begin as,fast,0.0574840917348,0,2,0.394045848494
+home,2,the same with the dial set by hand,fast,0.791765127881,1,25,0.144210392105
+home,3,the hunter they begin as,exact,0.237696630397,0,6,0.416571390959
+home,3,the same with the dial set by hand,exact,0.834590483066,1,39,0.19728044503
+home,3,the hunter they begin as,fast,0.0339834961646,0,2,0.447303095705
+home,3,the same with the dial set by hand,fast,0.811203078269,1,40,0.183483188076
+home,4,the hunter they begin as,exact,0.336454943645,0,9,0.336714540529
+home,4,the same with the dial set by hand,exact,0.609972850633,1,19,0.236571380973
+home,4,the hunter they begin as,fast,0.174103821263,0,6,0.369232134284
+home,4,the same with the dial set by hand,fast,0.801957311669,1,35,0.171490388279
+home,5,the hunter they begin as,exact,0.154342082525,0,3,0.369087414654
+home,5,the same with the dial set by hand,exact,0.677777682061,1,25,0.260331668953
+home,5,the hunter they begin as,fast,0.154196479908,0,6,0.306068642823
+home,5,the same with the dial set by hand,fast,0.747555227659,1,25,0.214119774051
+home,6,the hunter they begin as,exact,0.109103777931,0,3,0.411374650204
+home,6,the same with the dial set by hand,exact,0.577156795791,1,21,0.195306938553
+home,6,the hunter they begin as,fast,0.0401733812423,0,2,0.409034336691
+home,6,the same with the dial set by hand,fast,0.747777202384,1,23,0.235201848619
+home,7,the hunter they begin as,exact,0.0419318619594,0,6,0.436650446788
+home,7,the same with the dial set by hand,exact,0.887839944533,1,31,0.223570454502
+home,7,the hunter they begin as,fast,0.14037129718,0,6,0.375609901981
+home,7,the same with the dial set by hand,fast,0.866490230543,1,32,0.139993007243
+home,8,the hunter they begin as,exact,0.0495569423876,0,3,0.421627707432
+home,8,the same with the dial set by hand,exact,0.0377887601034,0,20,0.286969856362
+home,8,the hunter they begin as,fast,0.0495081295565,0,5,0.388105859816
+home,8,the same with the dial set by hand,fast,0.163495748152,0,19,0.300632684938
+home,9,the hunter they begin as,exact,0.207057793927,0,5,0.33384584217
+home,9,the same with the dial set by hand,exact,0.822357840429,1,29,0.179593962607
+home,9,the hunter they begin as,fast,0.259614584619,0,10,0.284820049638
+home,9,the same with the dial set by hand,fast,0.816895435426,1,41,0.202067255228
+home,10,the hunter they begin as,exact,0.164732313356,0,8,0.235543096627
+home,10,the same with the dial set by hand,exact,0.674423642925,1,15,0.237910103364
+home,10,the hunter they begin as,fast,0.0596925516015,0,2,0.428469703676
+home,10,the same with the dial set by hand,fast,0.0779170263327,0,17,0.150963088098
+home,11,the hunter they begin as,exact,0.0361875900149,0,7,0.410119434795
+home,11,the same with the dial set by hand,exact,0.0270127070896,0,25,0.275908772511
+home,11,the hunter they begin as,fast,0.06774893468,0,7,0.389422836289
+home,11,the same with the dial set by hand,fast,0.66666346893,1,29,0.244145554072
+home,12,the hunter they begin as,exact,0.236427322906,0,6,0.344936695982
+home,12,the same with the dial set by hand,exact,0.0871316971209,0,17,0.278268775025
+home,12,the hunter they begin as,fast,0.0581339270129,0,2,0.453852072773
+home,12,the same with the dial set by hand,fast,0.755272164892,1,23,0.190971197477
+home,13,the hunter they begin as,exact,0.336753743626,0,9,0.290094297505
+home,13,the same with the dial set by hand,exact,0.812082671026,1,39,0.229348573201
+home,13,the hunter they begin as,fast,0.188349115687,0,7,0.34953349566
+home,13,the same with the dial set by hand,fast,0.324287765985,0,21,0.288347412411
+home,14,the hunter they begin as,exact,0.103993117625,0,8,0.415730515362
+home,14,the same with the dial set by hand,exact,0.358914389316,0,26,0.219375557657
+home,14,the hunter they begin as,fast,0.0349663155866,0,7,0.375406396968
+home,14,the same with the dial set by hand,fast,0.495524221206,0,22,0.159165843079
+home,15,the hunter they begin as,exact,0.0326228562222,0,5,0.354072814844
+home,15,the same with the dial set by hand,exact,0.807190829052,1,37,0.184129475329
+home,15,the hunter they begin as,fast,0.0326363417642,0,6,0.373577338201
+home,15,the same with the dial set by hand,fast,0.735508983352,1,42,0.111787382542
+home,16,the hunter they begin as,exact,0.073357609998,0,7,0.295462447723
+home,16,the same with the dial set by hand,exact,0.788268818846,1,29,0.176423721905
+home,16,the hunter they begin as,fast,0.0485845257059,0,4,0.385122472577
+home,16,the same with the dial set by hand,fast,0.0355238753155,0,25,0.218185811396
+home,17,the hunter they begin as,exact,0.172796654309,0,7,0.369958560836
+home,17,the same with the dial set by hand,exact,0.872398951998,1,31,0.157873477836
+home,17,the hunter they begin as,fast,0.178216400485,0,7,0.375465618561
+home,17,the same with the dial set by hand,fast,0.233919042252,0,27,0.208645296699
+home,18,the hunter they begin as,exact,0.558107767086,1,7,0.305982391429
+home,18,the same with the dial set by hand,exact,0.868860509475,1,30,0.0654806509088
+home,18,the hunter they begin as,fast,0.0616899281723,0,3,0.400840818159
+home,18,the same with the dial set by hand,fast,0.792263144274,1,25,0.14561185568
+home,19,the hunter they begin as,exact,0.0364597855031,0,3,0.422047674507
+home,19,the same with the dial set by hand,exact,0.797176287706,1,39,0.18296797874
+home,19,the hunter they begin as,fast,0.0364603943666,0,4,0.358976936646
+home,19,the same with the dial set by hand,fast,0.805499513486,1,43,0.104502652155
+home,20,the hunter they begin as,exact,0.336354998934,0,11,0.262805623173
+home,20,the same with the dial set by hand,exact,0.743067530389,1,25,0.297345287342
+home,20,the hunter they begin as,fast,0.0390369263392,0,11,0.292012150346
+home,20,the same with the dial set by hand,fast,0.757144726787,1,31,0.226073552524
+home,21,the hunter they begin as,exact,0.0584384818766,0,7,0.43838167825
+home,21,the same with the dial set by hand,exact,0.24945638996,0,15,0.16613051509
+home,21,the hunter they begin as,fast,0.150847358841,0,8,0.331195100615
+home,21,the same with the dial set by hand,fast,0.793077335558,1,24,0.214880916988
+home,22,the hunter they begin as,exact,0.0683657322935,0,6,0.419075384721
+home,22,the same with the dial set by hand,exact,0.773959104884,1,37,0.0949437525181
+home,22,the hunter they begin as,fast,0.11323746227,0,3,0.383091613418
+home,22,the same with the dial set by hand,fast,0.856376973491,1,47,0.163856500931
+home,23,the hunter they begin as,exact,0.0782041027319,0,4,0.374495792564
+home,23,the same with the dial set by hand,exact,0.18722721397,0,23,0.208761077527
+home,23,the hunter they begin as,fast,0.1989520814,0,5,0.371006443932
+home,23,the same with the dial set by hand,fast,0.595549630581,1,15,0.23684955658
+home,24,the hunter they begin as,exact,0.278268322081,0,5,0.342879419444
+home,24,the same with the dial set by hand,exact,0.813215443032,1,36,0.164373429173
+home,24,the hunter they begin as,fast,0.0346849874963,0,10,0.333613592991
+home,24,the same with the dial set by hand,fast,0.818970675059,1,35,0.23225605737
+home,25,the hunter they begin as,exact,0.303844653869,0,10,0.290273929177
+home,25,the same with the dial set by hand,exact,0.777612453849,1,24,0.122593391059
+home,25,the hunter they begin as,fast,0.327407401907,0,8,0.293296019084
+home,25,the same with the dial set by hand,fast,0.722019235725,1,28,0.114943057293
+flicker,1,the hunter they begin as,exact,0.0355237891958,0,5,0.374145405193
+flicker,1,the same with the dial set by hand,exact,0.0888161628232,0,32,0.22432142785
+flicker,1,the hunter they begin as,fast,0.597545494879,1,17,0.265479433509
+flicker,1,the same with the dial set by hand,fast,0.376773793906,0,27,0.268212984259
+flicker,2,the hunter they begin as,exact,0.0658848176167,0,7,0.224608623001
+flicker,2,the same with the dial set by hand,exact,0.742226587572,1,21,0.180805529107
+flicker,2,the hunter they begin as,fast,0.0535532194985,0,6,0.264720072032
+flicker,2,the same with the dial set by hand,fast,0.797838274263,1,32,0.117129434421
+flicker,3,the hunter they begin as,exact,0.034058612893,0,12,0.338209953084
+flicker,3,the same with the dial set by hand,exact,0.710306826899,1,35,0.156429436069
+flicker,3,the hunter they begin as,fast,0.291498696894,0,10,0.238826773804
+flicker,3,the same with the dial set by hand,fast,0.780611017018,1,52,0.0794622197757
+flicker,4,the hunter they begin as,exact,0.607080964922,1,10,0.260113342518
+flicker,4,the same with the dial set by hand,exact,0.218273620843,0,22,0.246625200826
+flicker,4,the hunter they begin as,fast,0.072523764337,0,5,0.291209328111
+flicker,4,the same with the dial set by hand,fast,0.776746056107,1,32,0.137726054294
+flicker,5,the hunter they begin as,exact,0.120883157059,0,6,0.317426539485
+flicker,5,the same with the dial set by hand,exact,0.268623731692,0,25,0.230246127424
+flicker,5,the hunter they begin as,fast,0.0405147833829,0,12,0.254645978657
+flicker,5,the same with the dial set by hand,fast,0.235023814988,0,18,0.252302223391
+flicker,6,the hunter they begin as,exact,0.0548541330826,0,14,0.211015064359
+flicker,6,the same with the dial set by hand,exact,0.760185504553,1,27,0.179638406275
+flicker,6,the hunter they begin as,fast,0.227864709239,0,9,0.28367621319
+flicker,6,the same with the dial set by hand,fast,0.68285440609,1,26,0.156653438304
+flicker,7,the hunter they begin as,exact,0.0419318619594,0,2,0.352902267645
+flicker,7,the same with the dial set by hand,exact,0.879251727128,1,35,0.167693456634
+flicker,7,the hunter they begin as,fast,0.140329865637,0,5,0.350531268919
+flicker,7,the same with the dial set by hand,fast,0.767006136437,1,29,0.140242908669
+flicker,8,the hunter they begin as,exact,0.0495569423876,0,8,0.225998253291
+flicker,8,the same with the dial set by hand,exact,0.0377887601034,0,15,0.206964212605
+flicker,8,the hunter they begin as,fast,0.0495081295565,0,2,0.258612293149
+flicker,8,the same with the dial set by hand,fast,0.532688217177,1,17,0.161120272537
+flicker,9,the hunter they begin as,exact,0.257030143553,0,8,0.347114878382
+flicker,9,the same with the dial set by hand,exact,0.625099802656,1,26,0.300839386021
+flicker,9,the hunter they begin as,fast,0.299921072606,0,7,0.291981812711
+flicker,9,the same with the dial set by hand,fast,0.0294535455382,0,25,0.352623615875
+flicker,10,the hunter they begin as,exact,0.098285018853,0,6,0.201800503793
+flicker,10,the same with the dial set by hand,exact,0.612116110085,1,23,0.0900949584742
+flicker,10,the hunter they begin as,fast,0.0596566715181,0,5,0.24209875722
+flicker,10,the same with the dial set by hand,fast,0.0906562747606,0,18,0.139068036645
+flicker,11,the hunter they begin as,exact,0.0362022617379,0,9,0.351357160955
+flicker,11,the same with the dial set by hand,exact,0.752609088887,1,36,0.215632990745
+flicker,11,the hunter they begin as,fast,0.145049423091,0,11,0.372992393622
+flicker,11,the same with the dial set by hand,fast,0.831782052538,1,33,0.221698366249
+flicker,12,the hunter they begin as,exact,0.0587104488273,0,1,0.361157208851
+flicker,12,the same with the dial set by hand,exact,0.779088958857,1,26,0.0926841866935
+flicker,12,the hunter they begin as,fast,0.0606422275962,0,7,0.280669649396
+flicker,12,the same with the dial set by hand,fast,0.704431563005,1,27,0.139340750901
+flicker,13,the hunter they begin as,exact,0.339293114447,0,9,0.267054307336
+flicker,13,the same with the dial set by hand,exact,0.680883026153,1,30,0.278648392711
+flicker,13,the hunter they begin as,fast,0.254991624889,0,10,0.281752218376
+flicker,13,the same with the dial set by hand,fast,0.395317866998,0,28,0.155836621721
+flicker,14,the hunter they begin as,exact,0.139298440124,0,5,0.428520821739
+flicker,14,the same with the dial set by hand,exact,0.812979668008,1,30,0.24021224088
+flicker,14,the hunter they begin as,fast,0.407685368569,0,9,0.361609082018
+flicker,14,the same with the dial set by hand,fast,0.608749520693,1,30,0.25004758999
+flicker,15,the hunter they begin as,exact,0.0325705962705,0,8,0.324716250531
+flicker,15,the same with the dial set by hand,exact,0.0511176151752,0,41,0.150462307452
+flicker,15,the hunter they begin as,fast,0.0325415802563,0,8,0.317102051016
+flicker,15,the same with the dial set by hand,fast,0.769824084077,1,53,0.0822987385608
+flicker,16,the hunter they begin as,exact,0.0733200699279,0,7,0.233652683086
+flicker,16,the same with the dial set by hand,exact,0.761372660104,1,25,0.152366616373
+flicker,16,the hunter they begin as,fast,0.0485845257059,0,6,0.267351303725
+flicker,16,the same with the dial set by hand,fast,0.0355238753155,0,23,0.155058997194
+flicker,17,the hunter they begin as,exact,0.172775291442,0,7,0.272063817923
+flicker,17,the same with the dial set by hand,exact,0.787535412126,1,27,0.146427430393
+flicker,17,the hunter they begin as,fast,0.178666986882,0,7,0.302828518583
+flicker,17,the same with the dial set by hand,fast,0.192557160973,0,30,0.166387387908
+flicker,18,the hunter they begin as,exact,0.104675694454,0,7,0.283999663175
+flicker,18,the same with the dial set by hand,exact,0.881025118861,1,29,0.0795575641942
+flicker,18,the hunter they begin as,fast,0.0842596861456,0,3,0.284610606483
+flicker,18,the same with the dial set by hand,fast,0.861749428802,1,29,0.0895933502159
+flicker,19,the hunter they begin as,exact,0.171979107024,0,9,0.269904577727
+flicker,19,the same with the dial set by hand,exact,0.721260938226,1,38,0.109582813925
+flicker,19,the hunter they begin as,fast,0.27524760696,0,9,0.299788113241
+flicker,19,the same with the dial set by hand,fast,0.828302118867,1,42,0.0874858504849
+flicker,20,the hunter they begin as,exact,0.32359690084,0,8,0.359054839762
+flicker,20,the same with the dial set by hand,exact,0.782500372218,1,34,0.164142163912
+flicker,20,the hunter they begin as,fast,0.0391127016777,0,12,0.272387635083
+flicker,20,the same with the dial set by hand,fast,0.791848406743,1,33,0.236575657465
+flicker,21,the hunter they begin as,exact,0.0584384818766,0,9,0.296257066746
+flicker,21,the same with the dial set by hand,exact,0.207301453207,0,26,0.154064215542
+flicker,21,the hunter they begin as,fast,0.155879039934,0,6,0.258965485424
+flicker,21,the same with the dial set by hand,fast,0.65362555852,1,19,0.17085351529
+flicker,22,the hunter they begin as,exact,0.163605733313,0,7,0.313687283705
+flicker,22,the same with the dial set by hand,exact,0.768265914412,1,44,0.113997658978
+flicker,22,the hunter they begin as,fast,0.216761733338,0,11,0.333544434732
+flicker,22,the same with the dial set by hand,fast,0.759976169921,1,35,0.202692701928
+flicker,23,the hunter they begin as,exact,0.0826501281756,0,8,0.280188811358
+flicker,23,the same with the dial set by hand,exact,0.196603290652,0,17,0.207845212973
+flicker,23,the hunter they begin as,fast,0.234662588843,0,6,0.272049686986
+flicker,23,the same with the dial set by hand,fast,0.228042495714,0,25,0.212037093606
+flicker,24,the hunter they begin as,exact,0.17918742655,0,8,0.294678079078
+flicker,24,the same with the dial set by hand,exact,0.781218274711,1,38,0.137457781917
+flicker,24,the hunter they begin as,fast,0.0458600703902,0,9,0.36637701024
+flicker,24,the same with the dial set by hand,fast,0.281259924364,0,38,0.180513980117
+flicker,25,the hunter they begin as,exact,0.311261023971,0,11,0.158203122298
+flicker,25,the same with the dial set by hand,exact,0.784154434013,1,33,0.115210501529
+flicker,25,the hunter they begin as,fast,0.662456019213,1,12,0.174442364374
+flicker,25,the same with the dial set by hand,fast,0.744287525558,1,33,0.132271845805
+spot,1,the hunter they begin as,exact,0.0354647123038,0,4,0.286571588886
+spot,1,the same with the dial set by hand,exact,0.713201206448,1,29,0.122185139583
+spot,1,the hunter they begin as,fast,0.139807439131,0,9,0.203284205768
+spot,1,the same with the dial set by hand,fast,0.672715918225,1,25,0.166525098023
+spot,2,the hunter they begin as,exact,0.0659323878131,0,4,0.227343243472
+spot,2,the same with the dial set by hand,exact,0.594152047622,1,19,0.172428374041
+spot,2,the hunter they begin as,fast,0.0535364847858,0,2,0.286087860895
+spot,2,the same with the dial set by hand,fast,0.65226758539,1,15,0.145073917669
+spot,3,the hunter they begin as,exact,0.0340856073914,0,2,0.223886966624
+spot,3,the same with the dial set by hand,exact,0.747447745384,1,28,0.128229823176
+spot,3,the hunter they begin as,fast,0.162750239512,0,8,0.215901869339
+spot,3,the same with the dial set by hand,fast,0.0254161237802,0,21,0.150515037254
+spot,4,the hunter they begin as,exact,0.134897466605,0,5,0.286389572784
+spot,4,the same with the dial set by hand,exact,0.227806513583,0,17,0.205176639551
+spot,4,the hunter they begin as,fast,0.214614812995,0,9,0.251060907245
+spot,4,the same with the dial set by hand,fast,0.163674840537,0,15,0.213201274839
+spot,5,the hunter they begin as,exact,0.0404840927104,0,5,0.320812298819
+spot,5,the same with the dial set by hand,exact,0.205775125919,0,24,0.190790524342
+spot,5,the hunter they begin as,fast,0.212384226243,0,5,0.270113672196
+spot,5,the same with the dial set by hand,fast,0.341474330142,0,18,0.197115335747
+spot,6,the hunter they begin as,exact,0.27371758943,0,7,0.27967094723
+spot,6,the same with the dial set by hand,exact,0.181639022222,0,19,0.247586012348
+spot,6,the hunter they begin as,fast,0.313717252778,0,8,0.256964567524
+spot,6,the same with the dial set by hand,fast,0.800139867946,1,29,0.154205149666
+spot,7,the hunter they begin as,exact,0.0419318619594,0,6,0.319938782111
+spot,7,the same with the dial set by hand,exact,0.845397745742,1,23,0.17716811419
+spot,7,the hunter they begin as,fast,0.140359151432,0,5,0.293561218197
+spot,7,the same with the dial set by hand,fast,0.830778066964,1,28,0.182824890184
+spot,8,the hunter they begin as,exact,0.0495569423876,0,5,0.292415312337
+spot,8,the same with the dial set by hand,exact,0.0377887601034,0,17,0.200504675768
+spot,8,the hunter they begin as,fast,0.0495081295565,0,7,0.250979982594
+spot,8,the same with the dial set by hand,fast,0.156187117726,0,15,0.202175688036
+spot,9,the hunter they begin as,exact,0.0398155026841,0,9,0.283742039487
+spot,9,the same with the dial set by hand,exact,0.810039314282,1,34,0.180088560039
+spot,9,the hunter they begin as,fast,0.243002177789,0,9,0.249589473252
+spot,9,the same with the dial set by hand,fast,0.494820812232,1,23,0.169675965001
+spot,10,the hunter they begin as,exact,0.0983851235869,0,3,0.243996570918
+spot,10,the same with the dial set by hand,exact,0.705848297595,1,17,0.170525755498
+spot,10,the hunter they begin as,fast,0.0686920445806,0,1,0.271437303551
+spot,10,the same with the dial set by hand,fast,0.0440145345488,0,13,0.223560962814
+spot,11,the hunter they begin as,exact,0.177831971082,0,8,0.202990693908
+spot,11,the same with the dial set by hand,exact,0.271529240512,0,16,0.261189839301
+spot,11,the hunter they begin as,fast,0.113721377259,0,4,0.235158343226
+spot,11,the same with the dial set by hand,fast,0.644471861681,1,32,0.131530429571
+spot,12,the hunter they begin as,exact,0.0637139035606,0,2,0.245122246275
+spot,12,the same with the dial set by hand,exact,0.0942833607356,0,15,0.147521055668
+spot,12,the hunter they begin as,fast,0.0582657887119,0,4,0.233897745423
+spot,12,the same with the dial set by hand,fast,0.599931742379,1,17,0.148053543065
+spot,13,the hunter they begin as,exact,0.0352155641999,0,3,0.197901754856
+spot,13,the same with the dial set by hand,exact,0.571737273285,1,31,0.108203709588
+spot,13,the hunter they begin as,fast,0.076912164356,0,7,0.200675816755
+spot,13,the same with the dial set by hand,fast,0.190139175573,0,21,0.166290194847
+spot,14,the hunter they begin as,exact,0.284818704278,0,8,0.17555827806
+spot,14,the same with the dial set by hand,exact,0.734143476623,1,26,0.139581415434
+spot,14,the hunter they begin as,fast,0.0349602358254,0,5,0.21414793949
+spot,14,the same with the dial set by hand,fast,0.348126992004,0,32,0.129439895608
+spot,15,the hunter they begin as,exact,0.114715472,0,9,0.142751654687
+spot,15,the same with the dial set by hand,exact,0.840651456034,1,40,0.070193638348
+spot,15,the hunter they begin as,fast,0.0627686231377,0,6,0.161585697873
+spot,15,the same with the dial set by hand,fast,0.600207244767,1,34,0.107680526983
+spot,16,the hunter they begin as,exact,0.0852470256344,0,5,0.24600957735
+spot,16,the same with the dial set by hand,exact,0.724866151521,1,21,0.171313183151
+spot,16,the hunter they begin as,fast,0.0485845257059,0,1,0.300809249681
+spot,16,the same with the dial set by hand,fast,0.0355238753155,0,19,0.174951364442
+spot,17,the hunter they begin as,exact,0.184383471591,0,6,0.31181957239
+spot,17,the same with the dial set by hand,exact,0.828275666872,1,24,0.154059036927
+spot,17,the hunter they begin as,fast,0.178235836214,0,6,0.306916879226
+spot,17,the same with the dial set by hand,fast,0.498837206312,1,19,0.209451911818
+spot,18,the hunter they begin as,exact,0.104706880796,0,4,0.233078088804
+spot,18,the same with the dial set by hand,exact,0.554138869975,0,13,0.114591946695
+spot,18,the hunter they begin as,fast,0.0575198488542,0,4,0.2448984959
+spot,18,the same with the dial set by hand,fast,0.687914081126,1,16,0.125878229364
+spot,19,the hunter they begin as,exact,0.0365387880854,0,4,0.267456877775
+spot,19,the same with the dial set by hand,exact,0.648739386729,0,25,0.212182232449
+spot,19,the hunter they begin as,fast,0.0364993608383,0,3,0.298497313943
+spot,19,the same with the dial set by hand,fast,0.821883284122,1,28,0.147559431509
+spot,20,the hunter they begin as,exact,0.0389022381732,0,5,0.354322288533
+spot,20,the same with the dial set by hand,exact,0.286409712723,0,21,0.198975388094
+spot,20,the hunter they begin as,fast,0.0390475778344,0,3,0.356062585746
+spot,20,the same with the dial set by hand,fast,0.74018060075,1,27,0.198861661273
+spot,21,the hunter they begin as,exact,0.0584384818766,0,3,0.284418624513
+spot,21,the same with the dial set by hand,exact,0.226002372971,0,18,0.199167926464
+spot,21,the hunter they begin as,fast,0.15334312946,0,7,0.276144734251
+spot,21,the same with the dial set by hand,fast,0.684511756347,1,21,0.159412603956
+spot,22,the hunter they begin as,exact,0.0348378300467,0,10,0.222237584154
+spot,22,the same with the dial set by hand,exact,0.306341138335,0,20,0.148279920296
+spot,22,the hunter they begin as,fast,0.0348189909286,0,7,0.196223195022
+spot,22,the same with the dial set by hand,fast,0.413330189526,0,28,0.131690362663
+spot,23,the hunter they begin as,exact,0.0782031646859,0,4,0.294278494195
+spot,23,the same with the dial set by hand,exact,0.187252483328,0,22,0.187212095766
+spot,23,the hunter they begin as,fast,0.188969887847,0,7,0.242882943422
+spot,23,the same with the dial set by hand,fast,0.250335778977,0,15,0.164497255548
+spot,24,the hunter they begin as,exact,0.0346536426857,0,4,0.23931238052
+spot,24,the same with the dial set by hand,exact,0.400330250738,0,26,0.164356434096
+spot,24,the hunter they begin as,fast,0.0539461390782,0,6,0.24225439883
+spot,24,the same with the dial set by hand,fast,0.470200561563,1,26,0.137713360829
+spot,25,the hunter they begin as,exact,0.255248560367,0,8,0.189389744542
+spot,25,the same with the dial set by hand,exact,0.56486220505,1,20,0.145880848532
+spot,25,the hunter they begin as,fast,0.380703311819,0,8,0.230572830732
+spot,25,the same with the dial set by hand,fast,0.580823276416,1,24,0.136715352071
+shaded,1,the hunter they begin as,exact,0.639551636653,1,16,0.311662379766
+shaded,1,the same with the dial set by hand,exact,0.822598817444,1,35,0.195495582284
+shaded,1,the hunter they begin as,fast,0.247907398293,0,13,0.265382021021
+shaded,1,the same with the dial set by hand,fast,0.784142751811,1,35,0.141324245885
+shaded,2,the hunter they begin as,exact,0.0659659166703,0,6,0.414838929093
+shaded,2,the same with the dial set by hand,exact,0.815362330943,1,27,0.207505632073
+shaded,2,the hunter they begin as,fast,0.0594166638398,0,6,0.29750369371
+shaded,2,the same with the dial set by hand,fast,0.77984089268,1,21,0.158495996317
+shaded,3,the hunter they begin as,exact,0.0762365642385,0,12,0.351564411009
+shaded,3,the same with the dial set by hand,exact,0.795464623769,1,37,0.110155466106
+shaded,3,the hunter they begin as,fast,0.501243326563,0,11,0.270335698491
+shaded,3,the same with the dial set by hand,fast,0.881758686543,1,38,0.131540011207
+shaded,4,the hunter they begin as,exact,0.493438433264,0,10,0.304646251203
+shaded,4,the same with the dial set by hand,exact,0.648617325361,0,21,0.203980862431
+shaded,4,the hunter they begin as,fast,0.0413059939597,0,10,0.317862376048
+shaded,4,the same with the dial set by hand,fast,0.803268586821,1,35,0.216856432772
+shaded,5,the hunter they begin as,exact,0.289844214151,0,12,0.272212226016
+shaded,5,the same with the dial set by hand,exact,0.839818723742,1,31,0.0866392483544
+shaded,5,the hunter they begin as,fast,0.219883040647,0,10,0.326220258043
+shaded,5,the same with the dial set by hand,fast,0.796286428258,1,32,0.0798206230776
+shaded,6,the hunter they begin as,exact,0.040339366874,0,6,0.395567878959
+shaded,6,the same with the dial set by hand,exact,0.775947272096,1,36,0.227482042634
+shaded,6,the hunter they begin as,fast,0.0571315292924,0,12,0.301100228933
+shaded,6,the same with the dial set by hand,fast,0.82092934549,1,22,0.169264421478
+shaded,7,the hunter they begin as,exact,0.0419318619594,0,7,0.445800508597
+shaded,7,the same with the dial set by hand,exact,0.898266270237,1,33,0.203402947261
+shaded,7,the hunter they begin as,fast,0.436080796796,1,10,0.373788135434
+shaded,7,the same with the dial set by hand,fast,0.876135062088,1,34,0.159645052724
+shaded,8,the hunter they begin as,exact,0.0495569423876,0,6,0.328591690516
+shaded,8,the same with the dial set by hand,exact,0.0377887601034,0,17,0.308716467377
+shaded,8,the hunter they begin as,fast,0.0495081295565,0,7,0.361986139522
+shaded,8,the same with the dial set by hand,fast,0.738732060927,1,24,0.23806557667
+shaded,9,the hunter they begin as,exact,0.122499866628,0,10,0.361932670078
+shaded,9,the same with the dial set by hand,exact,0.826258046247,1,32,0.197210503448
+shaded,9,the hunter they begin as,fast,0.0399979348826,0,4,0.450780704502
+shaded,9,the same with the dial set by hand,fast,0.106857983641,0,20,0.327852746661
+shaded,10,the hunter they begin as,exact,0.610977487451,1,10,0.247970420059
+shaded,10,the same with the dial set by hand,exact,0.753478818319,1,19,0.256325303608
+shaded,10,the hunter they begin as,fast,0.733650495796,1,13,0.241285979053
+shaded,10,the same with the dial set by hand,fast,0.836391988019,1,27,0.201673798014
+shaded,11,the hunter they begin as,exact,0.280845835184,0,10,0.357409099638
+shaded,11,the same with the dial set by hand,exact,0.754991061892,1,29,0.195105905581
+shaded,11,the hunter they begin as,fast,0.4830126561,0,11,0.262915641185
+shaded,11,the same with the dial set by hand,fast,0.729147243464,0,27,0.206041055038
+shaded,12,the hunter they begin as,exact,0.101564325127,0,4,0.368568369332
+shaded,12,the same with the dial set by hand,exact,0.0825160052706,0,18,0.314831103409
+shaded,12,the hunter they begin as,fast,0.604575579838,1,8,0.318586783399
+shaded,12,the same with the dial set by hand,fast,0.698600612847,1,20,0.223717129997
+shaded,13,the hunter they begin as,exact,0.4362969125,0,10,0.37710604952
+shaded,13,the same with the dial set by hand,exact,0.855036468353,1,39,0.151115037026
+shaded,13,the hunter they begin as,fast,0.15089417111,0,18,0.343674432677
+shaded,13,the same with the dial set by hand,fast,0.66761157287,1,28,0.251031760056
+shaded,14,the hunter they begin as,exact,0.701754239199,1,18,0.273678734368
+shaded,14,the same with the dial set by hand,exact,0.863042688088,1,43,0.145024316137
+shaded,14,the hunter they begin as,fast,0.215524753504,0,10,0.360733234833
+shaded,14,the same with the dial set by hand,fast,0.752528822559,1,31,0.213680949229
+shaded,15,the hunter they begin as,exact,0.222194077127,0,13,0.269687548285
+shaded,15,the same with the dial set by hand,exact,0.864553790816,1,37,0.156221597154
+shaded,15,the hunter they begin as,fast,0.0327726468675,0,2,0.434672367424
+shaded,15,the same with the dial set by hand,fast,0.883671791673,1,51,0.0715431644648
+shaded,16,the hunter they begin as,exact,0.0733634671743,0,8,0.259049263578
+shaded,16,the same with the dial set by hand,exact,0.683141476488,1,17,0.231904504382
+shaded,16,the hunter they begin as,fast,0.0485845257059,0,5,0.350646149726
+shaded,16,the same with the dial set by hand,fast,0.0355238753155,0,21,0.196003392595
+shaded,17,the hunter they begin as,exact,0.563518288389,1,13,0.342415420913
+shaded,17,the same with the dial set by hand,exact,0.893354859602,1,37,0.162967958782
+shaded,17,the hunter they begin as,fast,0.178291020828,0,8,0.381088445689
+shaded,17,the same with the dial set by hand,fast,0.650594447838,1,29,0.199904133155
+shaded,18,the hunter they begin as,exact,0.563633270756,1,11,0.279673283907
+shaded,18,the same with the dial set by hand,exact,0.817159892705,1,20,0.0956677573231
+shaded,18,the hunter they begin as,fast,0.0575469519459,0,5,0.324970759969
+shaded,18,the same with the dial set by hand,fast,0.820821569805,1,20,0.170610927751
+shaded,19,the hunter they begin as,exact,0.210238970683,0,6,0.383597401492
+shaded,19,the same with the dial set by hand,exact,0.793979037636,1,36,0.0915116194035
+shaded,19,the hunter they begin as,fast,0.224034159114,0,9,0.355517132994
+shaded,19,the same with the dial set by hand,fast,0.85828588131,1,29,0.168927751801
+shaded,20,the hunter they begin as,exact,0.387467241518,0,9,0.318365421424
+shaded,20,the same with the dial set by hand,exact,0.821072839295,1,30,0.110681573885
+shaded,20,the hunter they begin as,fast,0.579886825382,1,13,0.301402826098
+shaded,20,the same with the dial set by hand,fast,0.858838933471,1,33,0.17396000435
+shaded,21,the hunter they begin as,exact,0.0584384818766,0,7,0.351536813958
+shaded,21,the same with the dial set by hand,exact,0.618406511077,1,17,0.174974019052
+shaded,21,the hunter they begin as,fast,0.144243250771,0,7,0.341757891284
+shaded,21,the same with the dial set by hand,fast,0.848532315428,1,24,0.205969905168
+shaded,22,the hunter they begin as,exact,0.236410208506,0,10,0.37299523498
+shaded,22,the same with the dial set by hand,exact,0.835550237349,1,41,0.158936580795
+shaded,22,the hunter they begin as,fast,0.034960046441,0,9,0.434645581459
+shaded,22,the same with the dial set by hand,fast,0.850562235491,1,38,0.209332895084
+shaded,23,the hunter they begin as,exact,0.0782223342764,0,12,0.304413174499
+shaded,23,the same with the dial set by hand,exact,0.208242795582,0,18,0.279091161571
+shaded,23,the hunter they begin as,fast,0.608036790744,1,15,0.272556164028
+shaded,23,the same with the dial set by hand,fast,0.637590815237,1,23,0.206252951684
+shaded,24,the hunter they begin as,exact,0.274822474817,0,13,0.243176335014
+shaded,24,the same with the dial set by hand,exact,0.789185667724,1,32,0.155319855725
+shaded,24,the hunter they begin as,fast,0.283758184379,0,16,0.218323813049
+shaded,24,the same with the dial set by hand,fast,0.804988088467,1,40,0.213582486536
+shaded,25,the hunter they begin as,exact,0.589856690229,0,13,0.218092574138
+shaded,25,the same with the dial set by hand,exact,0.685176671573,1,24,0.195841992523
+shaded,25,the hunter they begin as,fast,0.612109896529,1,10,0.293125092879
+shaded,25,the same with the dial set by hand,fast,0.867728293894,1,29,0.183670194887
+home,26,the hunter they begin as,exact,0.0507475496077,0,3,0.408714593292
+home,26,the same with the dial set by hand,exact,0.817903587976,1,34,0.132799088181
+home,26,the hunter they begin as,fast,0.0508095367086,0,4,0.40960662056
+home,26,the same with the dial set by hand,fast,0.730475459561,1,26,0.116527316384
+home,27,the hunter they begin as,exact,0.0314454632209,0,9,0.206323631833
+home,27,the same with the dial set by hand,exact,0.465094621501,0,28,0.212281909551
+home,27,the hunter they begin as,fast,0.0314866731621,0,8,0.247600856641
+home,27,the same with the dial set by hand,fast,0.0507977301179,0,22,0.190401008809
+home,28,the hunter they begin as,exact,0.0594794465086,0,8,0.325946136058
+home,28,the same with the dial set by hand,exact,0.644258967689,1,19,0.304643068568
+home,28,the hunter they begin as,fast,0.0597293386597,0,4,0.3905988929
+home,28,the same with the dial set by hand,fast,0.135741400279,0,13,0.323418200578
+home,29,the hunter they begin as,exact,0.164223291602,0,10,0.293513397393
+home,29,the same with the dial set by hand,exact,0.842950035159,1,39,0.173600175169
+home,29,the hunter they begin as,fast,0.0356225017652,0,6,0.393123642436
+home,29,the same with the dial set by hand,fast,0.344202118665,0,22,0.213665313528
+home,30,the hunter they begin as,exact,0.0591607864412,0,8,0.409312873089
+home,30,the same with the dial set by hand,exact,0.871577390838,1,31,0.1465428666
+home,30,the hunter they begin as,fast,0.0440222394928,0,8,0.370421206235
+home,30,the same with the dial set by hand,fast,0.825588858511,1,36,0.152653992595
+home,31,the hunter they begin as,exact,0.0429887601555,0,3,0.440355063467
+home,31,the same with the dial set by hand,exact,0.557475144048,1,19,0.29349047258
+home,31,the hunter they begin as,fast,0.0827471789957,0,5,0.344372550773
+home,31,the same with the dial set by hand,fast,0.534380360467,1,19,0.301415783965
+home,32,the hunter they begin as,exact,0.0347150299887,0,10,0.307918422322
+home,32,the same with the dial set by hand,exact,0.314138629893,0,19,0.263172380466
+home,32,the hunter they begin as,fast,0.0846299074125,0,8,0.374202698453
+home,32,the same with the dial set by hand,fast,0.0250088173195,0,31,0.181544839936
+home,33,the hunter they begin as,exact,0.300996634502,0,9,0.354678256015
+home,33,the same with the dial set by hand,exact,0.798295598758,1,34,0.192797142405
+home,33,the hunter they begin as,fast,0.128835932811,0,9,0.340071664971
+home,33,the same with the dial set by hand,fast,0.70599155063,1,27,0.109525989436
+home,34,the hunter they begin as,exact,0.0368588118833,0,6,0.40639508507
+home,34,the same with the dial set by hand,exact,0.0841919206779,0,32,0.235004630912
+home,34,the hunter they begin as,fast,0.275364181528,0,5,0.457106753199
+home,34,the same with the dial set by hand,fast,0.799665002728,1,31,0.246366093448
+home,35,the hunter they begin as,exact,0.0647369987402,0,6,0.363994506172
+home,35,the same with the dial set by hand,exact,0.0388728855777,0,25,0.133944206343
+home,35,the hunter they begin as,fast,0.0546069207096,0,2,0.398987907431
+home,35,the same with the dial set by hand,fast,0.0818336771707,0,22,0.229522352205
+home,36,the hunter they begin as,exact,0.112426311054,0,5,0.438773060544
+home,36,the same with the dial set by hand,exact,0.18513940565,0,20,0.269259807868
+home,36,the hunter they begin as,fast,0.0380453523374,0,3,0.418100595233
+home,36,the same with the dial set by hand,fast,0.446966361877,0,23,0.195684787414
+home,37,the hunter they begin as,exact,0.0509458769298,0,10,0.17233054413
+home,37,the same with the dial set by hand,exact,0.816294400209,1,46,0.110906395712
+home,37,the hunter they begin as,fast,0.109879181151,0,10,0.324164512358
+home,37,the same with the dial set by hand,fast,0.779413245878,1,33,0.153983670335
+home,38,the hunter they begin as,exact,0.328956693108,0,8,0.365107160673
+home,38,the same with the dial set by hand,exact,0.746934889179,1,34,0.238751983272
+home,38,the hunter they begin as,fast,0.0339975795251,0,4,0.45364197575
+home,38,the same with the dial set by hand,fast,0.744623903049,1,34,0.210891959876
+home,39,the hunter they begin as,exact,0.0554245452406,0,8,0.288625366154
+home,39,the same with the dial set by hand,exact,0.841863177381,1,30,0.182957786968
+home,39,the hunter they begin as,fast,0.0769263957241,0,3,0.371761215953
+home,39,the same with the dial set by hand,fast,0.75237284671,1,19,0.227236107505
+home,40,the hunter they begin as,exact,0.189325857343,0,5,0.399346779319
+home,40,the same with the dial set by hand,exact,0.558683059443,1,18,0.25028823515
+home,40,the hunter they begin as,fast,0.136723862148,0,1,0.439723067189
+home,40,the same with the dial set by hand,fast,0.771371712155,1,27,0.193007711942
+home,41,the hunter they begin as,exact,0.0423769133326,0,8,0.362364952682
+home,41,the same with the dial set by hand,exact,0.808747187273,1,36,0.183033841323
+home,41,the hunter they begin as,fast,0.320245809807,0,8,0.341575495249
+home,41,the same with the dial set by hand,fast,0.721398395955,1,21,0.208759705721
+home,42,the hunter they begin as,exact,0.0349800419116,0,6,0.330727873376
+home,42,the same with the dial set by hand,exact,0.722406216694,1,37,0.142232783354
+home,42,the hunter they begin as,fast,0.0727516524623,0,8,0.387999875666
+home,42,the same with the dial set by hand,fast,0.876257292319,1,41,0.134274971
+home,43,the hunter they begin as,exact,0.726121327463,1,12,0.324319737907
+home,43,the same with the dial set by hand,exact,0.416493528929,0,22,0.313205246728
+home,43,the hunter they begin as,fast,0.302916829685,0,8,0.253432014475
+home,43,the same with the dial set by hand,fast,0.778287715731,1,26,0.244749663568
+home,44,the hunter they begin as,exact,0.0579511957721,0,7,0.37547409938
+home,44,the same with the dial set by hand,exact,0.718156035393,1,24,0.165127511694
+home,44,the hunter they begin as,fast,0.465908459418,0,7,0.227258943767
+home,44,the same with the dial set by hand,fast,0.154949003735,0,14,0.168939406709
+home,45,the hunter they begin as,exact,0.0443368403952,0,6,0.370271789442
+home,45,the same with the dial set by hand,exact,0.032133693333,0,24,0.225041579921
+home,45,the hunter they begin as,fast,0.123083678583,0,6,0.410784532445
+home,45,the same with the dial set by hand,fast,0.755841749617,1,27,0.235762747904
+home,46,the hunter they begin as,exact,0.0443742077288,0,9,0.308411003942
+home,46,the same with the dial set by hand,exact,0.865594077111,1,32,0.172834807295
+home,46,the hunter they begin as,fast,0.0558229662177,0,4,0.405873133283
+home,46,the same with the dial set by hand,fast,0.810606518253,1,27,0.186134900728
+home,47,the hunter they begin as,exact,0.367263749084,0,13,0.227013149975
+home,47,the same with the dial set by hand,exact,0.804659104216,1,41,0.185922387246
+home,47,the hunter they begin as,fast,0.0814184255145,0,10,0.322722307644
+home,47,the same with the dial set by hand,fast,0.39607585067,0,38,0.135510956797
+home,48,the hunter they begin as,exact,0.143877902468,0,5,0.318246027469
+home,48,the same with the dial set by hand,exact,0.0355691685301,0,20,0.230532638598
+home,48,the hunter they begin as,fast,0.0477723877767,0,2,0.406431362997
+home,48,the same with the dial set by hand,fast,0.82297274082,1,20,0.289956143639
+home,49,the hunter they begin as,exact,0.168996322474,0,7,0.397792399421
+home,49,the same with the dial set by hand,exact,0.764364493403,1,40,0.215749821288
+home,49,the hunter they begin as,fast,0.210257382602,0,8,0.348458843444
+home,49,the same with the dial set by hand,fast,0.803047166106,1,37,0.147455870331
+home,50,the hunter they begin as,exact,0.0547581327735,0,5,0.403354045804
+home,50,the same with the dial set by hand,exact,0.896381396757,1,26,0.109364185831
+home,50,the hunter they begin as,fast,0.0547067601403,0,4,0.350640247789
+home,50,the same with the dial set by hand,fast,0.824426439965,1,28,0.0605084856887
+flicker,26,the hunter they begin as,exact,0.0507478226888,0,11,0.250994089799
+flicker,26,the same with the dial set by hand,exact,0.696785280677,1,22,0.201646636725
+flicker,26,the hunter they begin as,fast,0.0508094651091,0,4,0.251995773042
+flicker,26,the same with the dial set by hand,fast,0.0820180269895,0,20,0.172072719621
+flicker,27,the hunter they begin as,exact,0.036944938084,0,14,0.155609147615
+flicker,27,the same with the dial set by hand,exact,0.751075865934,1,41,0.0956613162066
+flicker,27,the hunter they begin as,fast,0.0373125494797,0,15,0.150101021931
+flicker,27,the same with the dial set by hand,fast,0.0229407094104,0,43,0.122329476995
+flicker,28,the hunter they begin as,exact,0.0594794465086,0,6,0.280183684098
+flicker,28,the same with the dial set by hand,exact,0.768569654291,1,37,0.206233669955
+flicker,28,the hunter they begin as,fast,0.0597279881817,0,9,0.250555799865
+flicker,28,the same with the dial set by hand,fast,0.136102986875,0,27,0.194555295927
+flicker,29,the hunter they begin as,exact,0.250274317596,0,16,0.227427409072
+flicker,29,the same with the dial set by hand,exact,0.803810921779,1,39,0.202966364356
+flicker,29,the hunter they begin as,fast,0.297105011847,0,9,0.273735025247
+flicker,29,the same with the dial set by hand,fast,0.780422370314,1,36,0.131569136287
+flicker,30,the hunter they begin as,exact,0.0591607864412,0,10,0.290498957861
+flicker,30,the same with the dial set by hand,exact,0.870864879157,1,34,0.144470370204
+flicker,30,the hunter they begin as,fast,0.0440222394928,0,5,0.372271766108
+flicker,30,the same with the dial set by hand,fast,0.75888738394,1,27,0.19379197927
+flicker,31,the hunter they begin as,exact,0.0429887601555,0,6,0.381947070732
+flicker,31,the same with the dial set by hand,exact,0.656731301455,1,28,0.226161709111
+flicker,31,the hunter they begin as,fast,0.0827471789957,0,3,0.400295989354
+flicker,31,the same with the dial set by hand,fast,0.728918002373,1,38,0.179734753014
+flicker,32,the hunter they begin as,exact,0.0347024400691,0,15,0.288072535709
+flicker,32,the same with the dial set by hand,exact,0.861770135303,1,49,0.153949504136
+flicker,32,the hunter they begin as,fast,0.484489649628,0,12,0.263313410531
+flicker,32,the same with the dial set by hand,fast,0.757482249115,1,42,0.154361809779
+flicker,33,the hunter they begin as,exact,0.0732034105988,0,10,0.308383240528
+flicker,33,the same with the dial set by hand,exact,0.794998847288,1,34,0.219452706424
+flicker,33,the hunter they begin as,fast,0.30987030806,0,9,0.381982614647
+flicker,33,the same with the dial set by hand,fast,0.352853894251,0,37,0.149891042464
+flicker,34,the hunter they begin as,exact,0.544645898593,0,14,0.224794521658
+flicker,34,the same with the dial set by hand,exact,0.724390545549,1,38,0.207083032704
+flicker,34,the hunter they begin as,fast,0.0369000493609,0,9,0.391325878031
+flicker,34,the same with the dial set by hand,fast,0.242358932565,0,28,0.164442855627
+flicker,35,the hunter they begin as,exact,0.064290673167,0,8,0.272484841549
+flicker,35,the same with the dial set by hand,exact,0.038939851979,0,19,0.14606640258
+flicker,35,the hunter they begin as,fast,0.0987686251698,0,7,0.199924238789
+flicker,35,the same with the dial set by hand,fast,0.0741187162569,0,29,0.150324200349
+flicker,36,the hunter they begin as,exact,0.262871509968,0,11,0.373364979933
+flicker,36,the same with the dial set by hand,exact,0.737435460224,1,30,0.194605459763
+flicker,36,the hunter they begin as,fast,0.037967146943,0,16,0.302647565477
+flicker,36,the same with the dial set by hand,fast,0.324300451993,0,37,0.140350624737
+flicker,37,the hunter they begin as,exact,0.0356826219585,0,5,0.184223589212
+flicker,37,the same with the dial set by hand,exact,0.0267422509536,0,41,0.0911195566116
+flicker,37,the hunter they begin as,fast,0.0314997966475,0,9,0.180523772934
+flicker,37,the same with the dial set by hand,fast,0.735177990715,1,46,0.0913420388732
+flicker,38,the hunter they begin as,exact,0.057296044431,0,11,0.275071825312
+flicker,38,the same with the dial set by hand,exact,0.838573673231,1,49,0.146335222587
+flicker,38,the hunter they begin as,fast,0.0565383383297,0,11,0.284884775065
+flicker,38,the same with the dial set by hand,fast,0.770522707768,1,37,0.122209559273
+flicker,39,the hunter they begin as,exact,0.0613258377747,0,12,0.210495652366
+flicker,39,the same with the dial set by hand,exact,0.836049830161,1,28,0.140465493369
+flicker,39,the hunter they begin as,fast,0.0904399648085,0,7,0.358469507092
+flicker,39,the same with the dial set by hand,fast,0.758229079104,1,21,0.165897226484
+flicker,40,the hunter they begin as,exact,0.189333650029,0,5,0.37564245205
+flicker,40,the same with the dial set by hand,exact,0.706782038426,1,23,0.180095626849
+flicker,40,the hunter they begin as,fast,0.136754031104,0,2,0.390327609583
+flicker,40,the same with the dial set by hand,fast,0.835683714436,1,40,0.124931335515
+flicker,41,the hunter they begin as,exact,0.0423769133326,0,8,0.351471332434
+flicker,41,the same with the dial set by hand,exact,0.824534330607,1,31,0.186196633481
+flicker,41,the hunter they begin as,fast,0.150777280758,0,4,0.354859255204
+flicker,41,the same with the dial set by hand,fast,0.806588742185,1,28,0.169802404412
+flicker,42,the hunter they begin as,exact,0.238726448385,0,10,0.314534464684
+flicker,42,the same with the dial set by hand,exact,0.734191684105,1,26,0.186332694977
+flicker,42,the hunter they begin as,fast,0.0837050998466,0,11,0.298161228946
+flicker,42,the same with the dial set by hand,fast,0.717060135613,1,42,0.0736651651449
+flicker,43,the hunter they begin as,exact,0.332036273653,0,6,0.356257079509
+flicker,43,the same with the dial set by hand,exact,0.772794279689,1,22,0.274500838583
+flicker,43,the hunter they begin as,fast,0.428995501457,0,9,0.239602421716
+flicker,43,the same with the dial set by hand,fast,0.216162605814,0,26,0.211823975818
+flicker,44,the hunter they begin as,exact,0.0609303145708,0,4,0.225902638997
+flicker,44,the same with the dial set by hand,exact,0.672952812187,1,25,0.111010688177
+flicker,44,the hunter they begin as,fast,0.257409415281,0,6,0.199371598076
+flicker,44,the same with the dial set by hand,fast,0.772941710933,1,29,0.0722958812755
+flicker,45,the hunter they begin as,exact,0.0443368403952,0,8,0.2875844642
+flicker,45,the same with the dial set by hand,exact,0.032133693333,0,30,0.221663659522
+flicker,45,the hunter they begin as,fast,0.211450066551,0,9,0.297198753447
+flicker,45,the same with the dial set by hand,fast,0.738258602302,1,25,0.236835808328
+flicker,46,the hunter they begin as,exact,0.0443742077288,0,9,0.258109203868
+flicker,46,the same with the dial set by hand,exact,0.795971415042,1,30,0.19861868655
+flicker,46,the hunter they begin as,fast,0.0558229662177,0,8,0.317028147751
+flicker,46,the same with the dial set by hand,fast,0.830177627928,1,35,0.126038566523
+flicker,47,the hunter they begin as,exact,0.34466794206,0,13,0.19660378544
+flicker,47,the same with the dial set by hand,exact,0.71606769807,1,37,0.228494910666
+flicker,47,the hunter they begin as,fast,0.371274672718,0,11,0.297712879617
+flicker,47,the same with the dial set by hand,fast,0.708429714823,1,38,0.151171767022
+flicker,48,the hunter they begin as,exact,0.122955651287,0,2,0.282261487608
+flicker,48,the same with the dial set by hand,exact,0.0355691685301,0,33,0.150220964268
+flicker,48,the hunter they begin as,fast,0.0477723877767,0,4,0.317282419848
+flicker,48,the same with the dial set by hand,fast,0.699235820687,1,17,0.153530499942
+flicker,49,the hunter they begin as,exact,0.295065536442,0,8,0.342572078485
+flicker,49,the same with the dial set by hand,exact,0.701717419049,1,31,0.291862364162
+flicker,49,the hunter they begin as,fast,0.316885408385,0,12,0.267489825256
+flicker,49,the same with the dial set by hand,fast,0.826290940522,1,41,0.0913181077008
+flicker,50,the hunter they begin as,exact,0.0547656171076,0,3,0.210476590461
+flicker,50,the same with the dial set by hand,exact,0.842354785106,1,22,0.167348460437
+flicker,50,the hunter they begin as,fast,0.0546934802958,0,6,0.218119825626
+flicker,50,the same with the dial set by hand,fast,0.828936951882,1,22,0.1492694677
+spot,26,the hunter they begin as,exact,0.054897801296,0,3,0.256216706284
+spot,26,the same with the dial set by hand,exact,0.620062234313,1,22,0.202205959294
+spot,26,the hunter they begin as,fast,0.0508102824546,0,4,0.24258200105
+spot,26,the same with the dial set by hand,fast,0.0816305584639,0,14,0.228114249402
+spot,27,the hunter they begin as,exact,0.031488497632,0,5,0.131286862878
+spot,27,the same with the dial set by hand,exact,0.0223967813015,0,19,0.117439139152
+spot,27,the hunter they begin as,fast,0.043603418476,0,6,0.113733049054
+spot,27,the same with the dial set by hand,fast,0.0328124512699,0,33,0.106362312823
+spot,28,the hunter they begin as,exact,0.0594794465086,0,5,0.328998681028
+spot,28,the same with the dial set by hand,exact,0.787480756006,1,28,0.194047507848
+spot,28,the hunter they begin as,fast,0.0597310466473,0,4,0.283089408464
+spot,28,the same with the dial set by hand,fast,0.575077764001,1,23,0.172784852138
+spot,29,the hunter they begin as,exact,0.0356300162555,0,5,0.232253518065
+spot,29,the same with the dial set by hand,exact,0.790955498088,1,31,0.122311885664
+spot,29,the hunter they begin as,fast,0.0356905362585,0,3,0.207042308462
+spot,29,the same with the dial set by hand,fast,0.334209749355,0,20,0.119570616725
+spot,30,the hunter they begin as,exact,0.0591607864412,0,2,0.318982601253
+spot,30,the same with the dial set by hand,exact,0.877045842233,1,32,0.162749307239
+spot,30,the hunter they begin as,fast,0.0440222394928,0,3,0.319546891292
+spot,30,the same with the dial set by hand,fast,0.704775426247,1,21,0.209279899632
+spot,31,the hunter they begin as,exact,0.0429887601555,0,4,0.303470473087
+spot,31,the same with the dial set by hand,exact,0.687267458557,1,25,0.210714798075
+spot,31,the hunter they begin as,fast,0.0827471789957,0,3,0.296695933347
+spot,31,the same with the dial set by hand,fast,0.210051345206,0,19,0.243954926724
+spot,32,the hunter they begin as,exact,0.0884151324438,0,4,0.212080914822
+spot,32,the same with the dial set by hand,exact,0.734775424686,1,32,0.0793388653437
+spot,32,the hunter they begin as,fast,0.363995436091,0,8,0.142827479572
+spot,32,the same with the dial set by hand,fast,0.0608822027921,0,20,0.182683930383
+spot,33,the hunter they begin as,exact,0.0695262796296,0,7,0.237400646069
+spot,33,the same with the dial set by hand,exact,0.797168526608,1,38,0.121157980619
+spot,33,the hunter they begin as,fast,0.0353152550732,0,8,0.222512067093
+spot,33,the same with the dial set by hand,fast,0.421722636225,0,26,0.141406358234
+spot,34,the hunter they begin as,exact,0.10781023298,0,4,0.28469774253
+spot,34,the same with the dial set by hand,exact,0.641555676584,0,30,0.133847292978
+spot,34,the hunter they begin as,fast,0.205820434115,0,3,0.271858231556
+spot,34,the same with the dial set by hand,fast,0.478271939693,0,23,0.184449677753
+spot,35,the hunter they begin as,exact,0.0547434924583,0,5,0.233098703512
+spot,35,the same with the dial set by hand,exact,0.0505785054239,0,15,0.21989274674
+spot,35,the hunter they begin as,fast,0.0546065003667,0,1,0.25768371155
+spot,35,the same with the dial set by hand,fast,0.0700998204471,0,17,0.157803688768
+spot,36,the hunter they begin as,exact,0.154914437952,0,5,0.328596046014
+spot,36,the same with the dial set by hand,exact,0.656295010616,1,25,0.184231077931
+spot,36,the hunter they begin as,fast,0.333727250145,0,13,0.263442339955
+spot,36,the same with the dial set by hand,fast,0.832065196435,1,34,0.147134826157
+spot,37,the hunter they begin as,exact,0.0315221660516,0,3,0.140349456651
+spot,37,the same with the dial set by hand,exact,0.6466496631,1,31,0.0946058726523
+spot,37,the hunter they begin as,fast,0.0314498427699,0,2,0.136157653405
+spot,37,the same with the dial set by hand,fast,0.770484183985,1,37,0.0591007262729
+spot,38,the hunter they begin as,exact,0.034074190423,0,6,0.244495171646
+spot,38,the same with the dial set by hand,exact,0.224206703103,0,22,0.136314882826
+spot,38,the hunter they begin as,fast,0.0340800736078,0,2,0.21692662497
+spot,38,the same with the dial set by hand,fast,0.760900163932,1,34,0.0900455444379
+spot,39,the hunter they begin as,exact,0.0554344969348,0,2,0.281367802346
+spot,39,the same with the dial set by hand,exact,0.703622960212,1,17,0.1964824988
+spot,39,the hunter they begin as,fast,0.0769798642611,0,5,0.241617809418
+spot,39,the same with the dial set by hand,fast,0.710651449384,1,19,0.162409097824
+spot,40,the hunter they begin as,exact,0.194989744522,0,7,0.211762395638
+spot,40,the same with the dial set by hand,exact,0.498940989265,0,18,0.187123812628
+spot,40,the hunter they begin as,fast,0.14057977507,0,4,0.24239927017
+spot,40,the same with the dial set by hand,fast,0.196931157343,0,15,0.170729003278
+spot,41,the hunter they begin as,exact,0.0423769133326,0,2,0.369820107503
+spot,41,the same with the dial set by hand,exact,0.856938298193,1,29,0.210400331656
+spot,41,the hunter they begin as,fast,0.150758425526,0,4,0.288870556165
+spot,41,the same with the dial set by hand,fast,0.753537534605,1,23,0.168385466929
+spot,42,the hunter they begin as,exact,0.183992593755,0,6,0.219386469653
+spot,42,the same with the dial set by hand,exact,0.730409940681,1,34,0.13099454249
+spot,42,the hunter they begin as,fast,0.0351376798897,0,5,0.200431229965
+spot,42,the same with the dial set by hand,fast,0.704152497212,1,31,0.135439624377
+spot,43,the hunter they begin as,exact,0.36394299237,0,6,0.226732943017
+spot,43,the same with the dial set by hand,exact,0.650470036984,1,19,0.232523901556
+spot,43,the hunter they begin as,fast,0.218409725462,0,4,0.256397841683
+spot,43,the same with the dial set by hand,fast,0.22221863222,0,15,0.228603885701
+spot,44,the hunter they begin as,exact,0.0580349367537,0,1,0.269835480876
+spot,44,the same with the dial set by hand,exact,0.622746757833,1,17,0.149268487461
+spot,44,the hunter they begin as,fast,0.0670276550285,0,1,0.239424004885
+spot,44,the same with the dial set by hand,fast,0.717508314697,1,17,0.126390668393
+spot,45,the hunter they begin as,exact,0.0443368403952,0,2,0.312467171935
+spot,45,the same with the dial set by hand,exact,0.032133693333,0,13,0.264919457861
+spot,45,the hunter they begin as,fast,0.123092169476,0,5,0.281295279003
+spot,45,the same with the dial set by hand,fast,0.629206886657,1,17,0.236292307778
+spot,46,the hunter they begin as,exact,0.0443742077288,0,6,0.298474519587
+spot,46,the same with the dial set by hand,exact,0.780681350804,1,23,0.158387382219
+spot,46,the hunter they begin as,fast,0.0558229662177,0,4,0.295810413818
+spot,46,the same with the dial set by hand,fast,0.512582218605,1,22,0.156680533782
+spot,47,the hunter they begin as,exact,0.0494724223962,0,6,0.201972441619
+spot,47,the same with the dial set by hand,exact,0.511685059098,0,20,0.139336055413
+spot,47,the hunter they begin as,fast,0.16911191853,0,6,0.194444852178
+spot,47,the same with the dial set by hand,fast,0.727738832775,1,29,0.124618822574
+spot,48,the hunter they begin as,exact,0.122942277669,0,4,0.257726557601
+spot,48,the same with the dial set by hand,exact,0.0355691685301,0,21,0.15169638538
+spot,48,the hunter they begin as,fast,0.0477723877767,0,0,0.320590284881
+spot,48,the same with the dial set by hand,fast,0.65346749149,1,20,0.180142282733
+spot,49,the hunter they begin as,exact,0.0343134558094,0,10,0.193783724094
+spot,49,the same with the dial set by hand,exact,0.792157416408,1,33,0.13034351544
+spot,49,the hunter they begin as,fast,0.100034660275,0,4,0.178006509308
+spot,49,the same with the dial set by hand,fast,0.301884369848,0,22,0.102644918578
+spot,50,the hunter they begin as,exact,0.0547642514691,0,6,0.250350447294
+spot,50,the same with the dial set by hand,exact,0.715456580844,1,19,0.164793578454
+spot,50,the hunter they begin as,fast,0.0576286463571,0,5,0.268722582482
+spot,50,the same with the dial set by hand,fast,0.857626024505,1,28,0.109669045183
+shaded,26,the hunter they begin as,exact,0.0507478183617,0,5,0.336966048964
+shaded,26,the same with the dial set by hand,exact,0.659807275337,1,18,0.277723292266
+shaded,26,the hunter they begin as,fast,0.0508092591724,0,6,0.311345600561
+shaded,26,the same with the dial set by hand,fast,0.661829085815,1,33,0.179306091292
+shaded,27,the hunter they begin as,exact,0.0315069976931,0,11,0.214476001585
+shaded,27,the same with the dial set by hand,exact,0.86000658212,1,48,0.0935725057382
+shaded,27,the hunter they begin as,fast,0.298068997831,0,11,0.184079881226
+shaded,27,the same with the dial set by hand,fast,0.660470556009,1,35,0.0711961388271
+shaded,28,the hunter they begin as,exact,0.0594794465086,0,3,0.428119866254
+shaded,28,the same with the dial set by hand,exact,0.769318132317,1,32,0.210857962902
+shaded,28,the hunter they begin as,fast,0.0597335831973,0,9,0.361533235185
+shaded,28,the same with the dial set by hand,fast,0.136089292724,0,17,0.285935074659
+shaded,29,the hunter they begin as,exact,0.0355818690623,0,9,0.387829257418
+shaded,29,the same with the dial set by hand,exact,0.776813039973,1,31,0.179501232839
+shaded,29,the hunter they begin as,fast,0.300684617502,0,15,0.320961835214
+shaded,29,the same with the dial set by hand,fast,0.770091951036,1,36,0.15929371386
+shaded,30,the hunter they begin as,exact,0.0591607864412,0,7,0.393657423066
+shaded,30,the same with the dial set by hand,exact,0.848016767987,1,23,0.203614390746
+shaded,30,the hunter they begin as,fast,0.0440222394928,0,3,0.408888962084
+shaded,30,the same with the dial set by hand,fast,0.809258594129,1,22,0.271471663743
+shaded,31,the hunter they begin as,exact,0.0429887601555,0,6,0.401144247531
+shaded,31,the same with the dial set by hand,exact,0.707642722362,1,27,0.260983551943
+shaded,31,the hunter they begin as,fast,0.0827471789957,0,7,0.381432902949
+shaded,31,the same with the dial set by hand,fast,0.621488061975,1,21,0.259825898031
+shaded,32,the hunter they begin as,exact,0.348709749173,0,13,0.217983326146
+shaded,32,the same with the dial set by hand,exact,0.650316591618,1,33,0.228899937845
+shaded,32,the hunter they begin as,fast,0.363161145014,0,14,0.288906295992
+shaded,32,the same with the dial set by hand,fast,0.868397011413,1,44,0.1608597873
+shaded,33,the hunter they begin as,exact,0.311617161345,0,14,0.29437996374
+shaded,33,the same with the dial set by hand,exact,0.708589844087,1,25,0.195385371079
+shaded,33,the hunter they begin as,fast,0.0353732852501,0,10,0.402472093696
+shaded,33,the same with the dial set by hand,fast,0.846943525456,1,40,0.171268085841
+shaded,34,the hunter they begin as,exact,0.710074181865,1,17,0.250992384352
+shaded,34,the same with the dial set by hand,exact,0.892101885696,1,36,0.212358100199
+shaded,34,the hunter they begin as,fast,0.205892637938,0,7,0.406557190769
+shaded,34,the same with the dial set by hand,fast,0.763121345898,1,27,0.238967389444
+shaded,35,the hunter they begin as,exact,0.062693375853,0,10,0.318509825189
+shaded,35,the same with the dial set by hand,exact,0.0388929790188,0,20,0.249223138287
+shaded,35,the hunter they begin as,fast,0.480509387856,1,10,0.333206837846
+shaded,35,the same with the dial set by hand,fast,0.607880326918,1,18,0.231199947365
+shaded,36,the hunter they begin as,exact,0.118044680609,0,10,0.347215845411
+shaded,36,the same with the dial set by hand,exact,0.876673494034,1,41,0.162852877696
+shaded,36,the hunter they begin as,fast,0.202753782047,0,12,0.31465819072
+shaded,36,the same with the dial set by hand,fast,0.775508557385,1,29,0.248623708581
+shaded,37,the hunter they begin as,exact,0.386868579752,0,18,0.194798335959
+shaded,37,the same with the dial set by hand,exact,0.602170770515,0,33,0.0753975000167
+shaded,37,the hunter they begin as,fast,0.294970082867,0,11,0.208202174732
+shaded,37,the same with the dial set by hand,fast,0.688061395431,1,28,0.233428226983
+shaded,38,the hunter they begin as,exact,0.559147445512,1,14,0.31553510475
+shaded,38,the same with the dial set by hand,exact,0.776070630858,1,34,0.165949589151
+shaded,38,the hunter they begin as,fast,0.337978079632,0,14,0.181165099563
+shaded,38,the same with the dial set by hand,fast,0.837959787537,1,45,0.166583755673
+shaded,39,the hunter they begin as,exact,0.064521373778,0,10,0.266199104711
+shaded,39,the same with the dial set by hand,exact,0.821325143697,1,35,0.177472653215
+shaded,39,the hunter they begin as,fast,0.0769512014542,0,10,0.335519236685
+shaded,39,the same with the dial set by hand,fast,0.836369637015,1,27,0.217831767245
+shaded,40,the hunter they begin as,exact,0.189342955063,0,8,0.315497925129
+shaded,40,the same with the dial set by hand,exact,0.771547873383,1,25,0.145512511956
+shaded,40,the hunter they begin as,fast,0.147141686519,0,4,0.358077374085
+shaded,40,the same with the dial set by hand,fast,0.796069702311,1,24,0.168160682788
+shaded,41,the hunter they begin as,exact,0.0423769133326,0,11,0.393206085917
+shaded,41,the same with the dial set by hand,exact,0.816453440635,1,26,0.196044126701
+shaded,41,the hunter they begin as,fast,0.167881053132,0,8,0.329075235668
+shaded,41,the same with the dial set by hand,fast,0.820761535869,1,36,0.177421699415
+shaded,42,the hunter they begin as,exact,0.382748476767,0,15,0.255698246238
+shaded,42,the same with the dial set by hand,exact,0.801697613935,1,32,0.16409931425
+shaded,42,the hunter they begin as,fast,0.612431014786,1,12,0.307151242308
+shaded,42,the same with the dial set by hand,fast,0.865889509681,1,38,0.178116597688
+shaded,43,the hunter they begin as,exact,0.62900935386,1,12,0.351895905733
+shaded,43,the same with the dial set by hand,exact,0.874989685763,1,31,0.231139276555
+shaded,43,the hunter they begin as,fast,0.218472107994,0,9,0.270758652543
+shaded,43,the same with the dial set by hand,fast,0.756555157611,1,26,0.308961625847
+shaded,44,the hunter they begin as,exact,0.0579791972417,0,8,0.336379250805
+shaded,44,the same with the dial set by hand,exact,0.635840504508,1,21,0.141552867037
+shaded,44,the hunter they begin as,fast,0.0807912984763,0,8,0.299420530786
+shaded,44,the same with the dial set by hand,fast,0.713492518883,1,22,0.112367247009
+shaded,45,the hunter they begin as,exact,0.0443368403952,0,12,0.335660840857
+shaded,45,the same with the dial set by hand,exact,0.032133693333,0,18,0.385820035742
+shaded,45,the hunter they begin as,fast,0.133264344725,0,6,0.328558857557
+shaded,45,the same with the dial set by hand,fast,0.694961725541,1,21,0.30010849165
+shaded,46,the hunter they begin as,exact,0.0443742077288,0,11,0.362417905229
+shaded,46,the same with the dial set by hand,exact,0.849631270891,1,24,0.254966598236
+shaded,46,the hunter they begin as,fast,0.0558229662177,0,6,0.387868819322
+shaded,46,the same with the dial set by hand,fast,0.867784164515,1,32,0.191807564642
+shaded,47,the hunter they begin as,exact,0.581636160663,1,12,0.369136860687
+shaded,47,the same with the dial set by hand,exact,0.775947632296,1,38,0.150750444817
+shaded,47,the hunter they begin as,fast,0.292718388288,0,11,0.295541392094
+shaded,47,the same with the dial set by hand,fast,0.822202350555,1,36,0.0959406405946
+shaded,48,the hunter they begin as,exact,0.122997280799,0,7,0.299099094189
+shaded,48,the same with the dial set by hand,exact,0.0355691685301,0,25,0.202685790696
+shaded,48,the hunter they begin as,fast,0.0477723877767,0,7,0.317932686102
+shaded,48,the same with the dial set by hand,fast,0.804785797085,1,22,0.191606306648
+shaded,49,the hunter they begin as,exact,0.339106723151,0,11,0.274304549687
+shaded,49,the same with the dial set by hand,exact,0.825727364786,1,44,0.161990224899
+shaded,49,the hunter they begin as,fast,0.220294804083,0,11,0.270684821393
+shaded,49,the same with the dial set by hand,fast,0.794182636434,1,41,0.183582636075
+shaded,50,the hunter they begin as,exact,0.386980263903,0,9,0.249149799736
+shaded,50,the same with the dial set by hand,exact,0.821088654902,1,23,0.183954980509
+shaded,50,the hunter they begin as,fast,0.0622763022911,0,3,0.345748366246
+shaded,50,the same with the dial set by hand,fast,0.900453960991,1,28,0.139470620818
+home,51,the hunter they begin as,exact,0.0366206506832,0,8,0.387763466976
+home,51,the same with the dial set by hand,exact,0.70343484144,1,28,0.211070821376
+home,51,the hunter they begin as,fast,0.0685229643382,0,7,0.44073714051
+home,51,the same with the dial set by hand,fast,0.814866177692,1,41,0.140467950745
+home,52,the hunter they begin as,exact,0.195730290618,0,10,0.340621006527
+home,52,the same with the dial set by hand,exact,0.793492481122,1,32,0.245720060272
+home,52,the hunter they begin as,fast,0.391493178444,0,10,0.254178028943
+home,52,the same with the dial set by hand,fast,0.776820547765,1,30,0.237162561237
+home,53,the hunter they begin as,exact,0.0382863144395,0,5,0.440671316118
+home,53,the same with the dial set by hand,exact,0.272399048059,0,22,0.161344886277
+home,53,the hunter they begin as,fast,0.237560097158,0,3,0.374785233646
+home,53,the same with the dial set by hand,fast,0.801353749385,1,34,0.219769635945
+home,54,the hunter they begin as,exact,0.0404092009565,0,8,0.338030328436
+home,54,the same with the dial set by hand,exact,0.732512714919,1,28,0.204357850521
+home,54,the hunter they begin as,fast,0.040452457519,0,8,0.382864508841
+home,54,the same with the dial set by hand,fast,0.874845020929,1,34,0.156170358041
+home,55,the hunter they begin as,exact,0.0854794058416,0,5,0.346903398142
+home,55,the same with the dial set by hand,exact,0.551707435278,1,16,0.275662274492
+home,55,the hunter they begin as,fast,0.0564789962217,0,3,0.404265291409
+home,55,the same with the dial set by hand,fast,0.0963808724335,0,12,0.267754403989
+home,56,the hunter they begin as,exact,0.0445935381691,0,6,0.394625291582
+home,56,the same with the dial set by hand,exact,0.644119432669,1,33,0.188308774788
+home,56,the hunter they begin as,fast,0.0446364803696,0,3,0.396444939532
+home,56,the same with the dial set by hand,fast,0.0712399225242,0,27,0.203955158885
+home,57,the hunter they begin as,exact,0.035602463492,0,2,0.401086594916
+home,57,the same with the dial set by hand,exact,0.402274511271,0,27,0.252076342496
+home,57,the hunter they begin as,fast,0.035562996077,0,4,0.421856770704
+home,57,the same with the dial set by hand,fast,0.793870402829,1,34,0.165735978037
+home,58,the hunter they begin as,exact,0.0463569806045,0,4,0.430836548569
+home,58,the same with the dial set by hand,exact,0.686322097479,1,24,0.232777446573
+home,58,the hunter they begin as,fast,0.0762741752619,0,4,0.372204440445
+home,58,the same with the dial set by hand,fast,0.296421000884,0,21,0.157262986187
+home,59,the hunter they begin as,exact,0.153296099601,0,7,0.358237935702
+home,59,the same with the dial set by hand,exact,0.641229495231,1,22,0.258947491124
+home,59,the hunter they begin as,fast,0.0411756163401,0,6,0.396622933651
+home,59,the same with the dial set by hand,fast,0.777514104854,1,36,0.215376076299
+home,60,the hunter they begin as,exact,0.0853567145896,0,2,0.372612153752
+home,60,the same with the dial set by hand,exact,0.767904406022,1,21,0.123245653754
+home,60,the hunter they begin as,fast,0.101921189561,0,5,0.311903495612
+home,60,the same with the dial set by hand,fast,0.807757941053,1,19,0.236934066333
+home,61,the hunter they begin as,exact,0.266429444017,0,6,0.31704239521
+home,61,the same with the dial set by hand,exact,0.631188539533,1,26,0.188215519747
+home,61,the hunter they begin as,fast,0.113016964364,0,5,0.395474099529
+home,61,the same with the dial set by hand,fast,0.156697990473,0,29,0.253869458188
+home,62,the hunter they begin as,exact,0.320445167648,0,8,0.276918932083
+home,62,the same with the dial set by hand,exact,0.815063928191,1,37,0.169447159477
+home,62,the hunter they begin as,fast,0.224232080308,0,7,0.376471609475
+home,62,the same with the dial set by hand,fast,0.722802801099,1,26,0.269835306295
+home,63,the hunter they begin as,exact,0.0744200417497,0,7,0.335162303328
+home,63,the same with the dial set by hand,exact,0.678960321207,1,26,0.121577145496
+home,63,the hunter they begin as,fast,0.0584437676837,0,4,0.39559442603
+home,63,the same with the dial set by hand,fast,0.782873647865,1,27,0.101992072069
+home,64,the hunter they begin as,exact,0.065356381959,0,4,0.395042605859
+home,64,the same with the dial set by hand,exact,0.775625596494,1,23,0.16411451832
+home,64,the hunter they begin as,fast,0.0470920220936,0,10,0.356217106628
+home,64,the same with the dial set by hand,fast,0.774357877347,1,26,0.186237716046
+home,65,the hunter they begin as,exact,0.0459557066066,0,2,0.406236928503
+home,65,the same with the dial set by hand,exact,0.740805330125,1,22,0.216108231477
+home,65,the hunter they begin as,fast,0.138042254038,0,6,0.325798140854
+home,65,the same with the dial set by hand,fast,0.840220889617,1,31,0.178117692646
+home,66,the hunter they begin as,exact,0.57413016117,0,12,0.311874016416
+home,66,the same with the dial set by hand,exact,0.387002880761,0,26,0.217115511941
+home,66,the hunter they begin as,fast,0.0346124114701,0,8,0.440720485964
+home,66,the same with the dial set by hand,fast,0.4672502957,0,29,0.19152142984
+home,67,the hunter they begin as,exact,0.0795079175769,0,3,0.421245674193
+home,67,the same with the dial set by hand,exact,0.744622541975,1,19,0.18065051228
+home,67,the hunter they begin as,fast,0.058618989343,0,5,0.408400194425
+home,67,the same with the dial set by hand,fast,0.747285845031,1,20,0.256253519409
+home,68,the hunter they begin as,exact,0.207556451705,0,7,0.303980659714
+home,68,the same with the dial set by hand,exact,0.804995097208,1,38,0.186356459709
+home,68,the hunter they begin as,fast,0.188168328442,0,9,0.36936897266
+home,68,the same with the dial set by hand,fast,0.253732276734,0,32,0.204427679304
+home,69,the hunter they begin as,exact,0.142457567437,0,4,0.392152661082
+home,69,the same with the dial set by hand,exact,0.817861277069,1,32,0.229127587695
+home,69,the hunter they begin as,fast,0.0429621669265,0,6,0.402693169265
+home,69,the same with the dial set by hand,fast,0.240798652628,0,27,0.203232377015
+home,70,the hunter they begin as,exact,0.0434962399569,0,5,0.438739306455
+home,70,the same with the dial set by hand,exact,0.69312512743,1,28,0.169987285367
+home,70,the hunter they begin as,fast,0.105594678669,0,8,0.320831080224
+home,70,the same with the dial set by hand,fast,0.873843766844,1,32,0.151807404779
+home,71,the hunter they begin as,exact,0.367408505392,0,8,0.300923085906
+home,71,the same with the dial set by hand,exact,0.771807389988,1,24,0.229245587298
+home,71,the hunter they begin as,fast,0.246125834718,0,6,0.362108346856
+home,71,the same with the dial set by hand,fast,0.782169679296,1,31,0.208364732093
+home,72,the hunter they begin as,exact,0.0367396898582,0,2,0.43772759765
+home,72,the same with the dial set by hand,exact,0.692411712225,1,30,0.227268437727
+home,72,the hunter they begin as,fast,0.173686980761,0,7,0.366122387518
+home,72,the same with the dial set by hand,fast,0.801140400508,1,34,0.140499508249
+home,73,the hunter they begin as,exact,0.0323900355716,0,5,0.469581828363
+home,73,the same with the dial set by hand,exact,0.0264045098251,0,39,0.172339325227
+home,73,the hunter they begin as,fast,0.0325058204771,0,9,0.275732434608
+home,73,the same with the dial set by hand,fast,0.668747965056,1,29,0.164795759655
+home,74,the hunter they begin as,exact,0.276215625024,0,8,0.283957336032
+home,74,the same with the dial set by hand,exact,0.0355417462107,0,22,0.190646787324
+home,74,the hunter they begin as,fast,0.088917164335,0,5,0.344717579183
+home,74,the same with the dial set by hand,fast,0.801554332604,1,34,0.1492276399
+home,75,the hunter they begin as,exact,0.125508147957,0,6,0.396294273724
+home,75,the same with the dial set by hand,exact,0.735687158492,1,32,0.185547095628
+home,75,the hunter they begin as,fast,0.0435156561532,0,7,0.46813708973
+home,75,the same with the dial set by hand,fast,0.200440957132,0,23,0.305158393951
+flicker,51,the hunter they begin as,exact,0.0365226726793,0,6,0.430804537743
+flicker,51,the same with the dial set by hand,exact,0.880620398835,1,41,0.148402835902
+flicker,51,the hunter they begin as,fast,0.03655484428,0,17,0.324618419152
+flicker,51,the same with the dial set by hand,fast,0.640006520173,1,25,0.203399899911
+flicker,52,the hunter they begin as,exact,0.407934878441,0,16,0.115001104184
+flicker,52,the same with the dial set by hand,exact,0.291089735514,0,34,0.200779542867
+flicker,52,the hunter they begin as,fast,0.284766974535,0,11,0.270687508567
+flicker,52,the same with the dial set by hand,fast,0.271398480353,0,25,0.203540192963
+flicker,53,the hunter they begin as,exact,0.0382519755783,0,12,0.350984970085
+flicker,53,the same with the dial set by hand,exact,0.0281501559443,0,43,0.184930070322
+flicker,53,the hunter they begin as,fast,0.178614282034,0,9,0.26726706717
+flicker,53,the same with the dial set by hand,fast,0.854217442392,1,43,0.0952054044754
+flicker,54,the hunter they begin as,exact,0.0404585893573,0,7,0.362299381488
+flicker,54,the same with the dial set by hand,exact,0.884388107451,1,45,0.1743192381
+flicker,54,the hunter they begin as,fast,0.0404617903126,0,6,0.345575727039
+flicker,54,the same with the dial set by hand,fast,0.118576417407,0,31,0.21598747379
+flicker,55,the hunter they begin as,exact,0.0565582511721,0,10,0.230406776954
+flicker,55,the same with the dial set by hand,exact,0.0569286987175,0,15,0.241576560918
+flicker,55,the hunter they begin as,fast,0.0698851406879,0,9,0.30954068693
+flicker,55,the same with the dial set by hand,fast,0.68199150489,1,22,0.170969741618
+flicker,56,the hunter they begin as,exact,0.0445935381691,0,6,0.311932045518
+flicker,56,the same with the dial set by hand,exact,0.123717281539,0,20,0.20729746647
+flicker,56,the hunter they begin as,fast,0.0446364803696,0,5,0.315603384754
+flicker,56,the same with the dial set by hand,fast,0.0712399225242,0,21,0.206957503022
+flicker,57,the hunter they begin as,exact,0.298297278868,0,11,0.270537388857
+flicker,57,the same with the dial set by hand,exact,0.58069129195,0,28,0.156803828611
+flicker,57,the hunter they begin as,fast,0.529887049245,1,18,0.212903866548
+flicker,57,the same with the dial set by hand,fast,0.336242865025,0,31,0.154533492955
+flicker,58,the hunter they begin as,exact,0.0463569806045,0,2,0.336358920711
+flicker,58,the same with the dial set by hand,exact,0.774390987216,1,26,0.134993821454
+flicker,58,the hunter they begin as,fast,0.0762890444324,0,4,0.289233026171
+flicker,58,the same with the dial set by hand,fast,0.711901057887,1,24,0.163659057825
+flicker,59,the hunter they begin as,exact,0.0411613810735,0,3,0.39790473195
+flicker,59,the same with the dial set by hand,exact,0.0299667975106,0,28,0.271681624949
+flicker,59,the hunter they begin as,fast,0.320635260879,0,12,0.257445520177
+flicker,59,the same with the dial set by hand,fast,0.711466453293,1,31,0.209432930482
+flicker,60,the hunter they begin as,exact,0.0787502839244,0,2,0.301826190381
+flicker,60,the same with the dial set by hand,exact,0.776222471109,1,22,0.145353135885
+flicker,60,the hunter they begin as,fast,0.0623491673741,0,6,0.352785992445
+flicker,60,the same with the dial set by hand,fast,0.10426748653,0,16,0.240733026837
+flicker,61,the hunter they begin as,exact,0.0412049238603,0,2,0.419026304604
+flicker,61,the same with the dial set by hand,exact,0.862763246751,1,33,0.127339363163
+flicker,61,the hunter they begin as,fast,0.212667761672,0,10,0.27183077253
+flicker,61,the same with the dial set by hand,fast,0.0306602346949,0,27,0.221243019207
+flicker,62,the hunter they begin as,exact,0.209293913737,0,13,0.279983146066
+flicker,62,the same with the dial set by hand,exact,0.768303671817,1,41,0.169837027534
+flicker,62,the hunter they begin as,fast,0.487147905272,0,12,0.263514912097
+flicker,62,the same with the dial set by hand,fast,0.446070476735,0,34,0.119788405655
+flicker,63,the hunter they begin as,exact,0.36416382603,1,9,0.236223948956
+flicker,63,the same with the dial set by hand,exact,0.795671685422,1,31,0.082577379762
+flicker,63,the hunter they begin as,fast,0.0578504744341,0,3,0.407611741032
+flicker,63,the same with the dial set by hand,fast,0.625656745391,1,19,0.237507773747
+flicker,64,the hunter they begin as,exact,0.0653559677863,0,6,0.362980490015
+flicker,64,the same with the dial set by hand,exact,0.713963812156,1,19,0.148509881281
+flicker,64,the hunter they begin as,fast,0.0470920220936,0,8,0.307525176147
+flicker,64,the same with the dial set by hand,fast,0.75390728828,1,30,0.139331615194
+flicker,65,the hunter they begin as,exact,0.0459557066066,0,11,0.300482901499
+flicker,65,the same with the dial set by hand,exact,0.827907174649,1,37,0.13602941652
+flicker,65,the hunter they begin as,fast,0.127707055654,0,6,0.292010690881
+flicker,65,the same with the dial set by hand,fast,0.809959644689,1,31,0.131785547937
+flicker,66,the hunter they begin as,exact,0.294896975049,0,10,0.290122635923
+flicker,66,the same with the dial set by hand,exact,0.788259654995,1,41,0.13907311458
+flicker,66,the hunter they begin as,fast,0.0345745307973,0,13,0.337634917908
+flicker,66,the same with the dial set by hand,fast,0.789254181784,1,42,0.173122593093
+flicker,67,the hunter they begin as,exact,0.212219499158,0,5,0.376637247702
+flicker,67,the same with the dial set by hand,exact,0.816614472257,1,30,0.0751293444779
+flicker,67,the hunter they begin as,fast,0.0586636582223,0,4,0.418564491231
+flicker,67,the same with the dial set by hand,fast,0.699233667836,1,18,0.150743597412
+flicker,68,the hunter they begin as,exact,0.232048381917,0,16,0.287476342206
+flicker,68,the same with the dial set by hand,exact,0.808382828143,1,33,0.195335171174
+flicker,68,the hunter they begin as,fast,0.0489512271044,0,12,0.351012745128
+flicker,68,the same with the dial set by hand,fast,0.84171678437,1,32,0.237740402511
+flicker,69,the hunter they begin as,exact,0.403636491281,1,11,0.212476614833
+flicker,69,the same with the dial set by hand,exact,0.367911890122,0,25,0.237131930004
+flicker,69,the hunter they begin as,fast,0.0429621669265,0,9,0.335506301201
+flicker,69,the same with the dial set by hand,fast,0.245143559851,0,22,0.20340572976
+flicker,70,the hunter they begin as,exact,0.0434962399569,0,4,0.402543914697
+flicker,70,the same with the dial set by hand,exact,0.861645031331,1,37,0.135610046925
+flicker,70,the hunter they begin as,fast,0.20574446661,0,11,0.303991266459
+flicker,70,the same with the dial set by hand,fast,0.786352720257,1,27,0.19193206551
+flicker,71,the hunter they begin as,exact,0.197558349629,0,10,0.27938538436
+flicker,71,the same with the dial set by hand,exact,0.800408544743,1,27,0.204405816383
+flicker,71,the hunter they begin as,fast,0.30058993372,0,11,0.287969870709
+flicker,71,the same with the dial set by hand,fast,0.708571652653,1,35,0.187405292462
+flicker,72,the hunter they begin as,exact,0.0368606966072,0,1,0.488669660428
+flicker,72,the same with the dial set by hand,exact,0.709310743186,1,27,0.252978109918
+flicker,72,the hunter they begin as,fast,0.252937142805,0,13,0.305063424243
+flicker,72,the same with the dial set by hand,fast,0.028223420389,0,27,0.202878600744
+flicker,73,the hunter they begin as,exact,0.0483599238222,0,12,0.251466414932
+flicker,73,the same with the dial set by hand,exact,0.0291658646729,0,51,0.123488101288
+flicker,73,the hunter they begin as,fast,0.038610963887,0,9,0.203898821195
+flicker,73,the same with the dial set by hand,fast,0.814804463272,1,57,0.0957726219222
+flicker,74,the hunter they begin as,exact,0.588323556968,1,10,0.24145772306
+flicker,74,the same with the dial set by hand,exact,0.0355417462107,0,19,0.151415270328
+flicker,74,the hunter they begin as,fast,0.0838983230734,0,7,0.205242391436
+flicker,74,the same with the dial set by hand,fast,0.833908298453,1,30,0.154628767965
+flicker,75,the hunter they begin as,exact,0.12550372517,0,5,0.388416355584
+flicker,75,the same with the dial set by hand,exact,0.678716400015,1,27,0.170915130912
+flicker,75,the hunter they begin as,fast,0.0435156561532,0,3,0.429770728897
+flicker,75,the same with the dial set by hand,fast,0.354935741233,0,17,0.212112193625
+spot,51,the hunter they begin as,exact,0.0366215939232,0,3,0.303032543131
+spot,51,the same with the dial set by hand,exact,0.0265734558872,0,21,0.221952798985
+spot,51,the hunter they begin as,fast,0.0365579532739,0,7,0.265952499531
+spot,51,the same with the dial set by hand,fast,0.795846183397,1,30,0.157239586163
+spot,52,the hunter they begin as,exact,0.0982545105389,0,6,0.225767836365
+spot,52,the same with the dial set by hand,exact,0.630812569494,1,24,0.174894289327
+spot,52,the hunter they begin as,fast,0.181273514427,0,8,0.223181947258
+spot,52,the same with the dial set by hand,fast,0.269806269394,0,22,0.15049628782
+spot,53,the hunter they begin as,exact,0.0382372190638,0,5,0.319995481327
+spot,53,the same with the dial set by hand,exact,0.65993995266,1,27,0.143435656784
+spot,53,the hunter they begin as,fast,0.0382941480906,0,0,0.342818968524
+spot,53,the same with the dial set by hand,fast,0.306408349728,0,20,0.244774536471
+spot,54,the hunter they begin as,exact,0.189700803332,0,4,0.276881566798
+spot,54,the same with the dial set by hand,exact,0.802585543503,1,29,0.161076966765
+spot,54,the hunter they begin as,fast,0.0834246973551,0,7,0.296791489019
+spot,54,the same with the dial set by hand,fast,0.692057623807,1,27,0.146402492515
+spot,55,the hunter they begin as,exact,0.0565530091413,0,1,0.298472803039
+spot,55,the same with the dial set by hand,exact,0.0635739358233,0,14,0.170480953913
+spot,55,the hunter they begin as,fast,0.0565218743356,0,0,0.266914534127
+spot,55,the same with the dial set by hand,fast,0.114018898084,0,13,0.182766435571
+spot,56,the hunter they begin as,exact,0.0445935381691,0,4,0.298420814922
+spot,56,the same with the dial set by hand,exact,0.448451542284,1,21,0.17250610862
+spot,56,the hunter they begin as,fast,0.0446364803696,0,7,0.329527349886
+spot,56,the same with the dial set by hand,fast,0.0712399225242,0,22,0.223706683895
+spot,57,the hunter they begin as,exact,0.0355262278379,0,4,0.269471193595
+spot,57,the same with the dial set by hand,exact,0.684869241309,1,28,0.161514649429
+spot,57,the hunter they begin as,fast,0.0355818763434,0,4,0.277353484217
+spot,57,the same with the dial set by hand,fast,0.0258936495179,0,15,0.248328953496
+spot,58,the hunter they begin as,exact,0.0463569806045,0,1,0.329774341983
+spot,58,the same with the dial set by hand,exact,0.599265831615,1,19,0.219869604962
+spot,58,the hunter they begin as,fast,0.0763083318619,0,5,0.272353033863
+spot,58,the same with the dial set by hand,fast,0.806373850229,1,33,0.142850558558
+spot,59,the hunter they begin as,exact,0.0411343028483,0,1,0.333077274064
+spot,59,the same with the dial set by hand,exact,0.76097055731,1,29,0.170981092587
+spot,59,the hunter they begin as,fast,0.156962528525,0,4,0.293816719684
+spot,59,the same with the dial set by hand,fast,0.297884303558,0,19,0.21641907646
+spot,60,the hunter they begin as,exact,0.0845452390301,0,2,0.245592179677
+spot,60,the same with the dial set by hand,exact,0.780796754426,1,21,0.13750017024
+spot,60,the hunter they begin as,fast,0.0625024386143,0,4,0.244376233768
+spot,60,the same with the dial set by hand,fast,0.57930920169,1,14,0.144429456303
+spot,61,the hunter they begin as,exact,0.233615661129,0,5,0.260781503776
+spot,61,the same with the dial set by hand,exact,0.228466855241,0,17,0.230002964734
+spot,61,the hunter they begin as,fast,0.109244822029,0,5,0.337382769241
+spot,61,the same with the dial set by hand,fast,0.706873477962,1,24,0.164349253993
+spot,62,the hunter they begin as,exact,0.0361430780737,0,4,0.261276378769
+spot,62,the same with the dial set by hand,exact,0.652959194145,1,24,0.160728706898
+spot,62,the hunter they begin as,fast,0.328252744472,0,14,0.218253545509
+spot,62,the same with the dial set by hand,fast,0.0261194309752,0,21,0.211418049728
+spot,63,the hunter they begin as,exact,0.0577828247624,0,2,0.273684849962
+spot,63,the same with the dial set by hand,exact,0.58883630869,1,19,0.128394317312
+spot,63,the hunter they begin as,fast,0.0579503684655,0,3,0.227479164377
+spot,63,the same with the dial set by hand,fast,0.0871232451671,0,16,0.172431577474
+spot,64,the hunter they begin as,exact,0.0653620837144,0,5,0.306442778476
+spot,64,the same with the dial set by hand,exact,0.716958191,1,21,0.176259279718
+spot,64,the hunter they begin as,fast,0.0470920220936,0,5,0.283636619185
+spot,64,the same with the dial set by hand,fast,0.7380091143,1,23,0.162346921299
+spot,65,the hunter they begin as,exact,0.0459557066066,0,1,0.318563913449
+spot,65,the same with the dial set by hand,exact,0.82544036105,1,24,0.192304018468
+spot,65,the hunter they begin as,fast,0.132537866056,0,4,0.291278581896
+spot,65,the same with the dial set by hand,fast,0.793077175362,1,23,0.134962349195
+spot,66,the hunter they begin as,exact,0.108029202132,0,5,0.204423070864
+spot,66,the same with the dial set by hand,exact,0.1847582272,0,27,0.154376524565
+spot,66,the hunter they begin as,fast,0.0953975636234,0,6,0.195739491014
+spot,66,the same with the dial set by hand,fast,0.69032175727,1,28,0.134861148643
+spot,67,the hunter they begin as,exact,0.0829690539708,0,2,0.243070943846
+spot,67,the same with the dial set by hand,exact,0.104240576799,0,14,0.215405808646
+spot,67,the hunter they begin as,fast,0.0586411060276,0,1,0.285322982632
+spot,67,the same with the dial set by hand,fast,0.760733081075,1,24,0.124878721746
+spot,68,the hunter they begin as,exact,0.0356258907798,0,4,0.293620659355
+spot,68,the same with the dial set by hand,exact,0.773451023436,1,29,0.167589771112
+spot,68,the hunter they begin as,fast,0.0356391289253,0,0,0.258683155807
+spot,68,the same with the dial set by hand,fast,0.688412517905,1,26,0.190048479258
+spot,69,the hunter they begin as,exact,0.124943527568,0,3,0.331968945141
+spot,69,the same with the dial set by hand,exact,0.82254899645,1,24,0.186662868985
+spot,69,the hunter they begin as,fast,0.0429621669265,0,2,0.337631764887
+spot,69,the same with the dial set by hand,fast,0.595780037493,1,21,0.200123960467
+spot,70,the hunter they begin as,exact,0.0434962399569,0,2,0.335218573149
+spot,70,the same with the dial set by hand,exact,0.873659845488,1,34,0.153662023485
+spot,70,the hunter they begin as,fast,0.105639690232,0,5,0.283791265119
+spot,70,the same with the dial set by hand,fast,0.724393621369,1,25,0.194510147027
+spot,71,the hunter they begin as,exact,0.0407055398652,0,8,0.293160169837
+spot,71,the same with the dial set by hand,exact,0.267120110727,0,22,0.232991741013
+spot,71,the hunter they begin as,fast,0.0406626837489,0,3,0.336906021795
+spot,71,the same with the dial set by hand,fast,0.880936131367,1,36,0.158581774284
+spot,72,the hunter they begin as,exact,0.0946830721275,0,4,0.271898499213
+spot,72,the same with the dial set by hand,exact,0.812127116686,1,37,0.165780382545
+spot,72,the hunter they begin as,fast,0.036891628285,0,0,0.263924895153
+spot,72,the same with the dial set by hand,fast,0.835997606766,1,33,0.16413596686
+spot,73,the hunter they begin as,exact,0.0324683554241,0,4,0.197520302054
+spot,73,the same with the dial set by hand,exact,0.0232730025949,0,25,0.116189624915
+spot,73,the hunter they begin as,fast,0.135695336702,0,9,0.157500545084
+spot,73,the same with the dial set by hand,fast,0.62620425803,1,29,0.134736695369
+spot,74,the hunter they begin as,exact,0.292515572106,0,9,0.242537679418
+spot,74,the same with the dial set by hand,exact,0.0355417462107,0,18,0.159991222185
+spot,74,the hunter they begin as,fast,0.0839127538686,0,4,0.248070273764
+spot,74,the same with the dial set by hand,fast,0.685736764763,1,19,0.164520922689
+spot,75,the hunter they begin as,exact,0.125505412483,0,10,0.270530541375
+spot,75,the same with the dial set by hand,exact,0.187017560989,0,18,0.217381977168
+spot,75,the hunter they begin as,fast,0.0435156561532,0,2,0.322821085587
+spot,75,the same with the dial set by hand,fast,0.191355000354,0,21,0.224335814164
+shaded,51,the hunter they begin as,exact,0.247562576192,0,8,0.27003602839
+shaded,51,the same with the dial set by hand,exact,0.875719531006,1,35,0.237450323316
+shaded,51,the hunter they begin as,fast,0.210752782621,0,6,0.401853936203
+shaded,51,the same with the dial set by hand,fast,0.839479406057,1,35,0.134716731319
+shaded,52,the hunter they begin as,exact,0.322070813845,0,16,0.230819320578
+shaded,52,the same with the dial set by hand,exact,0.882155758426,1,44,0.136849869348
+shaded,52,the hunter they begin as,fast,0.236592541724,0,9,0.375642536666
+shaded,52,the same with the dial set by hand,fast,0.873476167739,1,44,0.117834198171
+shaded,53,the hunter they begin as,exact,0.194552102339,0,7,0.347538384747
+shaded,53,the same with the dial set by hand,exact,0.769738403477,1,34,0.199259509506
+shaded,53,the hunter they begin as,fast,0.431928394664,0,9,0.304644209032
+shaded,53,the same with the dial set by hand,fast,0.775458803393,1,27,0.132523873722
+shaded,54,the hunter they begin as,exact,0.221601302623,0,11,0.320344328538
+shaded,54,the same with the dial set by hand,exact,0.816943091179,1,35,0.0985952625935
+shaded,54,the hunter they begin as,fast,0.647152150227,1,14,0.286499095521
+shaded,54,the same with the dial set by hand,fast,0.846918671134,1,34,0.117020893692
+shaded,55,the hunter they begin as,exact,0.0650946083878,0,6,0.354262601657
+shaded,55,the same with the dial set by hand,exact,0.0628878278201,0,20,0.286512031003
+shaded,55,the hunter they begin as,fast,0.0565684917822,0,9,0.360627586223
+shaded,55,the same with the dial set by hand,fast,0.752114066616,1,24,0.305903184356
+shaded,56,the hunter they begin as,exact,0.0445935381691,0,11,0.410089756438
+shaded,56,the same with the dial set by hand,exact,0.574732491153,1,20,0.290991815651
+shaded,56,the hunter they begin as,fast,0.0446364803696,0,9,0.362760060159
+shaded,56,the same with the dial set by hand,fast,0.0712399225242,0,17,0.307059735444
+shaded,57,the hunter they begin as,exact,0.271401908997,0,9,0.308463138071
+shaded,57,the same with the dial set by hand,exact,0.839238195006,1,36,0.101571536773
+shaded,57,the hunter they begin as,fast,0.22564179436,0,17,0.31233265274
+shaded,57,the same with the dial set by hand,fast,0.874339494187,1,36,0.233204167918
+shaded,58,the hunter they begin as,exact,0.0463569806045,0,8,0.390170631373
+shaded,58,the same with the dial set by hand,exact,0.837961119178,1,23,0.196502717526
+shaded,58,the hunter they begin as,fast,0.0789455456737,0,9,0.34750273095
+shaded,58,the same with the dial set by hand,fast,0.754770202061,1,31,0.178831114777
+shaded,59,the hunter they begin as,exact,0.0410297527213,0,13,0.280454109776
+shaded,59,the same with the dial set by hand,exact,0.798659039805,1,29,0.146010119146
+shaded,59,the hunter they begin as,fast,0.138175093847,0,8,0.368281380266
+shaded,59,the same with the dial set by hand,fast,0.174757232133,0,19,0.214791857546
+shaded,60,the hunter they begin as,exact,0.210530315054,0,4,0.30153958034
+shaded,60,the same with the dial set by hand,exact,0.766348841657,1,25,0.185430849086
+shaded,60,the hunter they begin as,fast,0.572954733221,1,11,0.238297328368
+shaded,60,the same with the dial set by hand,fast,0.811378511861,1,23,0.133565011039
+shaded,61,the hunter they begin as,exact,0.0411941802109,0,9,0.376304831657
+shaded,61,the same with the dial set by hand,exact,0.846484621417,1,36,0.13746808471
+shaded,61,the hunter they begin as,fast,0.0411387909035,0,12,0.351608911276
+shaded,61,the same with the dial set by hand,fast,0.754512775502,1,27,0.226306317666
+shaded,62,the hunter they begin as,exact,0.659545456547,1,15,0.240481054289
+shaded,62,the same with the dial set by hand,exact,0.88593943987,1,41,0.164905983997
+shaded,62,the hunter they begin as,fast,0.306301326153,0,15,0.289676083022
+shaded,62,the same with the dial set by hand,fast,0.852900231649,1,38,0.152420461357
+shaded,63,the hunter they begin as,exact,0.0578100903938,0,2,0.444251207439
+shaded,63,the same with the dial set by hand,exact,0.553609062491,1,18,0.276053843568
+shaded,63,the hunter they begin as,fast,0.0579203534452,0,8,0.315712534755
+shaded,63,the same with the dial set by hand,fast,0.795280398432,1,22,0.194353903912
+shaded,64,the hunter they begin as,exact,0.0653575429321,0,6,0.334385022426
+shaded,64,the same with the dial set by hand,exact,0.728988651675,1,20,0.201726100308
+shaded,64,the hunter they begin as,fast,0.0470920220936,0,7,0.372762669282
+shaded,64,the same with the dial set by hand,fast,0.714811690394,1,21,0.273872766201
+shaded,65,the hunter they begin as,exact,0.0459557066066,0,5,0.393512207928
+shaded,65,the same with the dial set by hand,exact,0.871218239717,1,27,0.162408676113
+shaded,65,the hunter they begin as,fast,0.135162702221,0,12,0.306855258849
+shaded,65,the same with the dial set by hand,fast,0.789975360134,1,24,0.217863647381
+shaded,66,the hunter they begin as,exact,0.25945844872,0,11,0.357822000303
+shaded,66,the same with the dial set by hand,exact,0.628415728793,1,31,0.223242748653
+shaded,66,the hunter they begin as,fast,0.330093872051,0,14,0.309296255357
+shaded,66,the same with the dial set by hand,fast,0.363382957978,0,28,0.232686611829
+shaded,67,the hunter they begin as,exact,0.605929871621,1,10,0.261793640939
+shaded,67,the same with the dial set by hand,exact,0.799610671685,1,26,0.212931094775
+shaded,67,the hunter they begin as,fast,0.466637598979,1,7,0.357913973313
+shaded,67,the same with the dial set by hand,fast,0.613491640848,1,15,0.277263104311
+shaded,68,the hunter they begin as,exact,0.360532029158,0,13,0.269206234867
+shaded,68,the same with the dial set by hand,exact,0.79458804305,1,31,0.267327450369
+shaded,68,the hunter they begin as,fast,0.274515350103,0,13,0.326057234207
+shaded,68,the same with the dial set by hand,fast,0.87042056043,1,39,0.183920224727
+shaded,69,the hunter they begin as,exact,0.12495629984,0,10,0.359178654795
+shaded,69,the same with the dial set by hand,exact,0.842214773389,1,28,0.293126182951
+shaded,69,the hunter they begin as,fast,0.0429621669265,0,3,0.455107555611
+shaded,69,the same with the dial set by hand,fast,0.75595792813,1,24,0.254215282593
+shaded,70,the hunter they begin as,exact,0.0434962399569,0,12,0.344353766349
+shaded,70,the same with the dial set by hand,exact,0.830036866847,1,31,0.15734790228
+shaded,70,the hunter they begin as,fast,0.134194832273,0,9,0.352393553638
+shaded,70,the same with the dial set by hand,fast,0.83713063682,1,30,0.214828636205
+shaded,71,the hunter they begin as,exact,0.270439694139,0,9,0.315876657382
+shaded,71,the same with the dial set by hand,exact,0.631081223261,1,26,0.0992718952192
+shaded,71,the hunter they begin as,fast,0.0406915540363,0,13,0.334455257494
+shaded,71,the same with the dial set by hand,fast,0.795765941355,1,35,0.0715576707565
+shaded,72,the hunter they begin as,exact,0.214171919071,0,12,0.373819255081
+shaded,72,the same with the dial set by hand,exact,0.796708980753,1,35,0.166922560809
+shaded,72,the hunter they begin as,fast,0.209118103162,0,14,0.323027946938
+shaded,72,the same with the dial set by hand,fast,0.796271471107,1,24,0.258038556629
+shaded,73,the hunter they begin as,exact,0.348489632633,0,13,0.249019650383
+shaded,73,the same with the dial set by hand,exact,0.902038819235,1,44,0.140947414148
+shaded,73,the hunter they begin as,fast,0.13578678055,0,7,0.382913793394
+shaded,73,the same with the dial set by hand,fast,0.824260237092,1,42,0.111615683463
+shaded,74,the hunter they begin as,exact,0.730952632606,1,12,0.282530560265
+shaded,74,the same with the dial set by hand,exact,0.0355417462107,0,27,0.146437080351
+shaded,74,the hunter they begin as,fast,0.119237968563,0,7,0.319225906976
+shaded,74,the same with the dial set by hand,fast,0.854246388112,1,26,0.234384269866
+shaded,75,the hunter they begin as,exact,0.125478295507,0,8,0.31166370436
+shaded,75,the same with the dial set by hand,exact,0.711614871031,1,25,0.248048365707
+shaded,75,the hunter they begin as,fast,0.0435156561532,0,6,0.399513883845
+shaded,75,the same with the dial set by hand,fast,0.646483539613,1,23,0.276529630897
+home,76,the hunter they begin as,exact,0.058265648942,0,3,0.429286423184
+home,76,the same with the dial set by hand,exact,0.680736278569,1,18,0.221073718523
+home,76,the hunter they begin as,fast,0.0583918875899,0,5,0.392113809466
+home,76,the same with the dial set by hand,fast,0.791894332195,1,20,0.258052010058
+home,77,the hunter they begin as,exact,0.0969032702825,0,10,0.39401398984
+home,77,the same with the dial set by hand,exact,0.299049924769,0,21,0.229587032718
+home,77,the hunter they begin as,fast,0.223797757339,0,10,0.295657249506
+home,77,the same with the dial set by hand,fast,0.819024630741,1,32,0.173815378943
+home,78,the hunter they begin as,exact,0.0524199844678,0,1,0.433328684107
+home,78,the same with the dial set by hand,exact,0.652223967587,1,19,0.258004234486
+home,78,the hunter they begin as,fast,0.116758099096,0,5,0.361826597679
+home,78,the same with the dial set by hand,fast,0.655141610603,1,21,0.170544143935
+home,79,the hunter they begin as,exact,0.359046010908,0,8,0.335666505289
+home,79,the same with the dial set by hand,exact,0.27844751747,0,21,0.20310546862
+home,79,the hunter they begin as,fast,0.261777014674,0,8,0.348667604789
+home,79,the same with the dial set by hand,fast,0.592102557091,1,22,0.264486862978
+home,80,the hunter they begin as,exact,0.033163259769,0,6,0.388174692
+home,80,the same with the dial set by hand,exact,0.440080070611,0,31,0.168484579878
+home,80,the hunter they begin as,fast,0.156727690514,0,9,0.369328816004
+home,80,the same with the dial set by hand,fast,0.794275276119,1,36,0.110880619604
+home,81,the hunter they begin as,exact,0.0449342807304,0,6,0.438064041526
+home,81,the same with the dial set by hand,exact,0.705973360337,1,22,0.183919121679
+home,81,the hunter they begin as,fast,0.0450777267315,0,3,0.470434643905
+home,81,the same with the dial set by hand,fast,0.754956867855,1,27,0.162753337279
+home,82,the hunter they begin as,exact,0.181298816557,0,7,0.306722167542
+home,82,the same with the dial set by hand,exact,0.673710397242,1,23,0.203958295082
+home,82,the hunter they begin as,fast,0.161483789837,0,7,0.324257100924
+home,82,the same with the dial set by hand,fast,0.795543275625,1,26,0.244078446362
+home,83,the hunter they begin as,exact,0.129058276582,0,9,0.347686291325
+home,83,the same with the dial set by hand,exact,0.829882976253,1,33,0.163867083575
+home,83,the hunter they begin as,fast,0.0405800892355,0,4,0.407979437696
+home,83,the same with the dial set by hand,fast,0.737716836556,1,25,0.161358346326
+home,84,the hunter they begin as,exact,0.0322272073275,0,2,0.37375491714
+home,84,the same with the dial set by hand,exact,0.405906176482,0,31,0.0588950507574
+home,84,the hunter they begin as,fast,0.0621549470516,0,7,0.381564811404
+home,84,the same with the dial set by hand,fast,0.79927378359,1,40,0.118674010987
+home,85,the hunter they begin as,exact,0.115398392477,0,8,0.278982635848
+home,85,the same with the dial set by hand,exact,0.0468254880939,0,17,0.232454070477
+home,85,the hunter they begin as,fast,0.14910443183,0,6,0.335306331639
+home,85,the same with the dial set by hand,fast,0.0470544149032,0,13,0.338184293165
+home,86,the hunter they begin as,exact,0.0337312458466,0,8,0.40135111598
+home,86,the same with the dial set by hand,exact,0.8611990328,1,42,0.114122192503
+home,86,the hunter they begin as,fast,0.223361557407,0,8,0.331978109883
+home,86,the same with the dial set by hand,fast,0.788573191168,1,38,0.146309730727
+home,87,the hunter they begin as,exact,0.0335674831342,0,9,0.404412087953
+home,87,the same with the dial set by hand,exact,0.464699844181,0,24,0.190796443336
+home,87,the hunter they begin as,fast,0.0335499627585,0,7,0.420418615279
+home,87,the same with the dial set by hand,fast,0.325725601706,0,24,0.122056712441
+home,88,the hunter they begin as,exact,0.063921512232,0,6,0.355657122843
+home,88,the same with the dial set by hand,exact,0.664201852671,1,15,0.316650149448
+home,88,the hunter they begin as,fast,0.0627943757329,0,7,0.356710521693
+home,88,the same with the dial set by hand,fast,0.673185145529,1,17,0.218633610713
+home,89,the hunter they begin as,exact,0.10748935463,0,4,0.306806881878
+home,89,the same with the dial set by hand,exact,0.724606641428,1,30,0.111326345481
+home,89,the hunter they begin as,fast,0.0912714774862,0,5,0.382560221054
+home,89,the same with the dial set by hand,fast,0.0680262151813,0,16,0.335905724975
+home,90,the hunter they begin as,exact,0.111312086726,0,11,0.389419280958
+home,90,the same with the dial set by hand,exact,0.535138222752,0,33,0.254950856478
+home,90,the hunter they begin as,fast,0.0363729569623,0,6,0.394366750227
+home,90,the same with the dial set by hand,fast,0.893198473601,1,39,0.174228758096
+home,91,the hunter they begin as,exact,0.23963211763,0,4,0.324566634266
+home,91,the same with the dial set by hand,exact,0.61628270277,1,25,0.0915554299475
+home,91,the hunter they begin as,fast,0.202609705282,0,7,0.358691231064
+home,91,the same with the dial set by hand,fast,0.82254209442,1,32,0.206129758481
+home,92,the hunter they begin as,exact,0.14195523452,0,6,0.274322089575
+home,92,the same with the dial set by hand,exact,0.0914461525335,0,19,0.178692729221
+home,92,the hunter they begin as,fast,0.0637755072753,0,2,0.361717052887
+home,92,the same with the dial set by hand,fast,0.755138451596,1,19,0.218529174221
+home,93,the hunter they begin as,exact,0.30402991841,0,4,0.379296880532
+home,93,the same with the dial set by hand,exact,0.782571796691,1,27,0.222497632848
+home,93,the hunter they begin as,fast,0.548029981151,1,10,0.393438075738
+home,93,the same with the dial set by hand,fast,0.381628811858,0,22,0.137992038978
+home,94,the hunter they begin as,exact,0.137255865583,0,8,0.357483093266
+home,94,the same with the dial set by hand,exact,0.771098216354,1,20,0.156168571261
+home,94,the hunter they begin as,fast,0.0960176560004,0,5,0.400687617908
+home,94,the same with the dial set by hand,fast,0.528229759595,1,20,0.247311109754
+home,95,the hunter they begin as,exact,0.0540831589408,0,6,0.378635726206
+home,95,the same with the dial set by hand,exact,0.60413730218,1,14,0.279666574651
+home,95,the hunter they begin as,fast,0.0540389465359,0,6,0.38613652383
+home,95,the same with the dial set by hand,fast,0.711000672242,1,23,0.179729780964
+home,96,the hunter they begin as,exact,0.0626600378297,0,3,0.387995897622
+home,96,the same with the dial set by hand,exact,0.720613693553,1,17,0.20426287666
+home,96,the hunter they begin as,fast,0.575842678657,1,8,0.355039869343
+home,96,the same with the dial set by hand,fast,0.828579583446,1,28,0.135149362255
+home,97,the hunter they begin as,exact,0.031791042322,0,8,0.308679046552
+home,97,the same with the dial set by hand,exact,0.426839304197,0,35,0.146376041494
+home,97,the hunter they begin as,fast,0.0480460532587,0,9,0.236154873517
+home,97,the same with the dial set by hand,fast,0.687191920425,1,29,0.179406604467
+home,98,the hunter they begin as,exact,0.0543168446914,0,10,0.276607129707
+home,98,the same with the dial set by hand,exact,0.772500720381,1,41,0.146348964132
+home,98,the hunter they begin as,fast,0.0823567003008,0,8,0.378651371553
+home,98,the same with the dial set by hand,fast,0.0237488179604,0,37,0.20262941122
+home,99,the hunter they begin as,exact,0.198370559963,0,10,0.362817449398
+home,99,the same with the dial set by hand,exact,0.801663391209,1,33,0.17379515306
+home,99,the hunter they begin as,fast,0.0371573066669,0,6,0.459658962045
+home,99,the same with the dial set by hand,fast,0.79452720318,1,24,0.247068010007
+home,100,the hunter they begin as,exact,0.216224646502,0,10,0.374861586636
+home,100,the same with the dial set by hand,exact,0.328897174299,0,28,0.22386845949
+home,100,the hunter they begin as,fast,0.0344852559102,0,12,0.415937736116
+home,100,the same with the dial set by hand,fast,0.750418018461,1,33,0.139659216464
+flicker,76,the hunter they begin as,exact,0.061962396705,0,8,0.231112033814
+flicker,76,the same with the dial set by hand,exact,0.625752792657,1,18,0.153758222301
+flicker,76,the hunter they begin as,fast,0.064440292998,0,6,0.270779832347
+flicker,76,the same with the dial set by hand,fast,0.715515434786,1,22,0.0801460634632
+flicker,77,the hunter they begin as,exact,0.09689847037,0,5,0.281741930138
+flicker,77,the same with the dial set by hand,exact,0.296848785236,0,25,0.210238377774
+flicker,77,the hunter they begin as,fast,0.210282135413,0,2,0.369522084642
+flicker,77,the same with the dial set by hand,fast,0.782352464629,1,25,0.204301049616
+flicker,78,the hunter they begin as,exact,0.0524004133282,0,0,0.291430591902
+flicker,78,the same with the dial set by hand,exact,0.116795837351,0,14,0.217328708892
+flicker,78,the hunter they begin as,fast,0.111099709555,0,6,0.231859712246
+flicker,78,the same with the dial set by hand,fast,0.745941049073,1,29,0.109506206678
+flicker,79,the hunter they begin as,exact,0.358948919535,0,8,0.274320268877
+flicker,79,the same with the dial set by hand,exact,0.716794174322,1,32,0.173663327987
+flicker,79,the hunter they begin as,fast,0.250231099959,0,8,0.292711993144
+flicker,79,the same with the dial set by hand,fast,0.138238873538,0,21,0.242290660162
+flicker,80,the hunter they begin as,exact,0.0595125503116,0,8,0.249224457387
+flicker,80,the same with the dial set by hand,exact,0.678002938824,1,29,0.190837775835
+flicker,80,the hunter they begin as,fast,0.234030645252,0,12,0.210239436886
+flicker,80,the same with the dial set by hand,fast,0.718724266615,1,43,0.146437542007
+flicker,81,the hunter they begin as,exact,0.0449342807304,0,3,0.328275553014
+flicker,81,the same with the dial set by hand,exact,0.771118612985,1,29,0.161333416098
+flicker,81,the hunter they begin as,fast,0.0450777267315,0,3,0.343691852858
+flicker,81,the same with the dial set by hand,fast,0.754832781735,1,25,0.204419367102
+flicker,82,the hunter they begin as,exact,0.0402709586316,0,9,0.257137688175
+flicker,82,the same with the dial set by hand,exact,0.215113160312,0,27,0.260207605397
+flicker,82,the hunter they begin as,fast,0.0402426871781,0,4,0.313218068018
+flicker,82,the same with the dial set by hand,fast,0.816647537029,1,34,0.181748857798
+flicker,83,the hunter they begin as,exact,0.040391776427,0,7,0.350417369744
+flicker,83,the same with the dial set by hand,exact,0.773306929943,1,40,0.187262974507
+flicker,83,the hunter they begin as,fast,0.184733151337,0,7,0.267428826636
+flicker,83,the same with the dial set by hand,fast,0.787728903798,1,31,0.224852506452
+flicker,84,the hunter they begin as,exact,0.0322843812402,0,3,0.255615867286
+flicker,84,the same with the dial set by hand,exact,0.818081053722,1,50,0.0767425023922
+flicker,84,the hunter they begin as,fast,0.318161725778,0,12,0.216279246306
+flicker,84,the same with the dial set by hand,fast,0.0348151738932,0,35,0.0846330199936
+flicker,85,the hunter they begin as,exact,0.10771766538,0,7,0.251841765137
+flicker,85,the same with the dial set by hand,exact,0.655598648667,1,15,0.169836691442
+flicker,85,the hunter they begin as,fast,0.10071623419,0,3,0.234127664464
+flicker,85,the same with the dial set by hand,fast,0.805826845101,1,29,0.0665294953057
+flicker,86,the hunter they begin as,exact,0.0338013934254,0,8,0.351421646452
+flicker,86,the same with the dial set by hand,exact,0.743019314422,1,33,0.219999582547
+flicker,86,the hunter they begin as,fast,0.142506410681,0,9,0.279180798097
+flicker,86,the same with the dial set by hand,fast,0.024755759058,0,25,0.169700950824
+flicker,87,the hunter they begin as,exact,0.380003793247,0,12,0.205201885592
+flicker,87,the same with the dial set by hand,exact,0.775996908197,1,43,0.108821622774
+flicker,87,the hunter they begin as,fast,0.245499580794,0,11,0.278630114729
+flicker,87,the same with the dial set by hand,fast,0.605828868465,1,29,0.20931588593
+flicker,88,the hunter they begin as,exact,0.0824044333498,0,3,0.360739825598
+flicker,88,the same with the dial set by hand,exact,0.647537102549,1,22,0.165722771909
+flicker,88,the hunter they begin as,fast,0.0606165743744,0,4,0.352747160006
+flicker,88,the same with the dial set by hand,fast,0.574850974864,1,17,0.196111808819
+flicker,89,the hunter they begin as,exact,0.0937046405355,0,7,0.271164644972
+flicker,89,the same with the dial set by hand,exact,0.679427768952,1,24,0.158161660902
+flicker,89,the hunter they begin as,fast,0.0912212916352,0,5,0.271041537011
+flicker,89,the same with the dial set by hand,fast,0.0751009296352,0,20,0.131193265122
+flicker,90,the hunter they begin as,exact,0.299789443365,0,14,0.247633151138
+flicker,90,the same with the dial set by hand,exact,0.215276814072,0,28,0.293866234058
+flicker,90,the hunter they begin as,fast,0.0363083305369,0,12,0.407781274151
+flicker,90,the same with the dial set by hand,fast,0.379710325731,0,35,0.157239944307
+flicker,91,the hunter they begin as,exact,0.0397793626711,0,4,0.329705768803
+flicker,91,the same with the dial set by hand,exact,0.0753111690158,0,20,0.217021375798
+flicker,91,the hunter they begin as,fast,0.0398535400113,0,10,0.317172139639
+flicker,91,the same with the dial set by hand,fast,0.701245676421,1,37,0.187601856531
+flicker,92,the hunter they begin as,exact,0.0695584758131,0,6,0.200935005309
+flicker,92,the same with the dial set by hand,exact,0.718712671724,1,25,0.100931011291
+flicker,92,the hunter they begin as,fast,0.0702316128966,0,5,0.201538094624
+flicker,92,the same with the dial set by hand,fast,0.588172144545,0,20,0.129381069089
+flicker,93,the hunter they begin as,exact,0.340291188377,0,10,0.213919540417
+flicker,93,the same with the dial set by hand,exact,0.796141267096,1,27,0.202660114676
+flicker,93,the hunter they begin as,fast,0.594028777494,0,9,0.284876662338
+flicker,93,the same with the dial set by hand,fast,0.720079406903,1,30,0.131936101413
+flicker,94,the hunter they begin as,exact,0.111236786092,0,5,0.356042228622
+flicker,94,the same with the dial set by hand,exact,0.64429713814,1,15,0.198414239774
+flicker,94,the hunter they begin as,fast,0.123718610943,0,5,0.356615994844
+flicker,94,the same with the dial set by hand,fast,0.692313824756,1,24,0.148297335209
+flicker,95,the hunter they begin as,exact,0.0540962458507,0,5,0.287842367417
+flicker,95,the same with the dial set by hand,exact,0.13541542891,0,13,0.24745141986
+flicker,95,the hunter they begin as,fast,0.0540513855779,0,9,0.221225618257
+flicker,95,the same with the dial set by hand,fast,0.652665886934,1,20,0.192415270044
+flicker,96,the hunter they begin as,exact,0.06276901935,0,11,0.110906236129
+flicker,96,the same with the dial set by hand,exact,0.0692324441739,0,17,0.140945353196
+flicker,96,the hunter they begin as,fast,0.0665748857838,0,9,0.295890644814
+flicker,96,the same with the dial set by hand,fast,0.0565559948039,0,15,0.184208186117
+flicker,97,the hunter they begin as,exact,0.242724091332,0,12,0.160067866226
+flicker,97,the same with the dial set by hand,exact,0.0231752591533,0,45,0.0839278068661
+flicker,97,the hunter they begin as,fast,0.208795378674,0,8,0.148400616366
+flicker,97,the same with the dial set by hand,fast,0.0250452691005,0,34,0.136095067149
+flicker,98,the hunter they begin as,exact,0.0320757743545,0,9,0.263396170777
+flicker,98,the same with the dial set by hand,exact,0.841892684154,1,42,0.0821206328085
+flicker,98,the hunter they begin as,fast,0.185262165552,0,14,0.162659317254
+flicker,98,the same with the dial set by hand,fast,0.0260138409662,0,37,0.156260411418
+flicker,99,the hunter they begin as,exact,0.277492371488,0,13,0.328117872636
+flicker,99,the same with the dial set by hand,exact,0.691477535162,1,34,0.125820556592
+flicker,99,the hunter they begin as,fast,0.240532139989,0,7,0.376719589963
+flicker,99,the same with the dial set by hand,fast,0.902232786479,1,47,0.122599844985
+flicker,100,the hunter they begin as,exact,0.0344132923684,0,10,0.318602628853
+flicker,100,the same with the dial set by hand,exact,0.307806764576,0,28,0.181571074847
+flicker,100,the hunter they begin as,fast,0.280539725807,0,9,0.351120304314
+flicker,100,the same with the dial set by hand,fast,0.7697322826,1,39,0.162060518658
+spot,76,the hunter they begin as,exact,0.0582670814649,0,3,0.282115095021
+spot,76,the same with the dial set by hand,exact,0.668840328925,1,21,0.159445108916
+spot,76,the hunter they begin as,fast,0.058285265388,0,4,0.256614806094
+spot,76,the same with the dial set by hand,fast,0.645553296238,1,19,0.134085346703
+spot,77,the hunter they begin as,exact,0.096910991247,0,3,0.302534694199
+spot,77,the same with the dial set by hand,exact,0.295343343367,0,19,0.207953216872
+spot,77,the hunter they begin as,fast,0.210263753017,0,5,0.284229048553
+spot,77,the same with the dial set by hand,fast,0.794390580114,1,23,0.204831794609
+spot,78,the hunter they begin as,exact,0.0523974087679,0,3,0.246269091766
+spot,78,the same with the dial set by hand,exact,0.616545749636,1,19,0.17710989297
+spot,78,the hunter they begin as,fast,0.128974204095,0,6,0.295581030195
+spot,78,the same with the dial set by hand,fast,0.595643963794,1,18,0.158160681985
+spot,79,the hunter they begin as,exact,0.360004309941,0,7,0.242237608107
+spot,79,the same with the dial set by hand,exact,0.306326139461,0,26,0.176869835474
+spot,79,the hunter they begin as,fast,0.250316527211,0,6,0.27421713164
+spot,79,the same with the dial set by hand,fast,0.590304159528,1,25,0.184918631967
+spot,80,the hunter they begin as,exact,0.0332733217893,0,7,0.167713471789
+spot,80,the same with the dial set by hand,exact,0.661083645834,1,31,0.1290889785
+spot,80,the hunter they begin as,fast,0.0451077758968,0,6,0.212797934703
+spot,80,the same with the dial set by hand,fast,0.299748949016,0,28,0.135826902529
+spot,81,the hunter they begin as,exact,0.0449342807304,0,2,0.329395932924
+spot,81,the same with the dial set by hand,exact,0.660798332967,1,21,0.160209100786
+spot,81,the hunter they begin as,fast,0.0450777267315,0,2,0.316830463494
+spot,81,the same with the dial set by hand,fast,0.357171178972,0,17,0.171469444756
+spot,82,the hunter they begin as,exact,0.0914107584725,0,5,0.315188795704
+spot,82,the same with the dial set by hand,exact,0.290952824315,0,19,0.254452998662
+spot,82,the hunter they begin as,fast,0.0403021594367,0,2,0.331240000867
+spot,82,the same with the dial set by hand,fast,0.409696789078,0,22,0.158158093609
+spot,83,the hunter they begin as,exact,0.132948173073,0,4,0.327268354633
+spot,83,the same with the dial set by hand,exact,0.818765160203,1,33,0.161391720382
+spot,83,the hunter they begin as,fast,0.0404998750689,0,5,0.299493461949
+spot,83,the same with the dial set by hand,fast,0.679471916413,1,26,0.230814894135
+spot,84,the hunter they begin as,exact,0.0436036836028,0,10,0.156728341257
+spot,84,the same with the dial set by hand,exact,0.615564107735,1,31,0.0938133634185
+spot,84,the hunter they begin as,fast,0.0323438745117,0,5,0.159996522541
+spot,84,the same with the dial set by hand,fast,0.705727964415,1,40,0.102141274384
+spot,85,the hunter they begin as,exact,0.229198290168,0,7,0.183910349838
+spot,85,the same with the dial set by hand,exact,0.649039332302,1,18,0.154683750364
+spot,85,the hunter they begin as,fast,0.100410777812,0,3,0.238236741979
+spot,85,the same with the dial set by hand,fast,0.62031330722,1,15,0.173947603748
+spot,86,the hunter they begin as,exact,0.118868620887,0,4,0.16427780531
+spot,86,the same with the dial set by hand,exact,0.626617637383,1,24,0.14460528082
+spot,86,the hunter they begin as,fast,0.0337692455891,0,3,0.192929835298
+spot,86,the same with the dial set by hand,fast,0.699458331756,1,29,0.126649148464
+spot,87,the hunter they begin as,exact,0.0636860108603,0,4,0.1901959138
+spot,87,the same with the dial set by hand,exact,0.335909622122,0,20,0.129075391194
+spot,87,the hunter they begin as,fast,0.0531320597111,0,3,0.177582050259
+spot,87,the same with the dial set by hand,fast,0.166698441049,0,28,0.159760595176
+spot,88,the hunter they begin as,exact,0.0606229841974,0,2,0.261221691783
+spot,88,the same with the dial set by hand,exact,0.0539479395717,0,11,0.173238663998
+spot,88,the hunter they begin as,fast,0.11775564564,0,2,0.238222160715
+spot,88,the same with the dial set by hand,fast,0.573253249885,1,19,0.113677479596
+spot,89,the hunter they begin as,exact,0.101688376885,0,6,0.231499008359
+spot,89,the same with the dial set by hand,exact,0.74023915354,1,25,0.109829601286
+spot,89,the hunter they begin as,fast,0.0912127885559,0,3,0.228389982813
+spot,89,the same with the dial set by hand,fast,0.102854133824,0,19,0.154330710492
+spot,90,the hunter they begin as,exact,0.238897765064,0,4,0.240641464043
+spot,90,the same with the dial set by hand,exact,0.516061757962,0,27,0.144089240134
+spot,90,the hunter they begin as,fast,0.074520195895,0,6,0.239711426303
+spot,90,the same with the dial set by hand,fast,0.77261303232,1,34,0.199093055733
+spot,91,the hunter they begin as,exact,0.276471118405,0,4,0.261209371979
+spot,91,the same with the dial set by hand,exact,0.558547457718,0,20,0.186371867283
+spot,91,the hunter they begin as,fast,0.0398448322099,0,3,0.338515023973
+spot,91,the same with the dial set by hand,fast,0.72807517897,1,27,0.11954053912
+spot,92,the hunter they begin as,exact,0.0665347479386,0,3,0.226961517311
+spot,92,the same with the dial set by hand,exact,0.54434653495,1,16,0.118909398629
+spot,92,the hunter they begin as,fast,0.0941329565379,0,2,0.238402995505
+spot,92,the same with the dial set by hand,fast,0.585968377102,1,17,0.160205942848
+spot,93,the hunter they begin as,exact,0.304050562571,0,6,0.306965044514
+spot,93,the same with the dial set by hand,exact,0.635895571266,1,20,0.185515559198
+spot,93,the hunter they begin as,fast,0.38457378446,0,11,0.255011482241
+spot,93,the same with the dial set by hand,fast,0.328850268753,0,29,0.125059079397
+spot,94,the hunter they begin as,exact,0.0854785667218,0,3,0.238712068459
+spot,94,the same with the dial set by hand,exact,0.556374965948,1,16,0.153070227502
+spot,94,the hunter they begin as,fast,0.0961983059576,0,2,0.259679535894
+spot,94,the same with the dial set by hand,fast,0.517750854452,1,16,0.165271749382
+spot,95,the hunter they begin as,exact,0.0540986068998,0,2,0.235753038258
+spot,95,the same with the dial set by hand,exact,0.67400674619,1,17,0.127120212474
+spot,95,the hunter they begin as,fast,0.0540577690124,0,1,0.294372317233
+spot,95,the same with the dial set by hand,fast,0.769176206355,1,24,0.157797947238
+spot,96,the hunter they begin as,exact,0.0934623695119,0,3,0.271543354818
+spot,96,the same with the dial set by hand,exact,0.682861830282,1,18,0.0919326247421
+spot,96,the hunter they begin as,fast,0.0756020559426,0,1,0.249349766511
+spot,96,the same with the dial set by hand,fast,0.544320947425,1,14,0.171366614518
+spot,97,the hunter they begin as,exact,0.0667936663783,0,7,0.116708788257
+spot,97,the same with the dial set by hand,exact,0.638172374756,1,29,0.102412756544
+spot,97,the hunter they begin as,fast,0.0758309263935,0,7,0.133055102851
+spot,97,the same with the dial set by hand,fast,0.230413262947,0,30,0.111385506367
+spot,98,the hunter they begin as,exact,0.0618922923683,0,7,0.146634729143
+spot,98,the same with the dial set by hand,exact,0.0659125325897,0,20,0.123932779676
+spot,98,the hunter they begin as,fast,0.032087285772,0,6,0.180258509439
+spot,98,the same with the dial set by hand,fast,0.423090196871,0,32,0.0864534049626
+spot,99,the hunter they begin as,exact,0.0981540631381,0,5,0.280233464398
+spot,99,the same with the dial set by hand,exact,0.163298641465,0,26,0.187734188708
+spot,99,the hunter they begin as,fast,0.0371503035726,0,4,0.28739434321
+spot,99,the same with the dial set by hand,fast,0.0513655358679,0,23,0.240698565549
+spot,100,the hunter they begin as,exact,0.0406713953449,0,4,0.238145274757
+spot,100,the same with the dial set by hand,exact,0.756996164051,1,31,0.134161162253
+spot,100,the hunter they begin as,fast,0.0344454691612,0,4,0.217017838694
+spot,100,the same with the dial set by hand,fast,0.695696427816,1,31,0.114940762055
+shaded,76,the hunter they begin as,exact,0.0685633798625,0,5,0.321731709029
+shaded,76,the same with the dial set by hand,exact,0.772232689486,1,22,0.236600087522
+shaded,76,the hunter they begin as,fast,0.618115472866,1,10,0.256608921664
+shaded,76,the same with the dial set by hand,fast,0.804469155605,1,19,0.217380397368
+shaded,77,the hunter they begin as,exact,0.0969033258991,0,9,0.365031630624
+shaded,77,the same with the dial set by hand,exact,0.787170879826,1,23,0.210567909329
+shaded,77,the hunter they begin as,fast,0.22364896877,0,7,0.377192227126
+shaded,77,the same with the dial set by hand,fast,0.824106876527,1,28,0.210827732606
+shaded,78,the hunter they begin as,exact,0.056770515582,0,7,0.375305010524
+shaded,78,the same with the dial set by hand,exact,0.66934830138,1,19,0.18131059691
+shaded,78,the hunter they begin as,fast,0.116887513902,0,10,0.254287748933
+shaded,78,the same with the dial set by hand,fast,0.830860140272,1,28,0.174117100123
+shaded,79,the hunter they begin as,exact,0.729658552862,1,13,0.258127524657
+shaded,79,the same with the dial set by hand,exact,0.710543819997,1,26,0.215043185323
+shaded,79,the hunter they begin as,fast,0.250406223975,0,10,0.306981458351
+shaded,79,the same with the dial set by hand,fast,0.59004924089,0,21,0.202392148361
+shaded,80,the hunter they begin as,exact,0.111604306464,0,14,0.390160850302
+shaded,80,the same with the dial set by hand,exact,0.808107041383,1,38,0.144719105661
+shaded,80,the hunter they begin as,fast,0.2971164399,0,17,0.243096942368
+shaded,80,the same with the dial set by hand,fast,0.862599033193,1,44,0.117525473369
+shaded,81,the hunter they begin as,exact,0.0449342807304,0,6,0.368680622375
+shaded,81,the same with the dial set by hand,exact,0.810352344484,1,25,0.183624209986
+shaded,81,the hunter they begin as,fast,0.0450777267315,0,4,0.461502320103
+shaded,81,the same with the dial set by hand,fast,0.756665213466,1,20,0.247777267994
+shaded,82,the hunter they begin as,exact,0.257307634659,0,9,0.32449460252
+shaded,82,the same with the dial set by hand,exact,0.825722835031,1,29,0.135596377082
+shaded,82,the hunter they begin as,fast,0.549182572039,1,14,0.206790181686
+shaded,82,the same with the dial set by hand,fast,0.769210777392,1,39,0.0812628510977
+shaded,83,the hunter they begin as,exact,0.151038853972,0,12,0.298957942379
+shaded,83,the same with the dial set by hand,exact,0.831493359518,1,32,0.184520597594
+shaded,83,the hunter they begin as,fast,0.592669645415,1,10,0.296163431004
+shaded,83,the same with the dial set by hand,fast,0.836420380118,1,29,0.15986360672
+shaded,84,the hunter they begin as,exact,0.313163694659,0,10,0.238928898675
+shaded,84,the same with the dial set by hand,exact,0.793906787196,1,33,0.194074913286
+shaded,84,the hunter they begin as,fast,0.546419242465,0,15,0.278461362589
+shaded,84,the same with the dial set by hand,fast,0.735378135395,1,36,0.124258517387
+shaded,85,the hunter they begin as,exact,0.139935271208,0,4,0.336066015969
+shaded,85,the same with the dial set by hand,exact,0.656845590373,1,21,0.293389304513
+shaded,85,the hunter they begin as,fast,0.61391294823,1,7,0.293762845876
+shaded,85,the same with the dial set by hand,fast,0.795564199161,1,23,0.252420125586
+shaded,86,the hunter they begin as,exact,0.618896570847,1,15,0.298882639034
+shaded,86,the same with the dial set by hand,exact,0.757849371809,1,34,0.128894908052
+shaded,86,the hunter they begin as,fast,0.306186865541,0,14,0.307000172356
+shaded,86,the same with the dial set by hand,fast,0.672934201528,1,29,0.157077413645
+shaded,87,the hunter they begin as,exact,0.349606907416,0,12,0.360197758215
+shaded,87,the same with the dial set by hand,exact,0.780098236435,1,33,0.178473890365
+shaded,87,the hunter they begin as,fast,0.5069215115,0,15,0.293489943877
+shaded,87,the same with the dial set by hand,fast,0.850890765906,1,34,0.185045578685
+shaded,88,the hunter they begin as,exact,0.0662116930677,0,4,0.416977959658
+shaded,88,the same with the dial set by hand,exact,0.711069060266,1,18,0.272379664583
+shaded,88,the hunter they begin as,fast,0.248164964364,0,4,0.34375786125
+shaded,88,the same with the dial set by hand,fast,0.85270370383,1,28,0.182931777073
+shaded,89,the hunter they begin as,exact,0.109930948987,0,9,0.282366693866
+shaded,89,the same with the dial set by hand,exact,0.78929452514,1,29,0.183710105313
+shaded,89,the hunter they begin as,fast,0.0912227835622,0,10,0.325921464934
+shaded,89,the same with the dial set by hand,fast,0.0821636474324,0,16,0.257086405214
+shaded,90,the hunter they begin as,exact,0.225441073203,0,8,0.359861562118
+shaded,90,the same with the dial set by hand,exact,0.865056135954,1,38,0.118562076593
+shaded,90,the hunter they begin as,fast,0.266751539191,0,9,0.352404915967
+shaded,90,the same with the dial set by hand,fast,0.317632856717,0,24,0.285923089841
+shaded,91,the hunter they begin as,exact,0.173591301899,0,10,0.266898138117
+shaded,91,the same with the dial set by hand,exact,0.218229445236,0,27,0.176016990795
+shaded,91,the hunter they begin as,fast,0.16784478329,0,11,0.379450777789
+shaded,91,the same with the dial set by hand,fast,0.107349268672,0,25,0.295584285541
+shaded,92,the hunter they begin as,exact,0.407456075643,1,6,0.33714015427
+shaded,92,the same with the dial set by hand,exact,0.783468512155,1,17,0.24425134188
+shaded,92,the hunter they begin as,fast,0.145373318884,0,7,0.31440579449
+shaded,92,the same with the dial set by hand,fast,0.871815158989,1,21,0.211769441394
+shaded,93,the hunter they begin as,exact,0.54822527847,1,9,0.294750882591
+shaded,93,the same with the dial set by hand,exact,0.804071392563,1,25,0.219290678371
+shaded,93,the hunter they begin as,fast,0.5901360062,1,9,0.303004916944
+shaded,93,the same with the dial set by hand,fast,0.77493442118,1,33,0.143429830751
+shaded,94,the hunter they begin as,exact,0.122387459149,0,8,0.30628784419
+shaded,94,the same with the dial set by hand,exact,0.680464369145,1,19,0.270236055812
+shaded,94,the hunter they begin as,fast,0.0962331404536,0,5,0.356148211757
+shaded,94,the same with the dial set by hand,fast,0.591363492271,1,16,0.235771380983
+shaded,95,the hunter they begin as,exact,0.0540906657356,0,7,0.337027474143
+shaded,95,the same with the dial set by hand,exact,0.809227091239,1,24,0.115227210019
+shaded,95,the hunter they begin as,fast,0.0540611683548,0,4,0.456650777095
+shaded,95,the same with the dial set by hand,fast,0.526209727297,0,13,0.226379275521
+shaded,96,the hunter they begin as,exact,0.595990095062,1,9,0.342855500169
+shaded,96,the same with the dial set by hand,exact,0.737918275214,1,18,0.255189850593
+shaded,96,the hunter they begin as,fast,0.601577485457,1,10,0.290259124996
+shaded,96,the same with the dial set by hand,fast,0.746101061636,1,19,0.160061581372
+shaded,97,the hunter they begin as,exact,0.13757748125,0,12,0.236676092473
+shaded,97,the same with the dial set by hand,exact,0.844994519021,1,35,0.102897636194
+shaded,97,the hunter they begin as,fast,0.561886266687,0,18,0.153004664627
+shaded,97,the same with the dial set by hand,fast,0.278903988652,0,40,0.202213591968
+shaded,98,the hunter they begin as,exact,0.20125828989,0,14,0.263172534387
+shaded,98,the same with the dial set by hand,exact,0.87114409911,1,39,0.17291448028
+shaded,98,the hunter they begin as,fast,0.535938691878,1,15,0.281309219833
+shaded,98,the same with the dial set by hand,fast,0.863446518925,1,39,0.120727250101
+shaded,99,the hunter they begin as,exact,0.750565642863,1,22,0.23955730762
+shaded,99,the same with the dial set by hand,exact,0.882628604691,1,36,0.181480893069
+shaded,99,the hunter they begin as,fast,0.660268271493,1,16,0.335856028567
+shaded,99,the same with the dial set by hand,fast,0.772011917301,1,38,0.147888841547
+shaded,100,the hunter they begin as,exact,0.643228394218,0,18,0.299880973484
+shaded,100,the same with the dial set by hand,exact,0.832534697586,1,37,0.192924724469
+shaded,100,the hunter they begin as,fast,0.254325139315,0,12,0.279782815277
+shaded,100,the same with the dial set by hand,fast,0.849113629109,1,33,0.20262029972

@@ -5883,3 +5883,22 @@ was chosen on them. On the other 392 every mark falls as it did (`docs/prereg/st
      about $10.50 expected.
 
 **Impact:** this entry; `experiments/stage19_traits.py`, `tests/test_stage19_traits.py`; `docs/data/stage19/traits-2/`.
+
+## D152 — The owner's word: the hunter's turn, with a dial on its speed, in three runs
+
+**Date:** 2026-12-25  
+**Why:** D151, item 4, put three ways on. The answer: "1", the three runs.
+1. **What it is:** stage 19, `docs/prereg/stage19.md`, its marks and seven predictions written before any of its runs. Three hunters go on from
+   one cell, hunter 18141's swimmer with a silent keeper, against the light-eater that got away (18121): with the dial and everything
+   free (`dial-grown` 19011), with the dial bolted on (`dial-bolted` 19021), and with no dial and everything free (`twin-grown` 19031).
+2. **What each pair says:** the first less the third, what a characteristic of its own is worth to a hunter that can evolve, which is the
+   owner's point in D147; the first less the second, this project's question. And whether the grown one's two parts fit one another is
+   asked beforehand this time, by D150's two marks, on pools nothing has used.
+3. **Measured first** (`docs/data/stage19/step-probe/`, `docs/data/stage19/yardsticks/`): the searches' first steps, 0.005, 0.01 and 0.01 of a gene's
+   range; and on the pools the champions are chosen on, the hunter they begin as scores 0.161 and 7% of its lives last, the same with
+   the dial set by hand 0.614 and 76%, one that lies still 0.061 and none. The searches' fast kernel was held to the exact one with the
+   dial at work, on 400 pools more: -0.012 [-0.046, +0.023], no lean.
+4. **The terms:** at most $1.96 a pod and $6.40 for the whole launch; $4 to $5 expected.
+
+**Impact:** this entry; `docs/prereg/stage19.md`; `experiments/stage19.py`, `experiments/stage19_look.py`, `tests/test_stage19.py`;
+`cloud/sparse-stage19.txt`; `docs/data/stage19/`.
