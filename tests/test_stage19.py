@@ -108,7 +108,9 @@ def test_the_stage_runs_end_to_end(tmp_path, monkeypatch) -> None:
     after = stage19_after.told_motion(json.loads((root / "after" / "motion" / "motion.json").read_text()), stage19_look.BEGAN)
     assert 0.0 < after["headway"] <= after["way"] <= 10.0 and after["cost"] > 1.0 and after["outputs"]["dial"] == {"mean": 0.5, "spread": 0.0}  # its keeper is silent
     if (stage18.DEFAULT_OUT / stage18.run_dir("eaters-grown", 11) / "champion.json").exists():
-        stage19_after.go("meets", root, 1, True)
+        for part in ("prey", "meets"):  # these need stage 18's runs and its look
+            stage19_after.go(part, root, 1, True)
+        assert 0.5 < stage19_after.prey_outputs()["food"]["mean"] < 1.0  # between open and reversed
         assert set(stage19_after.read(root, True)["held"]["dial-grown"]) == set(stage19_after.HELD)
 
 

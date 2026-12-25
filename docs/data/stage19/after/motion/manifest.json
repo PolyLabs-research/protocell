@@ -1,0 +1,50 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-s19/experiments/stage19_after.py --part motion --workers 2",
+ "created_at": "2026-12-25T17:50:41+00:00",
+ "git": {
+  "branch": "stage19",
+  "dirty": false,
+  "sha": "0a40e31b77c52171942537321d37916f9d6eac18"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage19/after/motion",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage19/after-motion",
+ "seeds": [
+  95
+ ],
+ "settings": {
+  "held_each": 50,
+  "lag": 60,
+  "motion_pools": [
+   1,
+   8
+  ],
+  "quick": false
+ },
+ "timing": {
+  "wall_seconds": 1143.2541003227234,
+  "workers": 2
+ }
+}

@@ -6,8 +6,10 @@ Parts:
               keeper's three working neurons move about.
   ``held``    is the keeper more than a setting? Each hunter with a dial as it is, and with its keeper's dial, its valves, or all three
               held at the averages ``motion`` found; on the compiled pool, 50 pools a world (seed 1905).
+  ``prey``    the same question of the light-eater whose two parts fit one another (18121, D150), among the hunter it got away from: as it
+              is, and with its valves held at the averages stage 18's look found; on the same 50 pools a world.
   ``meets``   the three hunters of this stage among every light-eater there is, on D150's pools (24 a world, seed 77).
-  ``read``    prints what the three left.
+  ``read``    prints what they left.
 
     .venv/bin/python -W error::RuntimeWarning -m experiments.stage19_after --part motion --workers 2
 """
@@ -32,6 +34,7 @@ from experiments.stage1 import bootstrap_ci
 from protocell import cell, fastpool, keeper
 from protocell.config import Config
 from protocell.manifest import build_manifest, finish_manifest, write_manifest
+from protocell.pool import EATEN
 from protocell.tables import write_csv
 from protocell.world import sample_starts
 
@@ -147,6 +150,27 @@ def held_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
     return rows
 
 
+def prey_outputs() -> Dict[str, Dict[str, float]]:
+    """The light-eater's average valves in stage 18's look (100 pools, among the hunter it got away from), as the outputs that give them."""
+    results = json.loads((stage18_parts.DEFAULT_OUT / "eaters-2" / "look.json").read_text())["results"]
+    use = [r["use"] for r in results if r["cell"] == "eaters-grown" and r["hunted"]]
+    total = lambda k: float(np.sum([u[k] for u in use]))  # noqa: E731
+    return {"food": {"mean": (3.0 - total("food") / total("ticks")) / 4.0}, "other": {"mean": (total("other") / total("ticks") + 2.0) / 4.0}}  # the valves are 3 - 4m and 4m - 2
+
+
+def prey_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    world, quick, out, each, t0 = job["world"], job["quick"], job["out"], 2 if job["quick"] else HELD_EACH, time.time()
+    cfg = stage19.world(world, quick, out)
+    genome, hows = stage19.genome_of("prey", out), {AS_IT_IS: (), VALVES_HELD: ("food", "other")}
+    mine = cell.decode(cfg, stage19.MODE, np.array([held(cfg, genome, prey_outputs(), which) for which in hows.values()]))
+    starts, rows, hunter = sample_starts(cfg, "cave", each, HELD_SEED), [], cell.decode(cfg, stage19.MODE, stage19.genome_of("hunter", out)[None])
+    for i in range(each):
+        r, _ = fastpool.run_pools(cfg, starts, i, stage19.TWIN, mine, hunter, [fastpool.Team(k, 0) for k in range(len(hows))], seed=HELD_SEED)
+        rows += [{"world": world, "pool": int(starts.index[i]), "how": how, "score": float(r.eater_fitness[k].mean()), "eaten": float((r.eater_cause[k] == EATEN).mean()), "hunter_lived": int(r.hunter_survived[k, 0])} for k, how in enumerate(hows)]
+    print(f"{time.time() - t0:7.0f}s the light-eater held, {world}", flush=True)
+    return rows
+
+
 def meets_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
     world, quick, out, each, t0 = job["world"], job["quick"], job["out"], 2 if job["quick"] else stage18_parts.EACH, time.time()
     cfg = stage19.world(world, quick, out)
@@ -163,7 +187,7 @@ def meets_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
 
 def go(part: str, out_root: Path, workers: int, quick: bool) -> Path:
     out, t0 = out_root / "after" / part, time.time()
-    seeds = {"motion": stage19_look.SEED, "held": HELD_SEED, "meets": stage18_parts.SEED}
+    seeds = {"motion": stage19_look.SEED, "held": HELD_SEED, "prey": HELD_SEED, "meets": stage18_parts.SEED}
     manifest = build_manifest(protocol=f"stage19/after-{part}", settings={"lag": LAG, "motion_pools": list(MOTION_POOLS), "held_each": HELD_EACH, "quick": quick}, seeds=[seeds[part]], extra={"out": str(out)})
     jobs = [{"world": w, "quick": quick, "out": out_root} for w in stage19.TRAINED]
     if part == "motion":
@@ -172,7 +196,7 @@ def go(part: str, out_root: Path, workers: int, quick: bool) -> Path:
         results = json.loads((out_root / "after" / "motion" / "motion.json").read_text())
         jobs = [{**j, "outputs": {who: told_motion(results, who)["outputs"] for who in WITH_DIAL}} for j in jobs]
     with ProcessPoolExecutor(max_workers=max(1, workers)) as ex:
-        done = list(ex.map({"motion": motion_job, "held": held_job, "meets": meets_job}[part], jobs))
+        done = list(ex.map({"motion": motion_job, "held": held_job, "prey": prey_job, "meets": meets_job}[part], jobs))
     out.mkdir(parents=True, exist_ok=True)
     if part == "motion":
         (out / "motion.json").write_text(json.dumps(done) + "\n")
@@ -198,6 +222,11 @@ def read(out_root: Path, quick: bool) -> Dict[str, Any]:
             less = bootstrap_ci(f[how] - f[AS_IT_IS], 10 * a + b, 200 if quick else 10_000, seed=BOOTSTRAP_SEED)
             v = told["held"].setdefault(who, {})[how] = {"score": float(f[how].mean()), "lived": float(np.mean([int(r["lived"]) for r in rows if r["who"] == who and r["how"] == how])), "less_as_it_is": dict(zip(("mean", "low", "high"), less))}
             print(f"{who:12s} {how:18s} {v['score']:.3f}, {v['lived']:.0%} live; less as it is {less[0]:+.3f} [{less[1]:+.3f}, {less[2]:+.3f}]")
+    rows = list(csv.DictReader((out_root / "after" / "prey" / "per_pool.csv").open()))
+    f = {how: {k: np.array([float(r[k]) for r in rows if r["how"] == how]) for k in ("score", "eaten", "hunter_lived")} for how in (AS_IT_IS, VALVES_HELD)}
+    less = bootstrap_ci(f[VALVES_HELD]["score"] - f[AS_IT_IS]["score"], 30, 200 if quick else 10_000, seed=BOOTSTRAP_SEED)
+    told["prey"] = {**{how: {k: float(x.mean()) for k, x in v.items()} for how, v in f.items()}, "held_less_as_it_is": dict(zip(("mean", "low", "high"), less)), "outputs": prey_outputs()}
+    print("the light-eater 18121 " + "; ".join(f"{how} {v['score'].mean():.3f}, {v['eaten'].mean():.0%} eaten, {v['hunter_lived'].mean():.0%} of the hunter's lives last" for how, v in f.items()) + f"; held less as it is {less[0]:+.3f} [{less[1]:+.3f}, {less[2]:+.3f}]")
     rows = list(csv.DictReader((out_root / "after" / "meets" / "per_pool.csv").open()))
     told["meets"] = {}
     for who in stage19.ARMS:
@@ -211,7 +240,7 @@ def read(out_root: Path, quick: bool) -> Dict[str, Any]:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", required=True, choices=["motion", "held", "meets", "read"])
+    parser.add_argument("--part", required=True, choices=["motion", "held", "prey", "meets", "read"])
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--quick", action="store_true", help="the smoke test's sizes: not a result")
     parser.add_argument("--out", type=Path, default=stage19.DEFAULT_OUT)
