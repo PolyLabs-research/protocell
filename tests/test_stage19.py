@@ -149,3 +149,20 @@ def test_a_held_neuron_says_one_thing_and_the_rest_are_as_they_were() -> None:
     assert not b.W[0, k].any() and not b.body[0, k].any() and b.nose[0, k] == 0.0 and abs(1.0 / (1.0 + np.exp(-b.bias[0, k])) - 0.71) < 1e-12
     rest = np.arange(a.W.shape[1]) != k
     assert np.array_equal(a.W[0, rest], b.W[0, rest]) and np.array_equal(a.bias[0, rest], b.bias[0, rest]) and np.array_equal(a.body[0, rest], b.body[0, rest]) and np.array_equal(a.nose[0, rest], b.nose[0, rest])
+
+
+def test_a_hunter_s_way_is_counted_whole_with_the_dial_at_its_most() -> None:
+    """The judge drops a newborn's jump from the way a tick, not a fast hunter's steps (the first reading did; D153)."""
+    cfg = stage19.world("home", True)
+    g = stage19.start_genome(cfg, "dial-grown")
+    g[keeper.layout(cfg, stage19.MODE).blocks["forager"].start + keeper.FORAGER ** 2 + keeper.THROTTLE] = 5.0
+    starts, use = sample_starts(cfg, "cave", 1, 5), stage19_look.Use(10, stage19.MOST)
+    places = []
+
+    def watch(t, s) -> None:
+        use(t, s)
+        places.append(s["hunter_pos"][0].copy())
+    r = stage19.on_the_reference(cfg, starts, stage19.DIAL, g, stage19.DEFAULT_OUT, 6, observe=watch)
+    steps = np.hypot(*np.diff(np.array(places), axis=0).T)
+    assert r.hunters_starved[0] == 0 and (steps > 12.0).mean() > 0.2 and steps.max() < 20.2  # twice 10.07, the most sixteen cilia make
+    assert use.sums["moves"].sum() == len(steps) and abs(use.sums["way"].sum() - steps.sum()) < 1e-6

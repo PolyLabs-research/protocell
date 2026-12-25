@@ -58,6 +58,7 @@ class Use(stage18_look.Hunt):
     def __init__(self, eaters: int, most: float) -> None:
         super().__init__(eaters)
         self.most, self.sums["dial"] = most, np.zeros(len(EDGES) - 1)
+        self.longest = stage18_look.NEWBORN * max(1.0, most)  # a dial lengthens a body's longest step; the first reading forgot it (D153)
 
     def __call__(self, t: int, s: Mapping[str, Any]) -> None:
         super().__call__(t, s)

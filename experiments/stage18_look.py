@@ -53,7 +53,7 @@ class Hunt:
     """The hunters' way a tick, their beat and their valves, summed by how near the nearest light-eater is when the tick begins."""
 
     def __init__(self, eaters: int) -> None:
-        self.n, self.before = eaters, None
+        self.n, self.before, self.longest = eaters, None, NEWBORN
         self.sums = {k: np.zeros(len(EDGES) - 1) for k in ("ticks", "beat", "food", "other", "moves", "way")}
 
     def __call__(self, t: int, s: Mapping[str, Any]) -> None:
@@ -62,7 +62,7 @@ class Hunt:
         if self.before is not None:
             pos, place, was_on = self.before
             way = np.hypot(*(h - pos).T)
-            m = was_on & on & (way < NEWBORN)
+            m = was_on & on & (way < self.longest)
             np.add.at(self.sums["moves"], place[m], 1.0)
             np.add.at(self.sums["way"], place[m], way[m])
         place = np.searchsorted(EDGES, np.sqrt(((prey - h[:, None]) ** 2).sum(axis=2)).min(axis=1), side="right") - 1
