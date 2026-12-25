@@ -1,0 +1,110 @@
+    16s home, today's light-eater: as it is
+    17s flicker, today's light-eater: as it is
+    16s shaded, today's light-eater: as it is
+    16s spot, today's light-eater: as it is
+    16s home, a keener nose: twice
+    16s flicker, a keener nose: twice
+    16s spot, a keener nose: twice
+    16s shaded, a keener nose: twice
+    16s home, a keener nose: 4 times
+    17s flicker, a keener nose: 4 times
+    16s spot, a keener nose: 4 times
+    16s shaded, a keener nose: 4 times
+    16s home, a keener nose: 8 times
+    17s flicker, a keener nose: 8 times
+    16s spot, a keener nose: 8 times
+    17s shaded, a keener nose: 8 times
+    17s home, a dial held still: always 1.25 times
+    17s flicker, a dial held still: always 1.25 times
+    17s spot, a dial held still: always 1.25 times
+    16s shaded, a dial held still: always 1.25 times
+    17s home, a dial held still: always 1.5 times
+    16s flicker, a dial held still: always 1.5 times
+    17s spot, a dial held still: always 1.5 times
+    17s shaded, a dial held still: always 1.5 times
+    17s home, a dial held still: always twice
+    17s flicker, a dial held still: always twice
+    17s spot, a dial held still: always twice
+    17s shaded, a dial held still: always twice
+    17s home, a dial turned: as today far off, 1.5 times when near
+    17s flicker, a dial turned: as today far off, 1.5 times when near
+    17s spot, a dial turned: as today far off, 1.5 times when near
+    17s shaded, a dial turned: as today far off, 1.5 times when near
+    17s home, a dial turned: as today far off, twice when near
+    17s flicker, a dial turned: as today far off, twice when near
+    17s spot, a dial turned: as today far off, twice when near
+    17s shaded, a dial turned: as today far off, twice when near
+    16s home, a dial turned: as today far off, twice when near, and sooner (900 R)
+    17s flicker, a dial turned: as today far off, twice when near, and sooner (900 R)
+    17s spot, a dial turned: as today far off, twice when near, and sooner (900 R)
+    17s shaded, a dial turned: as today far off, twice when near, and sooner (900 R)
+    17s home, less scent when still: half of its scent comes of swimming
+    17s flicker, less scent when still: half of its scent comes of swimming
+    17s spot, less scent when still: half of its scent comes of swimming
+    17s shaded, less scent when still: half of its scent comes of swimming
+    16s home, less scent when still: all of it
+    17s flicker, less scent when still: all of it
+    16s spot, less scent when still: all of it
+    17s shaded, less scent when still: all of it
+    17s home, hiding: all of it, and it stops when the hunter is near (370 R)
+    17s flicker, hiding: all of it, and it stops when the hunter is near (370 R)
+    17s spot, hiding: all of it, and it stops when the hunter is near (370 R)
+    17s shaded, hiding: all of it, and it stops when the hunter is near (370 R)
+    17s home, hiding: all of it, and it stops when the hunter is near, and sooner (900 R)
+    17s flicker, hiding: all of it, and it stops when the hunter is near, and sooner (900 R)
+    17s spot, hiding: all of it, and it stops when the hunter is near, and sooner (900 R)
+    17s shaded, hiding: all of it, and it stops when the hunter is near, and sooner (900 R)
+    17s home, stopping, not hiding: it stops when the hunter is near (370 R)
+    17s flicker, stopping, not hiding: it stops when the hunter is near (370 R)
+    17s spot, stopping, not hiding: it stops when the hunter is near (370 R)
+    17s shaded, stopping, not hiding: it stops when the hunter is near (370 R)
+    17s home, stopping, not hiding: it stops when the hunter is near, and sooner (900 R)
+    17s flicker, stopping, not hiding: it stops when the hunter is near, and sooner (900 R)
+    17s spot, stopping, not hiding: it stops when the hunter is near, and sooner (900 R)
+    17s shaded, stopping, not hiding: it stops when the hunter is near, and sooner (900 R)
+    16s home, together: a nose 4 times as keen, and the dial (as today, twice when near)
+    17s flicker, together: a nose 4 times as keen, and the dial (as today, twice when near)
+    17s spot, together: a nose 4 times as keen, and the dial (as today, twice when near)
+    17s shaded, together: a nose 4 times as keen, and the dial (as today, twice when near)
+    17s home, together: a nose 4 times as keen, and hiding (it stops when near)
+    17s flicker, together: a nose 4 times as keen, and hiding (it stops when near)
+    17s spot, together: a nose 4 times as keen, and hiding (it stops when near)
+    17s shaded, together: a nose 4 times as keen, and hiding (it stops when near)
+    17s home, together: scent of swimming alone, and the dial (as today, twice when near)
+    17s flicker, together: scent of swimming alone, and the dial (as today, twice when near)
+    17s spot, together: scent of swimming alone, and the dial (as today, twice when near)
+    17s shaded, together: scent of swimming alone, and the dial (as today, twice when near)
+    14s home, no hunter in the pool: no hunter in the pool
+    14s flicker, no hunter in the pool: no hunter in the pool
+    14s spot, no hunter in the pool: no hunter in the pool
+    14s shaded, no hunter in the pool: no hunter in the pool
+today's light-eater    as it is                                                           0.106 (+0.000 [+0.000, +0.000]),  98% eaten,   2% starved; the hunter 0.85,  98% live,  36.9 catches a day
+a keener nose          twice                                                              0.096 (-0.010 [-0.019, -0.001]),  98% eaten,   1% starved; the hunter 0.88, 100% live,  37.4 catches a day
+a keener nose          4 times                                                            0.105 (-0.001 [-0.009, +0.007]),  96% eaten,   4% starved; the hunter 0.85,  99% live,  36.3 catches a day
+a keener nose          8 times                                                            0.088 (-0.018 [-0.026, -0.010]),  95% eaten,   5% starved; the hunter 0.87,  99% live,  37.7 catches a day
+a dial held still      always 1.25 times                                                  0.156 (+0.049 [+0.039, +0.060]),  89% eaten,  10% starved; the hunter 0.45,  47% live,  22.0 catches a day
+a dial held still      always 1.5 times                                                   0.165 (+0.058 [+0.048, +0.070]),  67% eaten,  33% starved; the hunter 0.17,   6% live,  13.1 catches a day
+a dial held still      always twice                                                       0.117 (+0.011 [+0.001, +0.021]),  31% eaten,  69% starved; the hunter 0.07,   0% live,   6.4 catches a day
+a dial turned          as today far off, 1.5 times when near                              0.202 (+0.096 [+0.083, +0.108]),  69% eaten,  24% starved; the hunter 0.19,   8% live,  12.2 catches a day
+a dial turned          as today far off, twice when near                                  0.183 (+0.076 [+0.064, +0.089]),  37% eaten,  58% starved; the hunter 0.08,   0% live,   5.7 catches a day
+a dial turned          as today far off, twice when near, and sooner (900 R)              0.176 (+0.069 [+0.059, +0.079]),  35% eaten,  64% starved; the hunter 0.08,   0% live,   5.0 catches a day
+less scent when still  half of its scent comes of swimming                                0.182 (+0.075 [+0.063, +0.088]),  82% eaten,  15% starved; the hunter 0.30,  27% live,  17.4 catches a day
+less scent when still  all of it                                                          0.307 (+0.201 [+0.186, +0.216]),  34% eaten,  52% starved; the hunter 0.06,   0% live,   3.5 catches a day
+hiding                 all of it, and it stops when the hunter is near (370 R)            0.317 (+0.210 [+0.181, +0.239]),  30% eaten,  38% starved; the hunter 0.07,   0% live,   5.4 catches a day
+hiding                 all of it, and it stops when the hunter is near, and sooner (900 R) 0.371 (+0.265 [+0.239, +0.290]),  13% eaten,  46% starved; the hunter 0.05,   0% live,   1.0 catches a day
+stopping, not hiding   it stops when the hunter is near (370 R)                           0.057 (-0.049 [-0.056, -0.041]),  98% eaten,   0% starved; the hunter 0.93, 100% live,  63.2 catches a day
+stopping, not hiding   it stops when the hunter is near, and sooner (900 R)               0.059 (-0.048 [-0.055, -0.041]),  99% eaten,   0% starved; the hunter 0.93, 100% live,  61.2 catches a day
+together               a nose 4 times as keen, and the dial (as today, twice when near)   0.140 (+0.034 [+0.024, +0.044]),  24% eaten,  74% starved; the hunter 0.05,   0% live,   4.4 catches a day
+together               a nose 4 times as keen, and hiding (it stops when near)            0.340 (+0.233 [+0.210, +0.257]),  12% eaten,  60% starved; the hunter 0.04,   0% live,   1.0 catches a day
+together               scent of swimming alone, and the dial (as today, twice when near)  0.263 (+0.157 [+0.140, +0.173]),   9% eaten,  84% starved; the hunter 0.04,   0% live,   0.9 catches a day
+no hunter in the pool  no hunter in the pool                                              0.564 (+0.458 [+0.441, +0.474]),   0% eaten,   8% starved; the hunter -1.00, -100% live,   0.0 catches a day
+RESULT G1 8.3333
+CONTROL G1 97.9167
+RESULT G2 0.0967
+CONTROL G2 -0.0076
+RESULT G3 0.0638
+CONTROL G3 -0.0477
+RESULT G4 0.0373
+CONTROL G4 -0.0076
+RESULT G5 0.3709
+CONTROL G5 0.1064

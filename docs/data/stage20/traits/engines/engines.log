@@ -1,0 +1,12 @@
+   138s the kernels, home
+   138s the kernels, flicker
+   135s the kernels, spot
+   136s the kernels, shaded
+it darts: score, exact 0.190, fast 0.197; fast less exact +0.007 [-0.000, +0.014]
+it darts: eaten, exact 0.122, fast 0.110; fast less exact -0.012 [-0.041, +0.017]
+it darts: hunter, exact 0.040, fast 0.033; fast less exact -0.007 [-0.013, -0.001]
+it darts: hunter_lived, exact 0.000, fast 0.000; fast less exact +0.000 [+0.000, +0.000]
+it hides: score, exact 0.348, fast 0.351; fast less exact +0.003 [-0.011, +0.017]
+it hides: eaten, exact 0.194, fast 0.211; fast less exact +0.017 [-0.019, +0.053]
+it hides: hunter, exact 0.041, fast 0.043; fast less exact +0.002 [-0.004, +0.007]
+it hides: hunter_lived, exact 0.000, fast 0.000; fast less exact +0.000 [+0.000, +0.000]

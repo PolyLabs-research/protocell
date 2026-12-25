@@ -1,0 +1,264 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-s20/experiments/stage20_traits.py --part look --workers 2",
+ "created_at": "2026-12-25T22:04:59+00:00",
+ "git": {
+  "branch": "stage20",
+  "dirty": false,
+  "sha": "591150f31ce1fb8e5e548782d9c04d6b4b728b2e"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage20/traits/look",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage20/look",
+ "seeds": [
+  7202
+ ],
+ "settings": {
+  "each": 24,
+  "engine": "the compiled pool (protocell/fastpool.py)",
+  "hunter": "dial-grown 19011",
+  "light_eater": "eaters-grown 18121",
+  "quick": false,
+  "rules": {
+   "dash": 1.0,
+   "eaters": 10,
+   "girth": 1.0,
+   "hunter_start": 0.5,
+   "hunters": 1,
+   "hush": 0.0,
+   "nose": 1.0,
+   "passed": 0.5,
+   "reach": 5.0,
+   "scent_peak": 10.0,
+   "scent_range": 300.0,
+   "sprint": 2.0,
+   "stir": 0.0,
+   "stir_range": 300.0,
+   "store": 1.0,
+   "told_scent": true,
+   "upkeep": 1.0
+  },
+  "settings": [
+   [
+    "today's light-eater",
+    "as it is",
+    {},
+    null
+   ],
+   [
+    "a keener nose",
+    "twice",
+    {
+     "nose": 2.0
+    },
+    null
+   ],
+   [
+    "a keener nose",
+    "4 times",
+    {
+     "nose": 4.0
+    },
+    null
+   ],
+   [
+    "a keener nose",
+    "8 times",
+    {
+     "nose": 8.0
+    },
+    null
+   ],
+   [
+    "a dial held still",
+    "always 1.25 times",
+    {
+     "dash": 2.0
+    },
+    [
+     0.25131442828090617,
+     0.0
+    ]
+   ],
+   [
+    "a dial held still",
+    "always 1.5 times",
+    {
+     "dash": 2.0
+    },
+    [
+     0.5108256237659907,
+     0.0
+    ]
+   ],
+   [
+    "a dial held still",
+    "always twice",
+    {
+     "dash": 2.0
+    },
+    [
+     1.0986122886681098,
+     0.0
+    ]
+   ],
+   [
+    "a dial turned",
+    "as today far off, 1.5 times when near",
+    {
+     "dash": 2.0
+    },
+    [
+     -0.30649537425959444,
+     1.0216512475319814
+    ]
+   ],
+   [
+    "a dial turned",
+    "as today far off, twice when near",
+    {
+     "dash": 2.0
+    },
+    [
+     -0.6591673732008658,
+     2.1972245773362196
+    ]
+   ],
+   [
+    "a dial turned",
+    "as today far off, twice when near, and sooner (900 R)",
+    {
+     "dash": 2.0
+    },
+    [
+     -0.47083383800061845,
+     3.1388922533374566
+    ]
+   ],
+   [
+    "less scent when still",
+    "half of its scent comes of swimming",
+    {
+     "hush": 0.5
+    },
+    null
+   ],
+   [
+    "less scent when still",
+    "all of it",
+    {
+     "hush": 1.0
+    },
+    null
+   ],
+   [
+    "hiding",
+    "all of it, and it stops when the hunter is near (370 R)",
+    {
+     "dash": 2.0,
+     "hush": 1.0
+    },
+    [
+     0.6591673732008658,
+     -2.1972245773362196
+    ]
+   ],
+   [
+    "hiding",
+    "all of it, and it stops when the hunter is near, and sooner (900 R)",
+    {
+     "dash": 2.0,
+     "hush": 1.0
+    },
+    [
+     0.47083383800061845,
+     -3.1388922533374566
+    ]
+   ],
+   [
+    "stopping, not hiding",
+    "it stops when the hunter is near (370 R)",
+    {
+     "dash": 2.0
+    },
+    [
+     0.6591673732008658,
+     -2.1972245773362196
+    ]
+   ],
+   [
+    "stopping, not hiding",
+    "it stops when the hunter is near, and sooner (900 R)",
+    {
+     "dash": 2.0
+    },
+    [
+     0.47083383800061845,
+     -3.1388922533374566
+    ]
+   ],
+   [
+    "together",
+    "a nose 4 times as keen, and the dial (as today, twice when near)",
+    {
+     "dash": 2.0,
+     "nose": 4.0
+    },
+    [
+     -0.6591673732008658,
+     2.1972245773362196
+    ]
+   ],
+   [
+    "together",
+    "a nose 4 times as keen, and hiding (it stops when near)",
+    {
+     "dash": 2.0,
+     "hush": 1.0,
+     "nose": 4.0
+    },
+    [
+     0.6591673732008658,
+     -2.1972245773362196
+    ]
+   ],
+   [
+    "together",
+    "scent of swimming alone, and the dial (as today, twice when near)",
+    {
+     "dash": 2.0,
+     "hush": 1.0
+    },
+    [
+     -0.6591673732008658,
+     2.1972245773362196
+    ]
+   ]
+  ]
+ },
+ "timing": {
+  "wall_seconds": 659.1721434593201,
+  "workers": 2
+ }
+}

@@ -1,0 +1,322 @@
+[
+ {
+  "group": "today's light-eater",
+  "setting": "as it is",
+  "score": 0.10636738377462407,
+  "eaten": 0.9791666666666666,
+  "starved": 0.020833333333333332,
+  "lived": 0.0,
+  "hunter": 0.846507111323994,
+  "hunter_lived": 0.9791666666666666,
+  "catches_a_day": 36.90449092676345,
+  "less_as_it_is": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  }
+ },
+ {
+  "group": "a keener nose",
+  "setting": "twice",
+  "score": 0.09637938159373687,
+  "eaten": 0.984375,
+  "starved": 0.012500000000000002,
+  "lived": 0.0031250000000000006,
+  "hunter": 0.8753146034223581,
+  "hunter_lived": 1.0,
+  "catches_a_day": 37.40509884411114,
+  "less_as_it_is": {
+   "mean": -0.009988002180887232,
+   "low": -0.018571045609228797,
+   "high": -0.0014297459707881361
+  }
+ },
+ {
+  "group": "a keener nose",
+  "setting": "4 times",
+  "score": 0.10528393756750348,
+  "eaten": 0.9614583333333334,
+  "starved": 0.03854166666666667,
+  "lived": 0.0,
+  "hunter": 0.8477551690380309,
+  "hunter_lived": 0.9895833333333334,
+  "catches_a_day": 36.27804589253097,
+  "less_as_it_is": {
+   "mean": -0.0010834462071206096,
+   "low": -0.008740994525889953,
+   "high": 0.006734623302224468
+  }
+ },
+ {
+  "group": "a keener nose",
+  "setting": "8 times",
+  "score": 0.08832439522782069,
+  "eaten": 0.9500000000000001,
+  "starved": 0.04895833333333335,
+  "lived": 0.0010416666666666667,
+  "hunter": 0.8736842518487787,
+  "hunter_lived": 0.9895833333333334,
+  "catches_a_day": 37.74079896329534,
+  "less_as_it_is": {
+   "mean": -0.018042988546803366,
+   "low": -0.026297307365591348,
+   "high": -0.010144608530023011
+  }
+ },
+ {
+  "group": "a dial held still",
+  "setting": "always 1.25 times",
+  "score": 0.1558524072145213,
+  "eaten": 0.8927083333333335,
+  "starved": 0.09895833333333333,
+  "lived": 0.008333333333333333,
+  "hunter": 0.4472833401475343,
+  "hunter_lived": 0.46875,
+  "catches_a_day": 22.01644641698333,
+  "less_as_it_is": {
+   "mean": 0.049485023439897226,
+   "low": 0.03925506913027776,
+   "high": 0.05973944675618758
+  }
+ },
+ {
+  "group": "a dial held still",
+  "setting": "always 1.5 times",
+  "score": 0.164735081368065,
+  "eaten": 0.6729166666666667,
+  "starved": 0.32708333333333334,
+  "lived": 0.0,
+  "hunter": 0.1716768310221015,
+  "hunter_lived": 0.0625,
+  "catches_a_day": 13.096547117494978,
+  "less_as_it_is": {
+   "mean": 0.058367697593440904,
+   "low": 0.04759799128846779,
+   "high": 0.06951367317229688
+  }
+ },
+ {
+  "group": "a dial held still",
+  "setting": "always twice",
+  "score": 0.11733770105577462,
+  "eaten": 0.31145833333333334,
+  "starved": 0.6885416666666666,
+  "lived": 0.0,
+  "hunter": 0.07112428580744827,
+  "hunter_lived": 0.0,
+  "catches_a_day": 6.376773036530177,
+  "less_as_it_is": {
+   "mean": 0.010970317281150539,
+   "low": 0.0009438208062659928,
+   "high": 0.021178102495698632
+  }
+ },
+ {
+  "group": "a dial turned",
+  "setting": "as today far off, 1.5 times when near",
+  "score": 0.20200792777239,
+  "eaten": 0.6916666666666665,
+  "starved": 0.2416666666666667,
+  "lived": 0.057291666666666664,
+  "hunter": 0.1896196609172355,
+  "hunter_lived": 0.08333333333333333,
+  "catches_a_day": 12.161020677834069,
+  "less_as_it_is": {
+   "mean": 0.09564054399776593,
+   "low": 0.0831982356518858,
+   "high": 0.10802499960657472
+  }
+ },
+ {
+  "group": "a dial turned",
+  "setting": "as today far off, twice when near",
+  "score": 0.18283346441984252,
+  "eaten": 0.3697916666666667,
+  "starved": 0.5791666666666667,
+  "lived": 0.030208333333333334,
+  "hunter": 0.07926307324266281,
+  "hunter_lived": 0.0,
+  "catches_a_day": 5.727763823956135,
+  "less_as_it_is": {
+   "mean": 0.07646608064521844,
+   "low": 0.0635709979227797,
+   "high": 0.0894552389532484
+  }
+ },
+ {
+  "group": "a dial turned",
+  "setting": "as today far off, twice when near, and sooner (900 R)",
+  "score": 0.17562251970487763,
+  "eaten": 0.3541666666666667,
+  "starved": 0.6375000000000001,
+  "lived": 0.004166666666666667,
+  "hunter": 0.07724439369852261,
+  "hunter_lived": 0.0,
+  "catches_a_day": 4.965955930655617,
+  "less_as_it_is": {
+   "mean": 0.06925513593025355,
+   "low": 0.05949816150706331,
+   "high": 0.07898985154171849
+  }
+ },
+ {
+  "group": "less scent when still",
+  "setting": "half of its scent comes of swimming",
+  "score": 0.18179163565739587,
+  "eaten": 0.8239583333333332,
+  "starved": 0.14791666666666667,
+  "lived": 0.027083333333333334,
+  "hunter": 0.30132230969095763,
+  "hunter_lived": 0.2708333333333333,
+  "catches_a_day": 17.360837697547705,
+  "less_as_it_is": {
+   "mean": 0.07542425188277178,
+   "low": 0.06336441974403047,
+   "high": 0.08759317919821506
+  }
+ },
+ {
+  "group": "less scent when still",
+  "setting": "all of it",
+  "score": 0.30706903237879585,
+  "eaten": 0.3364583333333333,
+  "starved": 0.521875,
+  "lived": 0.14166666666666666,
+  "hunter": 0.060948174426348645,
+  "hunter_lived": 0.0,
+  "catches_a_day": 3.461504679961131,
+  "less_as_it_is": {
+   "mean": 0.2007016486041718,
+   "low": 0.1856718200458139,
+   "high": 0.21552975105342048
+  }
+ },
+ {
+  "group": "hiding",
+  "setting": "all of it, and it stops when the hunter is near (370 R)",
+  "score": 0.3167276402539565,
+  "eaten": 0.29791666666666666,
+  "starved": 0.3822916666666667,
+  "lived": 0.3041666666666667,
+  "hunter": 0.07473974708193924,
+  "hunter_lived": 0.0,
+  "catches_a_day": 5.441955893317213,
+  "less_as_it_is": {
+   "mean": 0.21036025647933243,
+   "low": 0.18084483950331962,
+   "high": 0.23929240159795725
+  }
+ },
+ {
+  "group": "hiding",
+  "setting": "all of it, and it stops when the hunter is near, and sooner (900 R)",
+  "score": 0.37087422257292024,
+  "eaten": 0.12604166666666666,
+  "starved": 0.46458333333333335,
+  "lived": 0.3697916666666667,
+  "hunter": 0.045283948686384946,
+  "hunter_lived": 0.0,
+  "catches_a_day": 1.0233210592563766,
+  "less_as_it_is": {
+   "mean": 0.2645068387982962,
+   "low": 0.23897212475915228,
+   "high": 0.28987195721590203
+  }
+ },
+ {
+  "group": "stopping, not hiding",
+  "setting": "it stops when the hunter is near (370 R)",
+  "score": 0.057416750553346795,
+  "eaten": 0.9802083333333332,
+  "starved": 0.0010416666666666667,
+  "lived": 0.0,
+  "hunter": 0.9275897603759139,
+  "hunter_lived": 1.0,
+  "catches_a_day": 63.15434333633866,
+  "less_as_it_is": {
+   "mean": -0.048950633221277295,
+   "low": -0.056463088722289244,
+   "high": -0.04147058358091752
+  }
+ },
+ {
+  "group": "stopping, not hiding",
+  "setting": "it stops when the hunter is near, and sooner (900 R)",
+  "score": 0.058687111970132703,
+  "eaten": 0.9875000000000002,
+  "starved": 0.0,
+  "lived": 0.0,
+  "hunter": 0.9268746828846682,
+  "hunter_lived": 1.0,
+  "catches_a_day": 61.24992496122287,
+  "less_as_it_is": {
+   "mean": -0.04768027180449138,
+   "low": -0.05468531576094039,
+   "high": -0.04102411460347849
+  }
+ },
+ {
+  "group": "together",
+  "setting": "a nose 4 times as keen, and the dial (as today, twice when near)",
+  "score": 0.14035237287500674,
+  "eaten": 0.240625,
+  "starved": 0.7447916666666666,
+  "lived": 0.0020833333333333333,
+  "hunter": 0.05030554242396107,
+  "hunter_lived": 0.0,
+  "catches_a_day": 4.393757078397222,
+  "less_as_it_is": {
+   "mean": 0.03398498910038267,
+   "low": 0.024010928128247067,
+   "high": 0.043981121499811995
+  }
+ },
+ {
+  "group": "together",
+  "setting": "a nose 4 times as keen, and hiding (it stops when near)",
+  "score": 0.3396560345815835,
+  "eaten": 0.11562500000000002,
+  "starved": 0.5958333333333333,
+  "lived": 0.27708333333333335,
+  "hunter": 0.04041312470685395,
+  "hunter_lived": 0.0,
+  "catches_a_day": 0.9637272819926936,
+  "less_as_it_is": {
+   "mean": 0.2332886508069594,
+   "low": 0.2095818584980427,
+   "high": 0.2570459848328667
+  }
+ },
+ {
+  "group": "together",
+  "setting": "scent of swimming alone, and the dial (as today, twice when near)",
+  "score": 0.26299881060308267,
+  "eaten": 0.09166666666666667,
+  "starved": 0.8375,
+  "lived": 0.0625,
+  "hunter": 0.03620030506092761,
+  "hunter_lived": 0.0,
+  "catches_a_day": 0.9419837325286183,
+  "less_as_it_is": {
+   "mean": 0.15663142682845857,
+   "low": 0.14044763098147572,
+   "high": 0.1729582939775995
+  }
+ },
+ {
+  "group": "no hunter in the pool",
+  "setting": "no hunter in the pool",
+  "score": 0.5639721566691371,
+  "eaten": 0.0,
+  "starved": 0.07916666666666668,
+  "lived": 0.9197916666666668,
+  "hunter": -1.0,
+  "hunter_lived": -1.0,
+  "catches_a_day": 0.0,
+  "less_as_it_is": {
+   "mean": 0.457604772894513,
+   "low": 0.44112757018529275,
+   "high": 0.4738110631909451
+  }
+ }
+]
