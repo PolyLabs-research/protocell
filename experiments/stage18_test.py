@@ -203,7 +203,7 @@ def swimmers_job(job: Mapping[str, Any]) -> Dict[str, Any]:
     """The grown champions' swimmers and the finished one, alone in a world without harm: their score, and the way they make a
     tick by day while they cross the pool."""
     world, quick, t0 = job["world"], job["quick"], time.time()
-    cfg, (starts, seed) = stage8.world(world, quick), pools_of(world, quick, FIRST)
+    cfg, (starts, seed) = stage8.world(world, quick), pools_of(world, quick, tuple(job.get("pools", FIRST)))
     names, n = list(job["genomes"]), len(starts)
     way, ticks, before = np.zeros(len(names) * n), np.zeros(len(names) * n), {}
 

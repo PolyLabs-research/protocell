@@ -1,0 +1,17 @@
+world,what,score,lived,eaten,hunter_lived,catches_a_day
+home,the evolved light-eater,0.20791523671,0.0333333333333,0.925,0.666666666667,17.8092722503
+flicker,the evolved light-eater,0.128363328613,0,0.941666666667,0.916666666667,21.5974438017
+spot,the evolved light-eater,0.144335361647,0,0.883333333333,0.916666666667,17.2649044535
+shaded,the evolved light-eater,0.126468631956,0.0166666666667,0.983333333333,0.916666666667,26.3914296638
+home,"the evolved light-eater, no hunter",0.584060415828,0.95,0,nan,0
+flicker,"the evolved light-eater, no hunter",0.519575711492,0.816666666667,0,nan,0
+spot,"the evolved light-eater, no hunter",0.541302366462,1,0,nan,0
+shaded,"the evolved light-eater, no hunter",0.629477638784,1,0,nan,0
+home,one that cannot smell it,0.0324128977076,0,1,1,128.581509706
+flicker,one that cannot smell it,0.0348795653766,0,0.991666666667,1,88.8032065655
+spot,one that cannot smell it,0.0335362191181,0,1,1,100.310554134
+shaded,one that cannot smell it,0.0282358603839,0,1,1,243.039061394
+home,"one with the alarm, from 400 R",0.0817745613074,0,0.991666666667,1,41.0777404066
+flicker,"one with the alarm, from 400 R",0.0655870808451,0,0.966666666667,1,39.8314279022
+spot,"one with the alarm, from 400 R",0.115025521484,0,0.991666666667,1,27.8858303404
+shaded,"one with the alarm, from 400 R",0.0499563330277,0,1,1,75.1589554887

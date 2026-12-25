@@ -343,3 +343,129 @@ other pools:
 not 4.10 when it crosses a pool to the light, and gave up a little of its old living for it (0.564 alone in the light, and not
 0.613). The keeper adds next to nothing. So the grown arm wins here because the first system had to change, which bolting on
 forbids, and not because two systems grew to work as one.
+
+## 15. Amendment A4 (2026-12-24, D149; written before any run of it): the light-eaters' turn
+
+**The owner's word,** "1", to the choice put in D148: the light-eaters are evolved anew under the pool's second rules, against the
+hunter that makes a living. This takes the place of Part I's repeats (§12).
+
+**What it is.** Run 11 of each light-eaters' arm, `eaters-bolted` 18111 and `eaters-grown` 18121, 400 generations.
+
+- **What they meet:** the hunter `hunters-grown` 18141 (D148), frozen (`docs/data/stage18/predator.json`).
+- **Both arms go on from the same cell,** the better of the two light-eaters there are: the bolted champion 18011 at 800 generations. D148 had
+  each arm going on from its own; from one cell the arms differ in nothing but whether the swimmer may change, and that is what decided
+  the hunters' turn. The two light-eaters fare alike against this hunter (0.156 and 0.168).
+- **The search** is Part I's: 96 cells on 8 starts, ten light-eaters of one kind in a pool, the champion chosen on 12 pools a world. **The first
+  step** of every gene is the largest at which the middle one of 48 samples keeps 0.8 of the start cell's score
+  (`docs/data/stage18/step-probe/`): **0.01** for the bolted arm (it keeps 0.86; at 0.02, 0.75) and **0.005** for the grown one (0.88; at 0.01,
+  0.75).
+
+**What was measured before this was written,** on the validation pools, under the second rules:
+
+| the light-eaters | score | eaten | the hunter's lives that last | catches a day |
+|---|---|---|---|---|
+| the cell both arms go on from | 0.152 | 93% | 85% | 20.8 |
+| the same with no hunter in the pool | 0.569 | | | |
+| stage 15's cell, which cannot smell it | 0.032 | 100% | 100% | 140 |
+| the same with stage 17's alarm, from 400 R | 0.078 | | 100% | 46 |
+
+The alarm written by hand, which starved stage 17's hunter, does next to nothing against this one.
+
+**How it is read** (`experiments/stage18_look.py --side eaters`, written now): on the reference, on the 100 pools no search or choice has used (pools
+1 to 25 of each world), beside the cell they went on from, paired, with 95% bootstrap intervals; and each with no hunter in the pool.
+
+- **A light-eater works** if it beats the cell it went on from, the interval above 0.
+- **It gets away** if the hunter no longer makes a living on it: under half of the hunter's lives last.
+- **Then:** if either gets away it is the hunter's turn again, and the owner's characteristics for it (D147) have something to be measured
+  against. If one works and none gets away, carrying on is put to the owner. If none works, the hunter has won under these rules, and
+  that is put to the owner.
+
+**Predictions** (mine):
+
+1. **Both work.**
+2. **The grown one is ahead of the bolted one,** the interval clear of 0: this time only a new swimmer can keep up.
+3. **It is faster:** with the hunter within 400 R it makes at least 1.2 times the bolted one's way a tick.
+4. **The grown one gets away and the bolted one does not.**
+5. **The grown one scores at least 0.25.**
+
+**Terms:** the pilots' so far. A pod a run, 16 vCPU at $0.56/h for up to 3.5 h or 8 vCPU at $0.28/h for up to 7 h; at most $1.96 a pod and $4.40
+for the whole launch; $1.50 to $3 expected.
+
+**What came of it** (read 2026-12-25, D150). Both runs are complete (code `0ed4413`, clean trees; committed unread as `bf7476e`, the
+judging pools as `86f0320`). On the 100 pools no search or choice had used, on the reference:
+
+| | score | less the cell both began as | eaten | starved | the hunter's lives that last | catches a day | way a tick, hunter within 400 R | score with no hunter |
+|---|---|---|---|---|---|---|---|---|
+| the light-eater both began as | 0.166 | | 93% | 5% | 97% | 21.0 | 6.35 R | 0.584 |
+| bolted on, 18111 | 0.219 | +0.053 [+0.038, +0.068] | 84% | 8% | 91% | 15.6 | 6.33 R | 0.574 |
+| **grown together, 18121** | **0.320** | **+0.154 [+0.138, +0.171]** | **38%** | 44% | **2%** | **4.1** | **7.81 R** | 0.573 |
+
+Grown together less bolted on: **+0.101 [+0.087, +0.116]**.
+
+| | prediction | outcome |
+|---|---|---|
+| 1 | both work | **holds** |
+| 2 | the grown one is ahead of the bolted one | **holds** |
+| 3 | near the hunter the grown one makes at least 1.2 times the way | **holds**: 1.23 times |
+| 4 | the grown one gets away and the bolted one does not | **holds**: 2% of the hunter's lives last, and 91% |
+| 5 | the grown one scores at least 0.25 | **holds**: 0.320 |
+
+All five hold. The grown one gets away at a price: 44% of its lives starve, and the hunter that cannot live on it still costs it 0.25
+of the 0.573 it earns with no hunter about.
+
+**What did it** *(after the reading, not planned; `experiments/stage18_parts.py`, `docs/data/stage18/pilot-look/parts-eaters/`)*. Swimmer and
+keeper swapped, on 96 other pools:
+
+| | score | the hunter's lives that last |
+|---|---|---|
+| the grown light-eater | 0.315 | 3% |
+| its swimmer with the keeper it began with | 0.261 | 33% |
+| the finished swimmer with its keeper | 0.192 | 91% |
+| the bolted light-eater | 0.227 | 88% |
+| the grown one's swimmer with the bolted one's keeper | 0.287 | 16% |
+| the cell both began as | 0.175 | 97% |
+
+The new swimmer does most of it, and this time **not all**. It crosses a pool to the light at 5.24 R a tick where the finished one makes
+4.10 and the hunter's 6.15, and gives up little of its old living (0.591 alone in the light without harm, and not 0.613).
+
+Every light-eater there is among every hunter there is, on the same 96 pools: the score, and the hunter's lives that last.
+
+| | the start hunter | bolted 18131 | grown 18141 | none |
+|---|---|---|---|---|
+| first rules, bolted 18011 (what both began as) | 0.317, 11% | 0.287, 32% | 0.175, 97% | 0.580 |
+| first rules, grown 18021 | 0.289, 10% | 0.257, 35% | 0.161, 99% | 0.533 |
+| bolted 18111 | 0.350, 2% | 0.330, 4% | 0.227, 88% | 0.565 |
+| **grown 18121** | 0.347, 0% | 0.347, 0% | 0.315, 3% | 0.564 |
+
+So what the light-eaters gained is no trick against the one hunter they met: no hunter there is can live on the grown one.
+
+**Do its two parts fit one another?** *(asked after the tables above; the marks written before the pools below were run.)* In the first of
+them each keeper does better with the swimmer it was evolved with: on the evolved swimmer 0.315 against 0.287, on the finished one
+0.227 against 0.192. The hunters showed nothing of the kind (§14). It was found by looking, so it is asked again, `--fit`, on 400 new
+pools (100 a world, seed 78, which nothing has used):
+
+- **Each keeper is its own swimmer's** if both of those differences are above 0, each interval clear of it.
+- **More together than apart** if what the grown one's two parts are worth together, over the cell both began as, is more than what each
+  is worth there alone, added up, the interval above 0.
+- The hunters' cells are put to the same two marks.
+
+Predictions (mine): for the light-eaters both hold; for the hunters neither.
+
+**What came of that** (400 pools a side, `docs/data/stage18/pilot-look/fit-eaters/` and `fit-hunters/`, committed unread as `7ba97e9`):
+
+| | the light-eaters | the hunters |
+|---|---|---|
+| with the evolved swimmer, the grown one's keeper less the bolted one's | +0.030 [+0.023, +0.038] | -0.001 [-0.018, +0.017] |
+| with the finished swimmer, the bolted one's keeper less the grown one's | +0.045 [+0.038, +0.053] | +0.123 [+0.095, +0.151] |
+| **each keeper is its own swimmer's** | **holds** | fails |
+| both parts together less each alone, added up | +0.040 [+0.030, +0.050] | +0.017 [-0.018, +0.053] |
+| **more together than apart** | **holds** | fails |
+
+Both predictions hold. On these pools the grown light-eater scores 0.140 more than the cell both began as: 0.091 of it its swimmer
+brings alone, 0.009 its keeper alone, and **0.040 comes only of having both**. Of its lead over the bolted one, 0.086, the swimmer
+is 0.055 and the keeper that fits it 0.030.
+
+**So this grown cell is more than a better swimmer:** its two parts work as one, the first sign of that in this project. What it does not
+show: whether another run would give the same (there is one an arm), or whether the two had to grow at the same time. A keeper
+bolted onto the new swimmer afterwards, and evolved there with the swimmer held still, might come to fit it as well. That has not been
+tried.
