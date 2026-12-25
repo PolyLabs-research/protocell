@@ -17,6 +17,8 @@ Parts:
   ``cells``       the hunter the runs go on from and the light-eater they meet, out of stage 18's runs.
   ``yardsticks``  on the pools the champions are chosen on: the hunter they begin as, that hunter with the dial set by hand (D151), and
                   one that lies still; on the reference, and the first two on the compiled pool too.
+  ``engines``     the hunter with the dial set by hand, and the one they begin as, on both compiled kernels: the exact one, which is the
+                  reference's arithmetic, and the searches' fast one. Do they give the same scores, over many pools?
   ``step-probe``  before an arm's run: what first step of its genes keeps the skill of the cell it starts from.
   ``run``         an arm's run.
   ``status``      where each run stands.
@@ -40,6 +42,7 @@ import protocell  # noqa: F401  # pins the BLAS thread counts before numpy loads
 import numpy as np
 
 from experiments import stage10b, stage17_look, stage18, stage19_traits
+from experiments.stage1 import bootstrap_ci
 from experiments.stage15 import run_record
 from protocell import cell, fastpool, keeper, pool, poolsearch
 from protocell.cell import Params, genome_length
@@ -59,10 +62,11 @@ SEEDS = {arm: tuple(19000 + 10 * (i + 1) + r for r in range(1, RUNS + 1)) for i,
 MOST = 2.0  # the dial's most: twice the way it makes, at four times swimming's cost (D147)
 TWIN = stage18.SECOND_RULES
 DIAL = dataclasses.replace(TWIN, sprint=MOST, told_scent=True)
-FIRST_STEPS: Dict[str, float] = {}  # every gene's first step, the largest that keeps the start cell's skill (part ``step-probe``)
+FIRST_STEPS: Dict[str, float] = {"dial-grown": 0.005, "dial-bolted": 0.01, "twin-grown": 0.01}  # every gene's first step, the largest that keeps the start cell's skill: what part ``step-probe`` gave
 KEEP_AT = (200, 250, 300, 350, 400)
 VALIDATION_EACH = stage18.VALIDATION_EACH_2
 PROBE_STEPS, PROBE_SAMPLES, PROBE_EACH, PROBE_SEED, KEEPS_SKILL = stage18.PROBE_STEPS, stage18.PROBE_SAMPLES, 8, 1901, stage18.KEEPS_SKILL
+ENGINES_EACH, ENGINES_SEED = 100, 1904
 HUNTER, PREY = ("hunters-grown", stage18.SECOND + 1), ("eaters-grown", stage18.SECOND + 1)  # 18141 and 18121
 BY_HAND = (1.0, 1.5)  # the dial by hand: as today far off, 1.5 times when near, the best of D151's
 DEFAULT_OUT = Path("docs/data/stage19")
@@ -200,6 +204,37 @@ def yardsticks(out_root: Path, workers: int, quick: bool) -> List[Dict[str, Any]
     return rows
 
 
+def engines_job(job: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """A stretch of one world's pools, each lived by both hunters on both kernels."""
+    cfg, t0 = world(job["world"], job["quick"], job["out"]), time.time()
+    starts, theirs = sample_starts(cfg, "cave", job["each"], ENGINES_SEED), opponents(cfg, job["out"])
+    mine, rows = cell.decode(cfg, MODE, np.array([start_genome(cfg, "dial-grown"), by_hand(cfg)])), []
+    for i in job["pools"]:
+        for exact in (True, False):
+            r, _ = fastpool.run_pools(cfg, starts, i, DIAL, theirs, mine, [fastpool.Team(0, 0), fastpool.Team(0, 1)], seed=ENGINES_SEED, strict=exact)
+            rows += [{"world": job["world"], "pool": int(starts.index[i]), "who": who, "kernel": "exact" if exact else "fast", "score": float(r.hunter_fitness[k, 0]), "lived": int(r.hunter_survived[k, 0]), "catches": int(r.catches[k]),
+                      "light_eaters": float(r.eater_fitness[k].mean())} for k, who in enumerate((BEGAN, HAND))]
+    print(f"{time.time() - t0:7.0f}s the kernels, {job['world']}, {len(job['pools'])} pools", flush=True)
+    return rows
+
+
+def engines(out_root: Path, workers: int, quick: bool) -> List[Dict[str, Any]]:
+    out, t0, each = out_root / "engines", time.time(), 2 if quick else ENGINES_EACH
+    manifest = build_manifest(protocol="stage19/engines", settings={"rules": DIAL.__dict__, "each": each, "quick": quick}, seeds=[ENGINES_SEED], extra={"out": str(out)})
+    parts = [{"world": w, "pools": list(range(k, min(k + 25, each))), "each": each, "quick": quick, "out": out_root} for k in range(0, each, 25) for w in TRAINED]
+    with ProcessPoolExecutor(max_workers=max(1, workers)) as ex:
+        rows = [r for rs in ex.map(engines_job, parts) for r in rs]
+    out.mkdir(parents=True, exist_ok=True)
+    write_csv(out / "per_pool.csv", tuple(rows[0]), rows)
+    finish_manifest(manifest, wall_seconds=time.time() - t0, workers=workers)
+    write_manifest(out / "manifest.json", manifest)
+    for key, (who, k) in enumerate((w, k) for w in (BEGAN, HAND) for k in ("score", "lived", "light_eaters")):
+        exact, fast = (np.array([r[k] for r in rows if r["who"] == who and r["kernel"] == x], dtype=float) for x in ("exact", "fast"))
+        mean, low, high = bootstrap_ci(fast - exact, key, 200 if quick else 10_000, seed=ENGINES_SEED)
+        print(f"{who}: {k}, exact {exact.mean():.3f}, fast {fast.mean():.3f}; fast less exact {mean:+.3f} [{low:+.3f}, {high:+.3f}]", flush=True)
+    return rows
+
+
 def step_probe(arm: str, out_root: Path, workers: int, quick: bool) -> Dict[str, Any]:
     """Around the cell the arms start from, at each first step of every gene: what the middle one of the samples keeps of its score,
     on the same pools. The first step is the largest at which it keeps ``KEEPS_SKILL``; if none does, the smallest."""
@@ -292,7 +327,7 @@ def run_name(spec: str) -> str:
 
 def main(argv: Optional[Sequence[str]] = None) -> Any:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--part", "--phase", dest="part", required=True, choices=["cells", "yardsticks", "step-probe", "run", "status"])
+    parser.add_argument("--part", "--phase", dest="part", required=True, choices=["cells", "yardsticks", "engines", "step-probe", "run", "status"])
     parser.add_argument("--wiring", dest="arm", choices=list(ARMS), help="the arm (the pod runner's word for it)")
     parser.add_argument("--replicate", type=int, nargs="+", default=[1])
     parser.add_argument("--workers", type=int, default=2)
@@ -305,6 +340,8 @@ def main(argv: Optional[Sequence[str]] = None) -> Any:
         return choose_cells(args.out)
     if args.part == "yardsticks":
         return yardsticks(args.out, args.workers, args.quick)
+    if args.part == "engines":
+        return engines(args.out, args.workers, args.quick)
     if args.part == "status":
         rows = status(args.out)
         for r in rows:

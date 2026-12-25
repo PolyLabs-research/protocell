@@ -1,0 +1,8 @@
+/*
+!/docs/data/*
+/docs/data/stage15/run/valve-bolted-15012/champion.json
+/docs/data/stage8d/extend/fourier1-8219/champion.json
+/docs/data/stage13/noise.json
+/docs/data/stage18/prey.json
+/docs/data/stage18/predator.json
+/docs/data/stage19/cells.json

@@ -32,6 +32,16 @@ def test_the_arms_their_seeds_and_their_rules() -> None:
         stage19.parts_of("twin-bolted")
 
 
+def test_the_first_steps_are_what_the_probe_gave() -> None:
+    assert stage19.FIRST_STEPS == {"dial-grown": 0.005, "dial-bolted": 0.01, "twin-grown": 0.01}
+    for arm, step in stage19.FIRST_STEPS.items():
+        path = stage19.DEFAULT_OUT / "step-probe" / arm / "summary.json"
+        if not path.exists():
+            pytest.skip("a checkout without the probe")
+        assert json.loads(path.read_text())["first_step"] == step
+        assert np.allclose(stage19.scales(stage19.world("home", True), arm, 0.02) * 0.02, step)
+
+
 def test_the_cells_are_stage_18_s_champions() -> None:
     who = stage19.cells(stage19.DEFAULT_OUT)
     assert who["hunter"]["seed"] == 18141 and who["prey"]["seed"] == 18121
@@ -86,6 +96,8 @@ def test_the_stage_runs_end_to_end(tmp_path, monkeypatch) -> None:
     assert [r["arm"] for r in stage19.status(root)] == list(stage19.ARMS) and all(r["done"] for r in stage19.status(root))
     rows = stage19.yardsticks(root, 1, True)
     assert [(r["what"], r["engine"]) for r in rows[::4]] == list(stage19.YARDSTICKS)
+    both = stage19.engines(root, 1, True)
+    assert len(both) == 4 * 2 * 2 * 2 and {r["kernel"] for r in both} == {"exact", "fast"}
     stage19_look.main(["--part", "live", "--quick", "--workers", "1", "--out", str(root)])
     stage19_look.main(["--part", "fit", "--quick", "--workers", "1", "--out", str(root)])
     told = stage19_look.read(root, True)
