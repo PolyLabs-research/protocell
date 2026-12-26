@@ -9,7 +9,7 @@ import protocell  # noqa: F401
 import numpy as np
 import pytest
 
-from experiments import stage19, stage20, stage20_look as look, stage20_traits
+from experiments import stage19, stage20, stage20_after, stage20_look as look, stage20_traits
 from protocell import cell, fastpool, keeper, pool
 from protocell.world import sample_starts
 
@@ -106,6 +106,10 @@ def test_the_stage_runs_end_to_end(tmp_path, monkeypatch) -> None:
     assert set(told["light_eaters"]) == set(look.WHO) and told["light_eaters"][look.HUSHED]["less_began"]["mean"] == 0.0 and list(told["guesses"]) == [f"G{k}" for k in range(1, 10)]
     assert set(told["marks"]) == {look.OWN, look.MORE, look.WORKING} and set(told["held"]) == {*stage20.ARMS, look.HUNTER} and look.DIAL_HELD not in told["held"]["twin-grown"]
     assert all(abs(x - 1.0) < 1e-12 or x == 0.0 for who in (look.AS_IT_IS, look.HUSHED, "twin-grown") for x in told["light_eaters"][who]["dial"])  # no dial, or one at rest
+    for part in ("smelled", "meets"):
+        stage20_after.go(part, root, 1, True)
+    after = stage20_after.read(root, True)
+    assert len(after["meets"]) == 6 and "dial-grown 19011" in after["meets"] and set(after["smelled"]) == {"hide-grown", "hide-bolted"} and abs(sum(after["time"]["hide-grown"]) - 1.0) < 1e-9
 
 
 def test_a_held_neuron_says_one_thing_and_the_rest_are_as_they_were() -> None:
