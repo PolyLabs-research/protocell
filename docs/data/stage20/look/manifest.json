@@ -1,0 +1,103 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-s20/experiments/stage20_look.py --part live --workers 2",
+ "created_at": "2026-12-26T14:22:54+00:00",
+ "git": {
+  "branch": "stage20",
+  "dirty": false,
+  "sha": "84b760625c6ea296976535ec128265807256505c"
+ },
+ "manifest_version": 1,
+ "out": "docs/data/stage20/look",
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage20/look",
+ "seeds": [
+  95
+ ],
+ "settings": {
+  "alone": [
+   "the light-eater as it is",
+   "hide-grown",
+   "hide-bolted",
+   "twin-grown"
+  ],
+  "engine": "the reference (protocell.pool)",
+  "pools": [
+   1,
+   25
+  ],
+  "quick": false,
+  "rules": {
+   "hide": {
+    "dash": 2.0,
+    "eaters": 10,
+    "girth": 1.0,
+    "hunter_start": 0.5,
+    "hunters": 1,
+    "hush": 1.0,
+    "nose": 1.0,
+    "passed": 0.5,
+    "reach": 5.0,
+    "scent_peak": 10.0,
+    "scent_range": 300.0,
+    "sprint": 2.0,
+    "stir": 0.0,
+    "stir_range": 300.0,
+    "store": 1.0,
+    "told_scent": true,
+    "upkeep": 1.0
+   },
+   "twin": {
+    "dash": 1.0,
+    "eaters": 10,
+    "girth": 1.0,
+    "hunter_start": 0.5,
+    "hunters": 1,
+    "hush": 0.0,
+    "nose": 1.0,
+    "passed": 0.5,
+    "reach": 5.0,
+    "scent_peak": 10.0,
+    "scent_range": 300.0,
+    "sprint": 2.0,
+    "stir": 0.0,
+    "stir_range": 300.0,
+    "store": 1.0,
+    "told_scent": true,
+    "upkeep": 1.0
+   }
+  },
+  "who": [
+   "the light-eater as it is",
+   "with its scent hushed",
+   "with its scent hushed, and it stops by hand",
+   "hide-grown",
+   "hide-bolted",
+   "twin-grown"
+  ]
+ },
+ "timing": {
+  "wall_seconds": 3065.6297450065613,
+  "workers": 2
+ }
+}
