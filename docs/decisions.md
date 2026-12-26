@@ -5984,3 +5984,24 @@ was chosen on them. On the other 392 every mark falls as it did (`docs/prereg/st
 
 **Impact:** this entry; `protocell/pool.py`, `protocell/fastpool.py`, `protocell/keeper.py`, `protocell/cell.py`; `experiments/stage20_traits.py`; their
 tests; `docs/prereg/stage20-look.md`, `docs/prereg/protocell-stage20-look-results.md`; `docs/data/stage20/traits/`.
+
+## D155 — The owner's word: the light-eaters' turn, to hide or run, in three runs
+
+**Date:** 2026-12-26  
+**Why:** D154, item 5, put three ways on. The answer: "1", the three runs.
+1. **What it is:** stage 20, `docs/prereg/stage20.md`. Three light-eaters go on from 18121 against the hunter 19011: with scent that comes only of swimming
+   and a dial on their speed, everything free (`hide-grown` 20011); the same with the new parts bolted on (`hide-bolted` 20021); and with neither,
+   everything free (`twin-grown` 20031).
+2. **The dial is held by a sixth neuron** of the keeper's, which the searches now have wirings for (`forage6-bolted`, 66 numbers; `forage6-grown`, 201).
+   Silent, it leaves the light-eater what it was.
+3. **What each pair says:** the first less the third, what something of its own is worth to a light-eater that can evolve; the first less the second,
+   this project's question. And whether two systems work as one is asked by three marks now, the third of them D153's: held still, is the
+   keeper missed?
+4. **Measured first** (`docs/data/stage20/step-probe/`, `docs/data/stage20/yardsticks/`): a first step of 0.01 for all three; and on the pools the champions
+   are chosen on, the light-eater as it is scores 0.083, with its scent hushed 0.270, with its dial also set by hand to stop 0.362, and with
+   no hunter 0.557.
+5. **Nine guesses,** with their odds and controls, are sealed by the prediction loop's script before any run (`docs/prereg/stage20-guesses.md`).
+6. **The terms:** at most $1.96 a pod and $6.40 for the whole launch; $4 to $5 expected.
+
+**Impact:** this entry; `docs/prereg/stage20.md`, `docs/prereg/stage20-guesses.md`; `protocell/keeper.py`, `experiments/stage20.py`, `experiments/stage20_look.py`,
+`tests/test_stage20.py`; `cloud/sparse-stage20.txt`; `docs/data/stage20/`.

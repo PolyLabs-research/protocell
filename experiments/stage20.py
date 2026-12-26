@@ -58,7 +58,7 @@ RUNS = 5
 SEEDS = {arm: tuple(20000 + 10 * (i + 1) + r for r in range(1, RUNS + 1)) for i, arm in enumerate(ARMS)}  # 20011-5, 20021-5, 20031-5
 TWIN = stage19.DIAL  # the pool as the hunter 19011 has it: the second rules, and its dial
 HIDE = dataclasses.replace(TWIN, hush=1.0, dash=stage20_traits.MOST)
-FIRST_STEPS: Dict[str, float] = {}  # every gene's first step, the largest that keeps the start cell's skill (part ``step-probe``)
+FIRST_STEPS: Dict[str, float] = {"hide-grown": 0.01, "hide-bolted": 0.01, "twin-grown": 0.01}  # every gene's first step, the largest that keeps the start cell's skill: what part ``step-probe`` gave
 KEEP_AT = (200, 250, 300, 350, 400)
 PROBE_STEPS, PROBE_SAMPLES, PROBE_EACH, PROBE_SEED, KEEPS_SKILL = stage18.PROBE_STEPS, stage18.PROBE_SAMPLES, 2, 7204, stage18.KEEPS_SKILL
 DEFAULT_OUT = Path("docs/data/stage20")

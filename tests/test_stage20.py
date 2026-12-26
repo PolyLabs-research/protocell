@@ -51,6 +51,15 @@ def test_a_silent_sixth_neuron_is_the_light_eater_it_was() -> None:
     assert len(lo) == 201 and np.array_equal(np.stack([lo, hi])[:, taus], np.repeat(np.array(cfg.log_tau_range)[:, None], 6, axis=1)) and lo[135] == cfg.weight_range[0]
 
 
+def test_the_first_steps_are_what_the_probe_gave() -> None:
+    for arm, step in stage20.FIRST_STEPS.items():
+        path = stage20.DEFAULT_OUT / "step-probe" / arm / "summary.json"
+        if not path.exists():
+            pytest.skip("a checkout without the probe")
+        assert json.loads(path.read_text())["first_step"] == step and np.allclose(stage20.scales(stage20.world("home", True), arm, 0.02) * 0.02, step)
+    assert set(stage20.FIRST_STEPS) == set(stage20.ARMS)
+
+
 def test_the_cells_are_the_stages_before_s() -> None:
     who = stage20.cells(stage20.DEFAULT_OUT)
     assert who["light_eater"]["seed"] == 18121 and who["hunter"]["seed"] == 19011

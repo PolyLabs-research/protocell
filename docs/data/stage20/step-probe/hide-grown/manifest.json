@@ -1,0 +1,74 @@
+{
+ "command": "/home/michael/Documents/dev/protocell-s20/experiments/stage20.py --part step-probe --wiring hide-grown --workers 2 --out /home/michael/protocell-runs/s20-before",
+ "created_at": "2026-12-26T10:25:11+00:00",
+ "git": {
+  "branch": "stage20",
+  "dirty": false,
+  "sha": "c1e3fca64694fdd2b3a4f75fc0b56549fd2ad735"
+ },
+ "manifest_version": 1,
+ "platform": {
+  "blas_runtime": [
+   {
+    "architecture": "SkylakeX",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "version": "0.3.31.188.0"
+   }
+  ],
+  "blas_threads": {
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "numpy_loaded_before_pin": false,
+  "python": "3.11.15",
+  "release": "7.0.0-44-generic",
+  "system": "Linux"
+ },
+ "protocol": "stage20/step-probe",
+ "seeds": [
+  7204
+ ],
+ "settings": {
+  "arm": "hide-grown",
+  "engine": "the compiled pool (protocell/fastpool.py)",
+  "keeps": 0.8,
+  "quick": false,
+  "rules": {
+   "dash": 2.0,
+   "eaters": 10,
+   "girth": 1.0,
+   "hunter_start": 0.5,
+   "hunters": 1,
+   "hush": 1.0,
+   "nose": 1.0,
+   "passed": 0.5,
+   "reach": 5.0,
+   "scent_peak": 10.0,
+   "scent_range": 300.0,
+   "sprint": 2.0,
+   "stir": 0.0,
+   "stir_range": 300.0,
+   "store": 1.0,
+   "told_scent": true,
+   "upkeep": 1.0
+  },
+  "samples": 48,
+  "starts_a_world": 2,
+  "steps": [
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1
+  ]
+ },
+ "timing": {
+  "wall_seconds": 192.634202003479,
+  "workers": 2
+ }
+}
