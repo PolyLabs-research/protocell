@@ -70,7 +70,12 @@ biases, their log time constants, and each one's weights from the three signals.
   ``forage-grown``   everything free.                                              seeker | forager
 
 A forager may hold a dial on its speed (``protocell.pool.Rules``: ``sprint`` for a hunter, ``dash`` for a light-eater), in its keeper's
-third neuron (stage 19's hunters, whose keepers began silent), or in a sixth (``widen``; stage 20: a light-eater's five are all in use).
+third neuron (stage 19's hunters, whose keepers began silent), or in a sixth (stage 20: a light-eater's five are all in use). The sixth
+is linked with the other five both ways and told what they are; with its numbers at zero the cell is the forager it was (``widen``),
+the dial at 1. Its block: the 36 links among the six, their biases, their log time constants, their weights from the three signals.
+
+  ``forage6-bolted``  onto a seeker held fixed (``Config.seeker``).              forager6
+  ``forage6-grown``   everything free.                                             seeker | forager6
 """
 
 from __future__ import annotations
@@ -101,10 +106,11 @@ NOISY = "master-noise"  # stage 13: noise in the layer's place
 LAYERS = tuple(LAYERED) + (NOISY,)
 VALVED = ("valve-bolted", "valve-grown")  # stage 15: the keeper's first neuron sets a valve on the senses
 FORAGERS = ("forage-bolted", "forage-grown")  # stage 18: two senses, a valve on each
-FROZEN = ("bolted", "valve-bolted", "forage-bolted")  # the wirings that hold their seeker fixed (``Config.seeker``)
+SIX = ("forage6-bolted", "forage6-grown")  # stage 20: a forager whose keeper has a sixth neuron, which holds a dial
+FROZEN = ("bolted", "valve-bolted", "forage-bolted", "forage6-bolted")  # the wirings that hold their seeker fixed (``Config.seeker``)
 MASTERS = ("master",) + RICHER + LAYERS
 THROTTLE = 2  # the forager's keeper's third neuron holds the throttle, in a hunter that has one (``protocell.pool.Rules.sprint``)
-MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS + VALVED + FORAGERS)
+MODES = tuple(cell.WIRED + w for w in WIRINGS + RICHER + LAYERS + VALVED + FORAGERS + SIX)
 FORAGER, FORAGER_SIGNALS = 5, 3  # a forager's keeper: its neurons, and what they are told (the reserve, the damage, how near the other is)
 LAYER = 32  # the layer's neurons
 LAYER_SEED = 13001  # the layer's fixed weights are drawn once from this seed
@@ -115,7 +121,8 @@ BLOCKS = {"apart": ("seeker", "keeper"), "wire": ("seeker", "keeper", "wire"), "
           "grown": ("seeker", "keeper", "down", "up"), "one": ("seeker", "keeper", "down", "up", "keeper_in", "keeper_out", "core_body"),
           "master": ("seeker", "seeker_b", "keeper"), "masterhears": ("seeker", "seeker_b", "keeper", "hear"),
           "mastershapes": ("seeker", "seeker_b", "keeper"), **{w: ("seeker", "seeker_b", "keeper", "readout") for w in LAYERS},
-          "valve-bolted": ("keeper",), "valve-grown": ("seeker", "keeper"), "forage-bolted": ("forager",), "forage-grown": ("seeker", "forager")}
+          "valve-bolted": ("keeper",), "valve-grown": ("seeker", "keeper"), "forage-bolted": ("forager",), "forage-grown": ("seeker", "forager"),
+          "forage6-bolted": ("forager6",), "forage6-grown": ("seeker", "forager6")}
 
 
 @dataclass(frozen=True)
@@ -143,7 +150,8 @@ def _sizes(cfg: Config) -> Dict[str, int]:
     k, seeker = cfg.n_core, cell.layout(cfg, SPOKES).length
     return {"seeker": seeker, "seeker_b": seeker - 1, "keeper": KEEPER * KEEPER + 2 * KEEPER + KEEPER * SIGNALS, "wire": k, "down": k * KEEPER,
             "up": KEEPER * k, "keeper_in": 3 * KEEPER, "keeper_out": 3 * KEEPER, "core_body": k * SIGNALS,
-            "hear": KEEPER * 2 * k, "readout": KEEPER * LAYER, "forager": FORAGER * (FORAGER + 2 + FORAGER_SIGNALS)}
+            "hear": KEEPER * 2 * k, "readout": KEEPER * LAYER, "forager": FORAGER * (FORAGER + 2 + FORAGER_SIGNALS),
+            "forager6": (FORAGER + 1) * (FORAGER + 1 + 2 + FORAGER_SIGNALS)}
 
 
 def layout(cfg: Config, mode: str) -> Layout:
@@ -155,7 +163,7 @@ def layout(cfg: Config, mode: str) -> Layout:
     a = cell.layout(cfg, SPOKES).alpha.start
     alpha = slice(blocks["seeker"].start + a, blocks["seeker"].start + a + 1) if "seeker" in blocks else slice(0, 0)
     per = cfg.n_wall + cfg.n_core
-    neurons = 2 * per + (LAYER if wiring in LAYERS else 0) + KEEPER if wiring in MASTERS else per + (FORAGER if wiring in FORAGERS else KEEPER)
+    neurons = 2 * per + (LAYER if wiring in LAYERS else 0) + KEEPER if wiring in MASTERS else per + (FORAGER if wiring in FORAGERS else FORAGER + 1 if wiring in SIX else KEEPER)
     return Layout(mode, wiring, cfg.n_wall, cfg.n_core, blocks, alpha, at, neurons)
 
 
@@ -181,8 +189,9 @@ def genome_ranges(cfg: Config, mode: str) -> Tuple[np.ndarray, np.ndarray]:
             lo[sl], hi[sl] = np.delete(s_lo, a), np.delete(s_hi, a)
         elif name == "keeper":
             lo[sl], hi[sl] = _keeper_ranges(cfg)
-        elif name == "forager":
-            taus = slice(sl.start + FORAGER * FORAGER + FORAGER, sl.start + FORAGER * FORAGER + 2 * FORAGER)
+        elif name in ("forager", "forager6"):
+            f = FORAGER if name == "forager" else FORAGER + 1
+            taus = slice(sl.start + f * f + f, sl.start + f * f + 2 * f)
             lo[taus], hi[taus] = cfg.log_tau_range
     return lo, hi
 
@@ -211,12 +220,13 @@ def decode(cfg: Config, mode: str, genomes: np.ndarray) -> cell.Params:
         first = cell.decode(cfg, SPOKES, np.repeat(np.asarray(cfg.seeker, dtype=np.float64)[None], p, axis=0))
     W, bias, tau, body = np.zeros((p, m, m)), np.zeros((p, m)), np.ones((p, m)), np.zeros((p, m, SIGNALS))
     W[:, :per, :per], bias[:, :per], tau[:, :per] = first.W, first.bias, first.tau
-    if lay.wiring in FORAGERS:
-        block, q, nose = genomes[:, b["forager"]], FORAGER * FORAGER, np.zeros((p, m))
-        W[:, per:, per:], bias[:, per:], tau[:, per:] = block[:, :q].reshape(p, FORAGER, FORAGER), block[:, q:q + FORAGER], np.exp(block[:, q + FORAGER:q + 2 * FORAGER])
-        signals = block[:, q + 2 * FORAGER:].reshape(p, FORAGER, FORAGER_SIGNALS)
+    if lay.wiring in FORAGERS + SIX:
+        f = FORAGER if lay.wiring in FORAGERS else FORAGER + 1
+        block, q, nose = genomes[:, b["forager" if f == FORAGER else "forager6"]], f * f, np.zeros((p, m))
+        W[:, per:, per:], bias[:, per:], tau[:, per:] = block[:, :q].reshape(p, f, f), block[:, q:q + f], np.exp(block[:, q + f:q + 2 * f])
+        signals = block[:, q + 2 * f:].reshape(p, f, FORAGER_SIGNALS)
         body[:, per:, :], nose[:, per:] = signals[:, :, :SIGNALS], signals[:, :, SIGNALS]
-        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, valve=per, nose=nose, valve2=m - 1, dial=per + THROTTLE)
+        return cell.Params(W, bias, tau, first.gain, first.alpha, body=body, valve=per, nose=nose, valve2=per + FORAGER - 1, dial=per + (THROTTLE if f == FORAGER else FORAGER))
     kw, kb, kt, kbody = _keeper_parts(genomes[:, b["keeper"]])
     at = m - KEEPER  # the keeper's (or the master's) neurons come last
     W[:, at:, at:], bias[:, at:], tau[:, at:], body[:, at:, :] = kw, kb, kt, kbody
@@ -277,6 +287,16 @@ def widen(params: cell.Params, bias: float = 0.0, near: float = 0.0) -> cell.Par
     out = replace(params, W=W, bias=grow(params.bias), tau=grow(params.tau, 1.0), body=grow(params.body), nose=grow(params.nose), dial=m)
     out.bias[:, m], out.nose[:, m] = bias, near
     return out
+
+
+def sixth(block: np.ndarray) -> np.ndarray:
+    """A forager's keeper block (50 numbers) as one of six neurons (66): the same five, and a silent sixth."""
+    f, s, block = FORAGER, FORAGER_SIGNALS, np.asarray(block, dtype=np.float64)
+    if block.shape != (f * (f + 2 + s),):
+        raise ValueError("a forager's keeper has 50 numbers")
+    links, signals = np.zeros((f + 1, f + 1)), np.zeros((f + 1, s))
+    links[:f, :f], signals[:f] = block[:f * f].reshape(f, f), block[f * f + 2 * f:].reshape(f, s)
+    return np.concatenate([links.ravel(), block[f * f:f * f + f], [0.0], block[f * f + f:f * f + 2 * f], [0.0], signals.ravel()])
 
 
 def forager(cfg: Config, mode: str, seeker: np.ndarray, keeper_block: Optional[np.ndarray] = None) -> np.ndarray:

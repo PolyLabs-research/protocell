@@ -41,9 +41,11 @@ def test_each_wiring_has_the_genes_its_plan_names() -> None:
     layered = {"k-" + w: 301 + 4 * keeper.LAYER for w in keeper.LAYERS}  # stage 13: the master and its readout
     assert {m: keeper.layout(CFG, m).length for m in keeper.MODES} == {"k-apart": 167, "k-wire": 175, "k-bolted": 96, "k-grown": 231,
                                                                          "k-one": 271, "k-master": 301, "k-masterhears": 365, "k-mastershapes": 301,
-                                                                         **layered, "k-valve-bolted": 32, "k-valve-grown": 167, "k-forage-bolted": 50, "k-forage-grown": 185}
+                                                                         **layered, "k-valve-bolted": 32, "k-valve-grown": 167, "k-forage-bolted": 50, "k-forage-grown": 185,
+                                                                         "k-forage6-bolted": 66, "k-forage6-grown": 201}
     masters = {"k-" + w: 2 * PER + (keeper.LAYER if w in keeper.LAYERS else 0) + 4 for w in keeper.MASTERS}
-    assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, **masters, "k-forage-bolted": PER + 5, "k-forage-grown": PER + 5}
+    assert {m: keeper.layout(CFG, m).neurons for m in keeper.MODES} == {**{m: PER + 4 for m in keeper.MODES}, **masters, "k-forage-bolted": PER + 5, "k-forage-grown": PER + 5,
+                                                                          "k-forage6-bolted": PER + 6, "k-forage6-grown": PER + 6}
     for m in keeper.MODES:
         lay, (lo, hi) = cell.layout(CFG, m), cell.genome_ranges(CFG, m)
         assert lo.shape == hi.shape == (lay.length,) and np.all(lo < hi)
@@ -68,11 +70,16 @@ def test_the_reference_generalist_set_in_the_master_lives_its_own_life() -> None
     assert life(HARM, "k-master", keeper.embed(HARM, "k-master", g)).run_hash() == life(HARM, "fourier1", g).run_hash()
 
 
+def keeper_of(wiring: str) -> tuple:
+    """A wiring's keeper: how many neurons, and the name of its genome's block."""
+    return (keeper.FORAGER, "forager") if wiring in keeper.FORAGERS else (keeper.FORAGER + 1, "forager6") if wiring in keeper.SIX else (keeper.KEEPER, "keeper")
+
+
 def talking(mode: str, g: np.ndarray, cfg) -> np.ndarray:
     """The seeker with a keeper that senses the body, and every link the wiring has set to 1."""
     lay, genome = keeper.layout(cfg, mode), keeper.embed(cfg, mode, g)
-    size = keeper.FORAGER if lay.wiring in keeper.FORAGERS else keeper.KEEPER
-    genome[lay.blocks["forager" if lay.wiring in keeper.FORAGERS else "keeper"]][size * size + 2 * size:] = 3.0  # its weights from the reserve and the damage (and the other sense)
+    size, block = keeper_of(lay.wiring)
+    genome[lay.blocks[block]][size * size + 2 * size:] = 3.0  # its weights from the reserve and the damage (and the other sense)
     for name in ("wire", "down", "up", "keeper_in", "keeper_out", "core_body"):
         if name in lay.blocks:
             genome[lay.blocks[name]] = 1.0
@@ -100,7 +107,7 @@ def test_the_only_weights_between_the_systems_are_the_wirings_own() -> None:
         wiring = keeper.wiring_of(mode)
         for a in range(0, PER * (2 if wiring in keeper.MASTERS else 1), PER):  # each seeker's own weights, as one system's cell has them
             own[a:a + PER, a:a + PER] = cell.topology_mask(cfg)
-        size = keeper.FORAGER if wiring in keeper.FORAGERS else keeper.KEEPER
+        size, _ = keeper_of(wiring)
         own[m - size:, m - size:] = True
         if wiring in keeper.LAYERED:  # stage 13's fixed layer: from both swimmers' cores, and its own links
             rows = slice(2 * PER, 2 * PER + keeper.LAYER)
@@ -109,7 +116,7 @@ def test_the_only_weights_between_the_systems_are_the_wirings_own() -> None:
         assert not np.any(p.W[:, ~allowed]) and np.all(p.W[:, keeper.free_links(cfg, mode)] != 0.0)
         senses = np.zeros(m, dtype=bool)
         senses[m - size:] = True
-        assert (p.nose is None) == (wiring not in keeper.FORAGERS) and (p.nose is None or (not np.any(p.nose[:, ~senses]) and np.all(p.nose[:, senses] != 0.0)))
+        assert (p.nose is None) == (wiring not in keeper.FORAGERS + keeper.SIX) and (p.nose is None or (not np.any(p.nose[:, ~senses]) and np.all(p.nose[:, senses] != 0.0)))
         if mode == "k-one":
             senses[N:PER] = True
         assert not np.any(p.body[:, ~senses]) and np.all(p.body[:, senses] != 0.0)
