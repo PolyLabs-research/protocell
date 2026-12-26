@@ -29,7 +29,7 @@ cause:
 ### G5 guess p=65
 status: failed
 value: -0.0229   test: lowest_of_the_three_low_ends > 0   control -0.0242
-cause: <slip | design | world | chance | unknown> - <one line>
+cause: world - nothing in the body had to change to hide, so there was no new swimmer for a keeper to fit: the bolted one's keeper does as well or better on either
 
 ### G6 guess p=85
 status: held
@@ -39,7 +39,7 @@ cause:
 ### G7 guess p=65
 status: failed
 value: 0.997   test: dial_within_400_R_over_dial_beyond_1000_R <= 0.8   control 1
-cause: <slip | design | world | chance | unknown> - <one line>
+cause: world - it does slow down near the hunter, from 7.7 R a tick to 3.4, but with its valves and its swimmer; its dial stands at 1.15 near and far. The bolted one, whose swimmer cannot change, does it with the dial (0.38 near, 1.03 far)
 
 ### G8 guess p=55
 status: held
@@ -51,10 +51,20 @@ status: not severe
 value: 0.2234   test: worth_after_evolving_less_worth_before > 0.02   the control also passes (0.0212): scored as a design failure
 cause: design - the control passed the test too
 
-## Looks (optional; a look has no status)
+## Looks (a look has no status)
 
 ### L1 look
-claim: 
+claim: growing together beats bolting on when the finished part itself has to change, and only then: it won where the swimmer had to become faster or be remade for a dial (D148, D150, D153), and was level or behind where only the keeper had something to learn (D143, this stage)
+promote: yes
+
+### L2 look
+claim: what the two learned is partly fitted to the hunter they met: none of six hunters can live on them, but two they had never met catch about a quarter of them
 promote: no
 
 ## Prose
+
+The outcome in full is `docs/prereg/stage20.md` §10. Of nine guesses six held, two failed and one is void: for G9 my control was a coin on differences so
+large (0.22 a pool) that it strayed past the mark by chance (0.0212 against 0.02). The interval says what the guess could not: +0.223 [+0.204, +0.243].
+
+G4 held by its letter and no further. On the 100 judging pools the grown one is ahead by 0.007 [+0.000, +0.016]; on the 1,000 other pools of this stage it is
+behind, by 0.015 [0.011, 0.019]. The mark stands as the script wrote it. What it was meant to say, that growing together wins again, is not so.

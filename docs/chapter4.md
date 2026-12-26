@@ -1,8 +1,8 @@
-# Chapter 4, so far: a second lifeform (stages 17 to 19)
+# Chapter 4, so far: a second lifeform (stages 17 to 20)
 
 **Written:** 2026-12-23, from the decisions log (D134, D135, D138) and the data under `docs/data/stage17/`; stage 18's pilots
-added 2026-12-24 and 25 (D139 to D150, `docs/data/stage18/`), stage 19 on 2026-12-25 (D151 to D153, `docs/data/stage19/`). It adds no
-result; each number is from the entry named beside it, or from `docs/prereg/stage17.md` §12.
+added 2026-12-24 and 25 (D139 to D150, `docs/data/stage18/`), stage 19 on 2026-12-25 (D151 to D153, `docs/data/stage19/`), stage 20 on
+2026-12-26 (D154 to D156, `docs/data/stage20/`). It adds no result; each number is from the entry named beside it, or from `docs/prereg/stage17.md` §12.
 
 ## The question
 
@@ -22,6 +22,8 @@ is evolved against the other?
 | can a hunter evolve to live on those that get away | Not under the pool's first rules. Under the second (the hunter keeps half a meal and seizes prey at 5 R) yes, if its whole network may change: 97% of its lives last, against 25% bolted on. One run each | D145, D148 |
 | can the light-eaters then get away again | Yes, the one grown together: 2% of that hunter's lives last on it. On the bolted one 91% do. One run each | D150 |
 | what is a characteristic of its own worth to a hunter | A dial on its speed, 0.51: with it a hunter lives on the light-eater that had got away (96% of its lives last grown together, 86% bolted on), and without it one does not (33%). Neither turns the dial: both hold it still. One run each | D153 |
+| and to a light-eater | Scent that comes only of swimming, and a dial, 0.42: with them it learns to steal away and lives as if there were no hunter (0.579 grown together, 0.571 bolted on, 0.573 with none about). Without them it does not get away (0.160). One run each | D156 |
+| when does growing together beat bolting on | So far, when the finished part itself has to change: three turns of six. Where only the new part has something to learn, bolting on is as good or a little better. A reading of these runs, not yet a test | D143, D148, D150, D153, D156 |
 | do two systems that grew together work as one | In the light-eater that got away, yes: each keeper does best with the swimmer it grew with, the two are worth more together than each alone, added up, and with its keeper held still the cell loses nearly everything. In the hunters no: first all of it was the swimmer, then the keeper became a setting | D148, D150, D153 |
 
 ## The pool they share
@@ -112,6 +114,29 @@ went on from the one that had made a living, against the light-eater that had go
   moment to moment.
 - **The light-eaters now score 0.106,** and 98% of them are eaten. Their turn is next.
 
+## A light-eater with something of its own (stage 20; D154 to D156)
+
+The light-eaters' answer to a hunter with a dial. By hand, a keener nose was worth nothing to them, speed a little, and hiding the most. So their **scent
+was made to come only of their swimming**, and their keepers were given a sixth neuron that holds **a dial**, from a stop to twice.
+
+| | score | eaten | the hunter's lives that last |
+|---|---|---|---|
+| the light-eater all three began as | 0.106 | 98% | 96% |
+| the same with its scent hushed, nothing learned | 0.302 | 37% | 0% |
+| with nothing of its own, grown together | 0.160 | 87% | 60% |
+| **to hide or run, bolted on** | **0.571** | **1%** | **0%** |
+| **to hide or run, grown together** | **0.579** | **0%** | **0%** |
+| *the first, with no hunter in the pool* | *0.573* | | |
+
+- **They steal away.** Not freezing, not running: with the hunter near they turn from it and go at 3 R a tick, where they used to flee at 8. It comes within 400 R of
+  them 0.1% to 0.3% of the time.
+- **It is hiding, and nothing else, that they live by.** Smelled as ever, 99% of them are eaten.
+- **Bolting on is as good here.** Over all the pools they have lived in it is even a little ahead (0.013). Nothing in the body had to change to hide; what had to change was
+  what the keeper tells it.
+- **Both keepers are at work from moment to moment:** held still at their averages they cost their cells nearly everything, where the hunters' keepers had
+  become settings nobody missed.
+- **Two hunters they had never met** catch about a quarter of them, though neither can live on it. Part of what they learned is about the one they met.
+
 ## What this does and does not show
 
 - **Shown:** in this pool, with these rules, hunting is a living for a cell built to swim to light; and an exact alarm at the
@@ -122,4 +147,5 @@ went on from the one that had made a living, against the light-eater that had go
 ## Cost
 
 One pod for stage 17's look and stage 16's, about $0.37 (D138). Stage 18's pilots: $2.47, $3.20, $1.27, $2.90 and $2.61, each within
-the $4.40 agreed for it (D141, D143, D145, D148, D150). Stage 19: $4.53, of $6.40 agreed (D153).
+the $4.40 agreed for it (D141, D143, D145, D148, D150). Stage 19: $4.53, of $6.40 agreed (D153). Stage 20: $4.38, of $6.40
+(D156).

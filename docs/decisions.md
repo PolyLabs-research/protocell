@@ -6005,3 +6005,34 @@ tests; `docs/prereg/stage20-look.md`, `docs/prereg/protocell-stage20-look-result
 
 **Impact:** this entry; `docs/prereg/stage20.md`, `docs/prereg/stage20-guesses.md`; `protocell/keeper.py`, `experiments/stage20.py`, `experiments/stage20_look.py`,
 `tests/test_stage20.py`; `cloud/sparse-stage20.txt`; `docs/data/stage20/`.
+
+## D156 — The light-eaters' turn, read: they learn to hide, and the hunter starves. This time bolting on is as good
+
+**Date:** 2026-12-26  
+**Why:** D155. All three runs are complete, their data and the judging pools' committed unread. The outcome in full: `docs/prereg/stage20.md` §10.
+1. **The two that can hide live as if there were no hunter.** On 100 pools the one grown together scores 0.579 and the one bolted on 0.571, where the cell
+   they began as has 0.106 among this hunter and 0.573 with none about. 94% of their lives last to the end, at most 1% are eaten, none of the hunter's
+   lives last.
+2. **On the owner's question:** something of its own is worth 0.419 [0.404, 0.435] to a light-eater that can evolve. By itself, before anything evolved, it was
+   worth 0.196. The one with nothing of its own got faster and no further: 0.160, 87% eaten.
+3. **They neither freeze nor run: they steal away,** at about 3 R a tick, turned hard from the hunter's scent. The hunter is near them 0.1% to 0.3% of their time. It is
+   the hiding they live by: with their scent as ever they score 0.061.
+4. **Growing together did not win.** It is ahead by 0.007 [+0.000, +0.016] on the judging pools and behind by 0.015 [0.011, 0.019] on 1,000 others. The bolted
+   one's keeper serves either swimmer as well or better.
+5. **A second system is at work in both,** by D153's third mark: held still, their keepers cost them 0.44 and 0.50, nearly all they have; the hunter's, held the same
+   way, nothing.
+6. **What I make of the six turns so far** (a reading, not a test): growing together pays when the finished part itself has to change, and only then. It won
+   where the swimmer had to be faster or be remade for a dial (D148, D150, D153), and not where only the keeper had something to learn (D143, now). In the
+   sixth, D145, neither arm made a living.
+   That is to be guessed at before the next turn, and tested by it.
+7. **Guesses:** six of nine held, two failed, and one is void, its control having passed too (`docs/prereg/protocell-stage20-results.md`).
+8. **What follows,** by the plan (§7), is the hunter's turn. The two that hide are level, so it would meet both, in turns. Put to the owner:
+   - **(1, recommended) the hunter's turn, a free look first** at what might help it against prey that steals away, set by hand as before: a keener nose for faint
+     scent; a cheaper life, so that it can wait; a second hunter beside it; sight, by day. Then the paid runs are put to the owner with numbers.
+   - **(2) the hunter's turn as it is,** two runs from 19011, everything free and its swimmer held still: at most $1.96 a pod and $4.40 for the launch; about
+     $3 expected.
+   - **(3) a rest in the race,** at no cost: chapter 4 finished and merged into main with stages 16 to 20, and a page that shows the contest turn by turn, the
+     cells moving.
+9. **The cost:** $4.38 (three pods, 2.7, 3.4 and 3.4 hours, none lost), of the $6.40 agreed.
+
+**Impact:** this entry; `docs/prereg/stage20.md` §10, `docs/prereg/protocell-stage20-results.md`; `experiments/stage20_after.py`; `docs/data/stage20/`; `docs/chapter4.md`.
