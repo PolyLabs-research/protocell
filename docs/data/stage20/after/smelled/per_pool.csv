@@ -1,0 +1,401 @@
+world,pool,who,scent,score,eaten,hunter_lived,catches_a_day
+home,1,hide-grown,hushed,0.611226696369,0,0,0
+home,1,hide-bolted,hushed,0.620765924488,0,0,0
+home,2,hide-grown,hushed,0.617305386287,0,0,0
+home,2,hide-bolted,hushed,0.641693110226,0,0,0
+home,3,hide-grown,hushed,0.645880372646,0,0,0
+home,3,hide-bolted,hushed,0.650333105659,0,0,0
+home,4,hide-grown,hushed,0.647408374944,0,0,0
+home,4,hide-bolted,hushed,0.650047835394,0,0,0
+home,5,hide-grown,hushed,0.610424565174,0,0,0
+home,5,hide-bolted,hushed,0.611569083358,0,0,0
+home,6,hide-grown,hushed,0.632366362254,0,0,0
+home,6,hide-bolted,hushed,0.642455722174,0,0,0
+home,7,hide-grown,hushed,0.636457210097,0,0,0
+home,7,hide-bolted,hushed,0.629702928798,0,0,0
+home,8,hide-grown,hushed,0.563389194932,0,0,0
+home,8,hide-bolted,hushed,0.591339355423,0,0,0
+home,9,hide-grown,hushed,0.565711364258,0,0,0
+home,9,hide-bolted,hushed,0.589725429268,0,0,0
+home,10,hide-grown,hushed,0.633748824195,0,0,0
+home,10,hide-bolted,hushed,0.642035213513,0,0,0
+home,11,hide-grown,hushed,0.612595679939,0,0,0
+home,11,hide-bolted,hushed,0.619889313188,0,0,0
+home,12,hide-grown,hushed,0.590542231048,0,0,0
+home,12,hide-bolted,hushed,0.575029310301,0,0,0
+home,13,hide-grown,hushed,0.608278690922,0,0,0
+home,13,hide-bolted,hushed,0.650440075654,0,0,0
+home,14,hide-grown,hushed,0.612363259077,0,0,0
+home,14,hide-bolted,hushed,0.622198743773,0,0,0
+home,15,hide-grown,hushed,0.599280094046,0,0,0
+home,15,hide-bolted,hushed,0.589376540833,0,0,0
+home,16,hide-grown,hushed,0.620622408684,0,0,0
+home,16,hide-bolted,hushed,0.623428786517,0,0,0
+home,17,hide-grown,hushed,0.581769903738,0,0,0
+home,17,hide-bolted,hushed,0.581997329761,0,0,0
+home,18,hide-grown,hushed,0.628618333151,0,0,0
+home,18,hide-bolted,hushed,0.576864056418,0,0,0
+home,19,hide-grown,hushed,0.594940907057,0,0,0
+home,19,hide-bolted,hushed,0.592034668109,0,0,0
+home,20,hide-grown,hushed,0.584316182864,0,0,0
+home,20,hide-bolted,hushed,0.599199579215,0,0,0
+home,21,hide-grown,hushed,0.588718311712,0,0,0
+home,21,hide-bolted,hushed,0.593058710853,0,0,0
+home,22,hide-grown,hushed,0.645295880256,0,0,0
+home,22,hide-bolted,hushed,0.657806826491,0,0,0
+home,23,hide-grown,hushed,0.58692612755,0,0,0
+home,23,hide-bolted,hushed,0.601246399497,0,0,0
+home,24,hide-grown,hushed,0.587466620856,0,0,0
+home,24,hide-bolted,hushed,0.593305079364,0,0,0
+home,25,hide-grown,hushed,0.640917218796,0,0,0
+home,25,hide-bolted,hushed,0.649617434972,0,0,0
+home,1,hide-grown,as ever,0.0145814498178,1,1,71.8903082152
+home,1,hide-bolted,as ever,0.0143239912047,1,1,65.8150709012
+home,2,hide-grown,as ever,0.0841692666688,1,1,52.379326444
+home,2,hide-bolted,as ever,0.119134148343,1,1,51.7772652205
+home,3,hide-grown,as ever,0.0878027983779,0.8,1,54.0024108219
+home,3,hide-bolted,as ever,0.0423106209929,1,1,54.5534558303
+home,4,hide-grown,as ever,0.0648006821598,0.9,1,60.6910517656
+home,4,hide-bolted,as ever,0.0503888865885,1,1,48.6621946589
+home,5,hide-grown,as ever,0.0315222894106,1,1,65.5588436148
+home,5,hide-bolted,as ever,0.0252164286932,1,1,55.2567396182
+home,6,hide-grown,as ever,0.0719246212061,1,1,57.9673255959
+home,6,hide-bolted,as ever,0.140480560557,0.9,1,38.8440841622
+home,7,hide-grown,as ever,0.0420085951438,1,1,54.4416779332
+home,7,hide-bolted,as ever,0.0268771430956,1,1,59.7272777326
+home,8,hide-grown,as ever,0.0630602384373,1,1,60.8346983094
+home,8,hide-bolted,as ever,0.0954589880971,1,1,46.7466629114
+home,9,hide-grown,as ever,0.0680291653677,1,1,61.4669728488
+home,9,hide-bolted,as ever,0.0746043205535,1,1,45.1276509523
+home,10,hide-grown,as ever,0.0519379819766,0.9,1,61.3864174614
+home,10,hide-bolted,as ever,0.0825374986932,1,1,53.6439864303
+home,11,hide-grown,as ever,0.148164478756,1,1,50.0667159729
+home,11,hide-bolted,as ever,0.115165935248,1,1,54.6781240231
+home,12,hide-grown,as ever,0.0579394934925,1,1,58.32095813
+home,12,hide-bolted,as ever,0.0593764620983,1,1,53.3220188617
+home,13,hide-grown,as ever,0.0796681576111,1,1,48.3768617253
+home,13,hide-bolted,as ever,0.0246163278705,1,1,56.4396720128
+home,14,hide-grown,as ever,0.146733288172,1,1,45.2462091605
+home,14,hide-bolted,as ever,0.135923401583,1,1,56.0512740347
+home,15,hide-grown,as ever,0.0655358073739,1,1,64.5197423691
+home,15,hide-bolted,as ever,0.0969444673952,1,1,49.8561645579
+home,16,hide-grown,as ever,0.0267149086353,1,1,73.5235717933
+home,16,hide-bolted,as ever,0.0567404785825,1,1,61.7598003063
+home,17,hide-grown,as ever,0.0621330699455,1,1,49.9790557118
+home,17,hide-bolted,as ever,0.0749402619973,1,1,49.9790557118
+home,18,hide-grown,as ever,0.095771494361,0.8,1,54.6612244898
+home,18,hide-bolted,as ever,0.109328487587,0.9,1,47.6081632653
+home,19,hide-grown,as ever,0.0533979463035,1,1,62.681369704
+home,19,hide-bolted,as ever,0.0524849714973,1,1,62.681369704
+home,20,hide-grown,as ever,0.0699159667576,1,1,57.5142331611
+home,20,hide-bolted,as ever,0.0651785379864,1,1,59.0277656127
+home,21,hide-grown,as ever,0.028471366139,1,1,66.5957400612
+home,21,hide-bolted,as ever,0.0477379573224,1,1,52.5262175131
+home,22,hide-grown,as ever,0.0606209724486,1,1,60.1722218968
+home,22,hide-bolted,as ever,0.138680825536,1,1,52.2992209009
+home,23,hide-grown,as ever,0.0431968499875,1,1,63.549728174
+home,23,hide-bolted,as ever,0.0671894845501,1,1,51.5765909818
+home,24,hide-grown,as ever,0.0745723495381,1,1,63.6010398904
+home,24,hide-bolted,as ever,0.0599260097118,1,1,54.745198893
+home,25,hide-grown,as ever,0.0563189354831,0.9,1,45.3196998871
+home,25,hide-bolted,as ever,0.06022674661,0.9,1,52.7773720205
+flicker,1,hide-grown,hushed,0.581798819006,0,0,0
+flicker,1,hide-bolted,hushed,0.526123546987,0,0,0
+flicker,2,hide-grown,hushed,0.638347520676,0,0,0
+flicker,2,hide-bolted,hushed,0.607923681159,0,0,0
+flicker,3,hide-grown,hushed,0.664832000797,0,0,0
+flicker,3,hide-bolted,hushed,0.668481009293,0,0,0
+flicker,4,hide-grown,hushed,0.669513444065,0,0,0
+flicker,4,hide-bolted,hushed,0.663407430934,0,0,0
+flicker,5,hide-grown,hushed,0.562065623886,0,0,0
+flicker,5,hide-bolted,hushed,0.526584190905,0,0,0
+flicker,6,hide-grown,hushed,0.600717688641,0,0,0
+flicker,6,hide-bolted,hushed,0.649668624706,0,0,0
+flicker,7,hide-grown,hushed,0.645199996999,0,0,0
+flicker,7,hide-bolted,hushed,0.636941849466,0,0,0
+flicker,8,hide-grown,hushed,0.544334500477,0,0,0
+flicker,8,hide-bolted,hushed,0.54493246823,0,0,0
+flicker,9,hide-grown,hushed,0.458430427624,0,0,0
+flicker,9,hide-bolted,hushed,0.374000291207,0,0,0
+flicker,10,hide-grown,hushed,0.646801957795,0,0,0
+flicker,10,hide-bolted,hushed,0.658807572076,0,0,0
+flicker,11,hide-grown,hushed,0.53457312355,0,0,0
+flicker,11,hide-bolted,hushed,0.562386170898,0,0,0
+flicker,12,hide-grown,hushed,0.510022381576,0,0,0
+flicker,12,hide-bolted,hushed,0.503754578918,0,0,0
+flicker,13,hide-grown,hushed,0.657076604606,0,0,0
+flicker,13,hide-bolted,hushed,0.612275757016,0,0,0
+flicker,14,hide-grown,hushed,0.549636803681,0,0,0
+flicker,14,hide-bolted,hushed,0.568760328263,0,0,0
+flicker,15,hide-grown,hushed,0.526010916259,0,0,0
+flicker,15,hide-bolted,hushed,0.534645037449,0,0,0
+flicker,16,hide-grown,hushed,0.506534218695,0,0,0
+flicker,16,hide-bolted,hushed,0.44318740962,0,0,0
+flicker,17,hide-grown,hushed,0.493029290221,0,0,0
+flicker,17,hide-bolted,hushed,0.479577202719,0,0,0
+flicker,18,hide-grown,hushed,0.616162999031,0,0,0
+flicker,18,hide-bolted,hushed,0.655762158394,0,0,0
+flicker,19,hide-grown,hushed,0.485235734826,0,0,0
+flicker,19,hide-bolted,hushed,0.516781607262,0,0,0
+flicker,20,hide-grown,hushed,0.53103831828,0,0,0
+flicker,20,hide-bolted,hushed,0.508259518262,0,0,0
+flicker,21,hide-grown,hushed,0.578737565,0,0,0
+flicker,21,hide-bolted,hushed,0.557285583258,0,0,0
+flicker,22,hide-grown,hushed,0.66057910753,0,0,0
+flicker,22,hide-bolted,hushed,0.670178539063,0,0,0
+flicker,23,hide-grown,hushed,0.515321488369,0,0,0
+flicker,23,hide-bolted,hushed,0.525398500719,0,0,0
+flicker,24,hide-grown,hushed,0.49610022575,0,0,0
+flicker,24,hide-bolted,hushed,0.503756909711,0,0,0
+flicker,25,hide-grown,hushed,0.656222050307,0,0,0
+flicker,25,hide-bolted,hushed,0.546412993594,0,0,0
+flicker,1,hide-grown,as ever,0.0341312450933,1,1,50.1207078402
+flicker,1,hide-bolted,as ever,0.0358330457711,1,1,54.6771358256
+flicker,2,hide-grown,as ever,0.108110505925,1,1,50.5731427735
+flicker,2,hide-bolted,as ever,0.111259537239,1,1,57.7978774555
+flicker,3,hide-grown,as ever,0.0549004449386,1,1,52.3492757968
+flicker,3,hide-bolted,as ever,0.0395146705645,1,1,46.2877807045
+flicker,4,hide-grown,as ever,0.0593932903349,1,1,56.3169219086
+flicker,4,hide-bolted,as ever,0.0398975323295,1,1,48.6621946589
+flicker,5,hide-grown,as ever,0.0318822260585,1,1,59.0029592534
+flicker,5,hide-bolted,as ever,0.0413690638699,1,1,46.8277454392
+flicker,6,hide-grown,as ever,0.0843047052448,1,1,61.5529333647
+flicker,6,hide-bolted,as ever,0.0974583107725,1,1,59.7601294803
+flicker,7,hide-grown,as ever,0.0368761345625,1,1,62.3700776322
+flicker,7,hide-bolted,as ever,0.0393426240234,1,1,53.9131179533
+flicker,8,hide-grown,as ever,0.111728310227,1,1,52.5099501197
+flicker,8,hide-bolted,as ever,0.0652765845178,1,1,42.9044714393
+flicker,9,hide-grown,as ever,0.0804844333634,1,1,55.2424692692
+flicker,9,hide-bolted,as ever,0.0736857657823,1,1,53.6863433743
+flicker,10,hide-grown,as ever,0.0388994950363,1,1,53.6439864303
+flicker,10,hide-bolted,as ever,0.0510305238678,1,1,48.1136785509
+flicker,11,hide-grown,as ever,0.0807970831317,1,1,51.3842611301
+flicker,11,hide-bolted,as ever,0.0974105243158,1,1,52.7018062873
+flicker,12,hide-grown,as ever,0.0556927638123,0.9,1,54.1551754065
+flicker,12,hide-bolted,as ever,0.0597386685157,1,1,54.9883319512
+flicker,13,hide-grown,as ever,0.0490436396004,1,1,54.2895892695
+flicker,13,hide-bolted,as ever,0.0357778195961,1,1,51.6019858403
+flicker,14,hide-grown,as ever,0.136711643675,1,1,51.3240581523
+flicker,14,hide-bolted,as ever,0.136285639086,1,1,43.8955760513
+flicker,15,hide-grown,as ever,0.0655358073739,1,1,51.322522339
+flicker,15,hide-bolted,as ever,0.0944956345814,1,1,57.9211323541
+flicker,16,hide-grown,as ever,0.0614885064558,1,1,59.7991717252
+flicker,16,hide-bolted,as ever,0.0469198194456,1,1,59.7991717252
+flicker,17,hide-grown,as ever,0.0591370349296,1,1,52.5641792831
+flicker,17,hide-bolted,as ever,0.0500763394194,1,1,50.8407635689
+flicker,18,hide-grown,as ever,0.0692155826167,1,1,52.8979591837
+flicker,18,hide-bolted,as ever,0.0431304672917,0.9,1,51.1346938776
+flicker,19,hide-grown,as ever,0.0569375527084,0.9,1,48.3541994859
+flicker,19,hide-bolted,as ever,0.0567554894316,0.9,1,47.4587513473
+flicker,20,hide-grown,as ever,0.0699159667576,1,1,52.9736358063
+flicker,20,hide-bolted,as ever,0.066035076555,1,1,54.4871682579
+flicker,21,hide-grown,as ever,0.0255189656841,1,1,55.3401220227
+flicker,21,hide-bolted,as ever,0.0564373985445,1,1,56.2780901926
+flicker,22,hide-grown,as ever,0.056130497878,1,1,56.7980786129
+flicker,22,hide-bolted,as ever,0.124114165357,0.9,1,47.800363189
+flicker,23,hide-grown,as ever,0.0677050368932,1,1,46.9715382155
+flicker,23,hide-bolted,as ever,0.0629077595833,1,1,44.2085065558
+flicker,24,hide-grown,as ever,0.070499846843,1,1,59.5756576189
+flicker,24,hide-bolted,as ever,0.0633824339193,1,1,55.5502753473
+flicker,25,hide-grown,as ever,0.0689374469272,1,1,55.0720403692
+flicker,25,hide-bolted,as ever,0.082439654807,1,1,56.7930416307
+spot,1,hide-grown,hushed,0.341891077246,0,0,0
+spot,1,hide-bolted,hushed,0.466737467382,0,0,0
+spot,2,hide-grown,hushed,0.56032120755,0,0,0
+spot,2,hide-bolted,hushed,0.55587264154,0,0,0
+spot,3,hide-grown,hushed,0.546670297772,0,0,0
+spot,3,hide-bolted,hushed,0.555470350867,0,0,0
+spot,4,hide-grown,hushed,0.54904756768,0,0,0
+spot,4,hide-bolted,hushed,0.545423031618,0,0,0
+spot,5,hide-grown,hushed,0.497707464743,0,0,0
+spot,5,hide-bolted,hushed,0.507979844889,0,0,0
+spot,6,hide-grown,hushed,0.535393184311,0,0,0
+spot,6,hide-bolted,hushed,0.570412642835,0,0,0
+spot,7,hide-grown,hushed,0.553269028847,0,0,0
+spot,7,hide-bolted,hushed,0.537705195464,0,0,0
+spot,8,hide-grown,hushed,0.538713402906,0,0,0
+spot,8,hide-bolted,hushed,0.552864078405,0,0,0
+spot,9,hide-grown,hushed,0.495215377059,0,0,0
+spot,9,hide-bolted,hushed,0.503056161658,0,0,0
+spot,10,hide-grown,hushed,0.536812351699,0,0,0
+spot,10,hide-bolted,hushed,0.555096157404,0,0,0
+spot,11,hide-grown,hushed,0.537771370201,0,0,0
+spot,11,hide-bolted,hushed,0.531601123709,0,0,0
+spot,12,hide-grown,hushed,0.491908614198,0,0,0
+spot,12,hide-bolted,hushed,0.490414616554,0,0,0
+spot,13,hide-grown,hushed,0.512636023597,0,0,0
+spot,13,hide-bolted,hushed,0.539326831858,0,0,0
+spot,14,hide-grown,hushed,0.519224888314,0,0,0
+spot,14,hide-bolted,hushed,0.538088804217,0,0,0
+spot,15,hide-grown,hushed,0.468848923327,0,0,0
+spot,15,hide-bolted,hushed,0.491584987407,0,0,0
+spot,16,hide-grown,hushed,0.487190800409,0,0,0
+spot,16,hide-bolted,hushed,0.509091186269,0,0,0
+spot,17,hide-grown,hushed,0.471806054221,0,0,0
+spot,17,hide-bolted,hushed,0.482336343444,0,0,0
+spot,18,hide-grown,hushed,0.539349822698,0,0,0
+spot,18,hide-bolted,hushed,0.542353065934,0,0,0
+spot,19,hide-grown,hushed,0.462534666642,0,0,0
+spot,19,hide-bolted,hushed,0.482414580503,0,0,0
+spot,20,hide-grown,hushed,0.495675509332,0,0,0
+spot,20,hide-bolted,hushed,0.503389512638,0,0,0
+spot,21,hide-grown,hushed,0.506646203215,0,0,0
+spot,21,hide-bolted,hushed,0.503151562194,0,0,0
+spot,22,hide-grown,hushed,0.578072873883,0,0,0
+spot,22,hide-bolted,hushed,0.563094469718,0,0,0
+spot,23,hide-grown,hushed,0.502840164803,0,0,0
+spot,23,hide-bolted,hushed,0.486441346965,0,0,0
+spot,24,hide-grown,hushed,0.466118192215,0,0,0
+spot,24,hide-bolted,hushed,0.497425842241,0,0,0
+spot,25,hide-grown,hushed,0.531177484375,0,0,0
+spot,25,hide-bolted,hushed,0.562114468964,0,0,0
+spot,1,hide-grown,as ever,0.0489806023897,1,1,31.8949958983
+spot,1,hide-bolted,as ever,0.0316376001995,1,1,44.0454705262
+spot,2,hide-grown,as ever,0.11231409635,1,1,40.3381019741
+spot,2,hide-bolted,as ever,0.0991547060804,1,1,52.379326444
+spot,3,hide-grown,as ever,0.118897024478,1,1,36.9200155619
+spot,3,hide-bolted,as ever,0.046609742088,1,1,45.7367356961
+spot,4,hide-grown,as ever,0.0690417894921,1,1,41.5542336413
+spot,4,hide-bolted,as ever,0.0445979543104,1,1,41.0074674092
+spot,5,hide-grown,as ever,0.0471331215939,1,1,30.9063119899
+spot,5,hide-bolted,as ever,0.053519225486,1,1,38.3987512601
+spot,6,hide-grown,as ever,0.0848782479969,1,1,32.8680712142
+spot,6,hide-bolted,as ever,0.0737829803291,1,1,47.8081035842
+spot,7,hide-grown,as ever,0.0627724180854,1,1,39.6419984951
+spot,7,hide-bolted,as ever,0.0235693777778,1,1,45.9847182543
+spot,8,hide-grown,as ever,0.110820549808,1,1,41.6237409485
+spot,8,hide-bolted,as ever,0.0941336180881,1,1,44.8255671754
+spot,9,hide-grown,as ever,0.0760749187508,1,1,47.4618397947
+spot,9,hide-bolted,as ever,0.0770947186784,1,1,42.0153991625
+spot,10,hide-grown,as ever,0.0618672452377,1,1,40.3712475197
+spot,10,hide-bolted,as ever,0.0385936533807,1,1,50.8788324906
+spot,11,hide-grown,as ever,0.0993166465567,1,1,40.8438998727
+spot,11,hide-bolted,as ever,0.109947018921,1,1,40.8438998727
+spot,12,hide-grown,as ever,0.0615604676449,1,1,42.4909837804
+spot,12,hide-bolted,as ever,0.0605831535517,1,1,45.8236099593
+spot,13,hide-grown,as ever,0.0475325599761,1,1,42.4641341811
+spot,13,hide-bolted,as ever,0.0395930617468,1,1,56.9771926987
+spot,14,hide-grown,as ever,0.138685433524,1,1,36.4670939503
+spot,14,hide-bolted,as ever,0.135832282102,1,1,45.2462091605
+spot,15,hide-grown,as ever,0.0655358073739,1,1,47.6566278863
+spot,15,hide-bolted,as ever,0.095144539064,1,1,44.723912324
+spot,16,hide-grown,as ever,0.0582457399009,1,1,36.2716287513
+spot,16,hide-bolted,as ever,0.041681522683,1,1,49.0157145288
+spot,17,hide-grown,as ever,0.06573893288,1,1,43.085392855
+spot,17,hide-bolted,as ever,0.0520886490588,1,1,55.1493028544
+spot,18,hide-grown,as ever,0.103194671253,1,1,37.6163265306
+spot,18,hide-bolted,as ever,0.0575462342649,1,1,43.493877551
+spot,19,hide-grown,as ever,0.0675776148062,1,1,43.8769587928
+spot,19,hide-bolted,as ever,0.049427805107,1,1,54.6223364563
+spot,20,hide-grown,as ever,0.0699159667576,1,1,38.595077516
+spot,20,hide-bolted,as ever,0.0657285154224,1,1,54.4871682579
+spot,21,hide-grown,as ever,0.03541191816,1,1,44.0845039842
+spot,21,hide-bolted,as ever,0.0401164124329,1,1,39.3946631348
+spot,22,hide-grown,as ever,0.0810350272747,1,1,47.238005975
+spot,22,hide-bolted,as ever,0.0831030362469,1,1,45.5509343331
+spot,23,hide-grown,as ever,0.0770156198553,1,1,38.6824432363
+spot,23,hide-bolted,as ever,0.0495250508107,1,1,43.2874960026
+spot,24,hide-grown,as ever,0.07418844173,1,1,37.8385933525
+spot,24,hide-bolted,as ever,0.0650362692635,1,1,44.279204987
+spot,25,hide-grown,as ever,0.090149105283,1,1,40.1566961025
+spot,25,hide-bolted,as ever,0.0700495230329,0.9,1,45.8933669743
+shaded,1,hide-grown,hushed,0.634203922398,0,0,0
+shaded,1,hide-bolted,hushed,0.637876898584,0,0,0
+shaded,2,hide-grown,hushed,0.581747678745,0.1,0,0.602061223494
+shaded,2,hide-bolted,hushed,0.655011974285,0,0,0
+shaded,3,hide-grown,hushed,0.664059371782,0,0,0
+shaded,3,hide-bolted,hushed,0.545987385874,0.2,0,1.10209001677
+shaded,4,hide-grown,hushed,0.66530696706,0,0,0
+shaded,4,hide-bolted,hushed,0.669035294015,0,0,0
+shaded,5,hide-grown,hushed,0.611765873128,0,0,0
+shaded,5,hide-bolted,hushed,0.614131559197,0,0,0
+shaded,6,hide-grown,hushed,0.617861337654,0.1,0,0.597601294803
+shaded,6,hide-bolted,hushed,0.6566339926,0,0,0
+shaded,7,hide-grown,hushed,0.656523097883,0,0,0
+shaded,7,hide-bolted,hushed,0.661333351337,0,0,0
+shaded,8,hide-grown,hushed,0.615134334404,0,0,0
+shaded,8,hide-bolted,hushed,0.629056260112,0,0,0
+shaded,9,hide-grown,hushed,0.594041213657,0,0,0
+shaded,9,hide-bolted,hushed,0.594875736693,0,0,0
+shaded,10,hide-grown,hushed,0.399430848128,0.4,0,2.7651539397
+shaded,10,hide-bolted,hushed,0.665678953204,0,0,0
+shaded,11,hide-grown,hushed,0.604316439996,0,0,0
+shaded,11,hide-bolted,hushed,0.61430037588,0,0,0
+shaded,12,hide-grown,hushed,0.592439049097,0,0,0
+shaded,12,hide-bolted,hushed,0.596275021741,0,0,0
+shaded,13,hide-grown,hushed,0.603856471596,0.1,0,0.537520685837
+shaded,13,hide-bolted,hushed,0.609746367005,0.1,0,0.537520685837
+shaded,14,hide-grown,hushed,0.578559427567,0.1,0,0.675316554635
+shaded,14,hide-bolted,hushed,0.625040444536,0,0,0
+shaded,15,hide-grown,hushed,0.600243221503,0,0,0
+shaded,15,hide-bolted,hushed,0.562128987452,0.1,0,0.733178890558
+shaded,16,hide-grown,hushed,0.624871934019,0,0,0
+shaded,16,hide-bolted,hushed,0.625432038984,0,0,0
+shaded,17,hide-grown,hushed,0.592776292952,0,0,0
+shaded,17,hide-bolted,hushed,0.596202809419,0,0,0
+shaded,18,hide-grown,hushed,0.622137443912,0.1,0,0.587755102041
+shaded,18,hide-bolted,hushed,0.62371068402,0.1,0,0.587755102041
+shaded,19,hide-grown,hushed,0.599090021171,0,0,0
+shaded,19,hide-bolted,hushed,0.601329053911,0,0,0
+shaded,20,hide-grown,hushed,0.456608029272,0.4,0,3.02706490321
+shaded,20,hide-bolted,hushed,0.600068383505,0,0,0
+shaded,21,hide-grown,hushed,0.608696878349,0,0,0
+shaded,21,hide-bolted,hushed,0.608947238683,0,0,0
+shaded,22,hide-grown,hushed,0.546470464997,0.2,0,1.12471442798
+shaded,22,hide-bolted,hushed,0.607284060736,0.1,0,1.12471442798
+shaded,23,hide-grown,hushed,0.602469092778,0,0,0
+shaded,23,hide-bolted,hushed,0.606874322049,0,0,0
+shaded,24,hide-grown,hushed,0.459414027439,0.3,0,2.41522936293
+shaded,24,hide-bolted,hushed,0.592935134277,0,0,0
+shaded,25,hide-grown,hushed,0.662063145686,0,0,0
+shaded,25,hide-bolted,hushed,0.664514481432,0,0,0
+shaded,1,hide-grown,as ever,0.00316177961997,1,1,302.749326146
+shaded,1,hide-bolted,as ever,0.0040781581424,1,1,162.512598148
+shaded,2,hide-grown,as ever,0.0176277840658,1,1,218.548224128
+shaded,2,hide-bolted,as ever,0.0530107542407,1,1,133.657591616
+shaded,3,hide-grown,as ever,0.00857126676821,1,1,235.84726359
+shaded,3,hide-bolted,as ever,0.00904685113502,1,1,150.986332298
+shaded,4,hide-grown,as ever,0.00729351111489,1,1,294.706999114
+shaded,4,hide-bolted,as ever,0.00705893961367,1,1,153.094544994
+shaded,5,hide-grown,as ever,0.0244858457434,1,1,284.71269227
+shaded,5,hide-bolted,as ever,0.0230709547494,1,1,149.848785405
+shaded,6,hide-grown,as ever,0.0164997375554,1,1,246.809334754
+shaded,6,hide-bolted,as ever,0.0748350787508,1,1,124.301069319
+shaded,7,hide-grown,as ever,0.00667088434419,1,1,233.094951151
+shaded,7,hide-bolted,as ever,0.00968817436393,1,1,154.868074121
+shaded,8,hide-grown,as ever,0.0127348305475,1,1,209.399435233
+shaded,8,hide-bolted,as ever,0.0141916219556,1,1,130.634510054
+shaded,9,hide-grown,as ever,0.0672369906548,1,1,253.64852087
+shaded,9,hide-bolted,as ever,0.0709253564795,1,1,146.275834121
+shaded,10,hide-grown,as ever,0.00695414092574,1,1,289.235102093
+shaded,10,hide-bolted,as ever,0.0123811157077,1,1,139.916789349
+shaded,11,hide-grown,as ever,0.130416847014,1,1,214.101088042
+shaded,11,hide-bolted,as ever,0.0778532618838,1,1,132.413288297
+shaded,12,hide-grown,as ever,0.0532546838025,1,1,268.276407398
+shaded,12,hide-bolted,as ever,0.0561541112404,1,1,159.132900041
+shaded,13,hide-grown,as ever,0.00722612286401,1,1,291.336211723
+shaded,13,hide-bolted,as ever,0.0113176103101,1,1,145.668105862
+shaded,14,hide-grown,as ever,0.136882649522,1,1,212.72471471
+shaded,14,hide-bolted,as ever,0.135956730968,1,1,121.556979834
+shaded,15,hide-grown,as ever,0.0655358073739,1,1,217.020951605
+shaded,15,hide-bolted,as ever,0.0938439961135,1,1,128.306305848
+shaded,16,hide-grown,as ever,0.0118810873251,1,1,299.976172917
+shaded,16,hide-bolted,as ever,0.0151695814196,1,1,172.535315142
+shaded,17,hide-grown,as ever,0.0489234814431,1,1,263.682604273
+shaded,17,hide-bolted,as ever,0.0408864535738,1,1,143.905212136
+shaded,18,hide-grown,as ever,0.0171430864772,1,1,253.32244898
+shaded,18,hide-bolted,as ever,0.017673312033,1,1,132.244897959
+shaded,19,hide-grown,as ever,0.0376821546057,1,1,291.020645054
+shaded,19,hide-bolted,as ever,0.0384113535325,1,1,138.794461487
+shaded,20,hide-grown,as ever,0.0699159667576,1,1,209.624244548
+shaded,20,hide-bolted,as ever,0.0631102551367,1,1,143.028816677
+shaded,21,hide-grown,as ever,0.0211030701867,1,1,303.90168704
+shaded,21,hide-bolted,as ever,0.0251643192869,1,1,161.330525219
+shaded,22,hide-grown,as ever,0.00734441740278,1,1,252.498389081
+shaded,22,hide-bolted,as ever,0.0104483003114,1,1,137.215160213
+shaded,23,hide-grown,as ever,0.0318659421579,1,1,202.622321714
+shaded,23,hide-bolted,as ever,0.0333856956382,1,1,146.440677966
+shaded,24,hide-grown,as ever,0.0659984347178,1,1,247.158471473
+shaded,24,hide-bolted,as ever,0.0574374584518,1,1,143.303608867
+shaded,25,hide-grown,as ever,0.00693174574878,1,1,233.482504482
+shaded,25,hide-bolted,as ever,0.0238101106748,1,1,118.749087046
