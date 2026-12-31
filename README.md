@@ -1,11 +1,16 @@
 # protocell
 
-A single cell whose wall and brain are one neural network, evolved to manage light.
+**How does a cell find the right amount of light?**
 
-The cell's wall is a ring of neural nodes daisy-chained in a closed loop; each node senses the light at its place on
-the membrane, beats a cilium, and connects both ways into a small central network. Wall and core are one recurrent
-network. Light is food, too much light harms, and the cell has to find and hold a good place in it. The wiring is
-evolved, as a single cell's is.
+In this simulation light feeds a swimming cell, but too much damages it. The same neural
+network forms its outer wall and controls where it swims.
+
+![The simulated cell has a ring of 16 light-sensitive neurons, each with one cilium. They exchange signals with eight core neurons.](docs/swimmer.svg)
+
+In the [original cell design](docs/prereg/stage0.md), each wall neuron senses the light
+at its own position, talks to its neighbours and controls one cilium. The core and wall
+send signals back and forth. We evolve the wiring and [replay the swims](#watching-a-cell)
+to see how the parts work together.
 
 The project tests, from first principles, the hypothesis that behaviour emerges from the interaction of parts:
 starting with the simplest organism and few parts, each understood, and adding complexity only when a test needs it.
